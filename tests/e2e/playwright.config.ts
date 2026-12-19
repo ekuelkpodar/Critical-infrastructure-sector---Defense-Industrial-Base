@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const baseURL = process.env.ATLAS_E2E_URL ?? "http://localhost:3000";
+// Optional: a Chromium binary to use instead of Playwright's own download (e.g. a pre-installed browser in a container).
+const launchOptions = process.env.ATLAS_E2E_CHROMIUM ? { executablePath: process.env.ATLAS_E2E_CHROMIUM } : {};
 
 // Runs against the local stack. If nothing is listening, Playwright starts the API and the web app itself.
 export default defineConfig({
@@ -12,10 +14,10 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   outputDir: "../../test-results",
-  use: { baseURL, trace: "retain-on-failure", ...(process.env.CI ? {} : { channel: "chrome" }) },
+  use: { baseURL, trace: "retain-on-failure", launchOptions, ...(process.env.CI ? {} : { channel: "chrome" }) },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], ...(process.env.CI ? {} : { channel: "chrome" }) }, testIgnore: /mobile\.spec\.ts/ },
-    { name: "mobile", use: { ...devices["Pixel 7"], ...(process.env.CI ? {} : { channel: "chrome" }) }, testMatch: /mobile\.spec\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], launchOptions, ...(process.env.CI ? {} : { channel: "chrome" }) }, testIgnore: /mobile\.spec\.ts/ },
+    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions, ...(process.env.CI ? {} : { channel: "chrome" }) }, testMatch: /mobile\.spec\.ts/ },
   ],
   webServer: [
     { command: "uv run atlas serve", url: "http://127.0.0.1:8000/api/health", reuseExistingServer: true, cwd: "../..", timeout: 120_000 },

@@ -4,7 +4,7 @@ import { Badge, Callout, Card, CardTitle, EmptyState, SourceList, formatValue } 
 import { BarChart, LineChart } from "@/components/charts";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { api } from "@/lib/api";
-import { getObs, sourceLine, toSeries } from "@/lib/series";
+import { COMPONENT_NAMES, getObs, sourceLine, toSeries } from "@/lib/series";
 
 export const metadata: Metadata = { title: "Government Procurement", description: "Department of Defense contract obligations by fiscal year, component, industry and state, from USAspending.gov, with an introduction to how defense acquisition works." };
 
@@ -76,7 +76,7 @@ export default async function Procurement() {
         </Card>
         <Card>
           <CardTitle sub="The four largest contracting components">Obligations by military department and DLA</CardTitle>
-          <LineChart title="DoD contract obligations by component" unit="USD" zeroBased series={toSeries(nat.rows.filter((r) => COMPONENTS.includes(r.entity_key)), "entity_key", undefined, COMPONENTS)} source={src} />
+          <LineChart title="DoD contract obligations by component" unit="USD" zeroBased series={toSeries(nat.rows.filter((r) => COMPONENTS.includes(r.entity_key)), "entity_key", COMPONENT_NAMES, COMPONENTS)} source={src} />
         </Card>
         <Card>
           <CardTitle sub={`Awarding sub-agency, FY${fy}. The Department of the Air Force includes the Space Force.`}>Who obligates the money</CardTitle>

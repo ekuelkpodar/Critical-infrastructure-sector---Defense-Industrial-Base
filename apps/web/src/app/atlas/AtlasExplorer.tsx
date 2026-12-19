@@ -33,7 +33,7 @@ export function AtlasExplorer() {
   if (opts.error || !opts.data) return <ErrorState message={opts.error ?? "No layers available"} onRetry={opts.reload} />;
   const allLayers = [...opts.data.layers, ...(cbp ? opts.data.derived : [])];
   if (!allLayers.length) return <EmptyState title="No geographic data is loaded">Run the ingestion commands in the README to load state-level statistics.</EmptyState>;
-  const groups = [["economic", "Economy"], ["environmental", "Environment (TRI)"]] as const;
+  const groups = [["procurement", "Procurement"], ["economic", "Industry (County Business Patterns)"]] as const;
 
   function exportCsv() {
     if (!data.data) return;
@@ -51,7 +51,7 @@ export function AtlasExplorer() {
               {groups.map(([dom, label]) => <optgroup key={dom} label={label}>{allLayers.filter((l) => l.domain === dom).map((l) => <option key={l.metric} value={l.metric}>{l.name}</option>)}</optgroup>)}
             </select>
           </label>
-          <Select label="Industry" value={entity} onChange={(v) => set({ entity: v })} options={(layer?.entities ?? []).map((e) => ({ value: e.key, label: `${e.key.replace("naics:", "")} ${e.label}` }))} />
+          <Select label="Industry" value={entity} onChange={(v) => set({ entity: v })} options={(layer?.entities ?? []).map((e) => ({ value: e.key, label: e.key.startsWith("naics:") ? `${e.key.slice(6)} ${e.label}` : e.label }))} />
           {isChange && <Select label="From year" value={base} onChange={(v) => set({ base: v })} options={(layer?.periods ?? []).filter((p) => p < period).map((p) => ({ value: p, label: p }))} />}
           <Select label={isChange ? "To year" : "Year"} value={period} onChange={(v) => set({ period: v })} options={(layer?.periods ?? []).filter((p) => !isChange || p > (layer?.periods[0] ?? "")).map((p) => ({ value: p, label: p }))} />
         </div>

@@ -12,3 +12,6 @@ export function toSeries(rows: ObservationRow[], by: "entity_key" | "metric" = "
   return keys.map((k, i) => ({ key: k, slot: i, name: names?.[k] ?? (by === "entity_key" ? groups.get(k)![0].entity_label ?? k : k), data: groups.get(k)!.map((r) => [r.period, r.value] as [string, number | null]) }));
 }
 export const sourceLine = (p: any) => (p ? `${p.source.publisher ?? p.source.name}, ${p.dataset.name} (retrieved ${p.version.retrieved_at})` : undefined);
+
+// Short legend labels for DoD contracting components (full names stay in tables and tooltips via entity labels).
+export const COMPONENT_NAMES: Record<string, string> = { "agency:USN": "Navy", "agency:USA": "Army", "agency:USAF": "Air Force (incl. Space Force)", "agency:DLA": "DLA" };

@@ -1,5 +1,5 @@
 // Capture README screenshots from the locally running app:  node scripts/capture-screenshots.mjs
-// Needs `pnpm dev:api` and `pnpm dev:web` running. Uses the system Chrome (no browser download).
+// Needs `pnpm dev:api` and `pnpm dev:web` running. Uses the system Chrome (no browser download), or ATLAS_E2E_CHROMIUM=<path to a Chromium binary>.
 import { chromium } from "@playwright/test";
 
 const BASE = process.env.ATLAS_E2E_URL ?? "http://localhost:3000";
@@ -8,8 +8,10 @@ const SHOTS = [
   ["overview", "/overview", "dark"],
   ["overview-light", "/overview", "light"],
   ["atlas", "/atlas", "light"],
-  ["chemical", "/chemicals/ammonia", "dark"],
-  ["graph", "/graph?path=from-gas-to-food", "dark", async (page) => { await page.waitForTimeout(4000); }],
+  ["procurement", "/procurement", "dark"],
+  ["cmmc", "/cmmc", "light"],
+  ["capability", "/capabilities/combat-aircraft", "dark"],
+  ["graph", "/graph?path=cui-to-certification", "dark", async (page) => { await page.waitForTimeout(4000); }],
   ["supply-chain", "/supply-chain", "dark"],
   ["cyber-defense", "/cyber-defense", "light"],
   ["process-safety", "/process-safety", "dark"],
@@ -18,13 +20,13 @@ const SHOTS = [
     await page.getByRole("button", { name: /^Governance/ }).click();
     const levels = [3, 2, 4, 1];
     for (let i = 0; i < 4; i++) await page.getByRole("radio", { name: new RegExp(`^${levels[i]} `) }).nth(i).click();
-    await page.getByText(/4 of 52 practices rated/).waitFor();
+    await page.getByText(/4 of 59 practices rated/).waitFor();
   }, false],
   ["academy", "/academy", "light"],
   ["regulations", "/regulations", "dark"],
 ];
 
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(process.env.ATLAS_E2E_CHROMIUM ? { executablePath: process.env.ATLAS_E2E_CHROMIUM } : { channel: "chrome" });
 for (const [name, path, theme, act, top = true] of SHOTS) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: theme });
   await ctx.addInitScript((t) => { localStorage.setItem("atlas.theme", t); localStorage.setItem("atlas.tour", "done"); }, theme);

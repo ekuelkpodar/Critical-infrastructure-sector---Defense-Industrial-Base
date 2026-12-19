@@ -4,7 +4,7 @@
 
 ```
 Browser ──► Next.js (apps/web, port 3000) ──/api/* rewrite──► FastAPI (apps/api, port 8000) ──► PostgreSQL or SQLite
-              server components fetch the API;                 routers: public / interactive / private
+              server components fetch the API;                 routers: public / interactive / private / platform
               client components call /api through the rewrite  services: ingestion, analytics, knowledge-graph, simulation, research
 ```
 
@@ -14,17 +14,17 @@ The browser only ever talks to the web origin; Next.js proxies `/api/*` to the A
 
 | Package | Responsibility |
 |---|---|
-| `packages/sector-core` | Settings (`ATLAS_*` env), SQLAlchemy models (49 tables, 4 views), engine/session, **publication workflow** (`publication.py`), **disclosure rules** (`disclosure.py`), sector registry (`sectors.py`) |
-| `services/ingestion` | One adapter per source (`cbp`, `bls`, `faostat`, `tri`, `pubchem`, `openalex`, `census_api`). Each has a pure `parse_*` function and a `fetch()` that returns a `Snapshot`. `core.py` validates records and loads a snapshot as an immutable dataset version |
+| `packages/sector-core` | Settings (`ATLAS_*` env), SQLAlchemy models (49 tables, 4 views), engine/session, **publication workflow** (`publication.py`), **disclosure rules** (`disclosure.py`), sector registry and per-sector `SectorConfig` (`sectors.py`) |
+| `services/ingestion` | One adapter per source (`usaspending`, `cbp`, `bls`, `openalex`, `census_api`, plus `regcheck` for eCFR / Federal Register verification). Each has a pure `parse_*` function and a `fetch()` that returns a `Snapshot`. `core.py` validates records and loads a snapshot as an immutable dataset version |
 | `services/analytics` | Observation queries with provenance (`observations.py`), assessment scoring (`assessment.py`) |
 | `services/knowledge-graph` | Builds graph nodes and edges from published content at seed time; every edge carries source, evidence, confidence and review date |
 | `services/simulation` | Four seeded models (Monte Carlo, system dynamics, network, discrete-event) plus one-at-a-time sensitivity over defensive levers |
 | `services/research` | In-process TF-IDF search index over published content; the assistant (request screening → retrieval → extractive answer, or a generated answer when an API key is configured) |
-| `apps/api` | FastAPI app, routers, auth/session/CSRF/rate-limit dependencies, the `atlas` CLI, the idempotent seed loader |
+| `apps/api` | FastAPI app, routers (including `platform.py`, the integration contract for the unified platform), auth/session/CSRF/rate-limit dependencies, the `atlas` CLI, the idempotent seed loader |
 
 ### Data model in one paragraph
 
-Reference content (industries, chemicals, controls, regulations, courses, …) lives in typed tables that share a `PublishMixin` (`status`, `classification`, `last_verified`, `source_refs`). All statistics live in **one fact table**, `statistical_observations`: metric × entity × region × period → value, with unit, suppression status, quality flag, coverage note, and foreign keys to the **dataset version** and **source** it came from. Loading new data creates a new `dataset_versions` row; nothing is updated in place, and public queries serve the latest *published* version of each dataset. Four SQL views (`economic_indicators`, `production_statistics`, `trade_statistics`, `environmental_statistics`) expose a flat, public-only picture. See `DATA_DICTIONARY.md`.
+Reference content (industries, capability areas, controls, CMMC topics, regulations, courses, …) lives in typed tables that share a `PublishMixin` (`status`, `classification`, `last_verified`, `source_refs`). All statistics live in **one fact table**, `statistical_observations`: metric × entity × region × period → value, with unit, suppression status, quality flag, coverage note, and foreign keys to the **dataset version** and **source** it came from. Loading new data creates a new `dataset_versions` row; nothing is updated in place, and public queries serve the latest *published* version of each dataset. Four SQL views (`economic_indicators`, `production_statistics`, `trade_statistics`, `environmental_statistics`) expose a flat, public-only picture. See `DATA_DICTIONARY.md`.
 
 ### Why one fact table
 
@@ -38,19 +38,23 @@ It makes provenance uniform (every number answers "what, where, when, from whom,
 
 ### Ingestion pipeline
 
-Source discovery (registry YAML) → ingestion (rate-limited download with retries and checksums) → validation (known metric, permitted region and entity type, unit, sign, duplicates, missing-vs-suppressed) → normalisation → aggregation (TRI facility rows are summed to state and nation in memory and discarded) → disclosure review (small cells suppressed) → storage as a new version (`validated`) → review queue → publication by an administrator. Snapshots committed in `data/seeds/snapshots/` are loaded as published by `atlas seed`, so a fresh clone works offline.
+Source discovery (registry YAML) → ingestion (rate-limited download with retries and checksums) → validation (known metric, permitted region and entity type, unit, sign, duplicates, missing-vs-suppressed) → normalisation → aggregation (USAspending is requested as aggregates only; no award-level rows are fetched) → disclosure review (small cells suppressed) → storage as a new version (`validated`) → review queue → publication by an administrator. Snapshots committed in `data/seeds/snapshots/` are loaded as published by `atlas seed`, so a fresh clone works offline.
 
 ## Frontend
 
 - **Next.js App Router**, React server components for data pages, client components for explorers. All pages render on request (`dynamic = "force-dynamic"`) with a 30-second fetch cache, so the build needs no API and no statistic is baked into a build.
-- `packages/ui` — primitives (cards, badges, callouts, tables, provenance card, states). `packages/visualizations` — `EChart` (theme-aware, table view, CSV/SVG/PNG export), `ChoroplethMap` (MapLibre with a bundled state geometry: no tile server, no external requests), `GraphView` (Cytoscape), `MoleculeViewer` (3Dmol). `packages/types` — API contracts.
-- `src/lib/nav.ts` is the single source of truth for the 7 groups and 36 modules (sidebar, breadcrumbs, browse pages, command palette, tests).
+- `packages/ui` — primitives (cards, badges, callouts, tables, provenance card, states). `packages/visualizations` — `EChart` (theme-aware, table view, CSV/SVG/PNG export), `ChoroplethMap` (MapLibre with a bundled state geometry: no tile server, no external requests), `GraphView` (Cytoscape), `MoleculeViewer` (3Dmol, unused in this sector). `packages/types` — API contracts.
+- `src/lib/nav.ts` is the single source of truth for the 7 groups and 38 modules (sidebar, breadcrumbs, browse pages, command palette, tests).
 - Shareable state lives in the URL (`useUrlState`); guest bookmarks, course progress and guest assessments live in `localStorage` and never leave the browser.
 - Generic content modules are built from two components: `Library` (searchable, faceted list) and `ContentDetailPage` (sections, sources, related records from the knowledge graph).
 
 ## Extending to another sector
 
-Sector identity is data, not code: `sector_core/sectors.py` holds the registry of 16 sectors and a `SectorConfig` for the primary one, and `ATLAS_SECTOR` selects it. Content, metrics, datasets and sources are all seed files. A second sector needs its own seed directory, adapters for its sources and (where needed) module pages; the schema, workflow, disclosure layer, graph builder, search, assistant, simulations framework and UI kit are sector-neutral. Only the chemical sector is implemented.
+Sector identity is data, not code: `sector_core/sectors.py` holds the registry of 16 sectors and a `SectorConfig` for the primary one, and `ATLAS_SECTOR` selects it. Content, metrics, datasets and sources are all seed files. A second sector needs its own seed directory, adapters for its sources and (where needed) module pages; the schema, workflow, disclosure layer, graph builder, search, assistant, simulations framework and UI kit are sector-neutral. Two configurations exist: `chemical` (Sector 01, the blueprint) and `defense-industrial-base` (Sector 06, this repository's default). Values that differ by sector — establishment dataset, headline entities, default atlas entity, classification roots, definition sources — come from `SectorConfig`, not from code.
+
+## Unified platform contract
+
+`routers/platform.py` exposes `/api/v1/platform/manifest` and three exports — `network` (for a Network Dynamics Engine), `regulatory-graph` (for a Regulatory Intelligence Knowledge Graph) and `control-mapping` (for an Autonomous Cyber Defense platform). The contract is versioned (`contract_version`), built only from published public records, scrubbed by the disclosure layer, and covered by API tests. Graph keys (`<prefix>:<slug>`) and sector keys (`sector:<slug>`) are stable across sectors so that sector atlases can be merged.
 
 ## Technology choices and deviations from the brief
 
@@ -63,7 +67,7 @@ Deliberately not used (yet), and why:
 | shadcn/ui, TanStack Table, React Flow, D3 | A small in-house kit (`packages/ui`) and ECharts cover the current needs with fewer dependencies. The Sankey and flow views use ECharts; the sortable table is ~100 lines |
 | Redis, Celery/queue | Ingestion is a CLI command; the rate limiter is in-process. Needed only when the API runs as several processes |
 | pgvector / embeddings | Search and retrieval use an in-process TF-IDF index, which works with no API key and no extension. Adequate for ~800 content records |
-| Neo4j | The graph (546 nodes, 2,625 edges) is stored relationally and served by Cytoscape |
+| Neo4j | The graph (448 nodes, 2,566 edges) is stored relationally and served by Cytoscape |
 | PostGIS, DuckDB, Polars | State-level choropleths need no spatial database; data volumes are small |
 | Object storage | Snapshots are JSON files in the repository |
 

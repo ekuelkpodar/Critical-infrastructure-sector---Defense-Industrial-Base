@@ -38,7 +38,7 @@ export function SupplyChainExplorer({ data }: { data: { nodes: Node[]; links: Li
         <Card>
           <CardTitle sub="Raw and critical materials on the left, component and subsystem suppliers in the middle, platform integration and end users on the right. Select a category to focus on its links. Faint bands are illustrative relationships."
             action={focus ? <button type="button" className="rounded border border-line px-2 py-1 text-sm" onClick={() => set({ focus: "" })}>Show whole chain</button> : undefined}>{focus ? `Value chain around: ${focus.label}` : "From resources to end uses"}</CardTitle>
-          {chain.links.length ? <SankeyChart title="Defense industrial base value chain by industry category" nodes={chain.nodes} links={chain.links} height={focus ? 320 : 620} onSelect={(kind, id) => set({ focus: kind === "node" ? (id === s.focus ? "" : id) : id.split(">")[1] })} />
+          {chain.links.length ? <SankeyChart title="Defense industrial base value chain by industry category" nodes={chain.nodes} links={chain.links} height={focus ? 360 : 780} onSelect={(kind, id) => set({ focus: kind === "node" ? (id === s.focus ? "" : id) : id.split(">")[1] })} />
             : <p className="py-8 text-center text-sm text-muted">This category is a supporting service; its links are listed in the panel.</p>}
         </Card>
         <div className="space-y-5">

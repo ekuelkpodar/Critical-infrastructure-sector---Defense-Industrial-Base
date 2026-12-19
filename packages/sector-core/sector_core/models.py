@@ -119,7 +119,7 @@ class IndustryClassification(Base):
 
 
 class Segment(ContentMixin, Base):
-    """Editorial industry segment profiles (fertilizers, petrochemicals, industrial gases...)."""
+    """Editorial industry segment profiles (for example aerospace, shipbuilding, munitions and energetics)."""
 
     __tablename__ = "segments"
 

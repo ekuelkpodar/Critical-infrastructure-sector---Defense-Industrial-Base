@@ -14,10 +14,15 @@ export default async function Ecosystem() {
   const codes = new Set(d.industries.map((i: any) => i.code));
   const by = (parent: string | null) => d.industries.filter((i: any) => i.parent === parent);
   const roots = d.industries.filter((i: any) => !i.parent || !codes.has(i.parent));
-  const tree = roots.map((g: any, n: number) => ({
+  // Draw from the highest levels that have a published count: a group without a national total (e.g. 332) is skipped
+  // and its counted descendants become rings of their own.
+  const byCode = new Map<string, any>(d.industries.map((i: any) => [i.code, i]));
+  const countedAncestor = (i: any): boolean => { let p = byCode.get(i.parent); while (p) { if (p.establishments != null) return true; p = byCode.get(p.parent); } return false; };
+  const drawn = d.industries.filter((i: any) => i.establishments != null && !countedAncestor(i));
+  const tree = drawn.map((g: any, n: number) => ({
     name: `${g.code} ${short(g.title)}`, slot: n, value: g.establishments ?? undefined,
     children: by(g.code).map((c: any) => ({ name: `${c.code} ${short(c.title)}`, value: c.establishments ?? undefined })).filter((c: any) => c.value),
-  })).filter((g: any) => g.value);
+  }));
   // A parent's value must equal the sum of its drawn children, or ECharts leaves a gap; let children define it when present.
   for (const g of tree) if (g.children.length) delete (g as any).value;
   return (

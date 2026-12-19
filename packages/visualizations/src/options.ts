@@ -119,9 +119,10 @@ export function sankeyOption(t: ChartTheme, o: { nodes: { name: string; label: s
     tooltip: tooltip(t, { formatter: (p: any) => p.dataType === "edge" ? `<b>${p.data.sourceLabel} → ${p.data.targetLabel}</b><br/>${p.data.note ?? ""}` : `<b>${p.data.display}</b>` }),
     series: [{
       type: "sankey", left: 4, right: 150, top: 8, bottom: 8, nodeWidth: 12, nodeGap: 9, draggable: false, layoutIterations: 48, emphasis: { focus: "adjacency" },
-      label: { color: t.fg, fontSize: 11, formatter: (p: any) => p.data.display },
+      // Wrapped labels on a surface-coloured backing stay legible when many tiers sit close together.
+      label: { color: t.fg, fontSize: 11, lineHeight: 13, formatter: (p: any) => wrapLabel(p.data.display), backgroundColor: t.surface, padding: [1, 3], borderRadius: 2 },
       lineStyle: { color: "source", opacity: t.mode === "dark" ? 0.32 : 0.26, curveness: 0.5 },
-      data: o.nodes.map((n) => ({ name: n.name, display: n.label, ...(n.depth != null ? { depth: n.depth } : {}), label: { color: t.fg, textBorderWidth: 0 }, itemStyle: { color: t.series[n.slot % t.series.length], borderWidth: 0 } })),
+      data: o.nodes.map((n) => ({ name: n.name, display: n.label, ...(n.depth != null ? { depth: n.depth } : {}), label: { color: t.fg, textBorderWidth: 0, backgroundColor: t.surface }, itemStyle: { color: t.series[n.slot % t.series.length], borderWidth: 0 } })),
       links: o.links.map(({ label, dashed, ...l }) => ({ ...l, note: label, ...(dashed ? { lineStyle: { opacity: 0.12 } } : {}) })),
     }],
   };

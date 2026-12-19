@@ -6,7 +6,7 @@ import { BarChart, LineChart, TreemapChart } from "@/components/charts";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { Tour } from "@/components/Tour";
 import { api } from "@/lib/api";
-import { getObs, sourceLine, toSeries } from "@/lib/series";
+import { COMPONENT_NAMES, getObs, sourceLine, toSeries } from "@/lib/series";
 
 export const metadata: Metadata = { title: "National Overview", description: "Executive dashboard for the U.S. Defense Industrial Base: DoD contract obligations, defense-relevant manufacturing establishments and employment, each with its source and limitations." };
 
@@ -79,7 +79,7 @@ export default async function Overview() {
         </Card>
         <Card>
           <CardTitle sub="Obligations by the military departments and the Defense Logistics Agency">Who buys</CardTitle>
-          <LineChart title="DoD contract obligations by component" unit="USD" zeroBased series={toSeries(nat.rows.filter((r) => comps.includes(r.entity_key)), "entity_key", undefined, comps)} source={usaSrc} />
+          <LineChart title="DoD contract obligations by component" unit="USD" zeroBased series={toSeries(nat.rows.filter((r) => comps.includes(r.entity_key)), "entity_key", COMPONENT_NAMES, comps)} source={usaSrc} />
         </Card>
         <Card>
           <CardTitle sub={`Paid employees, mid-March ${empYear}. Select a tile to open the industry.`} action={<Link className="link text-sm" href="/industries">Defense Manufacturing</Link>}>Where the manufacturing jobs are</CardTitle>
