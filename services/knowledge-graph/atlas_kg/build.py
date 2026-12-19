@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from sector_core import models as m
 from sector_core.registry import CONTENT_TYPES, parse_related
+from sector_core.sectors import SECTOR_CONFIGS
 
 
 def build_graph(session: Session) -> dict:
@@ -47,9 +48,11 @@ def build_graph(session: Session) -> dict:
             edge(f"industry:{ind.code}", f"industry:{ind.parent_code}", "BELONGS_TO", f"{ind.classification_system} hierarchy: {ind.code} is part of {ind.parent_code}.",
                  confidence="high", source_slug="census-naics", verification="structural")
         elif chem_sector:
+            cfg = SECTOR_CONFIGS.get(chem_sector.slug)
             edge(f"industry:{ind.code}", f"sector:{chem_sector.slug}", "BELONGS_TO",
-                 "NAICS 325 is the main statistical footprint of the Chemical Sector; the sector also includes activities classified elsewhere.",
-                 confidence="high", source_slug="cisa-chemical-sector", verification="structural")
+                 f"NAICS {ind.code} is part of the statistical footprint of the {chem_sector.name} Sector; the sector also includes activities classified elsewhere.",
+                 confidence="high" if ind.code in (cfg.classification_roots if cfg else ()) else "medium",
+                 source_slug=(cfg.definition_sources[0] if cfg else "cisa-sectors"), verification="structural")
 
     used_sources: set[str] = set()
     for ct in CONTENT_TYPES.values():

@@ -13,14 +13,14 @@ type Options = { layers: Layer[]; derived: Layer[]; geography: string; planned_l
 type Data = { metric: any; period: string; entity: { key: string; label: string }; rows: AtlasRow[]; national: AtlasRow | null; coverage: string | null; provenance: any; derived: boolean; diverging: boolean };
 
 export function AtlasExplorer() {
-  const [s, set] = useUrlState({ metric: "establishments", entity: "naics:325", period: "", base: "", state: "" });
+  const [s, set] = useUrlState({ metric: "dod-contract-obligations", entity: "sector:defense-industrial-base", period: "", base: "", state: "" });
   const opts = useApi<Options>("/atlas/options");
   const cbp = opts.data?.layers.find((l) => l.metric === "establishments");
   const isChange = s.metric === "establishment-change";
   const layer = isChange ? (cbp ? { ...opts.data!.derived[0], periods: cbp.periods, entities: cbp.entities } : undefined) : opts.data?.layers.find((l) => l.metric === s.metric);
   const period = layer ? (layer.periods.includes(s.period) ? s.period : layer.periods[layer.periods.length - 1]) : "";
   const base = layer && isChange ? (layer.periods.includes(s.base) && s.base < period ? s.base : layer.periods[0]) : "";
-  const entity = layer ? (layer.entities.some((e) => e.key === s.entity) ? s.entity : layer.entities[0]?.key ?? "naics:325") : s.entity;
+  const entity = layer ? (layer.entities.some((e) => e.key === s.entity) ? s.entity : layer.entities[0]?.key ?? "") : s.entity;
   const ready = !!layer && !!period && (!isChange || base < period);
   const data = useApi<Data>(ready ? `/atlas/data?metric=${s.metric}&entity=${encodeURIComponent(entity)}&period=${period}${isChange ? `&base_period=${base}` : ""}` : null);
   const region = useApi<any>(s.state ? `/atlas/region/${s.state}` : null);
@@ -131,7 +131,7 @@ function RegionPanel({ data, onClose }: { data: any; onClose: () => void }) {
   return (
     <div>
       <div className="mb-2 flex items-start justify-between gap-2">
-        <div><h2 className="text-base font-semibold">{data.region.name}</h2><p className="text-xs text-muted">{data.region.census_region} census region · chemical manufacturing (NAICS 325)</p></div>
+        <div><h2 className="text-base font-semibold">{data.region.name}</h2><p className="text-xs text-muted">{data.region.census_region} census region · defense industrial base (DoD obligations, NAICS 336 and related)</p></div>
         <Button size="sm" variant="ghost" onClick={onClose}>Back to ranking</Button>
       </div>
       <dl className="divide-y divide-line text-sm">

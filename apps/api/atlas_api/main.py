@@ -1,4 +1,4 @@
-"""Chemical Intelligence Atlas API."""
+"""Defense Industrial Base Intelligence Atlas API."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from sector_core.settings import get_settings
 
 from .deps import client_ip, limiter
-from .routers import interactive, private, public
+from .routers import interactive, platform, private, public
 
 
 class JsonFormatter(logging.Formatter):
@@ -41,9 +41,9 @@ log = configure_logging()
 settings = get_settings()
 
 app = FastAPI(
-    title="Chemical Intelligence Atlas API",
+    title="Defense Industrial Base Intelligence Atlas API",
     version="0.1.0",
-    description=("Public, educational and statistical data about the U.S. Chemical Sector. Every statistical observation carries its "
+    description=("Public, educational and statistical data about the U.S. Defense Industrial Base Sector. Every statistical observation carries its "
                  "source, reporting period and limitations. Public endpoints return only published records with a public classification."),
     docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None,
 )
@@ -84,3 +84,4 @@ def health() -> dict:
 app.include_router(public.router, prefix="/api/v1")
 app.include_router(interactive.router, prefix="/api/v1")
 app.include_router(private.router, prefix="/api/v1")
+app.include_router(platform.router, prefix="/api/v1")

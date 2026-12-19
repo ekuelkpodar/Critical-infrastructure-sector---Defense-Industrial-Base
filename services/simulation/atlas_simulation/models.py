@@ -1,7 +1,7 @@
 """Synthetic, educational resilience models.
 
 Every model here runs on fictional, abstract quantities. Nothing references a real facility, company,
-chemical, location or network, and no model searches for "best" things to disrupt: disruptions are
+program, location or network, and no model searches for "best" things to disrupt: disruptions are
 exogenous random events, and the only levers offered to the user are defensive (inventory, diversification,
 redundancy, spare capacity, recovery planning, staffing).
 """
@@ -156,17 +156,17 @@ def inventory_dynamics(p: InventoryDynamicsParams, seed: int) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- 3. Network redundancy
 class NetworkRedundancyParams(BaseModel):
-    suppliers: int = Field(4, ge=2, le=8, title="Fictional suppliers")
-    plants: int = Field(6, ge=2, le=10, title="Fictional plants")
-    hubs: int = Field(5, ge=2, le=10, title="Fictional distribution hubs")
-    customers: int = Field(14, ge=4, le=30, title="Fictional customers")
+    suppliers: int = Field(4, ge=2, le=8, title="Fictional raw material suppliers")
+    plants: int = Field(6, ge=2, le=10, title="Fictional component makers")
+    hubs: int = Field(5, ge=2, le=10, title="Fictional subsystem integrators")
+    customers: int = Field(14, ge=4, le=30, title="Fictional prime integrators")
     redundancy: float = Field(0.3, ge=0, le=1, title="Added redundancy (probability of an extra link per node)")
     trials: int = Field(200, ge=50, le=1000, title="Random trials per failure level")
 
 
 def _layered_network(rng: np.random.Generator, p: NetworkRedundancyParams, extra: float) -> nx.DiGraph:
     g = nx.DiGraph()
-    layers = [("S", "Supplier", p.suppliers), ("P", "Plant", p.plants), ("H", "Hub", p.hubs), ("C", "Customer", p.customers)]
+    layers = [("S", "Raw material", p.suppliers), ("P", "Component", p.plants), ("H", "Subsystem", p.hubs), ("C", "Prime", p.customers)]
     names: list[list[str]] = []
     for li, (prefix, label, count) in enumerate(layers):
         row = [f"{prefix}{i + 1}" for i in range(count)]
@@ -230,17 +230,17 @@ def network_redundancy(p: NetworkRedundancyParams, seed: int) -> dict[str, Any]:
             "customers_served_at_30pct_baseline": _stat(cb[:, at30]), "customers_served_at_30pct_with_redundancy": _stat(cr[:, at30]),
             "improvement_at_30pct_points": round(float((cr[:, at30].mean() - cb[:, at30].mean()) * 100), 1),
         },
-        "headline": {"label": "Customers still served when 30% of links are interrupted (with redundancy)", "value": round(float(cr[:, at30].mean()) * 100, 1), "unit": "%"},
-        "units": "share of fictional customers with at least one remaining supply path",
+        "headline": {"label": "Prime integrators still served when 30% of links are interrupted (with redundancy)", "value": round(float(cr[:, at30].mean()) * 100, 1), "unit": "%"},
+        "units": "share of fictional prime integrators with at least one remaining supply path",
     }
 
 
 # --------------------------------------------------------------------------- 4. Discrete-event backlog recovery
 class RecoveryQueueParams(BaseModel):
     horizon_days: int = Field(30, ge=10, le=90, title="Horizon (days)")
-    orders_per_day: float = Field(20, ge=1, le=100, title="Order arrivals per day")
-    crews: int = Field(3, ge=1, le=12, title="Crews (parallel processing capacity)")
-    process_hours: float = Field(3.0, ge=0.25, le=24, title="Average processing time per order (hours)")
+    orders_per_day: float = Field(20, ge=1, le=100, title="Repair work orders arriving per day")
+    crews: int = Field(3, ge=1, le=12, title="Repair crews (parallel capacity)")
+    process_hours: float = Field(3.0, ge=0.25, le=24, title="Average repair time per work order (hours)")
     outage_start_day: int = Field(5, ge=1, le=60, title="Outage starts on day")
     outage_days: float = Field(3, ge=0, le=30, title="Outage length (days)")
     workforce_availability: float = Field(1.0, ge=0.3, le=1, title="Workforce availability after the outage (share)")
@@ -328,7 +328,7 @@ def recovery_queue(p: RecoveryQueueParams, seed: int) -> dict[str, Any]:
         },
         "headline": {"label": "Average days to clear the backlog after the outage",
                      "value": round(float(cleared.mean()), 1) if len(cleared) else None, "unit": "days"},
-        "units": "orders waiting or in process",
+        "units": "work orders waiting or in repair",
     }
 
 

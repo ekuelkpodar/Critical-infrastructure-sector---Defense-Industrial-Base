@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     seeds_dir: Path = REPO_ROOT / "data" / "seeds"
     synthetic_dir: Path = REPO_ROOT / "data" / "synthetic"
     raw_dir: Path = REPO_ROOT / "data" / "raw"  # transient downloads, never committed
-    sector: str = "chemical"
+    sector: str = "defense-industrial-base"
 
     environment: str = "development"
     session_secret: str = "dev-only-change-me"
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     assistant_model: str = "claude-opus-5-5"
     census_api_key: str = ""
     openalex_api_key: str = ""
-    http_user_agent: str = "ChemicalIntelligenceAtlas/0.1 (educational research client)"
+    http_user_agent: str = "DefenseIndustrialBaseAtlas/0.1 (educational research client)"
 
     # Disclosure control: minimum number of reporting units behind any published aggregate cell.
     min_cell_size: int = 3

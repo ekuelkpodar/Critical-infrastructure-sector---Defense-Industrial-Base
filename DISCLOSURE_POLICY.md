@@ -1,22 +1,24 @@
 # Disclosure policy
 
-The Atlas exists for education, industrial safety, defensive cybersecurity and resilience. It must never become a tool for reconnaissance or attack planning. Public availability of a source does not make every combination of its data appropriate to republish; this policy describes what the platform publishes, what it refuses to hold, and how that is enforced.
+The Atlas exists for education, industrial safety, defensive cybersecurity, CMMC readiness and supply chain resilience. It must never become a tool for reconnaissance or attack planning. Public availability of a source does not make every combination of its data appropriate to republish; this policy describes what the platform publishes, what it refuses to hold, and how that is enforced.
 
 ## What the Atlas publishes
 
 - National, regional and state-level statistics from public sources, with source suppression preserved.
-- Educational descriptions of industries, chemicals, generic facility *types*, technologies, threat *categories*, defensive controls, safety practices, regulations and documented incidents.
+- Educational descriptions of industries, capability areas, critical materials, generic facility *types*, technologies, threat *categories*, defensive controls, safety practices, regulations and documented incidents.
 - Relationships between **categories** (industries, sectors, materials), each labelled with its evidence status.
 - Synthetic simulations of fictional systems.
 
 ## What the Atlas does not hold or publish
 
 - Locations, coordinates or addresses of real facilities; any map layer below state level.
-- Chemical inventories, storage quantities or stockpile information tied to a place or organisation.
+- Inventories, production rates, stockpile levels or capacity information tied to a place, program or organisation.
+- Classified information, CUI, export-controlled technical data, or program-level details beyond what the government has published.
+- Lists or rankings of contractors by cybersecurity posture, CMMC status, SPRS score or any other weakness.
 - Site layouts, network diagrams, device configurations, credentials, or connectivity information.
 - Assessments, rankings or labels of the security or safety weaknesses of real organisations or facilities.
 - Supplier–customer relationships between named companies or sites.
-- Synthesis routes, hazardous-combination guidance, exploit or bypass techniques, or procedures for causing releases or equipment failure.
+- Weapon, munition or energetic-material design or manufacturing procedures, synthesis routes, exploit or bypass techniques, export-control evasion, or procedures for causing incidents.
 - Users' private assessment results.
 
 ## Enforcement in the system
@@ -24,8 +26,9 @@ The Atlas exists for education, industrial safety, defensive cybersecurity and r
 | Control | Where |
 |---|---|
 | Regions restricted to nation / region / state; other codes rejected at load | `atlas_ingestion.core.validate_records`, database check constraint |
-| Observation entities restricted to industries, nutrients, series and similar categories — no facility entity type | `sector_core.disclosure.ALLOWED_OBSERVATION_ENTITIES` |
-| Facility-level source data (TRI) aggregated in memory; facility rows never stored | `atlas_ingestion.tri` |
+| Observation entities restricted to industries, the sector, DoD components, series and similar categories — no facility entity type | `sector_core.disclosure.ALLOWED_OBSERVATION_ENTITIES` |
+| Award-level source data (USAspending) requested only as aggregates by year, agency, NAICS and state; no award, recipient or place-of-performance address is stored | `atlas_ingestion.usaspending` |
+| Company profiles limited to public, corporate-level information; no site, program or security details | content review, `tests/api` |
 | Minimum cell size of 3 reporting units for platform aggregates (`ATLAS_MIN_CELL_SIZE`) | `sector_core.disclosure.cell_is_disclosable` |
 | Source suppression flags preserved; suppressed values are NULL | loader + API |
 | Only `published` records with a public classification are served | `public_filter` on every public query |

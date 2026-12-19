@@ -65,14 +65,14 @@ def test_scrub_removes_forbidden_fields_recursively():
 def test_observation_record_rejects_non_finite_values():
     from atlas_ingestion.core import ObservationRecord
     with pytest.raises(ValueError):
-        ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:325", period="2023", value=float("nan"), unit="establishments")
-    assert ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:325", period="2023", value=None, unit="establishments").value is None
+        ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:3364", period="2023", value=float("nan"), unit="establishments")
+    assert ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:3364", period="2023", value=None, unit="establishments").value is None
 
 
 def test_validation_rejects_unknown_metric_and_fine_geography(seeded):
     from atlas_ingestion.core import ObservationRecord, validate_records
     from sector_core.db import session_scope
-    good = ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:325", period="2023", value=10, unit="establishments")
+    good = ObservationRecord(metric="establishments", entity_type="industry", entity_key="naics:3364", period="2023", value=10, unit="establishments")
     unknown = good.model_copy(update={"metric": "not-a-metric"})
     county = good.model_copy(update={"region_code": "48201"})          # a county FIPS: finer than the platform publishes
     facility = good.model_copy(update={"entity_type": "facility", "entity_key": "site-1"})
@@ -80,3 +80,16 @@ def test_validation_rejects_unknown_metric_and_fine_geography(seeded):
         valid, report = validate_records(s, [good, good, unknown, county, facility])
     assert len(valid) == 1, report
     assert report["rows_rejected"] == 4
+
+
+def test_negative_values_are_accepted_only_for_net_metrics(seeded):
+    """Net obligations can legitimately be negative (deobligations); counts and dollars of other metrics cannot."""
+    from atlas_ingestion.core import NET_METRICS, ObservationRecord, validate_records
+    from sector_core.db import session_scope
+    with session_scope() as s:
+        net = ObservationRecord(metric="dod-contract-obligations", entity_type="agency", entity_key="agency:DCMA", period="2099", period_type="fiscal_year", value=-5.0, unit="USD")
+        gross = ObservationRecord(metric="annual-payroll", entity_type="industry", entity_key="naics:3364", period="2099", value=-5.0, unit="USD")
+        ok, report = validate_records(s, [net, gross])
+    assert "dod-contract-obligations" in NET_METRICS
+    assert [r.metric for r in ok] == ["dod-contract-obligations"]
+    assert report["rejections"] == {"negative_value": 1}

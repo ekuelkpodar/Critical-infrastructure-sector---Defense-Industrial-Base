@@ -176,7 +176,7 @@ def seed_content(session: Session, report: dict) -> None:
     if rel.exists():
         doc = yaml.safe_load(rel.read_text())
         names = {s.slug: s.name for s in session.scalars(select(m.Sector))}
-        chem = sector.slug
+        primary = sector.slug
         for cs in doc.get("cross_sector") or []:
             other = cs["sector"]
             if other not in names:
@@ -185,8 +185,10 @@ def seed_content(session: Session, report: dict) -> None:
             profile = {k: cs.get(k) for k in ("direct_dependencies", "indirect_dependencies", "economic_significance", "shared_infrastructure",
                                               "resilience_considerations", "cooperation_opportunities", "public_research")}
             for i, fl in enumerate(cs.get("flows") or []):
-                to_chem = fl.get("direction") == "to_chemical"
-                a, b = (other, chem) if to_chem else (chem, other)
+                # "to_sector": the other sector supplies the primary sector; "from_sector": the reverse.
+                # The chemical atlas's legacy names (to_chemical / from_chemical) are accepted too.
+                inbound = fl.get("direction") in ("to_sector", "to_chemical")
+                a, b = (other, primary) if inbound else (primary, other)
                 session.add(m.IndustryRelationship(
                     kind="cross_sector", from_key=f"sector:{a}", from_label=names[a], to_key=f"sector:{b}", to_label=names[b],
                     rel_type="SUPPLIES_CATEGORY", exchanged=fl.get("exchanged"), description=fl.get("description"),
@@ -240,7 +242,10 @@ def seed_statistics(session: Session, report: dict) -> None:
         elif snap.adapter == "openalex":
             n = apply_openalex(session, snap)
             report["statistics"][f"openalex:{snap.version_label}"] = n
-        if snap.adapter in ("pubchem", "openalex") and not snap.records:
+        elif snap.adapter == "regcheck":
+            n = apply_regcheck(session, snap, report)
+            report["statistics"][f"regcheck:{snap.version_label}"] = n
+        if snap.adapter in ("pubchem", "openalex", "regcheck") and not snap.records:
             _ensure_version(session, snap, path)
             continue
         v = load_snapshot(session, snap, publish=True, snapshot_path=path)
@@ -256,7 +261,7 @@ def _ensure_version(session: Session, snap: Snapshot, path: Path | None) -> None
     exists = session.scalar(select(m.DatasetVersion).where(m.DatasetVersion.dataset_id == ds.id, m.DatasetVersion.version_label == snap.version_label))
     if exists is None:
         root = get_settings().seeds_dir.parent.parent
-        n = len(snap.extra.get("compounds") or snap.extra.get("works") or [])
+        n = len(snap.extra.get("compounds") or snap.extra.get("works") or snap.extra.get("checks") or [])
         session.add(m.DatasetVersion(dataset_id=ds.id, version_label=snap.version_label, retrieved_at=snap.retrieved_at, verified_at=snap.retrieved_at,
                                      source_url="\n".join(snap.source_urls), row_count=n, quality_report={"notes": snap.notes},
                                      snapshot_path=str(path.relative_to(root)) if path else None, status="published", classification="public_educational"))
@@ -274,6 +279,27 @@ def apply_pubchem(session: Session, snap: Snapshot) -> int:
         chem.properties_source, chem.properties_retrieved = "pubchem", snap.retrieved_at
         if c.get("inchikey") and not any(i.system == "InChIKey" for i in chem.identifiers):
             chem.identifiers.append(m.ChemicalIdentifier(system="InChIKey", value=c["inchikey"], source_slug="pubchem"))
+        n += 1
+    return n
+
+
+def apply_regcheck(session: Session, snap: Snapshot, report: dict) -> int:
+    """Attach official-source verification results to regulation records; warn where editorial dates disagree."""
+    n = 0
+    for slug, checks in (snap.extra.get("checks") or {}).items():
+        reg = session.scalar(select(m.RegulatoryDocument).where(m.RegulatoryDocument.slug == slug))
+        if reg is None:
+            continue
+        reg.extra = dict(reg.extra or {}) | {"verification": {"checked_on": snap.retrieved_at.isoformat(), "checks": checks}}
+        for c in checks:
+            if c.get("error"):
+                report["warnings"].append(f"regcheck: {slug}: {c.get('citation') or c.get('document_number')} could not be checked ({c['error']})")
+            elif c.get("source") == "ecfr" and not c.get("in_current_code"):
+                report["warnings"].append(f"regcheck: {slug}: {c['citation']} not found in the current eCFR")
+            elif c.get("source") == "federal-register" and c.get("effective_on") and reg.effective_date and \
+                    c.get("document_number") == (reg.extra or {}).get("verify", {}).get("federal_register", [None])[0] and \
+                    str(reg.effective_date)[:10] != c["effective_on"]:
+                report["warnings"].append(f"regcheck: {slug}: effective date {reg.effective_date} differs from Federal Register {c['effective_on']}")
         n += 1
     return n
 

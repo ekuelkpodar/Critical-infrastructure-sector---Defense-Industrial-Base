@@ -7,22 +7,22 @@ import { api } from "@/lib/api";
 import { EXTRA_LINKS, NAV } from "@/lib/nav";
 
 const PATHS = [
-  { title: "New to the sector?", body: "Start with what the chemical sector is and why it is critical infrastructure.", href: "/academy/introduction-to-critical-infrastructure", cta: "Take the first course" },
-  { title: "Follow one molecule", body: "See how natural gas becomes ammonia, fertilizer and food.", href: "/graph?path=from-gas-to-food", cta: "Open the guided path" },
+  { title: "New to the sector?", body: "Start with what the defense industrial base is, how it is organised and why it is critical infrastructure.", href: "/academy", cta: "Open the academy" },
+  { title: "From CUI to certification", body: "Follow controlled unclassified information from contract clause to CMMC assessment.", href: "/graph?path=cui-to-certification", cta: "Open the guided path" },
   { title: "See the numbers", body: "National statistics, each with its definition, year, source and limits.", href: "/overview", cta: "Open the dashboard" },
-  { title: "Strengthen defenses", body: "Browse defensive controls by NIST CSF function, then self-assess privately.", href: "/cyber-defense", cta: "Open the defense center" },
+  { title: "Prepare for CMMC", body: "Levels, phases and the 14 requirement families, then a private readiness self-assessment.", href: "/cmmc", cta: "Open CMMC education" },
 ];
 
 export default async function Home() {
   const overview = await api<{ kpis: Kpi[]; coverage: any }>("/overview").catch(() => null);
   const pick = (id: string) => overview?.kpis.find((k) => k.id === id);
-  const headline = ["ecn-estab-2022", "ecn-shipments-2022", "cbp-emp", "ecn-estab-growth"].map(pick).filter(Boolean) as Kpi[];
+  const headline = ["dod-obligations", "dod-navy", "cbp-aero-emp", "cbp-ship-emp"].map(pick).filter(Boolean) as Kpi[];
   return (
     <div className="space-y-8">
       <section className="rounded-xl bg-nav px-5 py-8 text-white sm:px-9 sm:py-11">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#5fd3bd]">Applied Insight · Critical infrastructure sector 01 of 16</p>
-        <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">Chemical Intelligence Atlas</h1>
-        <p className="mt-3 max-w-2xl text-base text-nav-fg">Understanding, visualizing and protecting America’s chemical critical infrastructure — for students, researchers, professionals and the public.</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#5fd3bd]">Applied Insight · Critical infrastructure sector 06 of 16</p>
+        <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">Defense Industrial Base Intelligence Atlas</h1>
+        <p className="mt-3 max-w-2xl text-base text-nav-fg">Understanding, visualizing and protecting the companies, workforce and supply chains that design, build and sustain U.S. military capability — for students, researchers, professionals and the public.</p>
         <div className="mt-6 flex flex-wrap gap-2.5">
           <Link href="/overview" className="inline-flex items-center gap-1.5 rounded-md bg-[#1c7c6c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#18695c]">Explore the national overview<ArrowRight size={15} aria-hidden /></Link>
           <Link href="/academy" className="inline-flex items-center gap-1.5 rounded-md border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Start learning</Link>
@@ -57,7 +57,7 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="modules">
-        <h2 id="modules" className="mb-1 text-lg font-semibold">All 36 modules</h2>
+        <h2 id="modules" className="mb-1 text-lg font-semibold">All {NAV.reduce((n, g) => n + g.modules.length, 0)} modules</h2>
         <p className="mb-4 text-sm text-muted">Grouped the same way as the navigation. Press <kbd className="rounded border border-line px-1 text-xs">Ctrl K</kbd> or <kbd className="rounded border border-line px-1 text-xs">/</kbd> to search everything.</p>
         <div className="space-y-6">
           {NAV.map((g) => (
@@ -93,7 +93,7 @@ export default async function Home() {
       </section>
 
       <Callout title="How to read this Atlas">
-        Statistics are public, aggregated and dated; each shows its source and limitations, and missing values are shown as missing rather than zero. Facility examples are generic types, simulations are fictional, and safety and security content is educational and defensive. See <Link className="link" href="/data">Data and methodology</Link>.
+        Statistics are public, aggregated and dated; each shows its source and limitations, and missing values are shown as missing rather than zero. Facility examples are generic types, no individual company or site is profiled at facility level, simulations are fictional, and safety and security content is educational and defensive. See <Link className="link" href="/data">Data and methodology</Link>.
       </Callout>
     </div>
   );

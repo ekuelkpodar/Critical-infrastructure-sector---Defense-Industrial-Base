@@ -1,0 +1,1026 @@
+table: guidance_topics
+# CMMC education module (Sector 06 — Defense Industrial Base).
+# Plain-language explanations only. NIST SP 800-171 requirement text is never reproduced; the
+# requirement_themes below are Applied Insight summaries of what each family is about.
+# Legal-status statements were re-verified against the Federal Register API on 2026-12-19.
+# Rules change: verify before relying on any date, phase or status shown here.
+items:
+  # ================================================================ Program overview
+  - slug: cmmc-overview
+    name: CMMC program overview
+    module: cmmc
+    category: Program overview
+    summary: The Cybersecurity Maturity Model Certification (CMMC) program is how the Department of Defense checks that contractors actually protect Federal Contract Information (FCI) and Controlled Unclassified Information (CUI). It sets three levels of requirements and specifies who assesses each one.
+    details:
+      what_it_is: CMMC is a DoD program, established in regulation at 32 CFR Part 170, that requires contractors and subcontractors to meet a defined cybersecurity level, and to prove it through self-assessment or independent assessment, before they can be awarded contracts that involve FCI or CUI. The program rule was published on 2024-10-15 (89 FR 83092) and took effect on 2024-12-16. A separate DFARS rule (90 FR 43560, effective 2025-11-10) puts CMMC requirements into contracts.
+      why_it_matters: Before CMMC, most contractors self-attested that they followed NIST SP 800-171, and government reviews found that implementation was uneven. CMMC adds verification so the DoD can have more confidence that sensitive information is protected throughout a supply chain that includes many small businesses.
+      key_points:
+        - Level 1 covers FCI and the 15 basic safeguarding requirements of FAR 52.204-21
+        - Level 2 covers CUI and the 110 requirements of NIST SP 800-171 Rev. 2
+        - Level 3 adds selected NIST SP 800-172 enhanced requirements for the most sensitive programs
+        - Requirements are rolled into contracts in four phases that began on 2025-11-10
+        - Results and annual affirmations are recorded in SPRS
+      requirement_themes:
+        - Protect information the government gives you or that you create for it
+        - Prove protection through a defined assessment, not only a promise
+        - Keep protection in place over time through affirmations and reassessment
+      evidence_examples:
+        - A system security plan describing the CUI environment
+        - Self-assessment results or a certificate from a C3PAO or DCMA DIBCAC
+        - Annual affirmation by a senior company official
+      common_pitfalls:
+        - Assuming CMMC applies only to prime contractors; it flows down to subcontractors that handle FCI or CUI
+        - Waiting for a contract to require CMMC before starting work that can take many months
+        - Treating CMMC as a paperwork exercise rather than real protection
+      rev3_changes: NIST published SP 800-171 Rev. 3 in May 2024, but CMMC Level 2 as written in 32 CFR Part 170 references Rev. 2. Verify before relying on which revision applies to a given contract.
+      official_references:
+        - 32 CFR Part 170, CMMC Program (89 FR 83092, 2024-10-15)
+        - DFARS Case 2019-D041 final rule (90 FR 43560, 2025-09-10)
+        - DoD CIO CMMC program resources
+    sources: [cmmc-program-rule, dfars-cmmc-rule, dod-cio-cmmc, federal-register, applied-insight-editorial]
+    related:
+      - guidance:cmmc-level-1
+      - guidance:cmmc-level-2
+      - guidance:cmmc-level-3
+      - guidance:cmmc-phase-in
+      - "REGULATED_BY regulation:cmmc-program-rule"
+      - "REGULATED_BY regulation:dfars-cmmc-rule"
+      - "DOCUMENTED_IN org:dod-cio"
+      - "STUDIED_IN course:cmmc-fundamentals"
+    last_verified: 2026-12-19
+
+  - slug: cmmc-level-1
+    name: CMMC Level 1 (Foundational)
+    module: cmmc
+    category: Program overview
+    summary: Level 1 applies to contractors that handle Federal Contract Information (FCI) but not CUI. It requires the 15 basic safeguarding requirements of FAR 52.204-21, an annual self-assessment and an annual affirmation.
+    details:
+      what_it_is: Level 1 is the entry level of CMMC. A company assesses itself against the basic safeguarding requirements in FAR clause 52.204-21, enters the results in SPRS and has a senior official affirm compliance every year.
+      why_it_matters: FCI is not as sensitive as CUI, but it still describes government work and should not be public. Many small suppliers only need Level 1, and meeting it is a practical first step toward stronger security.
+      key_points:
+        - Based on the 15 basic safeguarding requirements of FAR 52.204-21
+        - Annual self-assessment with results entered in SPRS
+        - Annual affirmation by a senior company official
+        - All requirements must be met; POA&Ms are not allowed at Level 1
+      requirement_themes:
+        - Limit system access to authorised users and devices
+        - Identify and authenticate users
+        - Sanitise media before disposal
+        - Limit physical access and escort visitors
+        - Separate public-facing systems and protect boundaries
+        - Fix flaws, protect against malicious code and keep protection updated
+      evidence_examples:
+        - List of authorised users and devices
+        - Antivirus and patching records
+        - Visitor logs and media disposal records
+      common_pitfalls:
+        - Believing that Level 1 needs no documentation at all
+        - Forgetting the annual affirmation
+        - Not knowing whether a contract involves only FCI or also CUI
+      rev3_changes: Level 1 is based on FAR 52.204-21, not on NIST SP 800-171, so the NIST revision does not directly change it.
+      official_references:
+        - FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems
+        - 32 CFR Part 170
+    sources: [cmmc-program-rule, acquisition-gov, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - guidance:fci-basics
+      - guidance:cmmc-level-2
+      - "REGULATED_BY regulation:far-52-204-21"
+      - "REGULATED_BY regulation:cmmc-program-rule"
+    last_verified: 2026-12-19
+
+  - slug: cmmc-level-2
+    name: CMMC Level 2 (Advanced)
+    module: cmmc
+    category: Program overview
+    summary: Level 2 applies to contractors that handle CUI and requires all 110 security requirements of NIST SP 800-171 Rev. 2. Depending on the contract, it is met through a self-assessment or a certification assessment by a C3PAO every three years, with an annual affirmation either way.
+    details:
+      what_it_is: Level 2 aligns with the NIST SP 800-171 Rev. 2 requirements that DFARS 252.204-7012 already required for CUI. The solicitation states whether a self-assessment is enough or a third-party certification assessment by an authorised C3PAO is needed.
+      why_it_matters: Most CUI in the defense supply chain is protected under Level 2, so this is the level that affects the largest number of suppliers handling technical drawings, specifications and other controlled data.
+      key_points:
+        - Covers the 110 requirements in 14 families of NIST SP 800-171 Rev. 2
+        - Self-assessment or C3PAO certification assessment, as specified in the contract
+        - Assessment every three years, with annual affirmation
+        - Limited POA&Ms allowed, closed out within 180 days
+        - SPRS score under the DoD Assessment Methodology tracks implementation
+      requirement_themes:
+        - Control who can access CUI and how
+        - Train people and hold them accountable
+        - Configure, monitor and maintain systems securely
+        - Detect, report and recover from incidents
+        - Protect CUI on media, in transit and at rest
+      evidence_examples:
+        - System security plan and network diagrams
+        - Policies, procedures and records for each family
+        - POA&M (if any) and SPRS score
+        - C3PAO assessment results recorded in eMASS for certification assessments
+      common_pitfalls:
+        - Drawing the assessment boundary too broadly or too narrowly
+        - Using a cloud service for CUI that does not meet FedRAMP Moderate or equivalent requirements
+        - Inflated self-assessment scores that do not match reality
+      rev3_changes: CMMC Level 2 as published references NIST SP 800-171 Rev. 2. Rev. 3 (May 2024) reorganises and consolidates requirements; verify before relying on any change in which revision is used.
+      official_references:
+        - NIST SP 800-171 Rev. 2
+        - NIST SP 800-171A assessment procedures
+        - 32 CFR Part 170
+        - DFARS 252.204-7012
+    sources: [cmmc-program-rule, nist-sp-800-171r2, nist-sp-800-171a, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - guidance:cui-basics
+      - guidance:cmmc-assessment-process
+      - guidance:sprs-scoring
+      - "REGULATED_BY regulation:nist-sp-800-171r2"
+      - "REGULATED_BY regulation:dfars-252-204-7012"
+      - "STUDIED_IN course:nist-800-171-families"
+    last_verified: 2026-12-19
+
+  - slug: cmmc-level-3
+    name: CMMC Level 3 (Expert)
+    module: cmmc
+    category: Program overview
+    summary: Level 3 applies to a small number of contractors supporting the most sensitive programs. It adds selected enhanced requirements from NIST SP 800-172 and is assessed by the government's DCMA DIBCAC, after the company has a Level 2 C3PAO certification.
+    details:
+      what_it_is: Level 3 targets protection against advanced persistent threats. A contractor must first hold a final Level 2 certification from a C3PAO for the same scope, then undergo a DCMA DIBCAC assessment of the selected NIST SP 800-172 requirements.
+      why_it_matters: Some CUI is especially valuable to sophisticated adversaries. Level 3 asks for deeper defenses, such as stronger threat hunting and more resilient architectures, where the risk justifies it.
+      key_points:
+        - Requires a final Level 2 C3PAO certification first
+        - Adds selected NIST SP 800-172 enhanced requirements
+        - Assessed by DCMA DIBCAC every three years, with annual affirmation
+        - Introduced in Phase 3 of the phase-in
+      requirement_themes:
+        - Anticipate and hunt for advanced threats
+        - Build in diversity and resilience so attacks are harder to sustain
+        - Strengthen supply chain and personnel protections around critical data
+      evidence_examples:
+        - Level 2 certification record
+        - Documentation of enhanced requirement implementation
+        - DIBCAC assessment results
+      common_pitfalls:
+        - Assuming Level 3 can replace Level 2 rather than build on it
+        - Underestimating the resources needed for enhanced requirements
+      rev3_changes: NIST has also updated companion publications; verify which version of SP 800-172 a contract references before relying on it.
+      official_references:
+        - NIST SP 800-172
+        - 32 CFR Part 170
+    sources: [cmmc-program-rule, nist-sp-800-172, dcma, applied-insight-editorial]
+    related:
+      - guidance:cmmc-level-2
+      - "REGULATED_BY regulation:nist-sp-800-172"
+      - "REGULATED_BY regulation:cmmc-program-rule"
+      - "DOCUMENTED_IN org:dcma"
+    last_verified: 2026-12-19
+
+  - slug: cmmc-phase-in
+    name: CMMC phase-in
+    module: cmmc
+    category: Program overview
+    summary: CMMC requirements are being added to DoD contracts in four phases over three years, starting on 2025-11-10, the effective date of the DFARS CMMC rule. Each phase broadens which levels and assessment types appear in solicitations.
+    details:
+      what_it_is: 32 CFR 170.3(e) describes a four-phase implementation. Phase 1 started on 2025-11-10 and mainly uses Level 1 and Level 2 self-assessments. Phase 2 starts one year later (2026-11-10) and adds Level 2 C3PAO certification. Phase 3 starts two years after Phase 1 and adds Level 3. Phase 4, full implementation, starts three years after Phase 1.
+      why_it_matters: Suppliers need to plan for when their customers will require each level. Because assessments and remediation take time, waiting for the phase that affects you can leave too little time to prepare.
+      key_points:
+        - Phase 1 from 2025-11-10, mainly Level 1 and Level 2 self-assessments
+        - Phase 2 from 2026-11-10, adding Level 2 C3PAO certification
+        - Phase 3 adds Level 3 requirements
+        - Phase 4 is full implementation across applicable contracts
+        - Program offices may include higher requirements earlier at their discretion
+      requirement_themes:
+        - Gradual expansion of verification across the supply chain
+        - Requirements tied to the information a contract involves
+      evidence_examples:
+        - Solicitations that state the required CMMC level
+        - Supplier status records in SPRS
+      common_pitfalls:
+        - Assuming a phase date means every contract changes on that day
+        - Not checking subcontract flowdowns for CMMC requirements
+      rev3_changes: Not applicable; phase-in is set by 32 CFR Part 170 and the DFARS rule.
+      official_references:
+        - 32 CFR 170.3(e)
+        - DFARS final rule 90 FR 43560 (effective 2025-11-10)
+    sources: [cmmc-program-rule, dfars-cmmc-rule, federal-register, applied-insight-editorial]
+    related:
+      - guidance:cmmc-overview
+      - "REGULATED_BY regulation:cmmc-program-rule"
+      - "REGULATED_BY regulation:dfars-cmmc-rule"
+    last_verified: 2026-12-19
+
+  # ================================================================ Assessment and certification
+  - slug: cmmc-assessment-process
+    name: How a CMMC assessment works
+    module: cmmc
+    category: Assessment and certification
+    summary: A CMMC assessment checks each requirement by examining documents, interviewing people and testing systems. Results are recorded, and a successful assessment gives the company a CMMC status that must be affirmed annually.
+    details:
+      what_it_is: Self-assessments are performed by the company and entered in SPRS. Level 2 certification assessments are performed by authorised C3PAOs using certified assessors, and Level 3 assessments by DCMA DIBCAC; results from these are recorded in the government's eMASS system and reflected in SPRS.
+      why_it_matters: Knowing how assessors work helps a company prepare evidence efficiently and avoid surprises, and helps leaders understand what they are affirming.
+      key_points:
+        - Assessment methods are examine, interview and test, as described in NIST SP 800-171A
+        - Each assessment objective is scored as met or not met
+        - A conditional status is possible when limited POA&M items remain
+        - Final status lasts three years, subject to annual affirmation
+      requirement_themes:
+        - Prepare a clear scope and system security plan
+        - Gather evidence for every assessment objective
+        - Close remaining gaps within allowed timelines
+      evidence_examples:
+        - Policies, procedures and screenshots of configurations
+        - Interview availability of responsible staff
+        - Logs and records demonstrating activities over time
+      common_pitfalls:
+        - Having documents that do not match practice
+        - Staff unable to explain their own security responsibilities
+        - Scoping changes discovered during the assessment
+      rev3_changes: Assessment objectives follow NIST SP 800-171A for Rev. 2; a Rev. 3 version of SP 800-171A also exists. Verify which applies.
+      official_references:
+        - NIST SP 800-171A
+        - 32 CFR Part 170
+        - DoD CIO CMMC assessment guides
+    sources: [cmmc-program-rule, nist-sp-800-171a, dod-cio-cmmc, cyber-ab, applied-insight-editorial]
+    related:
+      - guidance:cmmc-ecosystem-roles
+      - guidance:cmmc-poam-rules
+      - "GUIDED_BY regulation:nist-sp-800-171r2"
+      - "RELATED_TO control:security-assessment"
+    last_verified: 2026-12-19
+
+  - slug: cmmc-poam-rules
+    name: POA&M rules under CMMC
+    module: cmmc
+    category: Assessment and certification
+    summary: CMMC allows a plan of action and milestones (POA&M) only in limited conditions, and any items must be closed out within 180 days to move from conditional to final status. Level 1 does not allow POA&Ms at all.
+    details:
+      what_it_is: A POA&M lists requirements not yet fully met. Under 32 CFR Part 170, a company may achieve conditional Level 2 or Level 3 status with some requirements on a POA&M if it meets a minimum score and the items are not among those that cannot be deferred; a closeout assessment must confirm they are fixed within 180 days.
+      why_it_matters: If items are not closed within 180 days, the conditional status expires, which can affect eligibility for contracts. Planning remediation before the assessment reduces this risk.
+      key_points:
+        - Not allowed for Level 1
+        - Allowed for Level 2 and Level 3 only in limited conditions
+        - Closeout within 180 days of the conditional status
+        - Verify current rules before relying on them
+      requirement_themes:
+        - Fix higher-weighted requirements before assessment
+        - Track remaining items with owners and dates
+      evidence_examples:
+        - POA&M document with milestones
+        - Closeout assessment records
+      common_pitfalls:
+        - Planning to put high-weighted requirements on a POA&M
+        - Missing the 180-day closeout window
+      rev3_changes: Not applicable; POA&M rules are set by 32 CFR Part 170.
+      official_references:
+        - 32 CFR Part 170 POA&M provisions
+    sources: [cmmc-program-rule, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - guidance:sprs-scoring
+      - guidance:cmmc-assessment-process
+      - "RELATED_TO control:poam-management"
+      - "REGULATED_BY regulation:cmmc-program-rule"
+    last_verified: 2026-12-19
+
+  - slug: cmmc-ecosystem-roles
+    name: Who does what in the CMMC ecosystem
+    module: cmmc
+    category: Assessment and certification
+    summary: Several organisations share responsibility for CMMC, from the DoD CIO that runs the program to the C3PAOs that perform assessments. Knowing the roles helps companies find the right help and verify credentials.
+    details:
+      what_it_is: The DoD CIO's office manages the program. The Cyber AB is the accreditation body that authorises and accredits C3PAOs and oversees training and certification of assessors and professionals. C3PAOs (CMMC Third-Party Assessment Organizations) conduct Level 2 certification assessments using Certified CMMC Assessors (CCAs), supported by Certified CMMC Professionals (CCPs). DCMA DIBCAC performs Level 3 assessments. Contracting officers place requirements in solicitations and check status. SPRS stores self-assessment results and affirmations, and eMASS stores certification assessment results.
+      why_it_matters: Companies sometimes receive offers from consultants or assessors whose status is unclear. Checking accreditation through official channels protects against wasted money and invalid assessments.
+      key_points:
+        - DoD CIO is the program office
+        - The Cyber AB accredits C3PAOs and oversees assessor credentials
+        - C3PAOs and CCAs perform Level 2 certification assessments
+        - DCMA DIBCAC performs Level 3 assessments
+        - SPRS and eMASS hold results
+      requirement_themes:
+        - Independent verification separated from consulting
+        - Government oversight of the assessment ecosystem
+      evidence_examples:
+        - C3PAO authorisation status from The Cyber AB marketplace
+        - Assessment records in SPRS
+      common_pitfalls:
+        - Using the same organisation for consulting and certification assessment, which conflict-of-interest rules restrict
+        - Not verifying assessor credentials
+      rev3_changes: Not applicable.
+      official_references:
+        - 32 CFR Part 170 subpart on CMMC ecosystem roles
+        - The Cyber AB
+        - DoD CIO CMMC resources
+    sources: [cmmc-program-rule, cyber-ab, dod-cio-cmmc, sprs, dcma, applied-insight-editorial]
+    related:
+      - "RELATED_TO org:dod-cio"
+      - "RELATED_TO org:cyber-ab"
+      - "RELATED_TO org:dcma"
+      - guidance:cmmc-assessment-process
+    last_verified: 2026-12-19
+
+  - slug: sprs-scoring
+    name: SPRS scoring and the DoD Assessment Methodology
+    module: cmmc
+    category: Assessment and certification
+    summary: Contractors that self-assess against NIST SP 800-171 enter a score in the Supplier Performance Risk System (SPRS). The score starts at 110 and goes down by weighted points for each requirement not fully implemented, so it can even be negative.
+    details:
+      what_it_is: The NIST SP 800-171 DoD Assessment Methodology, created alongside DFARS 252.204-7019 and 252.204-7020 by the 2020 interim rule (85 FR 61505, effective 2020-11-30), gives each requirement a weight that reflects its impact. A perfect implementation scores 110; unimplemented requirements subtract their weight. CMMC Level 2 self-assessments use the same scoring approach.
+      why_it_matters: Contracting officers and primes can see SPRS scores, and the score summarises how far a company is from full implementation. An honest score, with a realistic plan, builds trust; an inflated score creates legal and business risk.
+      key_points:
+        - Score starts at 110
+        - Higher-impact requirements carry larger deductions
+        - Some requirements allow partial credit in defined cases
+        - Scores can be negative
+        - Scores are associated with a system security plan and a date
+      requirement_themes:
+        - Measure implementation honestly
+        - Prioritise remediation by weight and risk
+      evidence_examples:
+        - Self-assessment worksheet
+        - SPRS submission confirmation
+        - System security plan referenced by the score
+      common_pitfalls:
+        - Counting a requirement as met when it is only partly implemented
+        - Not updating the score after significant changes
+      rev3_changes: The DoD Assessment Methodology is built on Rev. 2; verify any updated methodology before relying on it.
+      official_references:
+        - NIST SP 800-171 DoD Assessment Methodology
+        - DFARS 252.204-7019 and 252.204-7020
+        - SPRS
+    sources: [dfars-interim-2020, sprs, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - guidance:cmmc-poam-rules
+      - "REGULATED_BY regulation:dfars-252-204-7019-7020"
+      - "RELATED_TO control:security-assessment"
+    last_verified: 2026-12-19
+
+  - slug: cmmc-scoping
+    name: Scoping the CMMC assessment
+    module: cmmc
+    category: Assessment and certification
+    summary: Scoping decides which people, technology and facilities are included in the assessment. Good scoping keeps CUI in a well-defined area and can greatly reduce effort and cost.
+    details:
+      what_it_is: CMMC scoping guidance sorts assets into categories, such as assets that process, store or transmit CUI, security protection assets, contractor risk managed assets, specialised assets (for example OT and test equipment) and out-of-scope assets, each with different assessment treatment.
+      why_it_matters: Without a clear scope, companies either try to secure everything to the same level, which is costly, or miss systems that touch CUI, which leads to assessment failure and real risk.
+      key_points:
+        - Start from contracts and CUI data flows
+        - Categorise every asset and document the categories in the SSP
+        - Consider an enclave to concentrate CUI
+        - Include external service providers in scope where they handle CUI or security data
+      requirement_themes:
+        - Know where CUI is
+        - Separate it from everything else
+        - Document the boundary
+      evidence_examples:
+        - Asset inventory with categories
+        - Network and data flow diagrams
+        - Boundary description in the SSP
+      common_pitfalls:
+        - Forgetting email, backups or file-sharing services that carry CUI
+        - Leaving specialised assets such as CNC machines undocumented
+      rev3_changes: Not applicable; scoping is defined in CMMC guidance.
+      official_references:
+        - DoD CIO CMMC scoping guides
+        - 32 CFR Part 170 asset category provisions
+    sources: [dod-cio-cmmc, cmmc-program-rule, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:cui-data-flow-mapping"
+      - "RELATED_TO control:asset-inventory"
+      - "RELATED_TO control:network-segmentation"
+      - guidance:external-service-providers
+    last_verified: 2026-12-19
+
+  - slug: external-service-providers
+    name: External and cloud service providers
+    module: cmmc
+    category: Assessment and certification
+    summary: Many small contractors rely on cloud services and managed service providers. When those providers handle CUI or security functions, their practices become part of the contractor's assessment.
+    details:
+      what_it_is: Under DFARS 252.204-7012, a cloud service provider that stores, processes or transmits CUI must meet requirements equivalent to the FedRAMP Moderate baseline. 32 CFR Part 170 also addresses external service providers, which may need their own CMMC status depending on their role.
+      why_it_matters: Outsourcing IT does not outsource accountability. Contractors need clear contracts and responsibility matrices so that every requirement is covered by someone.
+      key_points:
+        - Cloud services with CUI need FedRAMP Moderate or equivalent
+        - Document shared responsibilities in a matrix referenced by the SSP
+        - Check provider CMMC status where required
+        - Agree incident notification terms
+      requirement_themes:
+        - Shared responsibility for each requirement
+        - Contractual commitments and verification
+      evidence_examples:
+        - FedRAMP marketplace listing or equivalency documentation
+        - Customer responsibility matrix
+        - Service agreements with security terms
+      common_pitfalls:
+        - Assuming a commercial cloud tier is suitable for CUI without checking
+        - Missing who is responsible for logging and incident reporting
+      rev3_changes: Not applicable.
+      official_references:
+        - DFARS 252.204-7012
+        - DoD memo on FedRAMP Moderate equivalency
+        - 32 CFR Part 170
+    sources: [fedramp, dod-cio-cmmc, cmmc-program-rule, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:external-service-provider-oversight"
+      - "REGULATED_BY regulation:fedramp-equivalency"
+      - "RELATED_TO threat:managed-service-provider-compromise"
+    last_verified: 2026-12-19
+
+  # ================================================================ Information types
+  - slug: cui-basics
+    name: Controlled Unclassified Information (CUI) basics
+    module: cmmc
+    category: Information types
+    summary: CUI is government information that is not classified but still needs protection under law, regulation or government-wide policy. Examples in defense work include controlled technical information and export-controlled data.
+    details:
+      what_it_is: The government-wide CUI program is run by the National Archives (NARA) under 32 CFR Part 2002, with categories listed in the CUI Registry. DoD implements it through DoD Instruction 5200.48. Contractors receive CUI from the government or create it while performing a contract.
+      why_it_matters: Whether a company handles CUI determines whether it needs CMMC Level 2 or higher. Correct identification and marking prevents both over-protection and dangerous under-protection.
+      key_points:
+        - CUI categories are listed in the NARA CUI Registry
+        - Markings indicate CUI and any dissemination limits
+        - Contracts should identify CUI the contractor will handle
+        - Ask the contracting officer when unsure
+      requirement_themes:
+        - Identify and mark CUI
+        - Store and share it only in approved systems
+        - Destroy it properly when no longer needed
+      evidence_examples:
+        - Contract clauses and CUI identification
+        - Marking procedures
+        - Training records on CUI handling
+      common_pitfalls:
+        - Treating every document as CUI, or none
+        - Removing or ignoring legacy markings such as FOUO without guidance
+      rev3_changes: Not applicable.
+      official_references:
+        - 32 CFR Part 2002
+        - NARA CUI Registry
+        - DoD Instruction 5200.48
+    sources: [nara-cui, dod-issuances, applied-insight-editorial]
+    related:
+      - "REGULATED_BY regulation:cui-program"
+      - "REGULATED_BY regulation:dodi-5200-48"
+      - "RELATED_TO threat:cui-mishandling"
+      - "STUDIED_IN course:cui-handling"
+    last_verified: 2026-12-19
+
+  - slug: fci-basics
+    name: Federal Contract Information (FCI) basics
+    module: cmmc
+    category: Information types
+    summary: FCI is information provided by or generated for the government under a contract that is not intended for public release. Almost every DoD contractor has some FCI, which is why CMMC Level 1 is so widespread.
+    details:
+      what_it_is: FAR 52.204-21 defines FCI and requires basic safeguarding of contractor systems that handle it. Information already public, or simple transactional information needed to process payments, is not FCI.
+      why_it_matters: FCI is the baseline category for CMMC Level 1. Understanding it helps a company tell whether a contract needs Level 1 only or Level 2 for CUI.
+      key_points:
+        - Defined in FAR 52.204-21
+        - Covered by CMMC Level 1
+        - Excludes information provided to the public and simple payment information
+      requirement_themes:
+        - Basic safeguarding of systems holding FCI
+      evidence_examples:
+        - Contracts containing FAR 52.204-21
+        - Level 1 self-assessment and affirmation
+      common_pitfalls:
+        - Confusing FCI with CUI
+        - Assuming FCI requires no protection at all
+      rev3_changes: Not applicable.
+      official_references:
+        - FAR 52.204-21
+    sources: [acquisition-gov, cmmc-program-rule, applied-insight-editorial]
+    related:
+      - guidance:cmmc-level-1
+      - "REGULATED_BY regulation:far-52-204-21"
+    last_verified: 2026-12-19
+
+  # ================================================================ NIST SP 800-171 Rev. 2 families
+  - slug: family-access-control
+    name: Access Control (AC)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.1"
+    family_abbrev: AC
+    requirements_rev2: 22
+    summary: The Access Control family is about making sure only authorised people, processes and devices can reach systems and CUI, and only for what they need. It is the largest family in NIST SP 800-171 Rev. 2.
+    details:
+      what_it_is: Requirements in this family cover who can sign in, what they may do, how remote and wireless access is controlled, how CUI flows are limited and how mobile devices and external systems are treated.
+      why_it_matters: Most intrusions and data leaks involve someone getting access they should not have. Strong access control limits both outside attackers and insider mistakes.
+      key_points:
+        - Authorised users and devices only
+        - Least privilege and separation of duties
+        - Controlled remote, wireless and mobile access
+        - Limits on CUI posted to public systems
+      requirement_themes:
+        - Limit access to authorised users and the functions they need
+        - Control the flow of CUI
+        - Separate duties and use least privilege, including for privileged functions
+        - Lock idle sessions and limit failed sign-in attempts
+        - Control and monitor remote access, wireless and mobile devices
+        - Control connections to external systems and public posting
+      evidence_examples:
+        - Access control policy and user access lists
+        - Remote access configurations
+        - Session lock and lockout settings
+      common_pitfalls:
+        - Shared accounts and excessive administrator rights
+        - Uncontrolled personal devices accessing CUI
+      rev3_changes: In Rev. 3 the family remains but some requirements are consolidated or moved and organization-defined parameters are introduced. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.1
+        - NIST SP 800-171A, family 3.1 assessment objectives
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:least-privilege"
+      - "RELATED_TO control:remote-access-control"
+      - "RELATED_TO control:privileged-access-management"
+      - "RELATED_TO control:mobile-wireless-security"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-awareness-training
+    name: Awareness and Training (AT)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.2"
+    family_abbrev: AT
+    requirements_rev2: 3
+    summary: The Awareness and Training family makes sure people understand security risks, their responsibilities and how to recognise and report threats, including insider threats.
+    details:
+      what_it_is: Requirements cover general awareness for managers and users, role-based training for people with security duties, and insider threat awareness.
+      why_it_matters: People are both targets and defenders. Training turns staff into an early warning system instead of an easy way in.
+      key_points:
+        - Awareness for everyone
+        - Role-based training for security duties
+        - Insider threat awareness
+      requirement_themes:
+        - Make users aware of risks and applicable policies
+        - Train staff to carry out their security responsibilities
+        - Teach recognition and reporting of insider threat indicators
+      evidence_examples:
+        - Training content
+        - Completion records
+        - Role-based training plans
+      common_pitfalls:
+        - Generic training with no insider threat content
+        - No records of completion
+      rev3_changes: Rev. 3 keeps the family with updated wording and organization-defined parameters. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.2
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:security-awareness-training"
+      - "RELATED_TO control:insider-threat-program"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-audit-accountability
+    name: Audit and Accountability (AU)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.3"
+    family_abbrev: AU
+    requirements_rev2: 9
+    summary: The Audit and Accountability family is about recording what happens on systems, protecting those records and reviewing them so that actions can be traced to individuals.
+    details:
+      what_it_is: Requirements cover creating and retaining logs, tying actions to users, reviewing and correlating logs, alerting on logging failures, synchronising time and protecting logs from tampering.
+      why_it_matters: Logs let a company detect intrusions, investigate incidents and meet incident reporting requirements that call for preserving monitoring data.
+      key_points:
+        - Generate and keep useful logs
+        - Trace actions to individuals
+        - Review, correlate and protect logs
+      requirement_themes:
+        - Create and retain logs for monitoring and investigation
+        - Hold users accountable for their actions
+        - Review and update logged events and alert on logging failures
+        - Correlate and reduce log data for analysis
+        - Use synchronised time sources
+        - Protect logs and limit who manages them
+      evidence_examples:
+        - Logging configuration
+        - Log review records
+        - Time synchronisation settings
+      common_pitfalls:
+        - Logs collected but never reviewed
+        - Logs stored where administrators can delete them freely
+      rev3_changes: Rev. 3 consolidates some audit requirements and adds organization-defined parameters. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.3
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:logging-monitoring"
+      - "RELATED_TO control:audit-log-review"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-configuration-management
+    name: Configuration Management (CM)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.4"
+    family_abbrev: CM
+    requirements_rev2: 9
+    summary: The Configuration Management family keeps systems in a known, secure state by setting baselines, controlling changes and limiting software and functions to what is needed.
+    details:
+      what_it_is: Requirements cover baselines and inventories, security settings, change tracking and impact analysis, access restrictions for changes, least functionality and control of software installation.
+      why_it_matters: Misconfigurations and unmanaged software are common causes of breaches. Consistent configuration also makes problems easier to spot.
+      key_points:
+        - Baselines and inventories
+        - Controlled changes with security review
+        - Least functionality and software restrictions
+      requirement_themes:
+        - Establish baseline configurations and inventories
+        - Apply and enforce security settings
+        - Track, review and approve changes, and analyse their security impact
+        - Restrict nonessential programs, functions, ports and services
+        - Control software that users can install and run
+      evidence_examples:
+        - Baseline documents
+        - Change records
+        - Software allow or deny lists
+      common_pitfalls:
+        - Undocumented baselines
+        - Changes made directly in production with no record
+      rev3_changes: Rev. 3 adjusts several configuration requirements and uses organization-defined parameters. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.4
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:secure-configuration"
+      - "RELATED_TO control:configuration-change-control"
+      - "RELATED_TO control:asset-inventory"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-identification-authentication
+    name: Identification and Authentication (IA)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.5"
+    family_abbrev: IA
+    requirements_rev2: 11
+    summary: The Identification and Authentication family makes sure every user and device is uniquely identified and proves who it is before getting access, including multifactor authentication where required.
+    details:
+      what_it_is: Requirements cover identifying users and devices, authenticating them, multifactor authentication for privileged accounts and network access, replay-resistant authentication, identifier management and password protections.
+      why_it_matters: Stolen credentials are one of the most common ways intruders get in. Strong authentication makes them much less useful.
+      key_points:
+        - Unique identifiers for users and devices
+        - Multifactor authentication where required
+        - Password and identifier management
+      requirement_themes:
+        - Identify and authenticate users, processes and devices
+        - Use multifactor authentication for privileged accounts and network access
+        - Use authentication that resists replay
+        - Manage identifiers and disable inactive ones
+        - Protect passwords in storage and transmission and enforce good password practice
+      evidence_examples:
+        - MFA configuration
+        - Password policy settings
+        - Account inventories
+      common_pitfalls:
+        - MFA applied only to some remote access paths
+        - Shared or generic accounts
+      rev3_changes: Rev. 3 updates password and authenticator expectations and adds organization-defined parameters. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.5
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:multifactor-authentication"
+      - "RELATED_TO control:account-lifecycle"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-incident-response
+    name: Incident Response (IR)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.6"
+    family_abbrev: IR
+    requirements_rev2: 3
+    summary: The Incident Response family ensures a company can handle security incidents, report them to the right people and test its response capability.
+    details:
+      what_it_is: Requirements cover establishing an incident handling capability, tracking, documenting and reporting incidents internally and externally, and testing the capability.
+      why_it_matters: Fast, organised response limits damage and is essential to meeting DFARS 252.204-7012 reporting within 72 hours.
+      key_points:
+        - Prepare, detect, analyse, contain, recover and learn
+        - Report incidents to designated officials and authorities
+        - Test the capability
+      requirement_themes:
+        - Establish an operational incident handling capability
+        - Track, document and report incidents
+        - Test incident response
+      evidence_examples:
+        - Incident response plan
+        - Incident records
+        - Tabletop exercise reports
+      common_pitfalls:
+        - Plan never exercised
+        - No medium assurance certificate for DIBNet reporting
+      rev3_changes: Rev. 3 keeps the family with updated wording and organization-defined parameters. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.6
+        - DFARS 252.204-7012
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, dibnet, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:incident-response-plan"
+      - "RELATED_TO control:dfars-incident-reporting"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+      - "STUDIED_IN course:incident-reporting"
+    last_verified: 2026-12-19
+
+  - slug: family-maintenance
+    name: Maintenance (MA)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.7"
+    family_abbrev: MA
+    requirements_rev2: 6
+    summary: The Maintenance family ensures that system maintenance, whether done locally, remotely or off site, does not create a path for attackers or expose CUI.
+    details:
+      what_it_is: Requirements cover performing and controlling maintenance, sanitising equipment removed for off-site repair, checking diagnostic media, strong authentication for remote maintenance and supervising maintenance personnel without access authorisation.
+      why_it_matters: Technicians and their tools have deep access to systems. Uncontrolled maintenance can introduce malware or let CUI leave the company.
+      key_points:
+        - Controlled, recorded maintenance
+        - Sanitised equipment and checked media
+        - MFA for remote maintenance
+      requirement_themes:
+        - Perform and control maintenance
+        - Control maintenance tools and media
+        - Sanitise equipment before off-site maintenance
+        - Use strong authentication for remote maintenance and end sessions
+        - Supervise maintenance staff who lack access authorisation
+      evidence_examples:
+        - Maintenance logs
+        - Sanitisation records
+        - Remote maintenance settings
+      common_pitfalls:
+        - Vendors connecting remotely without MFA
+        - Equipment sent for repair with drives intact
+      rev3_changes: Rev. 3 retains the family with some consolidation. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.7
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:maintenance-security"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-media-protection
+    name: Media Protection (MP)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.8"
+    family_abbrev: MP
+    requirements_rev2: 9
+    summary: The Media Protection family covers how paper and digital media containing CUI are stored, marked, transported, used and destroyed.
+    details:
+      what_it_is: Requirements cover protecting and limiting access to media, sanitising before disposal or reuse, marking media, controlling transport, encrypting portable media, controlling removable media and protecting backups.
+      why_it_matters: USB drives, laptops and printouts are easily lost or misused. Media protection keeps CUI from walking out of the door.
+      key_points:
+        - Secure storage and access
+        - Marking and controlled transport
+        - Sanitisation and encryption
+      requirement_themes:
+        - Protect and limit access to CUI media
+        - Sanitise or destroy media before disposal or reuse
+        - Mark media with CUI markings and distribution limits
+        - Control and account for media during transport, using encryption where appropriate
+        - Control removable media and prohibit unidentified portable storage
+        - Protect the confidentiality of backup CUI
+      evidence_examples:
+        - Media handling procedures
+        - Destruction certificates
+        - Removable media policies and technical controls
+      common_pitfalls:
+        - Unencrypted USB drives with drawings
+        - Backups of CUI without protection
+      rev3_changes: Rev. 3 consolidates some media requirements. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.8
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:media-protection"
+      - "RELATED_TO control:backup-recovery"
+      - "RELATED_TO control:cui-encryption"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-personnel-security
+    name: Personnel Security (PS)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.9"
+    family_abbrev: PS
+    requirements_rev2: 2
+    summary: The Personnel Security family makes sure people are screened before they access CUI and that CUI stays protected when people transfer or leave.
+    details:
+      what_it_is: The two requirements cover screening individuals before authorising access and protecting CUI and systems during personnel actions such as terminations and transfers.
+      why_it_matters: Access is only as trustworthy as the people who hold it, and departures are a high-risk moment for data loss.
+      key_points:
+        - Screening before access
+        - Protection during transfers and departures
+      requirement_themes:
+        - Screen individuals before granting access to CUI systems
+        - Protect CUI and revoke access during personnel actions
+      evidence_examples:
+        - Screening policy
+        - Termination and transfer checklists
+      common_pitfalls:
+        - Access left active after someone leaves
+        - No link between HR and IT processes
+      rev3_changes: Rev. 3 keeps the family with updated wording. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.9
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:personnel-screening"
+      - "RELATED_TO control:account-lifecycle"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-physical-protection
+    name: Physical Protection (PE)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.10"
+    family_abbrev: PE
+    requirements_rev2: 6
+    summary: The Physical Protection family limits physical access to systems and CUI, including visitor control and safeguarding alternate work sites.
+    details:
+      what_it_is: Requirements cover limiting physical access, protecting and monitoring the facility, escorting and monitoring visitors, keeping access logs, managing physical access devices and safeguarding CUI at alternate work sites.
+      why_it_matters: Physical access can undo technical controls. A visitor at an unattended workstation or an unlocked server room is a real risk.
+      key_points:
+        - Authorised physical access only
+        - Visitor escorts and logs
+        - Managed keys, badges and alternate work sites
+      requirement_themes:
+        - Limit physical access to authorised individuals
+        - Protect and monitor the facility and support infrastructure
+        - Escort visitors and monitor their activity
+        - Keep audit logs of physical access
+        - Control and manage physical access devices
+        - Apply safeguards at alternate work sites such as home offices
+      evidence_examples:
+        - Badge and visitor logs
+        - Key inventories
+        - Telework security guidance
+      common_pitfalls:
+        - No guidance for staff working with CUI at home
+        - Badges not collected from departed staff
+      rev3_changes: Rev. 3 consolidates some physical protection requirements. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.10
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:physical-access-control"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+      - guidance:perimeter-access-control
+    last_verified: 2026-12-19
+
+  - slug: family-risk-assessment
+    name: Risk Assessment (RA)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.11"
+    family_abbrev: RA
+    requirements_rev2: 3
+    summary: The Risk Assessment family asks companies to assess cyber risk periodically and to find and fix vulnerabilities in their systems.
+    details:
+      what_it_is: Requirements cover periodic risk assessment, scanning for vulnerabilities periodically and when new ones are identified, and remediating vulnerabilities according to risk.
+      why_it_matters: Risk assessment directs limited resources to the biggest problems, and vulnerability management closes known gaps attackers routinely exploit.
+      key_points:
+        - Periodic risk assessment
+        - Regular vulnerability scanning
+        - Risk-based remediation
+      requirement_themes:
+        - Periodically assess risk to operations, assets and individuals
+        - Scan for vulnerabilities regularly and when new ones are announced
+        - Remediate vulnerabilities based on risk
+      evidence_examples:
+        - Risk assessment report
+        - Scan results
+        - Remediation records
+      common_pitfalls:
+        - Scans run but findings not tracked
+        - Risk assessment never updated
+      rev3_changes: Rev. 3 updates this family and adds a separate Supply Chain Risk Management family. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.11
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:risk-assessment"
+      - "RELATED_TO control:vulnerability-management"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-security-assessment
+    name: Security Assessment (CA)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.12"
+    family_abbrev: CA
+    requirements_rev2: 4
+    summary: The Security Assessment family requires companies to check their controls periodically, plan fixes, monitor continuously and keep a system security plan.
+    details:
+      what_it_is: Requirements cover periodic assessment of controls, plans of action to correct deficiencies, ongoing monitoring of control effectiveness, and developing and updating a system security plan.
+      why_it_matters: This family ties the whole program together. The SSP and POA&M are central documents in every CMMC Level 2 assessment.
+      key_points:
+        - Periodic assessments
+        - Plans of action for deficiencies
+        - Continuous monitoring
+        - A current system security plan
+      requirement_themes:
+        - Periodically assess whether controls are effective
+        - Develop and carry out plans to correct deficiencies
+        - Monitor controls on an ongoing basis
+        - Develop, document and update a system security plan
+      evidence_examples:
+        - System security plan
+        - POA&M
+        - Assessment and monitoring reports
+      common_pitfalls:
+        - SSP not updated after changes
+        - POA&M items without owners or dates
+      rev3_changes: Rev. 3 moves some planning content into a new Planning family. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.12
+        - NIST SP 800-171A
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:system-security-plan"
+      - "RELATED_TO control:poam-management"
+      - "RELATED_TO control:security-assessment"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-system-communications-protection
+    name: System and Communications Protection (SC)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.13"
+    family_abbrev: SC
+    requirements_rev2: 16
+    summary: The System and Communications Protection family protects CUI as it moves across networks and at system boundaries, through segmentation, encryption and secure architecture.
+    details:
+      what_it_is: Requirements cover boundary monitoring and protection, secure architecture, separating user and management functions, preventing unintended information transfer, deny-by-default network rules, FIPS-validated cryptography, session controls, protection of collaborative devices, mobile code and voice over IP, and protecting CUI at rest.
+      why_it_matters: Networks are how attackers move and how data leaves. Strong boundaries and encryption contain incidents and keep intercepted data unreadable.
+      key_points:
+        - Monitor and control boundaries
+        - Separate public-facing systems
+        - Deny by default, allow by exception
+        - Use FIPS-validated cryptography to protect CUI
+      requirement_themes:
+        - Monitor, control and protect communications at boundaries
+        - Use secure architectural and engineering principles
+        - Separate public-facing components and user from management functions
+        - Deny network traffic by default and prevent split tunnelling
+        - Protect CUI in transit and at rest with validated cryptography
+        - Manage keys, sessions, collaborative devices, mobile code and voice systems
+      evidence_examples:
+        - Network diagrams and firewall rules
+        - FIPS validation evidence
+        - Encryption settings
+      common_pitfalls:
+        - Encryption products that are not FIPS-validated
+        - Flat networks with no segmentation
+      rev3_changes: Rev. 3 consolidates several requirements in this family. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.13
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:network-segmentation"
+      - "RELATED_TO control:boundary-protection"
+      - "RELATED_TO control:cui-encryption"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: family-system-information-integrity
+    name: System and Information Integrity (SI)
+    module: cmmc
+    category: NIST SP 800-171 family
+    family_id: "3.14"
+    family_abbrev: SI
+    requirements_rev2: 7
+    summary: The System and Information Integrity family is about fixing flaws quickly, protecting against malicious code, following security alerts and monitoring systems for attacks.
+    details:
+      what_it_is: Requirements cover timely flaw remediation, malicious code protection and its updates, acting on security alerts and advisories, scanning systems and files, and monitoring for attacks and unauthorised use.
+      why_it_matters: Patching, anti-malware and monitoring are basic protections that stop or reveal many common attacks.
+      key_points:
+        - Fix flaws promptly
+        - Protect against and scan for malicious code
+        - Monitor alerts, advisories and system activity
+      requirement_themes:
+        - Identify, report and correct system flaws in a timely way
+        - Provide and update protection from malicious code
+        - Monitor security alerts and advisories and act on them
+        - Scan systems periodically and files from external sources in real time
+        - Monitor systems and traffic to detect attacks and unauthorised use
+      evidence_examples:
+        - Patch records
+        - Anti-malware deployment reports
+        - Monitoring alerts and responses
+      common_pitfalls:
+        - Patching backlog with no prioritisation
+        - Nobody assigned to read advisories
+      rev3_changes: Rev. 3 updates wording and adds organization-defined parameters. Verify before relying.
+      official_references:
+        - NIST SP 800-171 Rev. 2, family 3.14
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    related:
+      - "RELATED_TO control:vulnerability-management"
+      - "RELATED_TO control:endpoint-protection"
+      - "RELATED_TO control:email-security"
+      - "BELONGS_TO regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19

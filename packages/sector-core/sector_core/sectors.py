@@ -30,11 +30,18 @@ SECTORS: list[tuple[str, str, str]] = [
 
 @dataclass(frozen=True)
 class SectorConfig:
+    """What differs between sector atlases. Everything else (schema, workflow, disclosure, graph, UI kit) is shared."""
+
     slug: str
     name: str
-    number: int
+    number: int                             # position in the CISA list of 16 sectors
     classification_roots: tuple[str, ...]   # roots in the statistical classification (NAICS)
     description: str
+    product_name: str = ""                  # e.g. "Defense Industrial Base Intelligence Atlas"
+    definition_sources: tuple[str, ...] = ("cisa-sectors",)
+    establishment_dataset: str = ""         # CBP dataset used for establishment counts and state change layers
+    headline_entities: tuple[str, ...] = () # entity keys shown first in a state profile
+    default_atlas_entity: str = ""          # entity selected when the atlas opens
 
 
 CHEMICAL = SectorConfig(
@@ -48,6 +55,32 @@ CHEMICAL = SectorConfig(
         "critical infrastructure sector is broader: it also includes distribution, storage, transport and end users "
         "that are classified elsewhere in official statistics."
     ),
+    product_name="Chemical Intelligence Atlas",
+    definition_sources=("cisa-chemical-sector", "cisa-sectors"),
+    establishment_dataset="census-cbp-naics325",
+    headline_entities=("naics:325",),
+    default_atlas_entity="naics:325",
 )
 
-SECTOR_CONFIGS: dict[str, SectorConfig] = {CHEMICAL.slug: CHEMICAL}
+DEFENSE_INDUSTRIAL_BASE = SectorConfig(
+    slug="defense-industrial-base",
+    name="Defense Industrial Base",
+    number=6,
+    classification_roots=("332", "334", "336", "541"),
+    description=(
+        "The Defense Industrial Base Sector is the worldwide industrial complex that enables research and development, "
+        "design, production, delivery and maintenance of military weapons systems, subsystems, components and parts "
+        "to meet U.S. military requirements. It spans prime contractors, many thousands of sub-tier suppliers, "
+        "government-owned arsenals, depots and shipyards, and the research institutions behind them. No single "
+        "statistical classification captures it: aerospace, shipbuilding, ordnance, electronics and engineering "
+        "industries all serve commercial as well as defense customers, so the Atlas pairs industry statistics with "
+        "Department of Defense contract obligations and says which one each figure comes from."
+    ),
+    product_name="Defense Industrial Base Intelligence Atlas",
+    definition_sources=("cisa-dib-sector", "cisa-sectors"),
+    establishment_dataset="census-cbp-defense-manufacturing",
+    headline_entities=("sector:defense-industrial-base", "naics:3364", "naics:336611", "naics:336414", "naics:332993"),
+    default_atlas_entity="sector:defense-industrial-base",
+)
+
+SECTOR_CONFIGS: dict[str, SectorConfig] = {c.slug: c for c in (CHEMICAL, DEFENSE_INDUSTRIAL_BASE)}

@@ -4,13 +4,13 @@ import { ContentBrowser } from "@/components/ContentBrowser";
 import { getList } from "@/components/content";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 
-export const metadata: Metadata = { title: "Raw Materials", description: "The resources and feedstocks the chemical sector depends on - from natural gas and crude oil fractions to minerals, air, water and bio-based inputs - and what each becomes." };
+export const metadata: Metadata = { title: "Critical Materials", description: "The metals, minerals and specialty materials the defense industrial base depends on — from titanium and rare earth elements to energetic precursors and semiconductor inputs — and why each matters." };
 
 export default async function Page() {
   const list = await getList("materials");
   return (
     <div>
-      <PageHeader title="Raw Materials" crumbs={crumbsFor("/raw-materials")} badges={<Badge>{list.count} raw materials</Badge>} description="The resources and feedstocks the chemical sector depends on - from natural gas and crude oil fractions to minerals, air, water and bio-based inputs - and what each becomes." />
+      <PageHeader title="Critical Materials" crumbs={crumbsFor("/raw-materials")} badges={<Badge>{list.count} critical materials</Badge>} description="The metals, minerals and specialty materials the defense industrial base depends on — from titanium and rare earth elements to energetic precursors and semiconductor inputs — and why each matters." />
       
       <ContentBrowser items={list.items} noun="raw materials" />
     </div>

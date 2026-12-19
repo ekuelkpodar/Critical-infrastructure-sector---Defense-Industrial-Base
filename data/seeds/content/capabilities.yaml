@@ -1,0 +1,735 @@
+# Defense capability families (table `products`). Educational, category-level descriptions built from
+# public sources. Example programs are public program names only: no quantities, budgets, performance
+# figures, schedules, vulnerabilities or production locations are given.
+table: products
+items:
+  # ---- Air -----------------------------------------------------------------------------------
+  - slug: combat-aircraft
+    name: Combat aircraft
+    category: Air
+    naics: ["336411", "336412", "336413", "334511"]
+    summary: Fighter, attack and bomber aircraft designed to gain control of the air and strike targets. They are among the most complex products the Defense Industrial Base makes.
+    details:
+      what_it_is: Crewed fixed-wing aircraft built for air-to-air combat, ground attack, suppression of air defenses and long-range strike, together with the engines, sensors and weapons integrated on them.
+      military_role: Gain and keep air superiority, strike targets at range, and support ground and naval forces.
+      key_subsystems: [Airframe and low-observable structures, Engines, Radar and electro-optical sensors, Electronic warfare suite, Mission computers and software, Weapons integration, Flight controls]
+      industrial_base:
+        - Prime contractors that integrate and assemble the aircraft
+        - Engine makers and their casting, forging and coating suppliers
+        - Avionics, radar and electronic warfare suppliers
+        - Composite and metallic aerostructure suppliers
+        - Government depots and contractor facilities for sustainment
+      supply_chain_considerations:
+        - Titanium, nickel superalloys and rare earth magnets used in structures, engines and actuators
+        - Long-lead castings and forgings with few qualified sources
+        - Microelectronics with long service lives and frequent obsolescence
+        - International partner production on some programs
+      cybersecurity_considerations:
+        - Large volumes of controlled unclassified technical data shared across many suppliers
+        - Mission software and support systems require supply chain assurance
+        - Suppliers are subject to DFARS safeguarding and incident reporting requirements
+      example_programs: [F-35 Lightning II, F-22 Raptor, F-15EX Eagle II, F/A-18E/F Super Hornet, B-21 Raider]
+      trends: [Sixth-generation air dominance research, Crewed and uncrewed teaming, Open mission systems architectures, Digital engineering and sustainment data]
+    sources: [census-naics, crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:aerospace", "CLASSIFIED_AS industry:336411", "capability:aircraft-engines", "capability:radar-sensors", "capability:electronic-warfare", "DEPENDS_ON_CATEGORY material:titanium", "DEPENDS_ON_CATEGORY material:rare-earth-elements", "org:lockheed-martin", "org:boeing", "org:northrop-grumman"]
+    last_verified: 2026-12-19
+
+  - slug: mobility-tanker-aircraft
+    name: Mobility and tanker aircraft
+    category: Air
+    naics: ["336411", "336412", "336413"]
+    summary: Cargo, transport and aerial refueling aircraft that move forces and supplies and extend the range of other aircraft. Several are derived from commercial airliner designs.
+    details:
+      what_it_is: Large fixed-wing aircraft for strategic and tactical airlift, aerial refueling, medical evacuation and special missions, including militarized versions of commercial aircraft.
+      military_role: Deploy and sustain forces worldwide, refuel combat aircraft in flight, and support humanitarian and disaster response.
+      key_subsystems: [Airframe and cargo handling systems, Engines, Aerial refueling systems, Avionics and defensive systems, Mission equipment for special variants]
+      industrial_base:
+        - Airframers with commercial and military production lines
+        - Commercial engine makers
+        - Aerostructures and interiors suppliers shared with airliners
+        - Depots and contractor logistics support
+      supply_chain_considerations:
+        - Commercial derivative aircraft depend on the health of commercial aerospace suppliers
+        - Long service lives require diminishing-sources management
+        - Spare engines and parts drive fleet availability
+      cybersecurity_considerations:
+        - Shared commercial and defense engineering data needs clear CUI marking and segregation
+        - Maintenance information systems and supplier portals require strong access control
+      example_programs: [C-17 Globemaster III, C-130J Super Hercules, KC-46A Pegasus, KC-135 Stratotanker]
+      trends: [Tanker recapitalization, Commercial derivative approaches, Predictive maintenance for aging fleets]
+    sources: [census-naics, crs, applied-insight-editorial]
+    related: ["BELONGS_TO segment:aerospace", "CLASSIFIED_AS industry:336411", "capability:aircraft-engines", "SUPPLIES_CATEGORY sector:transportation-systems", "org:boeing", "org:lockheed-martin"]
+    last_verified: 2026-12-19
+
+  - slug: rotorcraft
+    name: Rotorcraft
+    category: Air
+    naics: ["336411", "336412", "336413"]
+    summary: Helicopters and tiltrotor aircraft used for assault, attack, utility, transport and rescue. They combine aircraft manufacturing with specialised drive systems.
+    details:
+      what_it_is: Vertical-lift aircraft including utility, attack, heavy-lift and maritime helicopters and tiltrotors, with their engines, drive trains and mission systems.
+      military_role: Move troops and supplies where runways are not available, provide close air support, conduct search and rescue, and support naval operations.
+      key_subsystems: [Rotor systems and blades, Transmissions and drive trains, Turboshaft engines, Flight controls, Mission systems and sensors, Survivability equipment]
+      industrial_base:
+        - Rotorcraft prime contractors
+        - Gear, bearing and drive system specialists
+        - Turboshaft engine makers
+        - Composite blade and structure suppliers
+        - Army, Navy and Marine Corps depots
+      supply_chain_considerations:
+        - Precision gears and bearings come from a small number of qualified suppliers
+        - Composite blade production requires specialised tooling and processes
+        - Commercial helicopter markets share many suppliers
+      cybersecurity_considerations:
+        - Engineering and maintenance data for flight-critical parts must be protected from tampering
+        - Small machine shops in the supply chain need help meeting CUI safeguarding requirements
+      example_programs: [UH-60 Black Hawk, AH-64 Apache, CH-47 Chinook, CH-53K King Stallion, V-22 Osprey, Future Long-Range Assault Aircraft]
+      trends: [Future vertical lift and tiltrotor designs, Improved turbine engines, Digital maintenance records]
+    sources: [census-naics, crs, applied-insight-editorial]
+    related: ["BELONGS_TO segment:aerospace", "CLASSIFIED_AS industry:336411", "capability:aircraft-engines", "facility:precision-machine-shop", "facility:maintenance-depot", "org:textron", "org:lockheed-martin", "org:boeing"]
+    last_verified: 2026-12-19
+
+  - slug: aircraft-engines
+    name: Aircraft engines
+    category: Air
+    naics: ["336412"]
+    summary: Turbofan, turbojet and turboshaft engines that power military aircraft. Engines are among the most demanding products in manufacturing because of their temperatures, speeds and reliability requirements.
+    details:
+      what_it_is: Gas turbine engines and their parts - fans, compressors, combustors, turbines, controls and accessories - for fighters, transports, tankers and rotorcraft.
+      military_role: Provide the thrust, power and endurance that determine an aircraft's range, speed and payload.
+      key_subsystems: [Fan and compressor, Combustor, High- and low-pressure turbines, Full-authority digital engine controls, Gearboxes and accessories, Exhaust and nozzle]
+      industrial_base:
+        - A small number of engine original equipment manufacturers
+        - Single-crystal and investment casting suppliers
+        - Forging, machining and thermal barrier coating suppliers
+        - Engine depots and overhaul shops
+      supply_chain_considerations:
+        - Nickel superalloys, cobalt and rhenium-bearing alloys for hot-section parts
+        - Casting and forging capacity shared with commercial engine demand
+        - Long qualification times for new suppliers of rotating parts
+      cybersecurity_considerations:
+        - Engine design and manufacturing process data is high-value intellectual property and a known espionage target
+        - Digital engine control software requires assurance and configuration control
+      example_programs: [F135 engine, F119 engine, T901 Improved Turbine Engine, Adaptive engine research]
+      trends: [Adaptive cycle engine research, Engine core upgrades, Additive manufacturing of engine parts, Ceramic matrix composites]
+    sources: [census-naics, crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:aerospace", "CLASSIFIED_AS industry:336412", "DEPENDS_ON_CATEGORY material:nickel-superalloys", "DEPENDS_ON_CATEGORY material:cobalt", "DEPENDS_ON_CATEGORY material:titanium", "facility:foundry-forge", "technology:additive-manufacturing", "threat:state-sponsored-espionage", "org:rtx"]
+    last_verified: 2026-12-19
+
+  - slug: uncrewed-systems
+    name: Uncrewed systems
+    category: Air
+    naics: ["336411", "334511", "541715"]
+    summary: Aircraft, surface vessels, undersea vehicles and ground robots that operate without a crew on board. They range from small attritable drones to large long-endurance aircraft.
+    details:
+      what_it_is: Remotely operated and autonomous vehicles across air, sea and land domains, together with their control stations, data links, sensors and autonomy software.
+      military_role: Conduct surveillance, strike, logistics, mine countermeasures and other missions while reducing risk to personnel, and add mass at lower cost.
+      key_subsystems: [Airframe or hull, Propulsion and power, Autonomy and flight software, Sensors and payloads, Data links, Ground or ship control stations]
+      industrial_base:
+        - Traditional primes and many newer venture-backed firms
+        - Commercial drone component and battery suppliers
+        - Autonomy and software companies
+        - Small innovative businesses working through prototype agreements
+      supply_chain_considerations:
+        - Motors, batteries and cameras often depend on commercial supply chains concentrated overseas
+        - Statutory restrictions limit certain foreign-made drones and components
+        - Rapid production scaling requires flexible manufacturing
+      cybersecurity_considerations:
+        - Data links and control stations must resist interception and spoofing
+        - Software and firmware supply chain assurance is essential for autonomous systems
+        - Commercial components may introduce untrusted code
+      example_programs: [MQ-9 Reaper, MQ-4C Triton, MQ-25 Stingray, RQ-4 Global Hawk, Collaborative Combat Aircraft, Replicator initiative]
+      trends: [Low-cost attritable systems at scale, Collaborative autonomy, Uncrewed surface and undersea vessels, Counter-uncrewed aircraft systems]
+    sources: [crs, diu, dod-cto, applied-insight-editorial]
+    related: ["BELONGS_TO segment:aerospace", "technology:trusted-ai-autonomy", "category:innovative-small-businesses", "org:diu", "DEPENDS_ON_CATEGORY material:lithium", "DEPENDS_ON_CATEGORY material:rare-earth-elements", "threat:software-supply-chain-compromise"]
+    last_verified: 2026-12-19
+
+  # ---- Sea -----------------------------------------------------------------------------------
+  - slug: surface-combatants
+    name: Surface combatants and aircraft carriers
+    category: Sea
+    naics: ["336611", "334511"]
+    summary: Destroyers, frigates, cruisers and aircraft carriers that form the core of a navy's surface fleet. Building them integrates heavy shipbuilding with advanced combat systems.
+    details:
+      what_it_is: Warships designed for air and missile defense, anti-submarine and anti-surface warfare and strike, and large-deck carriers that operate aircraft at sea.
+      military_role: Control sea lanes, defend fleets and allies against air and missile threats, project power and maintain a forward presence.
+      key_subsystems: [Hull and superstructure, Propulsion and electrical power, Combat management system, Radars and sonars, Vertical launch systems, Aviation facilities]
+      industrial_base:
+        - Large private shipyards
+        - Combat system integrators
+        - Propulsion, power and auxiliary machinery suppliers
+        - Valve, pump, pipe and electrical component suppliers
+        - Public naval shipyards and private repair yards
+      supply_chain_considerations:
+        - Specialty steel and large castings and forgings
+        - Single or limited sources for some major components
+        - Shipyard workforce availability
+      cybersecurity_considerations:
+        - Ship design data and combat system information is controlled and attractive to adversaries
+        - Shipyard operational technology and supplier networks require segmentation and monitoring
+      example_programs: [Arleigh Burke-class destroyers, Constellation-class frigates, Zumwalt-class destroyers, Gerald R. Ford-class aircraft carriers]
+      trends: [Larger power and cooling margins for future sensors and weapons, Modular and digital construction, Uncrewed surface vessels operating with crewed ships]
+    sources: [census-naics, crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:shipbuilding", "CLASSIFIED_AS industry:336611", "facility:shipyard", "capability:radar-sensors", "capability:missile-defense", "DEPENDS_ON_CATEGORY material:specialty-steel", "org:huntington-ingalls", "org:general-dynamics"]
+    last_verified: 2026-12-19
+
+  - slug: submarines
+    name: Submarines
+    category: Sea
+    naics: ["336611"]
+    summary: Nuclear-powered attack and ballistic missile submarines. Submarine construction is one of the most demanding and concentrated parts of the Defense Industrial Base.
+    details:
+      what_it_is: Undersea warships for intelligence collection, anti-submarine and anti-surface warfare, strike and strategic deterrence, built to exceptional quality and quietness standards.
+      military_role: Hold adversary forces at risk undetected, gather intelligence, and provide the most survivable leg of strategic deterrence.
+      key_subsystems: [Pressure hull, Naval nuclear propulsion plant, Sonar and combat systems, Weapons handling and launch systems, Life support]
+      industrial_base:
+        - A small number of private shipyards building submarines in partnership
+        - Naval nuclear propulsion component suppliers
+        - Large castings, forgings and specialty valve suppliers
+        - Public naval shipyards for maintenance
+      supply_chain_considerations:
+        - Many components have one qualified supplier
+        - Quality and nuclear-standard requirements lengthen supplier qualification
+        - Supplier and shipyard workforce growth needed to meet build plans
+      cybersecurity_considerations:
+        - Submarine technical data is among the most sensitive information handled by contractors
+        - Supplier compromises can expose design information even when primes are well protected
+      example_programs: [Virginia-class attack submarines, Columbia-class ballistic missile submarines, AUKUS submarine cooperation]
+      trends: [Submarine industrial base investment, Supplier development and workforce programs, Additive manufacturing for qualified parts, Uncrewed undersea vehicles]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:shipbuilding", "CLASSIFIED_AS industry:336611", "facility:shipyard", "capability:strategic-deterrent-systems", "guidance:sole-source-mitigation", "guidance:allied-industrial-cooperation", "sector:nuclear", "org:general-dynamics", "org:huntington-ingalls"]
+    last_verified: 2026-12-19
+
+  - slug: amphibious-auxiliary-ships
+    name: Amphibious and auxiliary ships
+    category: Sea
+    naics: ["336611"]
+    summary: Ships that carry and land Marines and their equipment, and the oilers, supply and support ships that keep the fleet at sea. Several are built to commercial-style standards.
+    details:
+      what_it_is: Amphibious assault ships, dock landing ships, expeditionary ships and fleet auxiliaries such as oilers, ammunition and supply ships, and salvage and rescue vessels.
+      military_role: Project ground forces from the sea, sustain the fleet with fuel, ammunition and stores, and support humanitarian assistance.
+      key_subsystems: [Well decks and flight decks, Cargo and fuel handling systems, Propulsion and power, Self-defense systems, Command and communications spaces]
+      industrial_base:
+        - Naval and commercial-capable shipyards
+        - Marine equipment suppliers shared with commercial shipbuilding
+        - Repair yards for maintenance periods
+      supply_chain_considerations:
+        - Commercial marine components can broaden the supplier base
+        - Repair capacity affects ship availability
+      cybersecurity_considerations:
+        - Logistics and fuel-handling systems use operational technology that needs secure configuration
+        - Shipyard and supplier networks require CUI protection
+      example_programs: [America-class amphibious assault ships, San Antonio-class amphibious transport docks, John Lewis-class fleet oilers]
+      trends: [Smaller amphibious ships for distributed operations, Commercial-derived auxiliaries, Contested logistics at sea]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:shipbuilding", "CLASSIFIED_AS industry:336611", "facility:shipyard", "sector:transportation-systems", "org:huntington-ingalls", "org:general-dynamics"]
+    last_verified: 2026-12-19
+
+  # ---- Missiles and munitions ------------------------------------------------------------------
+  - slug: tactical-missiles
+    name: Tactical missiles and precision munitions
+    category: Missiles and munitions
+    naics: ["336414", "336415", "336419", "334511"]
+    summary: Guided missiles and rockets used against aircraft, ships, vehicles and ground targets. Demand for them can rise quickly, which tests production capacity.
+    details:
+      what_it_is: Air-to-air, air-to-ground, surface-to-surface, anti-ship and anti-armor missiles and guided rockets, with their seekers, guidance, propulsion and warheads.
+      military_role: Engage targets precisely from standoff ranges while reducing the number of munitions needed.
+      key_subsystems: [Seeker, Guidance and control electronics, Solid rocket motor, Warhead and fuze, Airframe and control actuators, Launcher and fire control interface]
+      industrial_base:
+        - Missile prime contractors
+        - Solid rocket motor producers
+        - Seeker, electronics and actuator suppliers
+        - Energetics, warhead and fuze producers
+      supply_chain_considerations:
+        - Few solid rocket motor and energetics suppliers
+        - Microelectronics and rare earth magnets in guidance and actuation
+        - Long lead times that limit rapid increases in production
+      cybersecurity_considerations:
+        - Seeker and guidance design data is highly sensitive
+        - Many tiers of suppliers handle controlled technical drawings
+      example_programs: [Javelin, AIM-120 AMRAAM, AIM-9X Sidewinder, Tomahawk, JASSM, LRASM, GMLRS, Precision Strike Missile]
+      trends: [Multi-year procurement to expand capacity, New solid rocket motor entrants, Lower-cost munitions for high-volume use, Munitions production for allies]
+    sources: [census-naics, crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:missiles-space", "CLASSIFIED_AS industry:336414", "capability:energetics-propellants", "DEPENDS_ON_CATEGORY material:energetic-materials", "DEPENDS_ON_CATEGORY material:rare-earth-elements", "guidance:surge-capacity", "org:rtx", "org:lockheed-martin"]
+    last_verified: 2026-12-19
+
+  - slug: strategic-deterrent-systems
+    name: Strategic deterrent systems
+    category: Missiles and munitions
+    naics: ["336414", "336415", "336411", "336611"]
+    summary: The intercontinental ballistic missiles, submarine-launched ballistic missiles, bombers and cruise missiles that make up the nuclear triad, and their command and control. This Atlas covers only their public industrial-base context.
+    details:
+      what_it_is: Delivery systems for strategic deterrence and the industrial base that builds and sustains them. Nuclear warhead production is a Department of Energy responsibility and outside this Atlas's scope.
+      military_role: Deter strategic attack on the United States and its allies.
+      key_subsystems: [Missile airframes and propulsion, Guidance systems, Launch and basing infrastructure, Bomber aircraft, "Nuclear command, control and communications"]
+      industrial_base:
+        - Prime contractors for missiles, bombers and submarines
+        - Solid rocket motor and guidance suppliers
+        - Specialised construction for launch infrastructure
+        - Long-tenured engineering teams
+      supply_chain_considerations:
+        - Unique components with very limited sources
+        - Simultaneous modernization of all triad legs strains shared suppliers
+        - Long gaps between production periods can erode skills
+      cybersecurity_considerations:
+        - Highest assurance requirements for design, software and supply chain integrity
+        - Contractor personnel and facility security requirements apply alongside cybersecurity requirements
+      example_programs: [Sentinel ICBM, Minuteman III, Trident II D5, Columbia-class ballistic missile submarines, B-21 Raider, Long Range Standoff weapon]
+      trends: [Concurrent triad modernization, Digital engineering for new strategic systems, Workforce rebuilding in specialised skills]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:missiles-space", "capability:submarines", "capability:combat-aircraft", "sector:nuclear", "regulation:nispom", "org:northrop-grumman", "org:lockheed-martin"]
+    last_verified: 2026-12-19
+
+  - slug: hypersonic-systems
+    name: Hypersonic systems
+    category: Missiles and munitions
+    naics: ["336414", "336415", "541715"]
+    summary: Weapons and test vehicles that fly at more than five times the speed of sound within the atmosphere, and the defenses against them. The field depends heavily on research and test infrastructure.
+    details:
+      what_it_is: Boost-glide vehicles, air-breathing hypersonic cruise missiles and the materials, propulsion, guidance and testing capabilities they require.
+      military_role: Reach defended, time-sensitive targets quickly at long range, and counter adversary hypersonic weapons.
+      key_subsystems: [Glide body or air-breathing vehicle, Thermal protection systems, Rocket boosters or scramjet propulsion, Guidance and navigation, Warhead]
+      industrial_base:
+        - Missile primes and propulsion suppliers
+        - High-temperature materials and thermal protection specialists
+        - Universities and research centers with wind tunnels and test facilities
+        - Government test ranges
+      supply_chain_considerations:
+        - Specialised carbon-carbon and ceramic materials with few suppliers
+        - Limited flight and ground test capacity
+        - Transition from prototypes to production
+      cybersecurity_considerations:
+        - Research data at universities and small firms is an espionage target
+        - Research security and export controls apply to fundamental and applied work
+      example_programs: [Conventional Prompt Strike, Long-Range Hypersonic Weapon, Hypersonic Attack Cruise Missile]
+      trends: [Investment in test infrastructure, Reusable hypersonic test beds, Hypersonic defense research]
+    sources: [crs, gao, dod-cto, applied-insight-editorial]
+    related: ["BELONGS_TO segment:missiles-space", "technology:hypersonics", "technology:advanced-materials", "facility:test-range", "category:research-institutions", "threat:state-sponsored-espionage", "regulation:itar"]
+    last_verified: 2026-12-19
+
+  - slug: missile-defense
+    name: Air and missile defense
+    category: Missiles and munitions
+    naics: ["336414", "334511", "541715"]
+    summary: Sensors, interceptors and command systems that detect, track and defeat aircraft, cruise missiles, ballistic missiles and drones.
+    details:
+      what_it_is: Layered systems combining ground, sea, air and space sensors with interceptor missiles, guns and directed energy, connected by battle management software.
+      military_role: Protect forces, bases, allies and the homeland from air and missile attack.
+      key_subsystems: [Radars and space-based sensors, Interceptor missiles, Launchers, Battle management and fire control, Communications networks]
+      industrial_base:
+        - Interceptor and radar primes
+        - Seeker, propulsion and kill vehicle suppliers
+        - Software and integration specialists
+        - Test ranges and targets suppliers
+      supply_chain_considerations:
+        - High interceptor demand against limited production capacity
+        - Gallium-based radar components and rare earth magnets
+        - Energetics and solid rocket motors shared with offensive missiles
+      cybersecurity_considerations:
+        - Battle management software and networks require high assurance
+        - Supplier technical data for sensors and interceptors needs strong protection
+      example_programs: [Patriot PAC-3 MSE, THAAD, Aegis Ballistic Missile Defense, Standard Missile-3, Standard Missile-6, Ground-based Midcourse Defense, Next Generation Interceptor, Golden Dome]
+      trends: [Defense against hypersonic and drone threats, Space-based sensor layers, Lower-cost interceptors, Directed energy for short-range defense]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:missiles-space", "capability:radar-sensors", "capability:command-control-software", "capability:directed-energy-systems", "capability:satellites", "DEPENDS_ON_CATEGORY material:gallium", "org:rtx", "org:lockheed-martin"]
+    last_verified: 2026-12-19
+
+  - slug: artillery-ammunition
+    name: Artillery and large-caliber ammunition
+    category: Missiles and munitions
+    naics: ["332993"]
+    summary: Artillery shells, mortar rounds, tank ammunition and their fuzes, propellant charges and primers. Recent conflicts have shown how quickly stocks can be consumed.
+    details:
+      what_it_is: Large-caliber ammunition and its components - metal projectile bodies, explosive fills, fuzes, propellant charges and packaging - produced through a chain of specialised plants.
+      military_role: Provide sustained indirect fire support and direct fire from tanks and other vehicles.
+      key_subsystems: [Projectile body, Explosive fill, Fuze, Propellant charge, Primer, Packaging and handling]
+      industrial_base:
+        - Government-owned, contractor-operated ammunition plants
+        - Commercial metal parts producers
+        - Energetics and propellant producers
+        - Load, assemble and pack operations
+      supply_chain_considerations:
+        - Energetic materials and nitrocellulose with very few producers
+        - Each step in the chain is a potential bottleneck when production expands
+        - Steel forgings for projectile bodies
+      cybersecurity_considerations:
+        - Ammunition plants rely on industrial control systems that need segmentation and secure remote access
+        - Production planning data reveals capacity and should be protected
+      example_programs: [155mm artillery ammunition production increase, 120mm mortar ammunition, M982 Excalibur, Precision Guidance Kit]
+      trends: [Expansion of artillery production capacity, Plant modernization and automation, New domestic and allied sources]
+    sources: [census-naics, crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:munitions-energetics", "CLASSIFIED_AS industry:332993", "facility:ammunition-plant", "capability:energetics-propellants", "DEPENDS_ON_CATEGORY material:energetic-materials", "DEPENDS_ON_CATEGORY material:nitrocellulose", "guidance:surge-capacity", "control:ot-security-program", "category:organic-industrial-base"]
+    last_verified: 2026-12-19
+
+  - slug: small-arms-ammunition
+    name: Small arms and small arms ammunition
+    category: Missiles and munitions
+    naics: ["332992", "332994"]
+    summary: Rifles, machine guns and pistols and the cartridges they fire. The commercial sporting market shares much of the supply chain.
+    details:
+      what_it_is: Individual and crew-served weapons and small-caliber ammunition, including cartridge cases, projectiles, primers and propellant.
+      military_role: Arm individual service members and small units for training and combat.
+      key_subsystems: [Weapon receivers and barrels, Fire control optics, Cartridge cases, Projectiles, Primers, Propellant]
+      industrial_base:
+        - Commercial firearms and ammunition manufacturers
+        - Government-owned ammunition plants
+        - Brass, copper and lead suppliers
+        - Propellant and primer producers
+      supply_chain_considerations:
+        - Civilian demand spikes compete with military orders
+        - Primer and propellant supply are frequent constraints
+        - Copper and brass strip supply
+      cybersecurity_considerations:
+        - Export-controlled technical data requires access controls
+        - Plant control systems need standard OT security practices
+      example_programs: [Next Generation Squad Weapon, 5.56mm and 7.62mm ammunition, 6.8mm ammunition]
+      trends: [New calibers and higher-pressure cartridges, Plant modernization, Polymer and hybrid cartridge case research]
+    sources: [census-naics, crs, atf-explosives, applied-insight-editorial]
+    related: ["BELONGS_TO segment:munitions-energetics", "CLASSIFIED_AS industry:332992", "industry:332994", "facility:ammunition-plant", "capability:soldier-systems", "regulation:itar"]
+    last_verified: 2026-12-19
+
+  - slug: energetics-propellants
+    name: Energetics and propellants
+    category: Missiles and munitions
+    naics: ["332993", "336415"]
+    summary: The explosives, propellants and pyrotechnics that give munitions and rockets their effect and thrust. Many energetic materials have only one domestic source.
+    details:
+      what_it_is: The family of energetic materials and the specialised facilities that produce them. This Atlas describes the industrial base and safety practices only; it never describes formulations or production methods.
+      military_role: Every munition, missile and rocket motor depends on energetic materials, so their supply sets an upper limit on munitions production.
+      key_subsystems: [High explosives, Gun propellants, Rocket propellants, Pyrotechnics and initiators, Precursor chemicals]
+      industrial_base:
+        - Government-owned energetics plants and arsenals
+        - Commercial energetics and rocket motor producers
+        - Chemical industry suppliers of precursors
+        - Research centers developing new energetic materials
+      supply_chain_considerations:
+        - Single domestic sources and foreign dependence for some materials and precursors
+        - Long qualification times for new materials or sources
+        - Aging plants and environmental compliance obligations
+      cybersecurity_considerations:
+        - Process control systems in energetics plants are safety-critical and need strict OT security
+        - Process data must be protected from unauthorized disclosure
+      example_programs: [Army Organic Industrial Base Modernization Implementation Plan, Insensitive munitions programs, Solid rocket motor industrial base expansion]
+      trends: [New and second sources for critical energetics, Continuous processing research, Insensitive munitions]
+    sources: [crs, gao, ddesb, applied-insight-editorial]
+    related: ["BELONGS_TO segment:munitions-energetics", "DEPENDS_ON_CATEGORY material:energetic-materials", "DEPENDS_ON_CATEGORY material:nitrocellulose", "facility:energetics-plant", "safety:psm-explosives", "safety:explosives-safety-fundamentals", "sector:chemical", "guidance:sole-source-mitigation"]
+    last_verified: 2026-12-19
+
+  # ---- Land ----------------------------------------------------------------------------------
+  - slug: armored-combat-vehicles
+    name: Armored combat vehicles
+    category: Land
+    naics: ["336992"]
+    summary: Tanks, infantry fighting vehicles, armored personnel carriers and self-propelled artillery. Their production relies on heavy fabrication and specialty armor.
+    details:
+      what_it_is: Tracked and wheeled armored vehicles that protect crews while delivering firepower and mobility, together with their turrets, armor and electronics.
+      military_role: Lead combined-arms maneuver, carry infantry under protection and provide mobile fires.
+      key_subsystems: [Hull and armor, Turret and main armament, Powertrain and suspension, Fire control and sensors, Active and passive protection, Vehicle electronics]
+      industrial_base:
+        - Armored vehicle primes
+        - Government arsenals and depots
+        - Armor steel and casting suppliers
+        - Powertrain and track suppliers
+      supply_chain_considerations:
+        - Specialty armor steel and large castings
+        - Engines and transmissions from limited suppliers
+        - Electronics obsolescence across long fleet lives
+      cybersecurity_considerations:
+        - Vehicle electronic architectures need security by design
+        - Depot and plant systems handle controlled technical data
+      example_programs: [M1 Abrams, M2 Bradley, Stryker, Armored Multi-Purpose Vehicle, M109A7 Paladin, XM30 Mechanized Infantry Combat Vehicle, Amphibious Combat Vehicle]
+      trends: [Lighter and more mobile designs, Active protection systems, Hybrid-electric drive research, Robotic combat vehicles]
+    sources: [census-naics, crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:ground-systems", "CLASSIFIED_AS industry:336992", "facility:final-assembly-plant", "facility:foundry-forge", "DEPENDS_ON_CATEGORY material:specialty-steel", "DEPENDS_ON_CATEGORY material:tungsten", "org:general-dynamics", "org:bae-systems-inc"]
+    last_verified: 2026-12-19
+
+  - slug: tactical-wheeled-vehicles
+    name: Tactical wheeled vehicles
+    category: Land
+    naics: ["336992", "336"]
+    summary: Light, medium and heavy military trucks and utility vehicles. They draw heavily on the commercial automotive and truck supply base.
+    details:
+      what_it_is: Wheeled vehicles that move troops, equipment and supplies, ranging from light utility vehicles to heavy equipment transporters, often with add-on armor.
+      military_role: Provide protected and unprotected mobility and the logistics backbone for ground forces.
+      key_subsystems: [Chassis and cab, Engine and drivetrain, Armor kits, Suspension and tires, Communications integration]
+      industrial_base:
+        - Military truck manufacturers with commercial product lines
+        - Automotive and heavy-truck component suppliers
+        - Armor kit producers
+        - Depots for reset and repair
+      supply_chain_considerations:
+        - Shared demand with commercial truck markets
+        - Engine emissions standards and commercial part changes
+        - Tire and battery supply
+      cybersecurity_considerations:
+        - Vehicle networks and telematics require secure configuration
+        - Commercial supplier systems handle defense technical data
+      example_programs: [Joint Light Tactical Vehicle, Family of Medium Tactical Vehicles, Heavy Expanded Mobility Tactical Truck, Infantry Squad Vehicle]
+      trends: [Commercial-derived designs, Hybrid and electric powertrain research, Leader-follower autonomous convoys]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:ground-systems", "industry:336", "guidance:dual-use-commercial-base", "sector:critical-manufacturing", "sector:transportation-systems"]
+    last_verified: 2026-12-19
+
+  - slug: soldier-systems
+    name: Soldier systems
+    category: Land
+    naics: ["332994", "334511", "334220"]
+    summary: The equipment an individual service member carries - weapons, optics, night vision, radios, body armor and protective gear.
+    details:
+      what_it_is: Individual weapons, fire control optics, night vision devices, head-mounted displays, protective equipment and wearable power and communications.
+      military_role: Increase the lethality, awareness, protection and endurance of individual service members and small units.
+      key_subsystems: [Weapons and fire control, Night vision and thermal imaging, Body armor and helmets, Wearable radios and displays, Batteries and power management]
+      industrial_base:
+        - Commercial firearms and optics manufacturers
+        - Night vision and thermal imaging producers
+        - Body armor and textile suppliers
+        - Battery and wearable electronics suppliers
+      supply_chain_considerations:
+        - Infrared optics depend on germanium
+        - Batteries depend on lithium supply chains
+        - Domestic textile and clothing requirements apply to many items
+      cybersecurity_considerations:
+        - Wearable networked devices need secure configuration and data protection
+        - Commercial electronics may contain untrusted components
+      example_programs: [Next Generation Squad Weapon, Enhanced Night Vision Goggle-Binocular, Integrated Visual Augmentation System, Integrated Head Protection System]
+      trends: [Networked soldier systems, Lighter protective materials, Mixed reality displays]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:ground-systems", "capability:small-arms-ammunition", "capability:tactical-communications", "DEPENDS_ON_CATEGORY material:germanium", "DEPENDS_ON_CATEGORY material:lithium", "regulation:berry-amendment", "technology:human-machine-interfaces"]
+    last_verified: 2026-12-19
+
+  # ---- Space ---------------------------------------------------------------------------------
+  - slug: satellites
+    name: Satellites
+    category: Space
+    naics: ["336414", "334220", "334511"]
+    summary: Spacecraft for communications, missile warning, navigation, weather and surveillance. Commercial satellite builders increasingly supply national security missions.
+    details:
+      what_it_is: National security spacecraft and their buses, payloads, ground systems and user terminals, from large geostationary satellites to proliferated constellations in low Earth orbit.
+      military_role: Provide global communications, missile warning and tracking, positioning and timing, and intelligence and weather data.
+      key_subsystems: [Spacecraft bus, Mission payloads, Solar arrays and batteries, Radiation-hardened electronics, Ground control segment, User terminals]
+      industrial_base:
+        - Traditional satellite primes
+        - Commercial and new-entrant satellite manufacturers
+        - Payload and component specialists
+        - Research centers supporting space acquisition
+      supply_chain_considerations:
+        - Radiation-hardened microelectronics with few suppliers
+        - Solar cells using germanium substrates
+        - Rapid production for proliferated constellations
+      cybersecurity_considerations:
+        - Ground segments and command links require strong protection
+        - Software supply chain assurance for spacecraft and ground systems
+      example_programs: [GPS III, Next-Generation Overhead Persistent Infrared, Proliferated Warfighter Space Architecture, Wideband Global SATCOM]
+      trends: [Proliferated low Earth orbit constellations, Commercial integration, Resilient and maneuverable spacecraft]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:missiles-space", "CLASSIFIED_AS industry:336414", "capability:space-launch", "capability:positioning-navigation-timing", "technology:space-technology", "DEPENDS_ON_CATEGORY material:germanium", "org:aerospace-corporation", "sector:communications"]
+    last_verified: 2026-12-19
+
+  - slug: space-launch
+    name: Space launch
+    category: Space
+    naics: ["336414", "336415"]
+    summary: Rockets and launch services that place national security satellites in orbit. Commercial launch providers now supply most national security launches.
+    details:
+      what_it_is: Launch vehicles, rocket engines, launch infrastructure and the services that deliver government payloads to orbit.
+      military_role: Provide assured access to space for national security satellites.
+      key_subsystems: [Liquid rocket engines and solid boosters, Launch vehicle structures, Avionics and guidance, Payload fairings and adapters, Launch site infrastructure]
+      industrial_base:
+        - Commercial launch providers
+        - Rocket engine and solid booster suppliers
+        - Government launch ranges and mission assurance organizations
+      supply_chain_considerations:
+        - Rocket engine production capacity
+        - Launch range availability
+        - Specialty metals and composites
+      cybersecurity_considerations:
+        - Launch and range systems combine IT and operational technology
+        - Mission assurance includes software and supply chain integrity
+      example_programs: [National Security Space Launch program]
+      trends: [Reusable launch vehicles, Higher launch cadence, Responsive launch]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:missiles-space", "CLASSIFIED_AS industry:336415", "capability:satellites", "facility:test-range", "org:aerospace-corporation", "safety:range-safety"]
+    last_verified: 2026-12-19
+
+  # ---- Sensors and electronics -----------------------------------------------------------------
+  - slug: radar-sensors
+    name: Radar and sensors
+    category: Sensors and electronics
+    naics: ["334511"]
+    summary: Radar, sonar, electro-optical and infrared systems that detect and track objects in the air, at sea, on land and in space.
+    details:
+      what_it_is: Active and passive sensing systems, including active electronically scanned array radars, sonars, infrared search and track and targeting pods.
+      military_role: Provide surveillance, tracking and targeting data for weapons, defense and command and control.
+      key_subsystems: [Antenna arrays and transmit and receive modules, Signal and data processors, Cooling and power, Infrared detectors and optics, Software]
+      industrial_base:
+        - Sensor primes and subsystem suppliers
+        - Compound semiconductor and module suppliers
+        - Infrared detector and optics makers
+        - Test and calibration services
+      supply_chain_considerations:
+        - Gallium nitride and gallium arsenide devices
+        - Germanium optics for infrared systems
+        - Specialised test equipment
+      cybersecurity_considerations:
+        - Sensor software and firmware must be protected against tampering
+        - Design data for signal processing is sensitive
+      example_programs: [AN/SPY-6 radar family, Lower Tier Air and Missile Defense Sensor, AN/TPY-2 radar, Long Range Discrimination Radar]
+      trends: [Gallium nitride radars, Multi-function sensors, Artificial intelligence for signal processing]
+    sources: [census-naics, crs, applied-insight-editorial]
+    related: ["BELONGS_TO segment:electronics-c4isr", "CLASSIFIED_AS industry:334511", "DEPENDS_ON_CATEGORY material:gallium", "DEPENDS_ON_CATEGORY material:germanium", "capability:missile-defense", "facility:electronics-assembly", "org:rtx", "org:northrop-grumman"]
+    last_verified: 2026-12-19
+
+  - slug: electronic-warfare
+    name: Electronic warfare
+    category: Sensors and electronics
+    naics: ["334511", "334220"]
+    summary: Systems that sense, exploit, disrupt or protect use of the electromagnetic spectrum, such as jammers, radar warning receivers and decoys.
+    details:
+      what_it_is: Electronic support, electronic attack and electronic protection equipment carried on aircraft, ships, vehicles and by individuals.
+      military_role: Protect own forces and degrade adversary sensors and communications.
+      key_subsystems: [Wideband receivers, Transmitters and amplifiers, Antennas, Signal processing, Threat libraries and software, Expendable decoys]
+      industrial_base:
+        - Electronic warfare system integrators
+        - Radio frequency component and amplifier makers
+        - Software and signal processing specialists
+      supply_chain_considerations:
+        - High-performance radio frequency components and wide-bandgap devices
+        - Rapid reprogramming needs continuous software support
+      cybersecurity_considerations:
+        - Threat data and system parameters are classified or controlled
+        - Reprogramming infrastructure must be protected
+      example_programs: [EA-18G Growler, Next Generation Jammer, Surface Electronic Warfare Improvement Program, EC-37B Compass Call]
+      trends: [Cognitive electronic warfare, Software-defined systems, Integration with cyber operations]
+    sources: [crs, applied-insight-editorial]
+    related: ["BELONGS_TO segment:electronics-c4isr", "CLASSIFIED_AS industry:334511", "capability:radar-sensors", "technology:integrated-sensing-cyber", "DEPENDS_ON_CATEGORY material:gallium", "org:l3harris", "org:bae-systems-inc", "org:northrop-grumman"]
+    last_verified: 2026-12-19
+
+  - slug: microelectronics-components
+    name: Microelectronics and electronic components
+    category: Sensors and electronics
+    naics: ["334413", "3344"]
+    summary: The chips, boards and components inside every defense system. Assured and trusted supply is the main defense concern.
+    details:
+      what_it_is: Processors, memory, programmable logic, radio frequency devices, power semiconductors, printed circuit boards and passive components used in defense systems.
+      military_role: Provide the processing, sensing and communications performance that distinguishes modern weapon systems.
+      key_subsystems: [Integrated circuits, Field-programmable gate arrays, Radio frequency and power devices, Printed circuit boards, Advanced packaging]
+      industrial_base:
+        - Commercial semiconductor companies
+        - Trusted suppliers and accredited foundries
+        - Radiation-hardened and specialty device makers
+        - Board assembly and test companies
+      supply_chain_considerations:
+        - Leading-edge fabrication concentrated overseas
+        - Counterfeit and recycled parts entering through unauthorized distributors
+        - Obsolescence across long defense service lives
+      cybersecurity_considerations:
+        - Hardware assurance against tampering and malicious inserts
+        - Design files and intellectual property are high-value targets
+      example_programs: [Trusted Foundry Program, Microelectronics Commons, Rapid Assured Microelectronics Prototypes]
+      trends: [Domestic fabrication and packaging investment, Zero-trust hardware assurance, Heterogeneous integration]
+    sources: [census-naics, dod-cto, sae-as5553, applied-insight-editorial]
+    related: ["BELONGS_TO segment:microelectronics", "CLASSIFIED_AS industry:334413", "facility:microelectronics-fab", "threat:counterfeit-parts", "control:counterfeit-parts-prevention", "regulation:counterfeit-parts-dfars", "technology:microelectronics-tech", "DEPENDS_ON_CATEGORY material:gallium"]
+    last_verified: 2026-12-19
+
+  - slug: directed-energy-systems
+    name: Directed energy systems
+    category: Sensors and electronics
+    naics: ["334511", "541715"]
+    summary: High-energy lasers and high-power microwave systems that engage targets with energy rather than projectiles. Most are in prototyping and early fielding.
+    details:
+      what_it_is: Laser and microwave weapons and their power, cooling, beam control and targeting subsystems.
+      military_role: Counter drones, rockets, artillery, mortars and missiles at low cost per engagement, and disable electronics.
+      key_subsystems: [Laser or microwave source, Beam director and optics, Power generation and storage, Thermal management, Target tracking sensors]
+      industrial_base:
+        - Defense primes and specialised laser and microwave companies
+        - Optics and photonics suppliers
+        - Government laboratories
+      supply_chain_considerations:
+        - Specialty optics and laser diodes
+        - Power storage depends on battery supply chains
+      cybersecurity_considerations:
+        - Fire control software and research data require protection
+      example_programs: [HELIOS, Directed Energy Maneuver-Short Range Air Defense]
+      trends: [Counter-drone applications, Higher power and smaller size, Transition from prototype to program of record]
+    sources: [crs, dod-cto, applied-insight-editorial]
+    related: ["technology:directed-energy", "capability:missile-defense", "category:research-institutions", "facility:research-laboratory", "DEPENDS_ON_CATEGORY material:lithium"]
+    last_verified: 2026-12-19
+
+  # ---- Command, control and communications -----------------------------------------------------
+  - slug: tactical-communications
+    name: Tactical communications
+    category: Command, control and communications
+    naics: ["334220", "3342"]
+    summary: Radios, data links, satellite terminals and network equipment that connect forces in the field.
+    details:
+      what_it_is: Handheld, manpack, vehicle, airborne and shipboard radios, tactical data links, satellite communications terminals and deployable network equipment.
+      military_role: Let units share voice, data and situational awareness, even in contested electromagnetic environments.
+      key_subsystems: [Software-defined radios, Waveforms, Cryptographic modules, Antennas, Network management software]
+      industrial_base:
+        - Defense communications manufacturers
+        - Commercial wireless technology suppliers
+        - Cryptographic equipment makers
+        - Satellite terminal producers
+      supply_chain_considerations:
+        - Commercial wireless components and semiconductors
+        - Certified cryptographic components with limited sources
+      cybersecurity_considerations:
+        - Cryptographic equipment and keying material require special handling
+        - Radio software and firmware require integrity verification
+      example_programs: [Link 16, Mobile User Objective System, Handheld Manpack Small Form Fit radios, Integrated Tactical Network]
+      trends: [Software-defined and multi-band radios, Commercial satellite integration, Mesh networking]
+    sources: [census-naics, crs, applied-insight-editorial]
+    related: ["BELONGS_TO segment:electronics-c4isr", "CLASSIFIED_AS industry:334220", "technology:futureg", "technology:integrated-network-systems", "sector:communications", "org:l3harris"]
+    last_verified: 2026-12-19
+
+  - slug: command-control-software
+    name: Command and control software
+    category: Command, control and communications
+    naics: ["541330", "541715"]
+    summary: Software and systems that fuse information and help commanders plan, decide and direct forces. It is increasingly developed with commercial software practices.
+    details:
+      what_it_is: Battle management, mission planning, data fusion and decision-support software, together with the networks and cloud infrastructure that run it.
+      military_role: Connect sensors to shooters across services and domains and speed up decisions.
+      key_subsystems: [Data integration and fusion, User applications, Cloud and edge computing, Identity and access management, Interfaces to sensors and weapons]
+      industrial_base:
+        - Defense primes and systems integrators
+        - Commercial software and cloud companies
+        - Venture-backed defense technology firms
+        - Federally funded research centers
+      supply_chain_considerations:
+        - Open-source and third-party software components
+        - Cloud service authorization requirements
+      cybersecurity_considerations:
+        - Secure software development and software bills of materials
+        - Zero-trust architecture and identity management
+        - Continuous authorization for frequent releases
+      example_programs: [Combined Joint All-Domain Command and Control, Integrated Air and Missile Defense Battle Command System, Advanced Battle Management System, Next Generation Command and Control]
+      trends: [Software factories and continuous delivery, Artificial intelligence for decision support, Data interoperability standards]
+    sources: [crs, gao, nist-ssdf, applied-insight-editorial]
+    related: ["BELONGS_TO segment:electronics-c4isr", "CLASSIFIED_AS industry:541330", "technology:advanced-computing-software", "technology:trusted-ai-autonomy", "category:software-it-providers", "control:software-assurance-sbom", "regulation:fedramp-equivalency", "org:leidos"]
+    last_verified: 2026-12-19
+
+  - slug: positioning-navigation-timing
+    name: Positioning, navigation and timing
+    category: Command, control and communications
+    naics: ["334511", "336414"]
+    summary: Satellite navigation, inertial systems and precision timing that tell forces and weapons where they are and when.
+    details:
+      what_it_is: Global Positioning System satellites, ground control and user equipment, plus inertial navigation, alternative navigation and precision clocks.
+      military_role: Enable navigation, precision weapons, synchronized communications and timing for networks.
+      key_subsystems: [Navigation satellites, Ground control segment, Military GPS receivers, Inertial measurement units, Atomic clocks, Alternative navigation sensors]
+      industrial_base:
+        - Satellite and ground system primes
+        - Receiver and inertial sensor makers
+        - Quantum sensing research groups
+      supply_chain_considerations:
+        - Specialised inertial sensors and clocks
+        - Microelectronics for secure receivers
+      cybersecurity_considerations:
+        - Resistance to jamming and spoofing
+        - Ground control software security
+      example_programs: [GPS III, Military GPS User Equipment, Next Generation Operational Control System]
+      trends: [Assured PNT with alternative sources, Quantum sensing, M-code receiver adoption]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO segment:electronics-c4isr", "capability:satellites", "technology:quantum-science", "sector:communications", "sector:transportation-systems", "sector:financial-services"]
+    last_verified: 2026-12-19

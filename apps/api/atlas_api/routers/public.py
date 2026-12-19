@@ -14,11 +14,16 @@ from atlas_research.index import get_index
 from sector_core import models as m
 from sector_core.disclosure import public_filter, scrub
 from sector_core.registry import CONTENT_TYPES, PREFIX_TO_TYPE, parse_related
+from sector_core.sectors import SECTOR_CONFIGS
 from sector_core.settings import get_settings
 
 from ..deps import Db
 
 router = APIRouter()
+
+
+def _cfg():
+    return SECTOR_CONFIGS[get_settings().sector]
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -48,8 +53,10 @@ def _list_item(ct, rec) -> dict:
     if ct.table == "security_controls":
         d["csf_function"] = (rec.details or {}).get("csf_function")
         d["threats_addressed"] = (rec.details or {}).get("threats_addressed") or []
-    if ct.table == "segments":
+    if ct.table in ("segments", "products"):
         d["naics"] = (rec.extra or {}).get("naics") or []
+    if ct.table == "guidance_topics" and rec.module == "cmmc":
+        d.update({k: (rec.extra or {}).get(k) for k in ("family_id", "family_abbrev", "requirements_rev2")})
     if ct.table == "learning_courses":
         d["lessons"] = len(rec.modules)
         d["questions"] = len(rec.quizzes)
@@ -85,7 +92,10 @@ def list_content(table: str, db: Db, q: str | None = None, category: str | None 
         ql = q.lower()
         extra = [r for r in db.scalars(select(ct.model).where(public_filter(ct.model))) if r not in rows and any(ql in s.lower() for s in (r.synonyms or []))]
         rows += [r for r in extra if not family or family in (r.families or [])]
-    cats = Counter(r.category for r in db.scalars(select(ct.model).where(public_filter(ct.model))) if r.category)
+    base = select(ct.model).where(public_filter(ct.model))
+    if module and hasattr(ct.model, "module"):
+        base = base.where(ct.model.module == module)
+    cats = Counter(r.category for r in db.scalars(base) if r.category)
     return {"type": table, "label": ct.label, "count": len(rows), "categories": [{"name": k, "count": v} for k, v in cats.items()],
             "items": [_list_item(ct, r) for r in rows]}
 
@@ -116,6 +126,7 @@ def get_content(table: str, slug: str, db: Db) -> dict:
     out["related"] = related
     if table == "regulatory_documents":
         out["versions"] = [{"label": v.label, "date": v.date, "change_summary": v.change_summary} for v in rec.versions]
+        out["verification"] = (rec.extra or {}).get("verification")
     elif table == "incidents":
         out["lessons"] = [{"lesson": l.lesson, "kind": l.kind, "evidence_status": l.evidence_status} for l in rec.lessons]
     elif table == "learning_courses":
@@ -175,41 +186,36 @@ def overview(db: Db) -> dict:
             return None
         return {"id": id_, "label": label, "group": group, "note": note, "observation": obs.full(o, regions)}
 
+    cfg = _cfg()
+    usa, cbp = "usaspending-dod-contracts", cfg.establishment_dataset
     specs = [
-        ("ecn-estab-2022", "Chemical manufacturing establishments", "establishments", "naics:325", dict(dataset="census-story-2026-figures", period="2022", note="Economic Census count. County Business Patterns reports a different count for the same year because the programs differ.")),
-        ("ecn-estab-2017", "Chemical manufacturing establishments", "establishments", "naics:325", dict(dataset="census-story-2026-figures", period="2017")),
-        ("ecn-estab-growth", "Change in establishments", "establishment-growth", "naics:325", dict(dataset="census-story-2026-figures", note="All manufacturing fell 1.7% over the same period (see comparison).")),
-        ("ecn-shipments-2022", "Value of shipments", "value-of-shipments", "naics:325", dict(dataset="census-story-2026-figures", period="2022")),
-        ("ecn-shipments-growth", "Change in value of shipments", "value-of-shipments-growth", "naics:325", dict(dataset="census-story-2026-figures")),
-        ("cbp-estab", "Establishments with paid employees", "establishments", "naics:325", dict(dataset="census-cbp-naics325")),
-        ("cbp-emp", "Employment (mid-March)", "employment", "naics:325", dict(dataset="census-cbp-naics325")),
-        ("cbp-pay", "Annual payroll", "annual-payroll", "naics:325", dict(dataset="census-cbp-naics325")),
-        ("ces-emp", "Employment (monthly estimate)", "employment", "naics:325", dict(dataset="bls-chemical-series")),
-        ("ppi", "Producer price index", "producer-price-index", "naics:325", dict(dataset="bls-chemical-series")),
-        ("cdr", "Chemicals reported to EPA (CDR)", "cdr-chemicals-reported", "cdr:2024", dict(group="Production", note="Chemicals above reporting thresholds at reporting sites - not all chemicals in commerce.")),
-        ("fert-n-prod", "Nitrogen fertilizer production", "fertilizer-production", "nutrient:N", dict(group="Production")),
-        ("fert-n-imp", "Nitrogen fertilizer imports", "fertilizer-imports", "nutrient:N", dict(group="Trade")),
-        ("fert-k-imp", "Potash fertilizer imports", "fertilizer-imports", "nutrient:K2O", dict(group="Trade")),
-        ("tri-fac", "TRI reporting facilities (NAICS 325)", "tri-reporting-facilities", "naics:325", dict(group="Environment")),
-        ("tri-rel", "Reported releases (TRI)", "tri-total-releases", "naics:325", dict(group="Environment", note="A reported quantity is not a measure of exposure, toxicity, harm or violation.")),
-        ("tri-rec", "Production-related waste recycled (TRI)", "tri-waste-recycled", "naics:325", dict(group="Environment")),
-        ("tri-trt", "Production-related waste treated (TRI)", "tri-waste-treated", "naics:325", dict(group="Environment")),
+        ("dod-obligations", "DoD contract obligations", "dod-contract-obligations", "sector:defense-industrial-base", dict(dataset=usa, group="Procurement", note="All DoD contract obligations in the fiscal year, net of deobligations. Obligations are not outlays or contractor revenue.")),
+        ("dod-navy", "Department of the Navy contract obligations", "dod-contract-obligations", "agency:USN", dict(dataset=usa, group="Procurement")),
+        ("dod-army", "Department of the Army contract obligations", "dod-contract-obligations", "agency:USA", dict(dataset=usa, group="Procurement")),
+        ("dod-af", "Department of the Air Force contract obligations", "dod-contract-obligations", "agency:USAF", dict(dataset=usa, group="Procurement", note="Includes the U.S. Space Force, which is part of the Department of the Air Force.")),
+        ("dod-dla", "Defense Logistics Agency contract obligations", "dod-contract-obligations", "agency:DLA", dict(dataset=usa, group="Procurement")),
+        ("dod-aircraft", "Obligations coded to aircraft manufacturing (NAICS 336411)", "dod-contract-obligations", "naics:336411", dict(dataset=usa, group="Procurement", note="NAICS is assigned per award by the contracting officer.")),
+        ("dod-ships", "Obligations coded to ship building and repairing (NAICS 336611)", "dod-contract-obligations", "naics:336611", dict(dataset=usa, group="Procurement")),
+        ("dod-missiles", "Obligations coded to guided missiles and space vehicles (NAICS 336414)", "dod-contract-obligations", "naics:336414", dict(dataset=usa, group="Procurement")),
+        ("cbp-aero-estab", "Aerospace product and parts establishments", "establishments", "naics:3364", dict(dataset=cbp, group="Industry")),
+        ("cbp-aero-emp", "Aerospace product and parts employment (mid-March)", "employment", "naics:3364", dict(dataset=cbp, group="Industry", note="Aerospace serves commercial and defense customers; CBP does not separate them.")),
+        ("cbp-aero-pay", "Aerospace product and parts annual payroll", "annual-payroll", "naics:3364", dict(dataset=cbp, group="Industry")),
+        ("cbp-ship-emp", "Ship building and repairing employment", "employment", "naics:336611", dict(dataset=cbp, group="Industry", note="Private shipyards only; government-owned naval shipyards are outside CBP scope.")),
+        ("cbp-missile-emp", "Guided missile and space vehicle employment", "employment", "naics:336414", dict(dataset=cbp, group="Industry")),
+        ("cbp-ammo-emp", "Ammunition (except small arms) employment", "employment", "naics:332993", dict(dataset=cbp, group="Industry", note="Excludes government-owned plants; contractor-operated government plants may be counted depending on how the establishment is classified.")),
+        ("cbp-tank-emp", "Military armored vehicle and tank employment", "employment", "naics:336992", dict(dataset=cbp, group="Industry")),
+        ("cbp-nav-emp", "Search, detection, navigation and guidance instrument employment", "employment", "naics:334511", dict(dataset=cbp, group="Industry")),
     ]
     kpis = [k for k in (kpi(i, l, mt, e, **kw) for i, l, mt, e, kw in specs) if k]
 
-    comparison = [obs.full(o, regions) for o in obs.fetch(db, dataset="census-story-2026-figures", region="US")
-                  if o.metric.slug in ("establishments", "establishment-growth") and o.entity_key in ("naics:325", "naics:31-33")]
-
+    comparison: list[dict] = []
     not_available = [
-        {"label": "Chemical manufacturing companies (firms)", "reason": "Not ingested. Available from the Economic Census and Statistics of U.S. Businesses.", "source": "census-ecn"},
-        {"label": "Manufacturing value added", "reason": "Not ingested. Available from the Economic Census / Annual Integrated Economic Survey through the Census Data API (key required).", "source": "census-ecn"},
-        {"label": "Capital expenditures", "reason": "Not ingested. Available from the Economic Census / Annual Integrated Economic Survey through the Census Data API (key required).", "source": "census-ecn"},
-        {"label": "Exports and imports of chemical products", "reason": "Adapter implemented; needs a free Census API key (ATLAS_CENSUS_API_KEY) and has not been run.", "source": "census-trade"},
-        {"label": "CDR production volumes", "reason": "Only the count of reported chemicals is stored. Volume data requires the CDR bulk files and CBI-aware aggregation.", "source": "epa-cdr"},
+        {"label": "Defense producer prices and monthly aerospace employment (BLS)", "reason": "Adapter implemented and unit-tested; the keyless BLS API refused requests from the authoring environment, so no version is loaded.", "source": "bls-ppi"},
+        {"label": "Exports and imports of defense-relevant products", "reason": "Adapter implemented; needs a free Census API key (ATLAS_CENSUS_API_KEY) and has not been run.", "source": "census-trade"},
+        {"label": "DoD budget authority and RDT&E appropriations", "reason": "Not ingested. Budget justification books are published as documents, not as a public statistical API.", "source": "dod-cto"},
+        {"label": "Number of companies in the defense supply chain", "reason": "No official statistical series exists: most suppliers are classified by what they make, not by who buys it, and sub-tier suppliers are not reported in award data.", "source": "dod-industrial-base-policy"},
+        {"label": "Subcontract flows between tiers", "reason": "Not ingested. First-tier subaward reports exist in USAspending but are incomplete and not aggregated here.", "source": "usaspending"},
     ]
-    have = {k["id"] for k in kpis}
-    if "tri-rel" not in have:
-        not_available.append({"label": "Environmental releases and waste management (TRI)", "reason": "TRI snapshot not loaded in this database.", "source": "epa-tri"})
 
     dims = obs.distinct_dimensions(db)
     years = sorted({d["period"][:4] for d in dims if d["period"][:4].isdigit()})
@@ -223,12 +229,14 @@ def overview(db: Db) -> dict:
     industries = db.scalar(select(func.count()).select_from(m.Industry)) or 0
     return {
         "sector": {"slug": sector.slug, "name": sector.name, "number": sector.number, "description": sector.description, "srma": sector.srma,
-                   "sources": _sources(db, ["cisa-chemical-sector", "cisa-sectors"])},
+                   "product_name": cfg.product_name, "sources": _sources(db, list(cfg.definition_sources))},
         "kpis": kpis, "comparison": comparison, "not_available": not_available,
         "coverage": {
             "industry_categories": industries,
             "industry_groups": db.scalar(select(func.count()).select_from(m.Industry).where(m.Industry.level == 4)) or 0,
             "chemicals_profiled": db.scalar(select(func.count()).select_from(m.Chemical).where(public_filter(m.Chemical))) or 0,
+            "capabilities_profiled": db.scalar(select(func.count()).select_from(m.Product).where(public_filter(m.Product))) or 0,
+            "controls": db.scalar(select(func.count()).select_from(m.SecurityControl).where(public_filter(m.SecurityControl))) or 0,
             "observations": sum(d["n"] for d in dims),
             "first_year": years[0] if years else None, "last_year": years[-1] if years else None,
             "datasets_loaded": sum(1 for d in datasets if d["loaded"]), "datasets_registered": len(datasets),
@@ -296,12 +304,17 @@ def observation(obs_id: int, db: Db) -> dict:
 # ----------------------------------------------------------------------------- industries
 @router.get("/industries", tags=["taxonomy"])
 def industries(db: Db) -> dict:
+    cfg = _cfg()
     est: dict[str, Any] = {}
     period = None
-    latest = obs.latest(db, "establishments", "naics:325", dataset="census-cbp-naics325")
+    latest = None
+    for root in cfg.classification_roots + tuple(e.split(":")[1] for e in cfg.headline_entities if e.startswith("naics:")):
+        latest = obs.latest(db, "establishments", f"naics:{root}", dataset=cfg.establishment_dataset)
+        if latest is not None:
+            break
     if latest is not None:
         period = latest.period
-        for o in obs.fetch(db, metric="establishments", region="US", dataset="census-cbp-naics325", period=period):
+        for o in obs.fetch(db, metric="establishments", region="US", dataset=cfg.establishment_dataset, period=period):
             est[o.entity_key.split(":")[1]] = o.value
     rows = list(db.scalars(select(m.Industry).order_by(m.Industry.code)))
     cats = list(db.scalars(select(m.IndustryCategory).where(public_filter(m.IndustryCategory)).order_by(m.IndustryCategory.id)))
@@ -315,7 +328,8 @@ def industries(db: Db) -> dict:
                         "establishments": est.get(r.code)} for r in rows],
         "establishments_period": period, "establishments_provenance": prov,
         "ecosystem": [{"slug": c.slug, "name": c.name, "summary": c.summary, "details": c.details, "crosswalk": cw.get(c.id, []), "route": f"/ecosystem/{c.slug}"} for c in cats],
-        "note": "NAICS 325 is the statistical footprint of chemical manufacturing. The ecosystem categories are classified elsewhere in NAICS and are not NAICS 325 establishments.",
+        "note": ("No NAICS code is defense-only. These industries are where most defense platforms are built, but they also serve commercial customers, "
+                 "and many defense suppliers are classified elsewhere (machining, electronics, software, services). Ecosystem categories describe roles, not statistical classes."),
         "sources": _sources(db, ["census-naics"]),
     }
 
@@ -349,7 +363,7 @@ def industry(code: str, db: Db) -> dict:
             if any(str(n) == code or code.startswith(str(n)) for n in (s.extra or {}).get("naics") or [])]
     return {"code": ind.code, "title": ind.title, "level": ind.level, "classification_system": ind.classification_system, "description": ind.description,
             "examples": ind.examples, "ancestors": chain, "children": [{"code": c.code, "title": c.title, "description": c.description} for c in children],
-            "statistics": stats, "chemicals": chems[:40], "segments": segs, "has_state_data": len(code) <= 5 and any(s["dataset"] == "census-cbp-naics325" for s in stats),
+            "statistics": stats, "chemicals": chems[:40], "segments": segs, "has_state_data": any(s["dataset"] == _cfg().establishment_dataset for s in stats),
             "sources": _sources(db, ind.source_refs or [])}
 
 
@@ -376,17 +390,18 @@ def atlas_options(db: Db) -> dict:
                 "derived": True}] if "establishments" in layers and len(layers["establishments"]["periods"]) > 1 else []
     return {"layers": sorted(out, key=lambda x: (x["domain"], x["name"])), "derived": derived,
             "geography": "States and the District of Columbia. The Atlas does not publish statistics below state level.",
-            "planned_layers": ["Research and education ecosystems", "Aggregated transportation and trade statistics", "Agricultural chemical demand", "Regional sustainability indicators"]}
+            "planned_layers": ["DoD research and development (RDT&E) obligations by state", "Small-business share of DoD obligations", "Skilled-trades workforce indicators", "Defense-relevant trade by state of origin"]}
 
 
 @router.get("/atlas/data", tags=["atlas"])
-def atlas_data(db: Db, metric: str, period: str, entity: str = "naics:325", base_period: str | None = None) -> dict:
+def atlas_data(db: Db, metric: str, period: str, entity: str | None = None, base_period: str | None = None) -> dict:
+    entity = entity or _cfg().default_atlas_entity
     regions = obs.region_names(db)
     if metric == "establishment-change":
         if not base_period:
             raise HTTPException(422, "base_period is required for change metrics")
-        new = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=period, dataset="census-cbp-naics325")}
-        old = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=base_period, dataset="census-cbp-naics325")}
+        new = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=period, dataset=_cfg().establishment_dataset)}
+        old = {o.region_code: o for o in obs.fetch(db, metric="establishments", entity_key=entity, period=base_period, dataset=_cfg().establishment_dataset)}
         if not new:
             raise HTTPException(404, "No data for this selection")
         rows, national, sample = [], None, next(iter(new.values()))
@@ -433,35 +448,36 @@ def atlas_region(code: str, db: Db) -> dict:
     for o in data:
         by[(o.metric.slug, o.entity_key)].append(o)
     headline, composition, history = [], [], []
+    heads = _cfg().headline_entities
     for (metric, entity), rows in by.items():
         last = rows[-1]
-        if entity == "naics:325":
+        if entity in heads:
             headline.append(obs.full(last, regions))
             history.append({"metric": metric, "name": last.metric.name, "unit": last.unit, "dataset": last.dataset_version.dataset.slug,
                             "series": [{"period": x.period, "value": x.value, "suppression_status": x.suppression_status} for x in rows]})
-        elif metric == "establishments" and len(entity.split(":")[1]) == 4:
+        elif metric == "establishments" and entity.startswith("naics:") and len(entity.split(":")[1]) == 6:
             composition.append({"entity_key": entity, "label": last.entity_label, "period": last.period, "value": last.value,
                                 "suppression_status": last.suppression_status})
     return {"region": {"code": r.code, "abbrev": r.abbrev, "name": r.name, "level": r.level, "census_region": r.census_region},
-            "headline": sorted(headline, key=lambda x: (x["metric"]["domain"], x["metric"]["name"])),
+            "headline": sorted(headline, key=lambda x: (heads.index(x["entity"]["key"]) if x.get("entity", {}).get("key") in heads else 99, x["metric"]["domain"], x["metric"]["name"])),
             "composition": sorted(composition, key=lambda x: x["entity_key"]), "history": history,
             "note": "Blank cells are withheld or unavailable values, not zeros."}
 
 
 # ----------------------------------------------------------------------------- knowledge graph
 GUIDED_PATHS = [
-    {"slug": "from-gas-to-food", "title": "From natural gas to the dinner table",
-     "description": "How a feedstock becomes fertilizer, and why agriculture depends on the chemical sector.",
-     "keys": ["material:natural-gas", "chemical:ammonia", "chemical:urea", "segment:fertilizers", "industry:3253", "sector:food-and-agriculture"]},
-    {"slug": "defending-the-control-room", "title": "Defending the control room",
-     "description": "Follow one threat category to the controls that address it and the standards behind them.",
-     "keys": ["threat:ransomware", "control:offline-backups", "control:network-segmentation", "control:it-ot-separation", "regulation:nist-sp-800-82", "regulation:isa-iec-62443", "technology:dcs"]},
-    {"slug": "learning-from-incidents", "title": "Learning from incidents",
-     "description": "From a documented investigation to the process-safety practices it reinforced.",
-     "keys": ["incident:bp-texas-city-2005", "safety:moc", "safety:pha", "safety:safety-culture", "regulation:osha-psm", "org:csb"]},
-    {"slug": "clean-water", "title": "Chemistry behind clean water",
-     "description": "The substances and sectors that connect chemical manufacturing to drinking water.",
-     "keys": ["chemical:chlorine", "chemical:sodium-hypochlorite", "family:water-treatment-chemicals", "sector:water-and-wastewater", "sector:chemical"]},
+    {"slug": "cui-to-certification", "title": "From CUI to CMMC certification",
+     "description": "Follow a contract clause to the NIST requirements behind it, the CMMC level that assesses them and who does the assessing.",
+     "keys": ["regulation:dfars-252-204-7012", "regulation:nist-sp-800-171r2", "guidance:cmmc-level-2", "guidance:cmmc-assessment-process", "org:cyber-ab", "regulation:cmmc-program-rule", "regulation:dfars-cmmc-rule"]},
+    {"slug": "defending-the-supplier", "title": "Defending a defense supplier",
+     "description": "One documented threat campaign, the controls that address it and the reporting duty that follows an incident.",
+     "keys": ["threat:state-sponsored-espionage", "incident:cleared-contractor-targeting-2022", "control:multifactor-authentication", "control:logging-monitoring", "control:dfars-incident-reporting", "regulation:dfars-252-204-7012", "org:dc3"]},
+    {"slug": "from-mine-to-missile", "title": "From mine to missile",
+     "description": "How a critical material moves through processors and component makers into a weapon system, and who manages the risk.",
+     "keys": ["material:rare-earth-elements", "category:materials-processors", "category:component-suppliers", "capability:tactical-missiles", "segment:missiles-space", "industry:336414", "org:dla"]},
+    {"slug": "munitions-base", "title": "The munitions industrial base",
+     "description": "Energetics, the plants that load them, the safety discipline around them and why surge capacity matters.",
+     "keys": ["material:energetic-materials", "facility:energetics-plant", "facility:ammunition-plant", "capability:artillery-ammunition", "segment:munitions-energetics", "safety:explosives-safety-fundamentals", "guidance:surge-capacity"]},
 ]
 
 
@@ -570,7 +586,7 @@ def graph_export(db: Db, types: str | None = None, rels: str | None = None) -> R
     keys = {n.key for n in nodes}
     edges = [e for e in db.scalars(select(m.KnowledgeGraphEdge).where(public_filter(m.KnowledgeGraphEdge)))
              if e.source_key in keys and e.target_key in keys and (not rel_set or e.rel_type in rel_set)]
-    payload = {"title": "Chemical Intelligence Atlas - public knowledge graph", "publisher": "Applied Insight",
+    payload = {"title": f"{_cfg().product_name} - public knowledge graph", "publisher": "Applied Insight",
                "notice": "Sector-, industry- and concept-level entities only. Contains no facility-level data.",
                "nodes": [{"key": n.key, "type": n.type, "label": n.label, "summary": n.summary} for n in nodes],
                "edges": [{"source": e.source_key, "target": e.target_key, "type": e.rel_type, "source_identifier": e.source_slug, "citation_url": e.citation_url,
@@ -586,19 +602,20 @@ def cross_sector(db: Db) -> dict:
     sectors = list(db.scalars(select(m.Sector).order_by(m.Sector.number)))
     rels = list(db.scalars(select(m.IndustryRelationship).where(m.IndustryRelationship.kind == "cross_sector", public_filter(m.IndustryRelationship)).order_by(m.IndustryRelationship.id)))
     by: dict[str, dict] = {}
+    primary = f"sector:{_cfg().slug}"
     for r in rels:
         slug = r.details.get("sector")
         e = by.setdefault(slug, {"flows": [], "profile": {}, "confidence": r.confidence, "evidence_status": r.evidence_status, "sources": _sources(db, r.source_refs or [])})
         e["flows"].append({"from": r.from_key.split(":")[1], "to": r.to_key.split(":")[1], "from_label": r.from_label, "to_label": r.to_label,
                            "type": r.rel_type, "exchanged": r.exchanged, "description": r.description,
-                           "direction": "to_chemical" if r.to_key.endswith(":chemical") else "from_chemical"})
+                           "direction": "to_sector" if r.to_key == primary else "from_sector"})
         if r.details.get("profile"):
             prof = dict(r.details["profile"])
             prof["public_research"] = _sources(db, prof.get("public_research") or [])
             e["profile"] = prof
     return {"sectors": [{"slug": s.slug, "name": s.name, "number": s.number, "srma": s.srma, "is_primary": s.is_primary, **by.get(s.slug, {"flows": []})} for s in sectors],
             "note": "Sector-level relationships only. The Atlas does not describe dependency chains of specific facilities.",
-            "sources": _sources(db, ["cisa-sectors", "cisa-chemical-sector"])}
+            "primary": _cfg().slug, "sources": _sources(db, list(_cfg().definition_sources))}
 
 
 @router.get("/supply-chain", tags=["relationships"])
@@ -611,7 +628,7 @@ def supply_chain(db: Db) -> dict:
                   for g in db.scalars(select(m.GuidanceTopic).where(m.GuidanceTopic.category == "Supply chain strategy", public_filter(m.GuidanceTopic)))]
     return {"nodes": nodes, "links": links, "strategies": strategies,
             "note": "Industry-level categories only. Link widths in diagrams are uniform: no quantities are implied. Confidence and evidence status are shown for each link.",
-            "quantitative_status": "Input-output matrices (BEA) and trade-flow quantities are not yet ingested."}
+            "quantitative_status": "Subcontract flows between tiers and input-output quantities are not ingested; DoD prime contract obligations by industry are shown on the Government Procurement page."}
 
 
 # ----------------------------------------------------------------------------- search, data registry, research, route resolution

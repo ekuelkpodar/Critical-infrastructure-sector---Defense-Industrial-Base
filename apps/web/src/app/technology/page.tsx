@@ -4,7 +4,7 @@ import type { ContentListItem } from "@atlas/types";
 import { Callout, Card } from "@atlas/ui";
 import { Library } from "@/components/Library";
 
-export const metadata: Metadata = { title: "Industrial Technology", description: "How information technology, operational technology and safety systems work together in chemical manufacturing - an educational overview." };
+export const metadata: Metadata = { title: "Industrial Technology", description: "How information technology, operational technology and safety systems work together in defense manufacturing - an educational overview." };
 
 const LAYERS: [string, string, string][] = [
   ["enterprise_it", "Enterprise IT", "Business systems: planning, quality, cloud and analytics. Priorities are confidentiality and integrity of information."],
@@ -22,7 +22,7 @@ const COMPARE: [string, string, string][] = [
 
 export default function Page() {
   return <Library href="/technology" table="technologies" title="Industrial Technology" noun="technologies" filter={(i) => i.category !== "Emerging technologies"}
-    description="How information technology (IT), operational technology (OT) and safety systems fit together in modern chemical manufacturing."
+    description="How information technology (IT), operational technology (OT) and safety systems fit together in modern defense manufacturing."
     facets={[{ key: "category", label: "Category" }, { key: "layer", label: "Layer", values: LAYERS.map(([value, label]) => ({ value, label })) }]}
     notice={<Callout title="A teaching model, not a blueprint">Everything here is generic. The Atlas does not hold network diagrams, device configurations, addresses or connectivity information for any real facility.</Callout>}
     before={(items: ContentListItem[]) => (

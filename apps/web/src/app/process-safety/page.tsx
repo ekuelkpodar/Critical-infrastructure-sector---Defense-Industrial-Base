@@ -3,7 +3,7 @@ import { Callout } from "@atlas/ui";
 import { Library } from "@/components/Library";
 import { BowTie, HierarchyOfControls, ProtectionLayers, SwissCheese } from "@/components/SafetyDiagrams";
 
-export const metadata: Metadata = { title: "Process Safety", description: "How the chemical industry prevents major accidents: management systems, hazard analysis, protection layers, human factors and learning from incidents." };
+export const metadata: Metadata = { title: "Process Safety", description: "How defense manufacturers prevent major accidents: explosives safety, process safety management, hazard analysis, human factors and learning from incidents." };
 export default function Page() {
   return <Library href="/process-safety" table="safety_controls" title="Process Safety" noun="topics"
     description="Process safety is about preventing fires, explosions and releases by managing hazards through design, engineering, operations and culture. Start with four ideas, then explore each topic."

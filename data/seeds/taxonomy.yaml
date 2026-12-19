@@ -1,352 +1,199 @@
-# NAICS 2022 hierarchy for subsector 325, Chemical Manufacturing.
-# Codes and titles checked on 2026-12-14 against the official "2-6 digit 2022 Codes" file
-# published at https://www.census.gov/naics/ . Descriptions and examples are editorial summaries,
-# not the official NAICS definitions.
+# NAICS 2022 codes used by the Defense Industrial Base Intelligence Atlas (Sector 06).
+# The Defense Industrial Base has no single NAICS code. The industries below are the ones most often used
+# to describe defense production; every one of them also serves commercial, civil-government or export
+# customers, so their statistics are never "defense-only" totals.
+# Codes and titles checked on 2026-12-19 against the official "2-6 digit 2022 Codes" file published at
+# https://www.census.gov/naics/ . Descriptions and examples are editorial summaries, not the official
+# NAICS definitions. `parent` is the nearest ancestor code listed in this file (intermediate codes that
+# the Atlas does not use are skipped).
 system: NAICS2022
 source: census-naics
-last_verified: 2026-12-14
+last_verified: 2026-12-19
 industries:
-  - code: "325"
-    title: Chemical Manufacturing
+  # ---- 332 Fabricated metal products ------------------------------------------------------
+  - code: "332"
+    title: Fabricated Metal Product Manufacturing
     level: 3
     parent: null
-    description: Establishments that transform organic and inorganic raw materials by chemical processes and formulate the resulting products. It is the main statistical classification used to measure the chemical sector, but the critical infrastructure sector also includes storage, distribution, transportation and other activities classified elsewhere.
-    examples: [Basic chemicals, Resins and synthetic fibers, Fertilizers and crop protection products, Pharmaceuticals, Paints and adhesives, Soaps and cleaning compounds, Specialty preparations]
-
-  # ---- 3251 -------------------------------------------------------------------------------
-  - code: "3251"
-    title: Basic Chemical Manufacturing
+    description: Establishments that forge, stamp, machine, weld and otherwise shape metal into intermediate or finished products. Most of the subsector is commercial (structural metal, hardware, fittings), but it also contains the ammunition and ordnance industries and many of the machine shops, forges and fastener makers that supply defense programs.
+    examples: [Forgings and stampings, Machine shops and precision turned products, Fasteners and fittings, Ammunition and ordnance, Valves and fluid power components]
+  - code: "3329"
+    title: Other Fabricated Metal Product Manufacturing
     level: 4
-    parent: "325"
-    description: Establishments that make chemicals using basic processes such as thermal cracking and distillation. Their products are usually sold to other manufacturers as building blocks rather than to consumers.
-    examples: [Petrochemical manufacturing, Industrial gas manufacturing, Synthetic dye and pigment manufacturing, Other basic inorganic chemical manufacturing, Other basic organic chemical manufacturing]
-  - code: "32511"
-    title: Petrochemical Manufacturing
+    parent: "332"
+    description: A residual industry group for fabricated metal products not classified elsewhere, including valves, ball bearings, fabricated pipe and the ammunition and small arms industries.
+    examples: [Valves and fittings, Ball and roller bearings, Fabricated pipe, Ammunition, Small arms and ordnance]
+  - code: "33299"
+    title: All Other Fabricated Metal Product Manufacturing
     level: 5
-    parent: "3251"
-    description: Establishments that make acyclic (aliphatic) hydrocarbons such as ethylene and propylene, and cyclic aromatic hydrocarbons such as benzene, from refined petroleum or liquid hydrocarbons.
-    examples: [Ethylene, Propylene, Butadiene, Benzene, Toluene, Xylenes]
-  - code: "325110"
-    title: Petrochemical Manufacturing
+    parent: "3329"
+    description: Fabricated metal products not elsewhere classified. The defense-relevant part is the three ammunition, small arms and ordnance industries; the remaining industries in the group are largely commercial.
+    examples: [Small arms ammunition, Artillery and other ammunition, Small arms and ordnance, Fabricated metal products not elsewhere classified]
+  - code: "332992"
+    title: Small Arms Ammunition Manufacturing
     level: 6
-    parent: "32511"
-    description: Establishments that make acyclic (aliphatic) hydrocarbons such as ethylene and propylene, and cyclic aromatic hydrocarbons such as benzene, from refined petroleum or liquid hydrocarbons.
-    examples: [Ethylene, Propylene, Butadiene, Benzene, Toluene, Xylenes]
-  - code: "32512"
-    title: Industrial Gas Manufacturing
-    level: 5
-    parent: "3251"
-    description: Establishments that make industrial organic and inorganic gases in compressed, liquid or solid form.
-    examples: [Oxygen, Nitrogen, Argon, Hydrogen, Carbon dioxide, Helium]
-  - code: "325120"
-    title: Industrial Gas Manufacturing
+    parent: "33299"
+    description: Establishments that make small arms ammunition and its components. Customers include the military, law enforcement and a large civilian sporting and hunting market, so the industry is only partly defense-related.
+    examples: [Rifle and pistol cartridges, Shotgun shells, Cartridge cases, Projectiles and bullets for small arms]
+  - code: "332993"
+    title: Ammunition (except Small Arms) Manufacturing
     level: 6
-    parent: "32512"
-    description: Establishments that make industrial organic and inorganic gases in compressed, liquid or solid form.
-    examples: [Oxygen, Nitrogen, Argon, Hydrogen, Carbon dioxide, Helium]
-  - code: "32513"
-    title: Synthetic Dye and Pigment Manufacturing
-    level: 5
-    parent: "3251"
-    description: Establishments that make synthetic organic and inorganic dyes and pigments used to colour paints, plastics, inks, textiles and other products.
-    examples: [Titanium dioxide pigment, Iron oxide pigments, Organic dyes, Color pigments, Lakes and toners]
-  - code: "325130"
-    title: Synthetic Dye and Pigment Manufacturing
+    parent: "33299"
+    description: Establishments that make ammunition larger than small arms, or load, assemble and pack such ammunition and its components. This is one of the most defense-concentrated industries in NAICS; government-owned plants are part of the wider ammunition base but are mostly excluded from County Business Patterns counts.
+    examples: [Artillery ammunition, Mortar rounds, Bombs and warheads, Fuzes, Grenades and mines, "Ammunition loading, assembly and packing"]
+  - code: "332994"
+    title: Small Arms, Ordnance, and Ordnance Accessories Manufacturing
     level: 6
-    parent: "32513"
-    description: Establishments that make synthetic organic and inorganic dyes and pigments used to colour paints, plastics, inks, textiles and other products.
-    examples: [Titanium dioxide pigment, Iron oxide pigments, Organic dyes, Color pigments, Lakes and toners]
-  - code: "32518"
-    title: Other Basic Inorganic Chemical Manufacturing
-    level: 5
-    parent: "3251"
-    description: Establishments that make basic inorganic chemicals other than industrial gases and synthetic dyes and pigments.
-    examples: [Chlorine, Sodium hydroxide (caustic soda), Sulfuric acid, Hydrochloric acid, Carbon black, Hydrogen peroxide]
-  - code: "325180"
-    title: Other Basic Inorganic Chemical Manufacturing
-    level: 6
-    parent: "32518"
-    description: Establishments that make basic inorganic chemicals other than industrial gases and synthetic dyes and pigments.
-    examples: [Chlorine, Sodium hydroxide (caustic soda), Sulfuric acid, Hydrochloric acid, Carbon black, Hydrogen peroxide]
-  - code: "32519"
-    title: Other Basic Organic Chemical Manufacturing
-    level: 5
-    parent: "3251"
-    description: Establishments that make basic organic chemicals other than petrochemicals, industrial gases and synthetic dyes and pigments.
-    examples: [Ethyl alcohol, Cyclic intermediates, Gum and wood chemicals, Solvents, Organic acids, Plasticizers]
-  - code: "325193"
-    title: Ethyl Alcohol Manufacturing
-    level: 6
-    parent: "32519"
-    description: Establishments that make non-potable ethyl alcohol (ethanol), including fuel ethanol and industrial ethanol.
-    examples: [Fuel ethanol, Industrial ethanol, Denatured alcohol]
-  - code: "325194"
-    title: Cyclic Crude, Intermediate, and Gum and Wood Chemical Manufacturing
-    level: 6
-    parent: "32519"
-    description: Establishments that distil coal tars, make cyclic crudes and cyclic intermediates, or make gum and wood chemicals.
-    examples: [Cyclic intermediates, Coal tar distillates, Rosin, Turpentine, Tall oil]
-  - code: "325199"
-    title: All Other Basic Organic Chemical Manufacturing
-    level: 6
-    parent: "32519"
-    description: Establishments that make basic organic chemicals not classified elsewhere, including many solvents, organic acids and synthetic intermediates.
-    examples: [Methanol, Acetic acid, Acetone, Ethylene glycol, Formaldehyde, Plasticizers, Synthetic sweeteners]
+    parent: "33299"
+    description: Establishments that make small arms, larger ordnance such as guns and launchers, and ordnance accessories. Customers include the military, law enforcement and the civilian firearms market.
+    examples: [Rifles and pistols, Machine guns, Artillery and naval guns, Grenade and rocket launchers, Ordnance mounts and accessories]
 
-  # ---- 3252 -------------------------------------------------------------------------------
-  - code: "3252"
-    title: Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing
+  # ---- 334 Computer and electronic products -------------------------------------------------
+  - code: "334"
+    title: Computer and Electronic Product Manufacturing
+    level: 3
+    parent: null
+    description: Establishments that make computers, communications equipment, semiconductors, electronic components and instruments. Defense electronics - radar, communications, guidance and electronic warfare - sits within this largely commercial subsector.
+    examples: [Computers and storage devices, Communications equipment, Semiconductors and electronic components, Navigation and guidance instruments, Measuring and control instruments]
+  - code: "3342"
+    title: Communications Equipment Manufacturing
     level: 4
-    parent: "325"
-    description: Establishments that make synthetic resins, plastics materials, synthetic rubber, and artificial and synthetic fibers and filaments. Their output is the raw material for plastics, rubber and textile products made in other industries.
-    examples: [Plastics materials, Synthetic resins, Synthetic rubber, Artificial fibers, Synthetic fibers]
-  - code: "32521"
-    title: Resin and Synthetic Rubber Manufacturing
-    level: 5
-    parent: "3252"
-    description: Establishments that make resins, plastics materials and synthetic rubber from basic organic chemicals.
-    examples: [Polyethylene, Polypropylene, Polyvinyl chloride, Polystyrene, Styrene-butadiene rubber]
-  - code: "325211"
-    title: Plastics Material and Resin Manufacturing
+    parent: "334"
+    description: Establishments that make telephone, broadcast, wireless and other communications equipment. Military tactical radios, satellite terminals and data links share technology and suppliers with commercial wireless equipment.
+    examples: [Wireless and radio equipment, Broadcast equipment, Telephone apparatus, Satellite communications equipment, Other communications equipment]
+  - code: "334220"
+    title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing
     level: 6
-    parent: "32521"
-    description: Establishments that make resins, plastics materials and non-vulcanizable thermoplastic elastomers, and that mix and blend resins on a custom basis.
-    examples: [Polyethylene, Polypropylene, Polyvinyl chloride, Polystyrene, Polyethylene terephthalate, Epoxy resins, Nylon resins]
-  - code: "325212"
-    title: Synthetic Rubber Manufacturing
+    parent: "3342"
+    description: Establishments that make radio and television broadcast equipment and wireless communications equipment, including transmitters, receivers and antennas. Military radios and some radar and satellite communication equipment are classified here alongside commercial wireless gear.
+    examples: [Tactical and handheld radios, Base station and mobile communications equipment, Satellite communication terminals, Antennas, Broadcast transmitters]
+  - code: "3344"
+    title: Semiconductor and Other Electronic Component Manufacturing
+    level: 4
+    parent: "334"
+    description: Establishments that make semiconductors, printed circuit boards, capacitors, connectors and other electronic components. Defense systems depend on these components but are a small share of the commercial market for them.
+    examples: [Integrated circuits, Printed circuit boards and assemblies, Capacitors and resistors, Connectors, Other electronic components]
+  - code: "334413"
+    title: Semiconductor and Related Device Manufacturing
     level: 6
-    parent: "32521"
-    description: Establishments that make synthetic rubber.
-    examples: [Styrene-butadiene rubber, Polybutadiene rubber, Nitrile rubber, Butyl rubber, Silicone rubber]
-  - code: "32522"
-    title: Artificial and Synthetic Fibers and Filaments Manufacturing
-    level: 5
-    parent: "3252"
-    description: Establishments that make cellulosic (artificial) and non-cellulosic (synthetic) fibers and filaments in the form of monofilament, filament yarn, staple or tow.
-    examples: [Polyester fiber, Nylon fiber, Acrylic fiber, Polyolefin fiber, Rayon, Acetate fiber]
-  - code: "325220"
-    title: Artificial and Synthetic Fibers and Filaments Manufacturing
+    parent: "3344"
+    description: Establishments that make integrated circuits, memory, microprocessors, diodes, transistors, solar cells and related devices. Trusted and radiation-hardened microelectronics for defense are a specialised niche within a global commercial industry.
+    examples: [Integrated circuits, Microprocessors and memory, Discrete semiconductors, Compound semiconductor devices, Photonic and optoelectronic devices]
+  - code: "3345"
+    title: Navigational, Measuring, Electromedical, and Control Instruments Manufacturing
+    level: 4
+    parent: "334"
+    description: Establishments that make navigation, guidance, measuring, test, electromedical and control instruments. The group includes both large defense-oriented systems makers and many commercial instrument makers.
+    examples: [Navigation and guidance systems, Test and measuring instruments, Industrial process controls, Electromedical equipment, Optical instruments]
+  - code: "334511"
+    title: Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing
     level: 6
-    parent: "32522"
-    description: Establishments that make cellulosic (artificial) and non-cellulosic (synthetic) fibers and filaments in the form of monofilament, filament yarn, staple or tow.
-    examples: [Polyester fiber, Nylon fiber, Acrylic fiber, Polyolefin fiber, Rayon, Acetate fiber]
+    parent: "3345"
+    description: Establishments that make search, detection, navigation, guidance and aeronautical and nautical systems and instruments. Radar, sonar, missile guidance and flight instruments are classified here; it is one of the most defense-relevant electronics industries, although civil aviation and maritime customers are also important.
+    examples: [Radar systems, Sonar systems, Missile guidance systems, Inertial navigation systems, Flight and nautical instruments, Electronic warfare systems]
 
-  # ---- 3253 -------------------------------------------------------------------------------
-  - code: "3253"
-    title: Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing
+  # ---- 336 Transportation equipment --------------------------------------------------------
+  - code: "336"
+    title: Transportation Equipment Manufacturing
+    level: 3
+    parent: null
+    description: Establishments that make equipment for moving people and goods - vehicles, aircraft, spacecraft, ships, boats and railroad equipment. Military aircraft, ships and armored vehicles are classified here together with commercial transportation equipment.
+    examples: [Aircraft and aircraft parts, Guided missiles and space vehicles, Ships and boats, Military armored vehicles, Motor vehicles and parts, Railroad rolling stock]
+  - code: "3364"
+    title: Aerospace Product and Parts Manufacturing
     level: 4
-    parent: "325"
-    description: Establishments that make fertilizers, compost, pesticides and other agricultural chemicals that support crop production.
-    examples: [Nitrogenous fertilizers, Phosphatic fertilizers, Fertilizer blending, Agricultural chemicals, Crop protection products]
-  - code: "32531"
-    title: Fertilizer and Compost Manufacturing
-    level: 5
-    parent: "3253"
-    description: Establishments that make nitrogenous or phosphatic fertilizer materials, mix purchased fertilizer materials, or make compost. The 2022 NAICS revision retitled this industry and split former code 325314 into fertilizer mixing (325314) and compost manufacturing (325315).
-    examples: [Ammonia, Urea, Ammonium nitrate, Phosphoric acid, Ammonium phosphates, Mixed (NPK) fertilizers, Compost]
-  - code: "325311"
-    title: Nitrogenous Fertilizer Manufacturing
+    parent: "336"
+    description: Establishments that make aircraft, aircraft engines, guided missiles, space vehicles and their parts. The group serves both commercial aviation and defense, and many plants and suppliers work on both.
+    examples: [Aircraft, Aircraft engines and parts, Aircraft subassemblies, Guided missiles and space vehicles, Missile and space propulsion]
+  - code: "336411"
+    title: Aircraft Manufacturing
     level: 6
-    parent: "32531"
-    description: Establishments that make nitrogenous fertilizer materials, and those that mix them with other ingredients into fertilizers at the same location.
-    examples: [Anhydrous ammonia, Urea, Ammonium nitrate, Ammonium sulfate, Nitric acid, Urea-ammonium nitrate solutions]
-  - code: "325312"
-    title: Phosphatic Fertilizer Manufacturing
+    parent: "3364"
+    description: Establishments that make or assemble complete aircraft, or that do factory overhaul and conversion of aircraft. Military fighters, bombers, transports and rotorcraft are classified here with commercial airliners, business jets and helicopters.
+    examples: [Fixed-wing aircraft, Helicopters and tiltrotors, Uncrewed aircraft, Aircraft conversion and overhaul]
+  - code: "336412"
+    title: Aircraft Engine and Engine Parts Manufacturing
     level: 6
-    parent: "32531"
-    description: Establishments that make phosphatic fertilizer materials, and those that mix them with other ingredients into fertilizers at the same location.
-    examples: [Phosphoric acid, Diammonium phosphate, Monoammonium phosphate, Superphosphates]
-  - code: "325314"
-    title: Fertilizer (Mixing Only) Manufacturing
+    parent: "3364"
+    description: Establishments that make aircraft engines and engine parts. The same engine makers and casting, forging and coating suppliers support both military and commercial engines.
+    examples: [Turbofan and turbojet engines, Turboshaft and turboprop engines, Engine parts and components, Engine overhaul]
+  - code: "336413"
+    title: Other Aircraft Parts and Auxiliary Equipment Manufacturing
     level: 6
-    parent: "32531"
-    description: Establishments that mix fertilizer ingredients made elsewhere into finished fertilizers. In the 2022 NAICS revision, compost manufacturing was moved out of this code into new code 325315.
-    examples: [Blended NPK fertilizers, Custom fertilizer blends, Potting soil mixtures]
-  - code: "325315"
-    title: Compost Manufacturing
+    parent: "3364"
+    description: Establishments that make aircraft parts and auxiliary equipment other than engines, such as fuselage sections, wings, landing gear and flight control assemblies. It is a large tier of suppliers serving both defense and commercial programs.
+    examples: [Fuselage and wing assemblies, Landing gear, Flight control and actuation assemblies, Aircraft hydraulic and pneumatic subsystems, Refueling equipment]
+  - code: "336414"
+    title: Guided Missile and Space Vehicle Manufacturing
     level: 6
-    parent: "32531"
-    description: Establishments that make compost through the controlled decomposition of organic material. This code was created in the 2022 NAICS revision.
-    examples: [Compost, Organic soil amendments]
-  - code: "32532"
-    title: Pesticide and Other Agricultural Chemical Manufacturing
-    level: 5
-    parent: "3253"
-    description: Establishments that formulate and prepare agricultural and household pest control chemicals, other than fertilizers.
-    examples: [Herbicides, Insecticides, Fungicides, Plant growth regulators, Household pest control products]
-  - code: "325320"
-    title: Pesticide and Other Agricultural Chemical Manufacturing
+    parent: "3364"
+    description: Establishments that make complete guided missiles and space vehicles. Defense missiles and national security satellites are classified here with commercial and civil spacecraft and launch vehicles.
+    examples: [Guided missiles, Satellites and spacecraft, Launch vehicles, Space vehicle research and development by manufacturers]
+  - code: "336415"
+    title: Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing
     level: 6
-    parent: "32532"
-    description: Establishments that formulate and prepare agricultural and household pest control chemicals, other than fertilizers.
-    examples: [Herbicides, Insecticides, Fungicides, Plant growth regulators, Household pest control products]
+    parent: "3364"
+    description: Establishments that make propulsion units and their parts for guided missiles and space vehicles, including solid rocket motors and liquid rocket engines. A small number of producers supply many defense programs.
+    examples: [Solid rocket motors, Liquid rocket engines, Propulsion unit parts]
+  - code: "336419"
+    title: Other Guided Missile and Space Vehicle Parts and Auxiliary Equipment Manufacturing
+    level: 6
+    parent: "3364"
+    description: Establishments that make guided missile and space vehicle parts and auxiliary equipment other than propulsion units, such as airframes, control surfaces and ground support equipment.
+    examples: [Missile airframes and sections, Space vehicle structures, Ground support and handling equipment]
+  - code: "3366"
+    title: Ship and Boat Building
+    level: 4
+    parent: "336"
+    description: Establishments that build and repair ships and build boats. Naval combatants, submarines and auxiliaries are built and maintained in this group together with commercial vessels and recreational boats.
+    examples: [Ship building and repairing, Boat building]
+  - code: "336611"
+    title: Ship Building and Repairing
+    level: 6
+    parent: "3366"
+    description: Establishments that operate shipyards, which build ships and do major repair and conversion. Naval shipbuilding is a large share of the industry's work; publicly owned naval shipyards are part of the naval industrial base but are mostly excluded from County Business Patterns counts.
+    examples: [Naval surface combatants, Submarines, Auxiliary and amphibious ships, Commercial cargo ships and barges, Ship repair and conversion]
+  - code: "3369"
+    title: Other Transportation Equipment Manufacturing
+    level: 4
+    parent: "336"
+    description: Establishments that make transportation equipment not classified elsewhere, including motorcycles, bicycles and military armored vehicles.
+    examples: [Motorcycles and bicycles, Military armored vehicles and tanks, Other transportation equipment]
+  - code: "336992"
+    title: Military Armored Vehicle, Tank, and Tank Component Manufacturing
+    level: 6
+    parent: "3369"
+    description: Establishments that make complete military armored vehicles, combat tanks, specialised components for them, and self-propelled weapons. It is one of the few NAICS industries defined explicitly by military use.
+    examples: [Main battle tanks, Infantry fighting vehicles, Armored personnel carriers, Self-propelled howitzers, Tank components]
 
-  # ---- 3254 -------------------------------------------------------------------------------
-  - code: "3254"
-    title: Pharmaceutical and Medicine Manufacturing
+  # ---- 541 Professional, scientific and technical services ---------------------------------
+  - code: "541"
+    title: Professional, Scientific, and Technical Services
+    level: 3
+    parent: null
+    description: Establishments that perform professional, scientific and technical activities for others, such as engineering, computer services, consulting and research. Much of the services side of the Defense Industrial Base - engineering, systems integration and research - is classified here.
+    examples: [Engineering services, Computer systems design, Management and technical consulting, Scientific research and development, Testing laboratories]
+  - code: "5413"
+    title: Architectural, Engineering, and Related Services
     level: 4
-    parent: "325"
-    description: Establishments that make medicinal and botanical chemicals, pharmaceutical preparations, in-vitro diagnostic substances and biological products.
-    examples: [Medicinal chemicals, Pharmaceutical preparations, Biological products, Diagnostic substances]
-  - code: "32541"
-    title: Pharmaceutical and Medicine Manufacturing
-    level: 5
-    parent: "3254"
-    description: Establishments that make medicinal and botanical chemicals, pharmaceutical preparations, in-vitro diagnostic substances and biological products.
-    examples: [Medicinal chemicals, Pharmaceutical preparations, Biological products, Diagnostic substances]
-  - code: "325411"
-    title: Medicinal and Botanical Manufacturing
+    parent: "541"
+    description: Establishments that provide architectural, engineering, surveying, inspection and testing services. Defense engineering support and testing laboratories are part of a much larger commercial industry group.
+    examples: [Engineering services, Testing laboratories, Architectural services, Surveying and mapping]
+  - code: "541330"
+    title: Engineering Services
     level: 6
-    parent: "32541"
-    description: Establishments that make uncompounded medicinal chemicals and their derivatives (often called bulk or active pharmaceutical ingredients), or that grade, grind and mill uncompounded botanicals.
-    examples: [Active pharmaceutical ingredients, Bulk antibiotics, Bulk vitamins, Botanical extracts]
-  - code: "325412"
-    title: Pharmaceutical Preparation Manufacturing
-    level: 6
-    parent: "32541"
-    description: Establishments that make finished-dose pharmaceutical preparations such as tablets, capsules, ointments, solutions and suspensions.
-    examples: [Tablets and capsules, Injectable solutions, Ointments, Over-the-counter medicines]
-  - code: "325413"
-    title: In-Vitro Diagnostic Substance Manufacturing
-    level: 6
-    parent: "32541"
-    description: Establishments that make in-vitro (outside the body) diagnostic substances such as chemical, biological or radioactive substances used in laboratory tests.
-    examples: [Diagnostic reagents, Blood glucose test materials, Pregnancy test materials]
-  - code: "325414"
-    title: Biological Product (except Diagnostic) Manufacturing
-    level: 6
-    parent: "32541"
-    description: Establishments that make vaccines, toxoids, blood fractions and culture media of plant or animal origin, other than diagnostic substances.
-    examples: [Vaccines, Blood plasma derivatives, Antitoxins, Culture media]
-
-  # ---- 3255 -------------------------------------------------------------------------------
-  - code: "3255"
-    title: Paint, Coating, and Adhesive Manufacturing
+    parent: "5413"
+    description: Establishments that apply engineering principles to the design, development and use of machines, materials, structures and systems. Systems engineering and technical assistance for defense programs is commonly classified here.
+    examples: [Systems engineering, Design engineering, Technical and program support, Engineering analysis]
+  - code: "5417"
+    title: Scientific Research and Development Services
     level: 4
-    parent: "325"
-    description: Establishments that mix pigments, solvents and binders into paints and coatings, or that make adhesives, glues and caulking compounds.
-    examples: [Paints, Industrial coatings, Sealants, Adhesives, Protective surface materials]
-  - code: "32551"
-    title: Paint and Coating Manufacturing
-    level: 5
-    parent: "3255"
-    description: Establishments that mix pigments, solvents and binders into paints and other coatings, and that make allied products such as putties, paint removers and thinners.
-    examples: [Architectural paints, Industrial coatings, Stains and varnishes, Powder coatings, Paint thinners]
-  - code: "325510"
-    title: Paint and Coating Manufacturing
+    parent: "541"
+    description: Establishments that conduct original research and experimental development in the physical, engineering, life and social sciences. Defense research performed by companies, nonprofits and research centers is classified here alongside commercial research.
+    examples: [Physical and engineering research, Biotechnology research, Nanotechnology research, Social science research]
+  - code: "541715"
+    title: Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)
     level: 6
-    parent: "32551"
-    description: Establishments that mix pigments, solvents and binders into paints and other coatings, and that make allied products such as putties, paint removers and thinners.
-    examples: [Architectural paints, Industrial coatings, Stains and varnishes, Powder coatings, Paint thinners]
-  - code: "32552"
-    title: Adhesive Manufacturing
-    level: 5
-    parent: "3255"
-    description: Establishments that make adhesives, glues and caulking compounds.
-    examples: [Adhesives, Glues, Sealants, Caulking compounds]
-  - code: "325520"
-    title: Adhesive Manufacturing
-    level: 6
-    parent: "32552"
-    description: Establishments that make adhesives, glues and caulking compounds.
-    examples: [Adhesives, Glues, Sealants, Caulking compounds]
-
-  # ---- 3256 -------------------------------------------------------------------------------
-  - code: "3256"
-    title: Soap, Cleaning Compound, and Toilet Preparation Manufacturing
-    level: 4
-    parent: "325"
-    description: Establishments that make soaps, detergents, polishes, sanitation goods, surface active agents and personal care products.
-    examples: [Soaps, Detergents, Cleaning compounds, Personal care products, Sanitation products]
-  - code: "32561"
-    title: Soap and Cleaning Compound Manufacturing
-    level: 5
-    parent: "3256"
-    description: Establishments that make and package soaps and detergents, polishes and sanitation goods, and surface active agents.
-    examples: [Soaps, Laundry detergents, Household cleaners, Disinfectants, Surfactants]
-  - code: "325611"
-    title: Soap and Other Detergent Manufacturing
-    level: 6
-    parent: "32561"
-    description: Establishments that make and package soaps and other detergents, such as laundry and dishwashing detergents and toothpastes.
-    examples: [Bar and liquid soaps, Laundry detergents, Dishwashing detergents, Toothpaste]
-  - code: "325612"
-    title: Polish and Other Sanitation Good Manufacturing
-    level: 6
-    parent: "32561"
-    description: Establishments that make and package polishes and specialty cleaning preparations.
-    examples: [Household cleaners, Disinfectants, Polishes and waxes, Drain cleaners, Air fresheners]
-  - code: "325613"
-    title: Surface Active Agent Manufacturing
-    level: 6
-    parent: "32561"
-    description: Establishments that make bulk surface active agents (surfactants) used as wetting agents, emulsifiers and penetrants, and textile and leather finishing agents.
-    examples: [Surfactants, Emulsifiers, Wetting agents, Textile finishing agents]
-  - code: "32562"
-    title: Toilet Preparation Manufacturing
-    level: 5
-    parent: "3256"
-    description: Establishments that prepare, blend, compound and package toilet preparations.
-    examples: [Shampoos, Cosmetics, Perfumes, Sunscreens, Shaving preparations]
-  - code: "325620"
-    title: Toilet Preparation Manufacturing
-    level: 6
-    parent: "32562"
-    description: Establishments that prepare, blend, compound and package toilet preparations.
-    examples: [Shampoos, Cosmetics, Perfumes, Sunscreens, Shaving preparations]
-
-  # ---- 3259 -------------------------------------------------------------------------------
-  - code: "3259"
-    title: Other Chemical Product and Preparation Manufacturing
-    level: 4
-    parent: "325"
-    description: Establishments that make chemical products not classified in the other industry groups, including printing inks, explosives, custom-compounded resins, photographic chemicals and a wide range of specialty preparations.
-    examples: [Specialty chemical preparations, Water treatment products, Electronic chemicals, Catalysts, Industrial additives, Photographic chemicals, Other industrial formulations]
-  - code: "32591"
-    title: Printing Ink Manufacturing
-    level: 5
-    parent: "3259"
-    description: Establishments that make printing and inkjet inks and inkjet cartridges.
-    examples: [Lithographic inks, Flexographic inks, Inkjet inks]
-  - code: "325910"
-    title: Printing Ink Manufacturing
-    level: 6
-    parent: "32591"
-    description: Establishments that make printing and inkjet inks and inkjet cartridges.
-    examples: [Lithographic inks, Flexographic inks, Inkjet inks]
-  - code: "32592"
-    title: Explosives Manufacturing
-    level: 5
-    parent: "3259"
-    description: Establishments that make commercial explosives and related products, used mainly in mining, quarrying and construction. This entry is listed for statistical completeness; the Atlas provides no technical information about these products.
-    examples: [Commercial blasting products for mining and construction]
-  - code: "325920"
-    title: Explosives Manufacturing
-    level: 6
-    parent: "32592"
-    description: Establishments that make commercial explosives and related products, used mainly in mining, quarrying and construction. This entry is listed for statistical completeness; the Atlas provides no technical information about these products.
-    examples: [Commercial blasting products for mining and construction]
-  - code: "32599"
-    title: All Other Chemical Product and Preparation Manufacturing
-    level: 5
-    parent: "3259"
-    description: Establishments that make chemical products not classified elsewhere, including custom-compounded resins, photographic materials and miscellaneous chemical preparations.
-    examples: [Custom-compounded resins, Photographic chemicals, Water treatment products, Industrial additives]
-  - code: "325991"
-    title: Custom Compounding of Purchased Resins
-    level: 6
-    parent: "32599"
-    description: Establishments that custom mix and blend plastics resins made elsewhere, or reformulate plastics resins from recycled plastics products.
-    examples: [Compounded plastics resins, Color concentrates, Recycled resin compounds]
-  - code: "325992"
-    title: Photographic Film, Paper, Plate, Chemical, and Copy Toner Manufacturing
-    level: 6
-    parent: "32599"
-    description: Establishments that make sensitized film, paper, cloth and plates, toners and toner cartridges, and photographic chemicals.
-    examples: [Photographic chemicals, Sensitized film and paper, Printing plates, Copy toner]
-  - code: "325998"
-    title: All Other Miscellaneous Chemical Product and Preparation Manufacturing
-    level: 6
-    parent: "32599"
-    description: Establishments that make miscellaneous chemical products and preparations not classified elsewhere. Many specialty formulations are counted here.
-    examples: [Water treatment preparations, Electronic chemicals, Industrial additives, Antifreeze preparations, Industrial salt, Activated carbon, Distilled water]
+    parent: "5417"
+    description: Establishments that conduct research and experimental development in the physical, engineering and life sciences other than nanotechnology and biotechnology. Much defense research and development contracting is classified here.
+    examples: [Aerospace and electronics research, Materials research, Energetics and propulsion research, Engineering prototyping]

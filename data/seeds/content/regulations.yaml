@@ -1,568 +1,621 @@
 table: regulatory_documents
-# Status information verified against official pages and secondary reporting on 2026-12-14.
-# Plain-language summaries only. Nothing here is legal advice; applicability depends on the facts
-# of each operation and must be confirmed against the official text and with qualified counsel.
-sources:
-  - {slug: fr-rmp-2026-proposal, name: "Accidental Release Prevention Requirements: Risk Management Programs Under the Clean Air Act; Common Sense Approach to Chemical Accident Prevention (proposed rule, 24 Feb 2026)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2026/02/24/2026-03633/accidental-release-prevention-requirements-risk-management-programs-under-the-clean-air-act-common", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: epa-rmp-sccap-rule, name: Risk Management Program Safer Communities by Chemical Accident Prevention Final Rule, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/rmp/risk-management-program-safer-communities-chemical-accident-prevention-final-rule", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: fr-hazcom-2026-extension, name: "Hazard Communication Standard; extension of compliance dates (15 Jan 2026)", publisher: Federal Register / Occupational Safety and Health Administration, url: "https://www.federalregister.gov/documents/2026/01/15/2026-00653/hazard-communication-standard", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: cisa-cfats-lapse, name: "Resilience in a Time of Uncertainty: National Chemical Security During the CFATS Lapse", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/news/resilience-time-uncertainty-national-chemical-security-during-cfats-lapse", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: iso-14001-2026-news, name: "ISO 14001:2026 published", publisher: ISO, url: "https://www.iso.org/news/2026/04/iso-14001-2026-published", license: Copyrighted (summarised only), access_method: manual}
-  - {slug: ecfr, name: Electronic Code of Federal Regulations, publisher: U.S. Government Publishing Office / Office of the Federal Register, url: "https://www.ecfr.gov/", license: U.S. Government work (public domain), access_method: manual}
+# Sector 06 - Defense Industrial Base. Regulatory and standards landscape for defense contractors.
+# Status text verified against official pages, eCFR and the Federal Register API on 2026-12-19 where a
+# `verify` block is present; other dates are editorial and marked "verify" where uncertain.
+# Plain-language summaries only - standards and regulations are summarised, never reproduced. Nothing
+# here is legal advice: applicability depends on the contract, the information involved and the facts
+# of each operation, and must be confirmed against the official text and with qualified counsel.
+# `verify` blocks are read by `atlas ingest verify-regulations` (services/ingestion/atlas_ingestion/regcheck.py).
 items:
-  - slug: epa-rmp
-    name: EPA Risk Management Program (40 CFR Part 68)
-    category: Environmental law
-    summary: Requires facilities holding more than a threshold quantity of listed toxic or flammable substances in a process to assess hazards, run an accident prevention program, plan for emergencies and submit a Risk Management Plan to EPA.
-    issuing_authority: U.S. Environmental Protection Agency
+  # ------------------------------------------------------------------ CMMC and DFARS cybersecurity
+  - slug: cmmc-program-rule
+    name: CMMC Program rule (32 CFR Part 170)
+    category: Cybersecurity acquisition rules
+    summary: The rule that establishes the Cybersecurity Maturity Model Certification (CMMC) Program - three levels of cybersecurity requirements for defense contractors, who may perform each assessment and how results are recorded.
+    issuing_authority: U.S. Department of Defense (Office of the DoD Chief Information Officer)
     jurisdiction: United States (federal)
-    doc_type: regulation
-    publication_date: "1996-06-20"
-    revision_date: "2024-03-11"
-    effective_date: "2024-05-10"
-    legal_status: "In force. The 2024 Safer Communities by Chemical Accident Prevention amendments remain the operative text. On 24 February 2026 EPA published a proposed rule (Common Sense Approach to Chemical Accident Prevention) that would rescind or scale back several 2024 provisions; no final rule was found as of 2026-12-14."
-    official_url: "https://www.epa.gov/rmp"
-    versions:
-      - {label: Original rule, date: "1996-06-20", change_summary: "Established 40 CFR Part 68 under Clean Air Act section 112(r)(7)."}
-      - {label: 2017 amendments, date: "2017-01-13", change_summary: "Added provisions on third-party audits, safer technology analysis, incident investigation and information availability; implementation was delayed."}
-      - {label: 2019 reconsideration rule, date: "2019-12-19", change_summary: "Rescinded or modified most of the 2017 prevention and public-information additions."}
-      - {label: 2024 Safer Communities by Chemical Accident Prevention rule, date: "2024-03-11", change_summary: "Restored and expanded several prevention, emergency response, employee participation and information-availability provisions; effective 10 May 2024 with phased compliance dates."}
-      - {label: 2026 proposed rule (not final), date: "2026-02-24", change_summary: "Proposed rescinding or scaling back 2024 provisions such as safer technologies and alternatives analysis, third-party audits and some public-information requirements. Proposal only; outcome not known."}
-    details:
-      scope: Stationary sources with more than a threshold quantity of a regulated substance in a process. Processes fall into three program levels with increasing prevention requirements.
-      applicability: Depends on the substances present, quantities and process configuration. Because amendments are pending, check EPA's RMP page and the current eCFR text before relying on any specific provision. This summary is educational and not a compliance determination.
-      relevant_controls:
-        - Hazard assessment and offsite consequence analysis
-        - Process hazard analysis and management of change
-        - Mechanical integrity and operating procedures
-        - Emergency response coordination with local responders
-        - Incident investigation and compliance audits
-    sources: [epa-rmp, epa-rmp-sccap-rule, fr-rmp-2026-proposal]
-    related: ["BELONGS_TO regulation:clean-air-act", "regulation:osha-psm", "safety:pha", "safety:moc", "safety:emergency-planning", "org:epa"]
-    last_verified: 2026-12-14
-
-  - slug: clean-air-act
-    name: Clean Air Act
-    category: Environmental law
-    summary: The main federal law controlling air pollution. For chemical facilities it drives emission standards for hazardous air pollutants, operating permits and, through section 112(r), accidental release prevention.
-    issuing_authority: U.S. Congress (administered by EPA)
-    jurisdiction: United States (federal)
-    doc_type: law
-    publication_date: "1970"
-    revision_date: "1990"
-    effective_date: null
-    legal_status: In force. Implemented through EPA regulations and state programs that change over time.
-    official_url: "https://www.epa.gov/clean-air-act-overview"
-    versions:
-      - {label: Clean Air Act of 1970, date: "1970", change_summary: "Established the modern federal framework for air quality standards and emission controls."}
-      - {label: 1977 amendments, date: "1977", change_summary: "Added provisions including prevention of significant deterioration and nonattainment area requirements."}
-      - {label: 1990 amendments, date: "1990", change_summary: "Expanded hazardous air pollutant controls, created the Title V operating permit program and added section 112(r) on accidental releases, which also established the Chemical Safety Board."}
-    details:
-      scope: Air emissions from stationary and mobile sources, including hazardous air pollutants, permitting and accidental release prevention.
-      applicability: Which standards apply depends on the source category, emission levels and location. State and local agencies often implement and add to federal requirements.
-      relevant_controls:
-        - Emission inventories and monitoring
-        - Operating permits and recordkeeping
-        - Leak detection and repair programs
-        - Accident prevention under the Risk Management Program
-    sources: [epa-caa, epa-rmp]
-    related: ["regulation:epa-rmp", "safety:environmental-protection", "org:epa", "org:csb"]
-    last_verified: 2026-12-14
-
-  - slug: clean-water-act
-    name: Clean Water Act
-    category: Environmental law
-    summary: Regulates discharges of pollutants into waters of the United States, mainly through permits that limit what a facility may discharge.
-    issuing_authority: U.S. Congress (administered by EPA and authorized states)
-    jurisdiction: United States (federal)
-    doc_type: law
-    publication_date: "1972"
-    revision_date: "1987"
-    effective_date: null
-    legal_status: In force. The reach of some provisions has been shaped by court decisions and agency rules; check current EPA guidance.
-    official_url: "https://www.epa.gov/laws-regulations/summary-clean-water-act"
-    versions:
-      - {label: Federal Water Pollution Control Act Amendments of 1972, date: "1972", change_summary: "Created the permit-based structure now known as the Clean Water Act."}
-      - {label: 1977 amendments, date: "1977", change_summary: "Adopted the Clean Water Act name and strengthened controls on toxic pollutants."}
-      - {label: Water Quality Act of 1987, date: "1987", change_summary: "Added stormwater and nonpoint source provisions."}
-    details:
-      scope: Point-source discharges, industrial stormwater, pretreatment for discharges to public treatment works, and oil and hazardous substance spill prevention and response.
-      applicability: Depends on whether and where a facility discharges and on state program requirements. Industry-specific effluent guidelines exist for several chemical manufacturing categories.
-      relevant_controls:
-        - Discharge permits and monitoring
-        - Stormwater pollution prevention planning
-        - Spill prevention, containment and response planning
-        - Pretreatment before discharge to public sewers
-    sources: [epa-cwa]
-    related: ["safety:environmental-protection", "org:epa"]
-    last_verified: 2026-12-14
-
-  - slug: tsca
-    name: Toxic Substances Control Act (TSCA)
-    category: Environmental law
-    summary: Gives EPA authority to require reporting, testing and restrictions for chemical substances, and to review new chemicals before they enter commerce.
-    issuing_authority: U.S. Congress (administered by EPA)
-    jurisdiction: United States (federal)
-    doc_type: law
-    publication_date: "1976-10-11"
-    revision_date: "2016-06-22"
-    effective_date: null
-    legal_status: In force as amended by the Frank R. Lautenberg Chemical Safety for the 21st Century Act (2016). Individual risk evaluations and risk management rules are issued and revised on an ongoing basis.
-    official_url: "https://www.epa.gov/laws-regulations/summary-toxic-substances-control-act"
-    versions:
-      - {label: TSCA enacted, date: "1976-10-11", change_summary: "Established EPA authority over chemical substances and the TSCA Inventory."}
-      - {label: Lautenberg Chemical Safety Act, date: "2016-06-22", change_summary: "Required risk-based evaluation of existing chemicals with deadlines, strengthened new-chemical review and changed confidentiality rules."}
-    details:
-      scope: Manufacture (including import), processing, distribution, use and disposal of chemical substances. Excludes categories regulated elsewhere such as pesticides, food, drugs and cosmetics.
-      applicability: Applies mainly to manufacturers, importers and processors. Chemical Data Reporting is a TSCA reporting requirement. Obligations depend on the substance and activity.
-      relevant_controls:
-        - Chemical inventory and regulatory status tracking
-        - Periodic reporting such as Chemical Data Reporting
-        - Recordkeeping for significant adverse reactions and health and safety studies
-        - Supplier and import certification processes
-    sources: [epa-tsca, epa-cdr]
-    related: ["org:epa", "regulation:osha-hazcom"]
-    last_verified: 2026-12-14
-
-  - slug: epcra
-    name: Emergency Planning and Community Right-to-Know Act (EPCRA)
-    category: Environmental law
-    summary: Requires facilities to share information about hazardous chemicals with state and local planners and the public, to report certain releases, and supports community emergency planning.
-    issuing_authority: U.S. Congress (administered by EPA with state and local bodies)
-    jurisdiction: United States (federal)
-    doc_type: law
-    publication_date: "1986-10-17"
-    revision_date: null
-    effective_date: null
-    legal_status: In force. Reporting lists and thresholds are updated by EPA rule from time to time.
-    official_url: "https://www.epa.gov/epcra"
-    versions:
-      - {label: EPCRA enacted, date: "1986-10-17", change_summary: "Enacted as Title III of the Superfund Amendments and Reauthorization Act, following the 1984 Bhopal disaster and a 1985 release in West Virginia."}
-    details:
-      scope: Emergency planning (sections 301 to 303), emergency release notification (304), hazardous chemical inventory reporting (311 and 312) and the Toxics Release Inventory (313).
-      applicability: Depends on chemicals present, quantities, and for TRI on industry sector, employee count and activity thresholds. State emergency response commissions and local emergency planning committees have their own procedures.
-      relevant_controls:
-        - Hazardous chemical inventory reporting to state and local agencies
-        - Emergency release notification procedures
-        - Coordination with local emergency planning committees
-        - Annual Toxics Release Inventory reporting where applicable
-    sources: [epa-epcra, epa-tri]
-    related: ["safety:emergency-planning", "guidance:lepc-responder-coordination", "guidance:community-notification", "incident:bhopal-1984", "org:epa"]
-    last_verified: 2026-12-14
-
-  - slug: rcra
-    name: Resource Conservation and Recovery Act (RCRA)
-    category: Environmental law
-    summary: Sets the federal framework for managing hazardous waste from generation to final disposal, and for non-hazardous solid waste.
-    issuing_authority: U.S. Congress (administered by EPA and authorized states)
-    jurisdiction: United States (federal)
-    doc_type: law
-    publication_date: "1976-10-21"
-    revision_date: "1984"
-    effective_date: null
-    legal_status: In force. Most states are authorized to run the hazardous waste program and may be more stringent than federal rules.
-    official_url: "https://www.epa.gov/rcra"
-    versions:
-      - {label: RCRA enacted, date: "1976-10-21", change_summary: "Established cradle-to-grave management of hazardous waste."}
-      - {label: Hazardous and Solid Waste Amendments, date: "1984", change_summary: "Added land disposal restrictions, corrective action and requirements for smaller generators."}
-    details:
-      scope: Identification, generation, transport, treatment, storage and disposal of hazardous waste, plus corrective action for releases at permitted facilities.
-      applicability: Depends on whether a material is a regulated waste, the quantity generated each month and how it is managed. State rules often differ from the federal baseline.
-      relevant_controls:
-        - Waste characterization and labelling
-        - Accumulation time and storage area management
-        - Manifesting and tracking of shipments
-        - Personnel training and contingency planning
-    sources: [epa-rcra]
-    related: ["safety:environmental-protection", "org:epa"]
-    last_verified: 2026-12-14
-
-  - slug: osha-psm
-    name: OSHA Process Safety Management of Highly Hazardous Chemicals (29 CFR 1910.119)
-    category: Workplace safety
-    summary: Requires employers with processes involving listed highly hazardous chemicals above threshold quantities to run a management system of fourteen elements aimed at preventing catastrophic releases.
-    issuing_authority: Occupational Safety and Health Administration
-    jurisdiction: United States (federal; state-plan states enforce equivalent or stricter rules)
-    doc_type: regulation
-    publication_date: "1992-02-24"
-    revision_date: null
-    effective_date: "1992-05-26"
-    legal_status: In force. OSHA has explored modernizing the standard through a long-running rulemaking, but no final revision was found as of 2026-12-14.
-    official_url: "https://www.osha.gov/process-safety-management"
-    versions:
-      - {label: Final rule, date: "1992-02-24", change_summary: "Standard issued following the Clean Air Act Amendments of 1990; effective 26 May 1992."}
-    details:
-      scope: Processes containing listed chemicals at or above threshold quantities, and many processes with large quantities of flammable liquids or gases, with specified exemptions.
-      applicability: Coverage depends on chemicals, quantities and exemptions. Many facilities are covered by both PSM and EPA's Risk Management Program, which overlap but are not identical.
-      relevant_controls:
-        - Process safety information and process hazard analysis
-        - Operating procedures and training
-        - Management of change and pre-startup safety review
-        - Mechanical integrity
-        - Incident investigation, emergency planning and compliance audits
-    sources: [osha-psm]
-    related: ["safety:psm", "safety:pha", "safety:moc", "safety:mechanical-integrity", "regulation:epa-rmp", "org:osha"]
-    last_verified: 2026-12-14
-
-  - slug: osha-hazcom
-    name: OSHA Hazard Communication Standard (29 CFR 1910.1200)
-    category: Workplace safety
-    summary: Requires chemical hazards to be classified and communicated to workers through labels, safety data sheets and training.
-    issuing_authority: Occupational Safety and Health Administration
-    jurisdiction: United States (federal; state-plan states enforce equivalent or stricter rules)
-    doc_type: regulation
-    publication_date: "1983"
-    revision_date: "2024-05-20"
-    effective_date: "2024-07-19"
-    legal_status: "In force. The 2024 update took effect 19 July 2024 with phased compliance dates; a final rule published 15 January 2026 extended each compliance date by four months (the first, for evaluating substances, moved from 19 January 2026 to 19 May 2026). During the transition, compliance with the 2012 version, the 2024 version or both is permitted."
-    official_url: "https://www.osha.gov/hazcom"
-    versions:
-      - {label: Original standard, date: "1983", change_summary: "Introduced hazard communication requirements, initially for manufacturing."}
-      - {label: 2012 revision, date: "2012-03-26", change_summary: "Aligned the standard with the Globally Harmonized System, introducing standard label elements and the 16-section safety data sheet."}
-      - {label: 2024 update, date: "2024-05-20", change_summary: "Updated classification, labelling and safety data sheet provisions, primarily to align with Revision 7 of the Globally Harmonized System; effective 19 July 2024."}
-      - {label: 2026 compliance date extension, date: "2026-01-15", change_summary: "Extended the compliance dates of the 2024 update by four months."}
-    details:
-      scope: Chemical manufacturers, importers, distributors and employers with hazardous chemicals in the workplace.
-      applicability: Applies broadly wherever workers may be exposed to hazardous chemicals. Confirm the exact transition dates in paragraph (j) of the standard.
-      relevant_controls:
-        - Hazard classification of chemicals produced or imported
-        - Container labelling
-        - Safety data sheet management and access
-        - Written hazard communication program and worker training
-    sources: [osha-hazcom, fr-hazcom-2026-extension]
-    related: ["safety:human-factors", "regulation:tsca", "org:osha"]
-    last_verified: 2026-12-14
-
-  - slug: hazmat-transportation
-    name: Hazardous Materials Regulations (49 CFR Parts 171-180)
-    category: Transportation
-    summary: Federal rules for classifying, packaging, marking, documenting and safely moving hazardous materials by road, rail, air and water.
-    issuing_authority: U.S. Department of Transportation, Pipeline and Hazardous Materials Safety Administration
-    jurisdiction: United States (federal)
-    doc_type: regulation
-    publication_date: null
-    revision_date: null
-    effective_date: null
-    legal_status: In force. Amended frequently, including periodic harmonization with international transport rules; consult the current eCFR text.
-    official_url: "https://www.phmsa.dot.gov/hazmat"
-    versions:
-      - {label: Hazardous Materials Transportation Act, date: "1975", change_summary: "Provided the federal statutory basis for the regulations, later recodified as federal hazardous materials transportation law."}
-    details:
-      scope: Anyone who offers hazardous materials for transportation or transports them in commerce, and those who make or maintain packaging represented as qualified for such use.
-      applicability: Requirements vary with hazard class, quantity, packaging and mode. Separate rules apply to pipelines.
-      relevant_controls:
-        - Classification and shipping descriptions
-        - Authorized packaging, marking, labelling and placarding
-        - Shipping papers and emergency response information
-        - Hazmat employee training and security plans where required
-    sources: [phmsa-hmr, ecfr]
-    related: ["guidance:inventory-accountability", "regulation:osha-hazcom"]
-    last_verified: 2026-12-14
-
-  - slug: state-requirements
-    name: State environmental and safety requirements
-    category: State programs
-    summary: States implement many federal programs and often add their own rules for chemical accident prevention, worker safety, waste, air and water. Requirements differ from state to state.
-    issuing_authority: State environmental, occupational safety and emergency management agencies
-    jurisdiction: U.S. states and territories
     doc_type: program
+    publication_date: "2024-10-15"
+    revision_date: null
+    effective_date: "2024-12-16"
+    legal_status: "In force. The program rule defines CMMC; contractual requirements are applied through the DFARS CMMC rule (48 CFR), with a phased rollout - verify the current phase."
+    official_url: "https://www.ecfr.gov/current/title-32/part-170"
+    verify: {ecfr: [{title: 32, part: 170}], federal_register: ["2024-22905"]}
+    versions:
+      - {label: CMMC 2.0 announced, date: "2021", change_summary: "DoD announced a streamlined model (CMMC 2.0) replacing the original five-level CMMC 1.0 framework with three levels aligned to FAR and NIST requirements."}
+      - {label: Proposed rule, date: "2023", change_summary: "DoD published a proposed program rule for public comment in late 2023 (verify exact date)."}
+      - {label: Final program rule, date: "2024-10-15", change_summary: "Final rule published at 89 FR 83092, effective 16 December 2024, codifying the program at 32 CFR Part 170."}
+    details:
+      scope: "Defines CMMC Level 1 (basic safeguarding of Federal Contract Information, aligned to FAR 52.204-21), Level 2 (protection of Controlled Unclassified Information, aligned to the requirements of NIST SP 800-171 Rev. 2) and Level 3 (Level 2 plus selected enhanced requirements from NIST SP 800-172). It sets out self-assessment and third-party assessment types, the role of CMMC Third-Party Assessment Organizations (C3PAOs), the DCMA DIBCAC for Level 3, Plans of Action and Milestones (POA&M) rules, affirmations and the recording of results in SPRS."
+      applicability: "Applies to defense contractors and subcontractors that will process, store or transmit FCI or CUI on contractor information systems when a solicitation or contract specifies a CMMC level. Which level applies is set by the contract, not chosen by the contractor. External service providers handling CUI also fall within the rule's scoping provisions. Educational summary only - read the rule and your contract."
+      relevant_controls: [system-security-plan, poam-management, cui-data-flow-mapping, asset-inventory, security-assessment, external-service-provider-oversight, supplier-flowdown, multifactor-authentication, incident-response-plan]
+    sources: [cmmc-program-rule, ecfr, federal-register, dod-cio-cmmc, applied-insight-editorial]
+    related: ["org:dod-cio", "org:cyber-ab", "org:dcma", "guidance:cmmc-overview", "guidance:cmmc-level-1", "guidance:cmmc-level-2", "guidance:cmmc-level-3", "guidance:cmmc-phase-in", "guidance:cmmc-assessment-process", "guidance:cmmc-poam-rules", "regulation:dfars-cmmc-rule", "regulation:nist-sp-800-171r2", "regulation:nist-sp-800-172", "regulation:far-52-204-21", "course:cmmc-fundamentals"]
+    last_verified: 2026-12-19
+
+  - slug: dfars-cmmc-rule
+    name: DFARS CMMC acquisition rule (DFARS Case 2019-D041)
+    category: Cybersecurity acquisition rules
+    summary: The acquisition rule that puts CMMC into DoD solicitations and contracts, so that a contractor must hold the required CMMC status before award and maintain it during performance.
+    issuing_authority: U.S. Department of Defense (Defense Acquisition Regulations System)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2025-09-10"
+    revision_date: null
+    effective_date: "2025-11-10"
+    legal_status: "In force (phase-in under way). Phase 1 of the CMMC rollout began on the rule's effective date; later phases expand which solicitations carry third-party assessment requirements - verify the current phase and any class deviations."
+    official_url: "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-B/part-204"
+    verify: {ecfr: [{title: 48, part: 204}], federal_register: ["2025-17359"]}
+    versions:
+      - {label: Proposed rule, date: "2024", change_summary: "DoD proposed amending DFARS to implement the CMMC program in contracts (verify exact publication date)."}
+      - {label: Final rule, date: "2025-09-10", change_summary: "Final rule published at 90 FR 43560, effective 10 November 2025, revising DFARS subpart 204.75 and the clause at 252.204-7021 and adding a solicitation provision on CMMC level requirements (verify provision numbering against the eCFR)."}
+    details:
+      scope: "DFARS subpart 204.75 and associated clause and provision text: when contracting officers include CMMC requirements, the requirement for a current CMMC status in SPRS for each information system that will handle FCI or CUI, annual affirmations of continuing compliance, and flowdown to subcontractors at the appropriate level."
+      applicability: "DoD solicitations and contracts that specify a CMMC level, including subcontracts where FCI or CUI flows down. Some acquisitions (for example, solely commercially available off-the-shelf items) are treated differently - verify exceptions in the current text."
+      relevant_controls: [supplier-flowdown, security-assessment, system-security-plan, poam-management, external-service-provider-oversight]
+    sources: [dfars-cmmc-rule, ecfr, federal-register, acquisition-gov, dod-cio-cmmc]
+    related: ["BELONGS_TO regulation:cmmc-program-rule", "regulation:dfars-252-204-7021", "regulation:dfars-252-204-7019-7020", "guidance:cmmc-phase-in", "guidance:sprs-scoring", "org:dod-cio", "org:ousd-as"]
+    last_verified: 2026-12-19
+
+  - slug: dfars-252-204-7012
+    name: "DFARS 252.204-7012 - Safeguarding Covered Defense Information and Cyber Incident Reporting"
+    category: Cybersecurity acquisition rules
+    summary: The DoD contract clause that requires contractors to protect covered defense information with "adequate security" (NIST SP 800-171), report cyber incidents to DoD rapidly, preserve evidence and flow the clause down to subcontractors.
+    issuing_authority: U.S. Department of Defense (Defense Acquisition Regulations System)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2013"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. Included in most DoD contracts. A DoD class deviation issued in 2024 keeps NIST SP 800-171 Rev. 2 as the required version for this clause rather than Rev. 3 - verify the current deviation before relying on either version."
+    official_url: "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252"
+    verify: {ecfr: [{title: 48, part: 252}]}
+    versions:
+      - {label: Unclassified controlled technical information clause, date: "2013", change_summary: "Original clause focused on safeguarding unclassified controlled technical information and reporting incidents."}
+      - {label: Interim rules, date: "2015", change_summary: "Broadened coverage to covered defense information, introduced NIST SP 800-171 as the security baseline and the rapid (72-hour) reporting requirement."}
+      - {label: Final rule, date: "2016", change_summary: "Finalised the clause; contractors were required to implement NIST SP 800-171 as soon as practical and no later than 31 December 2017."}
+    details:
+      scope: "Covered contractor information systems that process, store or transmit covered defense information. Requires implementation of NIST SP 800-171; rapid reporting of cyber incidents to DoD through the DIBNet portal within 72 hours of discovery; preserving images of affected systems and relevant monitoring data for at least 90 days; submitting malicious software to the DoD Cyber Crime Center; supporting DoD damage assessment; and, where cloud services hold covered defense information, using providers that meet security requirements equivalent to the FedRAMP Moderate baseline."
+      applicability: "Contractors and subcontractors whose performance involves covered defense information or operationally critical support. The clause must be flowed down, without alteration except to identify the parties, to subcontracts that involve covered defense information."
+      relevant_controls: [dfars-incident-reporting, incident-response-plan, system-security-plan, logging-monitoring, cui-encryption, external-service-provider-oversight, supplier-flowdown, media-protection]
+    sources: [ecfr, acquisition-gov, dibnet, dc3, nist-sp-800-171r2, applied-insight-editorial]
+    related: ["regulation:nist-sp-800-171r2", "regulation:fedramp-equivalency", "regulation:dfars-252-204-7019-7020", "control:dfars-incident-reporting", "guidance:family-incident-response", "org:dc3", "org:dod-cio", "course:incident-reporting", "threat:state-sponsored-espionage"]
+    last_verified: 2026-12-19
+
+  - slug: dfars-252-204-7019-7020
+    name: "DFARS 252.204-7019 and 252.204-7020 - NIST SP 800-171 DoD Assessment Requirements"
+    category: Cybersecurity acquisition rules
+    summary: A solicitation provision and contract clause that require contractors to have a current NIST SP 800-171 DoD Assessment score posted in the Supplier Performance Risk System (SPRS) and to give DoD access for higher-level assessments.
+    issuing_authority: U.S. Department of Defense (Defense Acquisition Regulations System)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2020-09-29"
+    revision_date: null
+    effective_date: "2020-11-30"
+    legal_status: In force. Introduced by the 2020 DFARS interim rule; operates alongside CMMC requirements.
+    official_url: "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252"
+    verify: {ecfr: [{title: 48, part: 252}], federal_register: ["2020-21123"]}
+    versions:
+      - {label: DFARS interim rule (Case 2019-D041), date: "2020-09-29", change_summary: "Published at 85 FR 61505, effective 30 November 2020; added the NIST SP 800-171 DoD Assessment Methodology requirements and the initial CMMC clause."}
+    details:
+      scope: "Defines Basic (contractor self-assessment), Medium and High NIST SP 800-171 DoD Assessments under the DoD Assessment Methodology. The Basic Assessment produces a summary score reported to SPRS along with the date a plan to reach full implementation is expected to be completed. Assessments are generally current for three years."
+      applicability: "Offerors and contractors required to implement NIST SP 800-171 under DFARS 252.204-7012. The clause flows down to subcontractors, who must also have a current assessment before award."
+      relevant_controls: [security-assessment, system-security-plan, poam-management, supplier-flowdown]
+    sources: [dfars-interim-2020, ecfr, federal-register, sprs, acquisition-gov]
+    related: ["regulation:dfars-252-204-7012", "regulation:nist-sp-800-171r2", "guidance:sprs-scoring", "org:dcma", "control:security-assessment"]
+    last_verified: 2026-12-19
+
+  - slug: dfars-252-204-7021
+    name: "DFARS 252.204-7021 - Cybersecurity Maturity Model Certification requirements clause"
+    category: Cybersecurity acquisition rules
+    summary: The contract clause that requires a contractor to have, and keep, the CMMC level and assessment type a contract specifies, and to flow the requirement to subcontractors.
+    issuing_authority: U.S. Department of Defense (Defense Acquisition Regulations System)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2020-09-29"
+    revision_date: "2025-09-10"
+    effective_date: "2020-11-30"
+    legal_status: "In force (phase-in under way). First added by the 2020 interim rule and substantially revised by the 2025 DFARS CMMC final rule effective 10 November 2025 - read the current clause date and text in the eCFR."
+    official_url: "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252"
+    verify: {ecfr: [{title: 48, part: 252}], federal_register: ["2020-21123", "2025-17359"]}
+    versions:
+      - {label: Interim rule version, date: "2020-09-29", change_summary: "Introduced a CMMC requirement clause tied to the original CMMC 1.0 model, with a phased introduction."}
+      - {label: Final rule revision, date: "2025-09-10", change_summary: "Revised by the DFARS CMMC final rule to align with the CMMC 2.0 program at 32 CFR Part 170, including SPRS status and affirmation requirements."}
+    details:
+      scope: "Requires the contractor to have the specified CMMC status for information systems that process, store or transmit FCI or CUI in performance of the contract, to maintain it, to notify the contracting officer of certain changes, to complete affirmations, and to include the requirement in subcontracts at the appropriate level."
+      applicability: "Contracts and subcontracts that include a CMMC requirement. During the phase-in, which solicitations include the clause - and at which level - varies; verify against the solicitation."
+      relevant_controls: [supplier-flowdown, security-assessment, system-security-plan, poam-management]
+    sources: [dfars-cmmc-rule, dfars-interim-2020, ecfr, federal-register, acquisition-gov]
+    related: ["BELONGS_TO regulation:dfars-cmmc-rule", "regulation:cmmc-program-rule", "guidance:cmmc-phase-in", "guidance:cmmc-assessment-process", "control:supplier-flowdown"]
+    last_verified: 2026-12-19
+
+  - slug: far-52-204-21
+    name: "FAR 52.204-21 - Basic Safeguarding of Covered Contractor Information Systems"
+    category: Cybersecurity acquisition rules
+    summary: A government-wide contract clause that requires contractors to apply basic safeguarding requirements to information systems that hold Federal Contract Information (FCI).
+    issuing_authority: FAR Council (DoD, GSA and NASA)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2016"
+    revision_date: null
+    effective_date: "2016"
+    legal_status: In force. Its requirements form the basis of CMMC Level 1.
+    official_url: "https://www.acquisition.gov/far/52.204-21"
+    verify: {ecfr: [{title: 48, part: 52}]}
+    versions:
+      - {label: Final rule, date: "2016", change_summary: "Added the basic safeguarding clause to the FAR (verify exact publication and effective dates)."}
+    details:
+      scope: "Fifteen basic safeguarding requirements covering areas such as limiting system access to authorised users, verifying identities, sanitising media, limiting physical access, monitoring communications at system boundaries, patching flaws and protecting against malicious code."
+      applicability: "Contracts, including subcontracts (other than for commercially available off-the-shelf items), where the contractor may have FCI residing in or transiting its information systems."
+      relevant_controls: [least-privilege, account-lifecycle, media-protection, physical-access-control, boundary-protection, vulnerability-management, endpoint-protection]
+    sources: [acquisition-gov, ecfr, applied-insight-editorial]
+    related: ["guidance:fci-basics", "guidance:cmmc-level-1", "regulation:cmmc-program-rule", "course:cmmc-fundamentals"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ NIST standards
+  - slug: nist-sp-800-171r2
+    name: "NIST SP 800-171 Rev. 2 - Protecting CUI in Nonfederal Systems"
+    category: Cybersecurity standards
+    summary: The NIST publication whose 110 security requirements, in 14 families, define how nonfederal organisations protect the confidentiality of Controlled Unclassified Information. It remains the version DoD contracts and CMMC Level 2 are measured against.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2020"
+    revision_date: "2021"
+    effective_date: null
+    legal_status: "Superseded at NIST by Rev. 3 (May 2024), but still the contractual baseline for DFARS 252.204-7012 under a 2024 DoD class deviation and the reference for CMMC Level 2 under 32 CFR Part 170 - verify the current deviation."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final"
+    versions:
+      - {label: Original publication, date: "2015", change_summary: "First edition of SP 800-171."}
+      - {label: Revision 1, date: "2016", change_summary: "Added the expectation of a system security plan and plans of action."}
+      - {label: Revision 2, date: "2020", change_summary: "Editorial and clarifying updates; requirements unchanged in substance."}
+      - {label: Revision 2 update 1, date: "2021", change_summary: "Errata and editorial update."}
+    details:
+      scope: "110 security requirements grouped into 14 families (access control; awareness and training; audit and accountability; configuration management; identification and authentication; incident response; maintenance; media protection; personnel security; physical protection; risk assessment; security assessment; system and communications protection; system and information integrity). Assessment procedures are in NIST SP 800-171A."
+      applicability: "Nonfederal systems that process, store or transmit CUI when a contract or agreement requires it - for DoD, through DFARS 252.204-7012 and CMMC Level 2."
+      relevant_controls: [system-security-plan, poam-management, multifactor-authentication, least-privilege, audit-log-review, logging-monitoring, secure-configuration, configuration-change-control, incident-response-plan, cui-encryption, media-protection, personnel-screening, physical-access-control, risk-assessment, security-assessment, security-awareness-training]
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, dod-cio-cmmc]
+    related: ["org:nist", "guidance:cmmc-level-2", "guidance:family-access-control", "guidance:family-system-communications-protection", "guidance:sprs-scoring", "regulation:nist-sp-800-171r3", "regulation:dfars-252-204-7012", "course:nist-800-171-families"]
+    last_verified: 2026-12-19
+
+  - slug: nist-sp-800-171r3
+    name: "NIST SP 800-171 Rev. 3 - Protecting CUI in Nonfederal Systems"
+    category: Cybersecurity standards
+    summary: The current NIST revision of SP 800-171. It restructures the requirements to align more closely with NIST SP 800-53, introduces organisation-defined parameters and adds new families, but DoD has not yet adopted it as the contractual baseline.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2024"
+    revision_date: null
+    effective_date: null
+    legal_status: "Final publication; DoD class deviation governs use - verify. DoD contracts under DFARS 252.204-7012 and CMMC Level 2 continue to reference Rev. 2 until DoD changes its rules or the deviation."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/171/r3/final"
+    versions:
+      - {label: Final Revision 3, date: "2024", change_summary: "Published May 2024. Requirements restructured into 17 families (adding planning, system and services acquisition, and supply chain risk management), with organisation-defined parameters and withdrawn or consolidated requirements."}
+    details:
+      scope: "Security requirements for protecting the confidentiality of CUI in nonfederal systems, derived from the NIST SP 800-53 Rev. 5 moderate baseline with tailoring. Companion assessment procedures are in SP 800-171A Rev. 3."
+      applicability: "Agencies may adopt Rev. 3 by contract. For DoD contractors, monitor DoD CIO announcements and the DFARS for when Rev. 3 becomes required; preparing gap analyses now is a planning choice, not a current DoD obligation."
+      relevant_controls: [system-security-plan, risk-assessment, supplier-flowdown, software-assurance-sbom, external-service-provider-oversight, secure-configuration]
+    sources: [nist-sp-800-171r3, nist-sp-800-171a, dod-cio-cmmc, applied-insight-editorial]
+    related: ["org:nist", "regulation:nist-sp-800-171r2", "regulation:nist-sp-800-161", "guidance:cmmc-level-2", "course:nist-800-171-families"]
+    last_verified: 2026-12-19
+
+  - slug: nist-sp-800-172
+    name: "NIST SP 800-172 - Enhanced Security Requirements for Protecting CUI"
+    category: Cybersecurity standards
+    summary: A supplement to SP 800-171 with enhanced requirements for CUI associated with critical programs or high value assets that may be targeted by advanced persistent threats. Selected requirements form part of CMMC Level 3.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2021"
+    revision_date: null
+    effective_date: null
+    legal_status: "Final publication. Referenced by CMMC Level 3; a revision aligned to SP 800-171 Rev. 3 has been in development - verify status at NIST."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/172/final"
+    versions:
+      - {label: Final publication, date: "2021", change_summary: "Published as an addendum to SP 800-171 for protection against advanced persistent threats."}
+    details:
+      scope: "Enhanced requirements supporting three mutually reinforcing aims: penetration-resistant architecture, damage-limiting operations, and designing for cyber resiliency and survivability. Assessment procedures are in SP 800-172A."
+      applicability: "Only where a contract specifies the enhanced requirements - for DoD, typically through CMMC Level 3 for a small subset of programs, with assessments conducted by the government."
+      relevant_controls: [network-segmentation, logging-monitoring, insider-threat-program, security-assessment, software-assurance-sbom, privileged-access-management]
+    sources: [nist-sp-800-172, dod-cio-cmmc]
+    related: ["org:nist", "guidance:cmmc-level-3", "regulation:cmmc-program-rule", "threat:state-sponsored-espionage"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ CUI
+  - slug: cui-program
+    name: Controlled Unclassified Information program (32 CFR Part 2002)
+    category: Information protection
+    summary: The government-wide program, established by Executive Order 13556, that standardises how executive branch agencies designate, mark, safeguard, disseminate and decontrol unclassified information requiring protection.
+    issuing_authority: National Archives and Records Administration (Information Security Oversight Office, CUI Executive Agent)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2016"
+    revision_date: null
+    effective_date: "2016"
+    legal_status: In force for executive branch agencies; reaches contractors through contracts and agreements.
+    official_url: "https://www.ecfr.gov/current/title-32/subtitle-B/chapter-XX/part-2002"
+    verify: {ecfr: [{title: 32, part: 2002}]}
+    versions:
+      - {label: Executive Order 13556, date: "2010", change_summary: "Established the CUI program and named NARA as Executive Agent."}
+      - {label: Implementing regulation, date: "2016", change_summary: "32 CFR Part 2002 issued, setting program requirements and referencing NIST SP 800-171 for nonfederal systems (verify exact dates)."}
+    details:
+      scope: "Policy for designating, safeguarding, marking, disseminating, decontrolling and destroying CUI; the CUI Registry of categories; and the expectation that nonfederal systems protecting CUI follow NIST SP 800-171."
+      applicability: "Executive branch agencies directly; contractors and other nonfederal entities through agreements. DoD implements the program through DoDI 5200.48."
+      relevant_controls: [cui-data-flow-mapping, media-protection, cui-encryption, security-awareness-training, least-privilege]
+    sources: [nara-cui, ecfr]
+    related: ["guidance:cui-basics", "regulation:dodi-5200-48", "regulation:nist-sp-800-171r2", "threat:cui-mishandling", "course:cui-handling"]
+    last_verified: 2026-12-19
+
+  - slug: dodi-5200-48
+    name: "DoD Instruction 5200.48 - Controlled Unclassified Information"
+    category: Information protection
+    summary: The DoD issuance that implements the CUI program across the Department, including marking, safeguarding and dissemination rules and expectations for contractors handling DoD CUI.
+    issuing_authority: U.S. Department of Defense (Under Secretary of Defense for Intelligence and Security)
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2020"
+    revision_date: null
+    effective_date: "2020"
+    legal_status: "In force as DoD policy (verify current change level at the DoD Issuances site). Binds contractors through contract terms such as DFARS 252.204-7012 and DD Form 254 or contract-specific requirements."
+    official_url: null
+    versions:
+      - {label: Initial issuance, date: "2020", change_summary: "Replaced earlier DoD guidance on controlled unclassified and For Official Use Only information with CUI program policy."}
+    details:
+      scope: "DoD CUI policy: roles, CUI marking and decontrol, safeguarding expectations, training, reporting of unauthorised disclosure, and how CUI requirements are identified to contractors."
+      applicability: "DoD components; contractors through contract requirements. Contractors should rely on the CUI markings and requirements identified in their contracts and seek clarification from the contracting officer when CUI is unmarked or unclear."
+      relevant_controls: [cui-data-flow-mapping, media-protection, security-awareness-training, dfars-incident-reporting]
+    sources: [dod-issuances, nara-cui, applied-insight-editorial]
+    related: ["BELONGS_TO regulation:cui-program", "guidance:cui-basics", "threat:cui-mishandling", "course:cui-handling"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ export controls and foreign investment
+  - slug: itar
+    name: International Traffic in Arms Regulations (ITAR, 22 CFR Parts 120-130)
+    category: Export controls
+    summary: State Department regulations that control the export, temporary import and brokering of defense articles, defense services and related technical data on the U.S. Munitions List.
+    issuing_authority: U.S. Department of State (Directorate of Defense Trade Controls)
+    jurisdiction: United States (federal)
+    doc_type: regulation
     publication_date: null
     revision_date: null
     effective_date: null
-    legal_status: Varies by state. This entry is a signpost, not an inventory; the status of any individual state rule has not been verified here.
-    official_url: "https://www.osha.gov/stateplans"
-    versions: []
+    legal_status: In force and frequently amended. Check the eCFR for the current USML and any recent rules.
+    official_url: "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-M"
+    verify: {ecfr: [{title: 22, part: 120}]}
+    versions:
+      - {label: Export Control Reform transfers, date: "2013", change_summary: "Beginning in 2013, many less sensitive items moved from the USML to the Commerce Control List (600 series) under Export Control Reform."}
+      - {label: Part 120 reorganisation, date: "2022", change_summary: "Definitions and general policies were reorganised and consolidated (verify dates)."}
     details:
-      scope: State-run occupational safety plans, authorized hazardous waste, air and water permitting programs, state accidental release prevention programs and state emergency response commissions.
-      applicability: Determined by the state and sometimes the locality where an operation is located. Some states operate their own accident prevention or process safety programs that go beyond the federal baseline.
-      relevant_controls:
-        - Identify the state agencies with authority over each federal program
-        - Track state-specific reporting portals and deadlines
-        - Maintain relationships with the state emergency response commission and local planners
-        - Review state rules whenever operations or chemicals change
-    sources: [epa-epcra, osha-psm]
-    related: ["regulation:epa-rmp", "regulation:osha-psm", "regulation:rcra", "regulation:epcra"]
-    last_verified: 2026-12-14
+      scope: "Implements the Arms Export Control Act. Covers registration of manufacturers, exporters and brokers; the U.S. Munitions List (Part 121); licences and agreements (such as technical assistance and manufacturing licence agreements); exemptions; recordkeeping; voluntary disclosures; and penalties. Releasing ITAR-controlled technical data to a foreign person, including inside the United States, can be an export."
+      applicability: "U.S. persons and companies that manufacture, export, temporarily import or broker defense articles or services, including many DIB manufacturers that are required to register with DDTC even if they do not export."
+      relevant_controls: [cui-data-flow-mapping, least-privilege, personnel-screening, physical-access-control, security-awareness-training, supplier-flowdown]
+    sources: [ddtc, ecfr, applied-insight-editorial]
+    related: ["org:ddtc", "regulation:ear", "guidance:foreign-visit-controls", "threat:foreign-influence-elicitation", "incident:insider-export-violation-lessons", "course:export-controls-basics"]
+    last_verified: 2026-12-19
+
+  - slug: ear
+    name: Export Administration Regulations (EAR, 15 CFR Parts 730-774)
+    category: Export controls
+    summary: Commerce Department regulations controlling exports, reexports and transfers of dual-use items and less sensitive military items listed on the Commerce Control List, including the "600 series".
+    issuing_authority: U.S. Department of Commerce (Bureau of Industry and Security)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: In force and frequently amended (including Entity List additions). Check the eCFR and BIS for current rules.
+    official_url: "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C"
+    verify: {ecfr: [{title: 15, part: 730}]}
+    versions:
+      - {label: Export Control Reform Act, date: "2018", change_summary: "Provided permanent statutory authority for the EAR, enacted as part of the FY2019 National Defense Authorization Act."}
+    details:
+      scope: "The Commerce Control List and Export Control Classification Numbers, licence requirements by destination, end use and end user, the Entity List and other screening lists, licence exceptions, deemed exports to foreign persons in the United States, recordkeeping and enforcement."
+      applicability: "Items subject to the EAR wherever located, and persons who export, reexport or transfer them. Many DIB suppliers handle both ITAR and EAR items and must classify each correctly."
+      relevant_controls: [cui-data-flow-mapping, least-privilege, supplier-flowdown, security-awareness-training]
+    sources: [bis, ecfr]
+    related: ["org:bis", "regulation:itar", "course:export-controls-basics", "material:gallium", "material:germanium"]
+    last_verified: 2026-12-19
+
+  - slug: nispom
+    name: National Industrial Security Program Operating Manual (NISPOM, 32 CFR Part 117)
+    category: Industrial security
+    summary: The rule that sets requirements for contractors with facility security clearances to protect classified information, including security officials, personnel clearances, reporting, training and safeguarding.
+    issuing_authority: U.S. Department of Defense (administered by the Defense Counterintelligence and Security Agency)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2020"
+    revision_date: null
+    effective_date: "2021"
+    legal_status: In force. Codified as a federal rule effective in 2021, replacing the earlier DoD manual format (verify exact effective and compliance dates).
+    official_url: "https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-D/part-117"
+    verify: {ecfr: [{title: 32, part: 117}]}
+    versions:
+      - {label: NISPOM manual (DoD 5220.22-M), date: null, change_summary: "Earlier manual format issued under the National Industrial Security Program established by Executive Order 12829 (1993)."}
+      - {label: 32 CFR Part 117 rule, date: "2020", change_summary: "NISPOM codified in the CFR and aligned with Security Executive Agent Directive 3 reporting requirements; effective 2021."}
+    details:
+      scope: "Facility clearance requirements, the senior management official and facility security officer, insider threat programs, personnel security clearances, reporting requirements (including adverse information and suspicious contacts), security training, classified visits and meetings, safeguarding, classified information systems, international security and foreign ownership, control or influence (FOCI) mitigation."
+      applicability: "Contractors that have, or are processing for, a facility security clearance under the National Industrial Security Program."
+      relevant_controls: [insider-threat-program, personnel-screening, physical-access-control, security-awareness-training, media-protection]
+    sources: [ecfr, dcsa, applied-insight-editorial]
+    related: ["org:dcsa", "guidance:facility-security-clearance", "guidance:personnel-security", "guidance:classified-information-safeguarding", "guidance:foreign-visit-controls", "control:insider-threat-program", "threat:insider-threat", "course:insider-threat-awareness"]
+    last_verified: 2026-12-19
+
+  - slug: cfius-firrma
+    name: CFIUS review and FIRRMA (31 CFR Parts 800 and 802)
+    category: Foreign investment
+    summary: The interagency Committee on Foreign Investment in the United States reviews certain foreign investments for national security risk. FIRRMA (2018) expanded its reach to some non-controlling investments and real estate transactions.
+    issuing_authority: U.S. Department of the Treasury (chair of CFIUS)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2020"
+    revision_date: null
+    effective_date: "2020"
+    legal_status: In force. Regulations implementing FIRRMA took effect in 2020 and have been amended since - check the eCFR.
+    official_url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-VIII/part-800"
+    verify: {ecfr: [{title: 31, part: 800}]}
+    versions:
+      - {label: FIRRMA enacted, date: "2018", change_summary: "Foreign Investment Risk Review Modernization Act enacted as part of the FY2019 NDAA."}
+      - {label: Implementing regulations, date: "2020", change_summary: "Comprehensive regulations at 31 CFR Parts 800 (investments) and 802 (real estate) took effect."}
+    details:
+      scope: "Covered control transactions; certain non-controlling covered investments in businesses involved with critical technologies, critical infrastructure or sensitive personal data; mandatory declarations for some critical-technology transactions; and mitigation agreements."
+      applicability: "Foreign investors and U.S. businesses in covered transactions. Defense suppliers that produce or design critical technologies, including export-controlled items, should expect CFIUS considerations in foreign investment."
+      relevant_controls: [supplier-flowdown, risk-assessment]
+    sources: [cfius, ecfr]
+    related: ["org:cfius", "regulation:itar", "regulation:ear", "regulation:nispom", "guidance:financial-resilience-small-suppliers"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ industrial base and sourcing laws
+  - slug: defense-production-act
+    name: Defense Production Act (50 U.S.C. 4501 et seq.)
+    category: Industrial base law
+    summary: A 1950 law giving the President authorities to prioritise contracts, allocate materials and expand domestic productive capacity for national defense and emergency preparedness.
+    issuing_authority: U.S. Congress (authorities delegated across executive departments)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1950"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force in part; several authorities require periodic reauthorisation by Congress - verify the current expiration date of non-permanent authorities."
+    official_url: null
+    versions:
+      - {label: Original act, date: "1950", change_summary: "Enacted during the Korean War."}
+    details:
+      scope: "Title I priorities and allocations (implemented for industry through the Defense Priorities and Allocations System, 15 CFR Part 700, with DO and DX rated orders); Title III financial incentives - loans, purchase commitments and grants - to expand domestic capacity for critical materials and technologies; and Title VII general provisions, including voluntary agreements."
+      applicability: "Contractors and suppliers receiving rated orders must accept and prioritise them as the regulations require. Title III awards are made to specific firms through DoD and other agencies."
+      relevant_controls: [supplier-flowdown]
+    sources: [fema-dpa, uscode, dod-industrial-base-policy]
+    related: ["org:industrial-base-policy", "guidance:surge-capacity", "guidance:sole-source-mitigation", "guidance:inventory-stockpile-strategy", "material:rare-earth-elements", "course:supply-chain-resilience"]
+    last_verified: 2026-12-19
+
+  - slug: section-889
+    name: "Section 889 of the FY2019 NDAA - covered telecommunications prohibitions"
+    category: Supply chain rules
+    summary: A statutory prohibition, implemented in the FAR, on federal agencies buying certain telecommunications and video surveillance equipment and services from named Chinese companies, and on contracting with entities that use such equipment.
+    issuing_authority: U.S. Congress; implemented by the FAR Council
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2018"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. Part A (procurement) took effect in 2019 and Part B (use by contractors) in 2020 - verify FAR clause dates."
+    official_url: "https://www.acquisition.gov/far/52.204-25"
+    verify: {ecfr: [{title: 48, part: 52}]}
+    versions:
+      - {label: Statute, date: "2018", change_summary: "Enacted in the John S. McCain National Defense Authorization Act for Fiscal Year 2019."}
+      - {label: Part A implementation, date: "2019", change_summary: "Prohibition on agencies procuring covered equipment or services."}
+      - {label: Part B implementation, date: "2020", change_summary: "Prohibition on agencies contracting with entities that use covered equipment or services."}
+    details:
+      scope: "Covered telecommunications equipment or services produced or provided by Huawei, ZTE, Hytera, Hikvision, Dahua, or their subsidiaries and affiliates, as specified in the statute and FAR. Implemented through FAR 52.204-24, 52.204-25 and 52.204-26 representations and reporting."
+      applicability: "Offerors and contractors for federal contracts. Requires a reasonable inquiry into the contractor's own use of covered equipment and reporting if covered equipment is discovered during performance."
+      relevant_controls: [asset-inventory, supplier-flowdown, software-assurance-sbom]
+    sources: [acquisition-gov, ecfr, crs]
+    related: ["regulation:section-1260h", "threat:software-supply-chain-compromise", "control:asset-inventory"]
+    last_verified: 2026-12-19
+
+  - slug: berry-amendment
+    name: Berry Amendment (domestic source restrictions)
+    category: Domestic sourcing
+    summary: A long-standing statute requiring DoD to buy certain items - such as food, clothing, textiles, tents and hand or measuring tools - that are grown, reprocessed, reused or produced in the United States, with listed exceptions.
+    issuing_authority: U.S. Congress; implemented in the DFARS
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1941"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. Now codified at 10 U.S.C. 4862 following the title 10 reorganisation (previously 10 U.S.C. 2533a) - verify citation; implemented by DFARS 252.225-7012."
+    official_url: null
+    versions:
+      - {label: Original enactment, date: "1941", change_summary: "First enacted in a defense appropriations act."}
+    details:
+      scope: "Domestic-source requirements for specified categories of items purchased with DoD funds, subject to exceptions such as non-availability determinations, small purchases below thresholds and certain overseas purchases."
+      applicability: "DoD contracts for covered items and the suppliers who furnish them, including textile and apparel components in the supply chain."
+      relevant_controls: [supplier-flowdown]
+    sources: [uscode, acquisition-gov, crs]
+    related: ["regulation:specialty-metals", "guidance:supply-chain-illumination", "category:sub-tier-suppliers"]
+    last_verified: 2026-12-19
+
+  - slug: specialty-metals
+    name: Specialty metals restriction (DFARS 252.225-7009)
+    category: Domestic sourcing
+    summary: A restriction requiring that specialty metals in certain DoD end items and components - including aircraft, missile and space systems, ships, tanks and weapons - be melted or produced in the United States or a qualifying country.
+    issuing_authority: U.S. Congress; implemented in the DFARS
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. Statutory basis now at 10 U.S.C. 4863 (previously 10 U.S.C. 2533b) - verify citation; implemented by DFARS 225.7003 and clause 252.225-7009."
+    official_url: "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252"
+    verify: {ecfr: [{title: 48, part: 252}]}
+    versions:
+      - {label: Separated from the Berry Amendment, date: "2006", change_summary: "Specialty metals requirements were moved into a separate statutory section (verify year)."}
+    details:
+      scope: "Specialty metals as defined in the clause, including certain steels, nickel-, iron-nickel- and cobalt-base alloys, and titanium and zirconium and their alloys. Includes exceptions such as a minimum content tolerance, commercial-item treatments, qualifying-country sources and domestic non-availability determinations."
+      applicability: "Prime contractors and subcontractors delivering covered end items or components to DoD; requirements flow down through the supply chain to mills and processors."
+      relevant_controls: [supplier-flowdown, counterfeit-parts-prevention]
+    sources: [acquisition-gov, ecfr, uscode]
+    related: ["regulation:berry-amendment", "material:titanium", "material:specialty-steel", "material:nickel-superalloys", "category:materials-processors", "facility:foundry-forge"]
+    last_verified: 2026-12-19
+
+  - slug: counterfeit-parts-dfars
+    name: Counterfeit electronic parts rules (DFARS 246.870 and 252.246-7007/-7008)
+    category: Supply chain rules
+    summary: DFARS requirements, rooted in Section 818 of the FY2012 NDAA, that make contractors responsible for detecting and avoiding counterfeit electronic parts and for buying from trusted sources.
+    issuing_authority: U.S. Department of Defense (Defense Acquisition Regulations System)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2014"
+    revision_date: null
+    effective_date: null
+    legal_status: In force. Amended several times since the initial 2014 rule - read the current clause dates in the eCFR.
+    official_url: "https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252"
+    verify: {ecfr: [{title: 48, part: 252}]}
+    versions:
+      - {label: Section 818 of the FY2012 NDAA, date: "2011", change_summary: "Statute requiring DoD and contractors to address counterfeit electronic parts."}
+      - {label: Initial DFARS rule, date: "2014", change_summary: "Added contractor counterfeit electronic part detection and avoidance system criteria."}
+      - {label: Sources of electronic parts, date: null, change_summary: "Later rules added requirements for buying from original manufacturers, authorised suppliers or trusted suppliers (verify dates)."}
+    details:
+      scope: "Criteria for a contractor's counterfeit electronic part detection and avoidance system (training, inspection and testing, traceability, sourcing, reporting and quarantine, flowdown), review of that system as part of purchasing system review, cost allowability rules and reporting of suspect counterfeit parts to the Government-Industry Data Exchange Program (GIDEP)."
+      applicability: "Contractors subject to the Cost Accounting Standards that supply electronic parts or assemblies containing them, and their subcontractors through flowdown; sourcing requirements reach further down the supply chain."
+      relevant_controls: [counterfeit-parts-prevention, supplier-flowdown, asset-inventory]
+    sources: [acquisition-gov, ecfr, crs, sae-as5553]
+    related: ["threat:counterfeit-parts", "control:counterfeit-parts-prevention", "incident:counterfeit-parts-investigation", "capability:microelectronics-components", "segment:microelectronics", "facility:electronics-assembly"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ cloud, frameworks and supply chain risk
+  - slug: fedramp-equivalency
+    name: DoD FedRAMP Moderate equivalency for cloud service providers
+    category: Cybersecurity guidance
+    summary: A DoD CIO policy memorandum explaining what a cloud service offering must show to be "equivalent" to the FedRAMP Moderate baseline when a contractor uses it to store or process covered defense information under DFARS 252.204-7012.
+    issuing_authority: U.S. Department of Defense (Office of the DoD Chief Information Officer)
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2023"
+    revision_date: null
+    effective_date: null
+    legal_status: "In effect as DoD policy guidance (verify the current memorandum at the DoD CIO site)."
+    official_url: null
+    versions:
+      - {label: Equivalency memorandum, date: "2023", change_summary: "Set expectations for third-party assessment of non-FedRAMP-authorised cloud offerings against the FedRAMP Moderate baseline (verify date)."}
+    details:
+      scope: "Evidence a cloud service provider's offering should have to meet the equivalency standard in DFARS 252.204-7012(b)(2)(ii)(D) - typically a FedRAMP-recognised third-party assessment against the Moderate baseline with no open findings in a body of evidence available to the contractor."
+      applicability: "DIB contractors using external cloud services for covered defense information, and the cloud service providers they rely on. FedRAMP-authorised Moderate offerings meet the requirement directly."
+      relevant_controls: [external-service-provider-oversight, cui-encryption, logging-monitoring, dfars-incident-reporting]
+    sources: [dod-cio-cmmc, fedramp, applied-insight-editorial]
+    related: ["regulation:dfars-252-204-7012", "guidance:external-service-providers", "threat:cloud-misconfiguration", "technology:cui-enclave-it"]
+    last_verified: 2026-12-19
 
   - slug: nist-csf-2
     name: NIST Cybersecurity Framework 2.0
-    category: Cybersecurity
-    summary: A voluntary framework that organizes cybersecurity outcomes into six functions (Govern, Identify, Protect, Detect, Respond, Recover) so organizations of any size can understand and improve their cyber risk management.
+    category: Cybersecurity frameworks
+    summary: A voluntary framework that organises cybersecurity outcomes into six functions - Govern, Identify, Protect, Detect, Respond and Recover - usable by organisations of any size or sector.
     issuing_authority: National Institute of Standards and Technology
-    jurisdiction: United States (voluntary; used internationally)
+    jurisdiction: United States (federal)
     doc_type: voluntary_standard
     publication_date: "2024-02-26"
     revision_date: null
     effective_date: null
-    legal_status: Current version (2.0). Voluntary guidance, not a regulation; some contracts and regulators reference it.
+    legal_status: Voluntary standard
     official_url: "https://www.nist.gov/cyberframework"
     versions:
-      - {label: Version 1.0, date: "2014-02-12", change_summary: "First release, focused on critical infrastructure, with five functions."}
-      - {label: Version 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management and self-assessment material."}
-      - {label: Version 2.0, date: "2024-02-26", change_summary: "Broadened scope to all organizations, added the Govern function and expanded supply chain guidance."}
+      - {label: Version 1.0, date: "2014", change_summary: "Original framework with five functions."}
+      - {label: Version 1.1, date: "2018", change_summary: "Added supply chain risk management and self-assessment content."}
+      - {label: Version 2.0, date: "2024-02-26", change_summary: "Added the Govern function and broadened scope to all organisations."}
     details:
-      scope: Organization-wide cybersecurity risk management for information technology and operational technology.
-      applicability: Any organization may adopt it. It describes outcomes, not specific technical settings, and does not by itself demonstrate compliance with any law. The Atlas maturity assessment is an educational tool and not a NIST certification.
-      relevant_controls:
-        - Governance, roles and risk strategy
-        - Asset and risk identification
-        - Access control, training and data protection
-        - Continuous monitoring and detection
-        - Incident response and recovery planning
+      scope: "High-level outcomes, profiles and tiers for managing cybersecurity risk, with informative references mapping to standards such as NIST SP 800-53 and SP 800-171."
+      applicability: "Voluntary. Useful to DIB companies for governance and communicating risk beyond the contractual CMMC baseline, including operational technology on the plant floor."
+      relevant_controls: [risk-assessment, asset-inventory, incident-response-plan, backup-recovery, logging-monitoring, ot-security-program]
     sources: [nist-csf-2]
-    related: ["regulation:nist-sp-800-82", "regulation:cisa-cpg", "regulation:iso-27001", "org:nist"]
-    last_verified: 2026-12-14
+    related: ["org:nist", "regulation:nist-sp-800-171r2", "regulation:nist-sp-800-161", "control:ot-security-program"]
+    last_verified: 2026-12-19
 
-  - slug: nist-sp-800-82
-    name: "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
-    category: Cybersecurity
-    summary: Guidance on securing operational technology such as distributed control systems, programmable logic controllers and supervisory control systems while respecting their safety, reliability and performance needs.
+  - slug: nist-sp-800-161
+    name: "NIST SP 800-161 Rev. 1 - Cybersecurity Supply Chain Risk Management"
+    category: Cybersecurity standards
+    summary: NIST guidance on identifying, assessing and responding to cybersecurity risks throughout the supply chain of products and services, at enterprise, mission and system levels.
     issuing_authority: National Institute of Standards and Technology
-    jurisdiction: United States (voluntary guidance)
-    doc_type: guidance
-    publication_date: "2023-09-28"
-    revision_date: null
-    effective_date: null
-    legal_status: "Revision 3 is the current final publication. NIST has released an initial public draft of Revision 4 (comment period closing 30 November 2026); Revision 3 remains final until a new revision is published."
-    official_url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
-    versions:
-      - {label: Original publication, date: "2011", change_summary: "Guide to Industrial Control Systems (ICS) Security."}
-      - {label: Revision 2, date: "2015", change_summary: "Updated threats, practices and an ICS overlay of security controls."}
-      - {label: Revision 3, date: "2023-09-28", change_summary: "Expanded scope from industrial control systems to operational technology and aligned with current NIST control and framework publications."}
-      - {label: Revision 4 initial public draft, date: "2026", change_summary: "Draft released for public comment; not final."}
-    details:
-      scope: OT system topologies, common threats and vulnerabilities at a conceptual level, risk management, security architecture and tailored security controls.
-      applicability: Voluntary guidance for owners, operators, integrators and vendors of OT. Changes to OT must be evaluated for safety and operational effects by qualified personnel before implementation.
-      relevant_controls:
-        - Network segmentation between enterprise and OT environments
-        - Controlled remote access
-        - OT asset inventory and configuration management
-        - Monitoring suited to OT protocols
-        - Recovery planning that accounts for safe restart
-    sources: [nist-sp-800-82r3]
-    related: ["regulation:nist-csf-2", "regulation:isa-iec-62443", "regulation:iec-61511", "safety:functional-safety", "org:nist"]
-    last_verified: 2026-12-14
-
-  - slug: cisa-cpg
-    name: CISA Cross-Sector Cybersecurity Performance Goals
-    category: Cybersecurity
-    summary: A prioritized, voluntary set of baseline cybersecurity practices for critical infrastructure owners and operators, covering both IT and OT and written with smaller organizations in mind.
-    issuing_authority: Cybersecurity and Infrastructure Security Agency
-    jurisdiction: United States (voluntary)
+    jurisdiction: United States (federal)
     doc_type: guidance
     publication_date: "2022"
-    revision_date: "2025"
-    effective_date: null
-    legal_status: Version 2.0, released in December 2025, is the current version according to CISA announcements and news coverage. Voluntary; not a regulation.
-    official_url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"
-    versions:
-      - {label: Initial release, date: "2022", change_summary: "First set of cross-sector goals published in October 2022."}
-      - {label: Version 1.0.1, date: "2023", change_summary: "March 2023 update reorganized the goals around the NIST Cybersecurity Framework functions."}
-      - {label: Version 2.0, date: "2025", change_summary: "December 2025 update aligned with NIST CSF 2.0 and added emphasis on governance and leadership accountability."}
-    details:
-      scope: A baseline subset of practices with broad risk-reduction value across critical infrastructure sectors.
-      applicability: Voluntary. Intended as a starting point and a way to prioritize investment, not as a complete security program.
-      relevant_controls:
-        - Account security including multifactor authentication
-        - Asset inventory and vulnerability management
-        - Network segmentation and limiting OT exposure
-        - Logging, incident reporting and response planning
-        - Backups and recovery
-    sources: [cisa-cpg]
-    related: ["regulation:nist-csf-2", "regulation:nist-sp-800-82", "org:cisa"]
-    last_verified: 2026-12-14
-
-  - slug: isa-iec-62443
-    name: ISA/IEC 62443 series
-    category: Cybersecurity
-    summary: A family of international standards for securing industrial automation and control systems, with requirements for asset owners, system integrators and product suppliers.
-    issuing_authority: International Society of Automation and International Electrotechnical Commission
-    jurisdiction: International (voluntary consensus standard)
-    doc_type: voluntary_standard
-    publication_date: null
     revision_date: null
     effective_date: null
-    legal_status: Active multi-part series. Individual parts are published and revised on separate schedules; the current edition of each part was not individually verified here.
-    official_url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
-    versions: []
-    details:
-      scope: Organized in groups covering general concepts, policies and procedures, system-level requirements and component-level requirements. Introduces concepts such as zones, conduits and security levels.
-      applicability: Voluntary unless referenced by contract or regulation. The standards are copyrighted and must be obtained from ISA or IEC; this entry summarizes only.
-      relevant_controls:
-        - Security program for industrial automation
-        - Risk assessment and partitioning into zones and conduits
-        - Supplier and integrator security requirements
-        - Secure product development practices
-    sources: [isa-62443]
-    related: ["regulation:nist-sp-800-82", "regulation:iec-61511", "regulation:iso-27001"]
-    last_verified: 2026-12-14
-
-  - slug: iso-27001
-    name: ISO/IEC 27001 Information security management systems
-    category: Management system standard
-    summary: An international standard for establishing, operating and continually improving an information security management system based on risk assessment.
-    issuing_authority: ISO and IEC
-    jurisdiction: International (voluntary; certifiable)
-    doc_type: voluntary_standard
-    publication_date: "2022"
-    revision_date: "2024"
-    effective_date: null
-    legal_status: "Current edition is ISO/IEC 27001:2022, with Amendment 1:2024 (climate action changes)."
-    official_url: "https://www.iso.org/standard/27001"
+    legal_status: "Final publication; voluntary for contractors unless required by contract (verify any later update)."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/161/r1/final"
     versions:
-      - {label: First edition, date: "2005", change_summary: "Published as ISO/IEC 27001:2005."}
-      - {label: Second edition, date: "2013", change_summary: "Restructured to the common management system format."}
-      - {label: Third edition, date: "2022", change_summary: "Updated requirements and a reorganized set of reference controls."}
-      - {label: Amendment 1, date: "2024", change_summary: "Climate action changes applied across ISO management system standards."}
+      - {label: Original publication, date: "2015", change_summary: "First edition on supply chain risk management practices."}
+      - {label: Revision 1, date: "2022", change_summary: "Expanded C-SCRM guidance with a multilevel approach and control overlays."}
     details:
-      scope: Requirements for an information security management system, including leadership, risk assessment and treatment, performance evaluation and improvement.
-      applicability: Voluntary. Certification is issued by accredited bodies and does not by itself show compliance with any law or cover OT-specific safety concerns. Copyrighted; summarized only.
-      relevant_controls:
-        - Information security policy and risk treatment
-        - Access control and supplier security
-        - Incident management
-        - Internal audit and management review
-    sources: [iso-27001]
-    related: ["regulation:nist-csf-2", "regulation:isa-iec-62443", "regulation:iso-22301"]
-    last_verified: 2026-12-14
+      scope: "Integrating cybersecurity supply chain risk management into enterprise risk management: governance, supplier assessment, acquisition requirements, monitoring, and C-SCRM controls and templates."
+      applicability: "Federal agencies directly; useful to primes and suppliers building supplier risk programs and responding to customer C-SCRM requirements."
+      relevant_controls: [supplier-flowdown, external-service-provider-oversight, software-assurance-sbom, counterfeit-parts-prevention, risk-assessment]
+    sources: [nist-sp-800-161r1, nist-ssdf]
+    related: ["org:nist", "threat:software-supply-chain-compromise", "threat:managed-service-provider-compromise", "guidance:supply-chain-illumination", "incident:solarwinds-supply-chain"]
+    last_verified: 2026-12-19
 
-  - slug: iso-22301
-    name: ISO 22301 Business continuity management systems
-    category: Management system standard
-    summary: An international standard for planning, operating and improving a management system that helps an organization keep delivering during disruption and recover afterwards.
-    issuing_authority: ISO
-    jurisdiction: International (voluntary; certifiable)
-    doc_type: voluntary_standard
-    publication_date: "2019"
-    revision_date: "2024"
-    effective_date: null
-    legal_status: "Current edition is ISO 22301:2019, with Amendment 1:2024 (climate action changes)."
-    official_url: "https://www.iso.org/standard/75106.html"
-    versions:
-      - {label: First edition, date: "2012", change_summary: "Published as ISO 22301:2012."}
-      - {label: Second edition, date: "2019", change_summary: "Simplified structure and clarified requirements."}
-      - {label: Amendment 1, date: "2024", change_summary: "Climate action changes."}
-    details:
-      scope: Business impact analysis, risk assessment, continuity strategies, plans, exercising and continual improvement.
-      applicability: Voluntary. Useful as a structure for continuity planning in chemical operations, alongside safety and emergency response requirements. Copyrighted; summarized only.
-      relevant_controls:
-        - Business impact analysis
-        - Continuity strategies and documented plans
-        - Exercises and testing
-        - Review and improvement after disruption
-    sources: [iso-22301]
-    related: ["guidance:business-impact-analysis", "guidance:recovery-objectives", "guidance:continuity-of-operations", "regulation:iso-27001"]
-    last_verified: 2026-12-14
-
-  - slug: iso-14001
-    name: ISO 14001 Environmental management systems
-    category: Management system standard
-    summary: An international standard for a management system that helps organizations manage environmental responsibilities, meet obligations and improve environmental performance.
-    issuing_authority: ISO
-    jurisdiction: International (voluntary; certifiable)
-    doc_type: voluntary_standard
-    publication_date: "2026"
-    revision_date: null
-    effective_date: null
-    legal_status: "Current edition is ISO 14001:2026 (fourth edition, published April 2026), replacing ISO 14001:2015 and its 2024 amendment. Certification bodies report a transition period for certificates issued to the 2015 edition."
-    official_url: "https://www.iso.org/standard/14001"
-    versions:
-      - {label: First edition, date: "1996", change_summary: "Published as ISO 14001:1996."}
-      - {label: Second edition, date: "2004", change_summary: "Clarified requirements and improved compatibility with quality management."}
-      - {label: Third edition, date: "2015", change_summary: "Adopted the common management system structure and added life-cycle perspective."}
-      - {label: Fourth edition, date: "2026", change_summary: "Published April 2026 with clarified risk and opportunity requirements, stronger life-cycle focus and new change-management requirements, as described by ISO."}
-    details:
-      scope: Environmental policy, aspects and impacts, compliance obligations, objectives, operational control, emergency preparedness and performance evaluation.
-      applicability: Voluntary. Certification does not replace environmental permits or legal compliance. Copyrighted; summarized only.
-      relevant_controls:
-        - Environmental aspects register
-        - Compliance obligation tracking
-        - Operational controls and emergency preparedness
-        - Monitoring, audit and management review
-    sources: [iso-14001, iso-14001-2026-news]
-    related: ["safety:environmental-protection", "safety:continuous-improvement", "regulation:iso-45001"]
-    last_verified: 2026-12-14
-
-  - slug: iso-45001
-    name: ISO 45001 Occupational health and safety management systems
-    category: Management system standard
-    summary: An international standard for a management system to prevent work-related injury and ill health and provide safe, healthy workplaces.
-    issuing_authority: ISO
-    jurisdiction: International (voluntary; certifiable)
-    doc_type: voluntary_standard
-    publication_date: "2018"
-    revision_date: "2024"
-    effective_date: null
-    legal_status: "Current edition is ISO 45001:2018, with Amendment 1:2024 (climate action changes). A revision is in progress: certification bodies report that a draft international standard was released in 2026 with publication of a new edition expected in 2027 (not confirmed by ISO here)."
-    official_url: "https://www.iso.org/standard/63787.html"
-    versions:
-      - {label: First edition, date: "2018", change_summary: "Published as ISO 45001:2018, succeeding OHSAS 18001."}
-      - {label: Amendment 1, date: "2024", change_summary: "Climate action changes."}
-    details:
-      scope: Leadership and worker participation, hazard identification, risk assessment, operational control, emergency preparedness and performance evaluation for occupational health and safety.
-      applicability: Voluntary. Addresses occupational safety management broadly and does not replace process safety requirements such as OSHA PSM. Copyrighted; summarized only.
-      relevant_controls:
-        - Worker consultation and participation
-        - Hazard identification and risk assessment
-        - Contractor and change management
-        - Incident investigation and corrective action
-    sources: [iso-45001]
-    related: ["safety:safety-culture", "safety:incident-investigation", "regulation:osha-psm", "regulation:iso-14001"]
-    last_verified: 2026-12-14
-
-  - slug: iec-61511
-    name: IEC 61511 Functional safety - Safety instrumented systems for the process industry sector
-    category: Functional safety
-    summary: An international standard covering the full life cycle of safety instrumented systems in process plants, from hazard and risk assessment through design, operation, testing and modification.
-    issuing_authority: International Electrotechnical Commission
-    jurisdiction: International (voluntary consensus standard; adopted nationally, in the United States as ANSI/ISA 61511)
+  - slug: as9100
+    name: "AS9100 - Quality management systems for aviation, space and defense"
+    category: Quality standards
+    summary: An industry quality management standard, built on ISO 9001 with additional aerospace and defense requirements, widely required by primes of their suppliers.
+    issuing_authority: SAE International / International Aerospace Quality Group
+    jurisdiction: International (voluntary)
     doc_type: voluntary_standard
     publication_date: "2016"
-    revision_date: "2017"
-    effective_date: null
-    legal_status: "Current edition of Part 1 is Edition 2 (2016) with Amendment 1 (2017). No third edition was found as of 2026-12-14."
-    official_url: "https://webstore.iec.ch/en/publication/24241"
-    versions:
-      - {label: Edition 1, date: "2003", change_summary: "First publication of the three-part standard."}
-      - {label: Edition 2, date: "2016", change_summary: "Revised requirements, including for safety requirements specification and security risk assessment of the safety instrumented system."}
-      - {label: Amendment 1 to Part 1, date: "2017", change_summary: "Corrections and clarifications."}
-    details:
-      scope: Specification, design, installation, operation and maintenance of safety instrumented systems, including determination and verification of safety integrity levels.
-      applicability: Voluntary, but widely treated as recognized good engineering practice for safety instrumented systems. Work under the standard must be done by competent persons. Copyrighted; summarized only.
-      relevant_controls:
-        - Safety life-cycle management
-        - Independence of safety functions from basic process control
-        - Proof testing and bypass management
-        - Management of change for safety system modifications
-    sources: [iec-61511]
-    related: ["safety:functional-safety", "safety:independent-protection-layers", "regulation:isa-iec-62443", "regulation:nist-sp-800-82"]
-    last_verified: 2026-12-14
-
-  - slug: cfats
-    name: Chemical Facility Anti-Terrorism Standards (CFATS, 6 CFR Part 27)
-    category: Security program
-    summary: A federal program that identified high-risk chemical facilities and required them to meet risk-based security performance standards. Its statutory authority has lapsed and it is not currently enforced.
-    issuing_authority: U.S. Department of Homeland Security, Cybersecurity and Infrastructure Security Agency
-    jurisdiction: United States (federal)
-    doc_type: program
-    publication_date: "2007-04-09"
     revision_date: null
     effective_date: null
-    legal_status: "NOT CURRENTLY ENFORCEABLE. Congress allowed the statutory authority to expire on 28 July 2023. CISA states it cannot enforce the regulations, require reporting of chemicals of interest, conduct inspections or require facilities to implement security plans while the authority is lapsed. No reauthorization was found as of 2026-12-14 (reporting from November 2026 describes the program as still lapsed). The regulatory text remains in the Code of Federal Regulations."
-    official_url: "https://www.cisa.gov/resources-tools/programs/chemical-facility-anti-terrorism-standards-cfats"
+    legal_status: "Voluntary standard (often made mandatory by customer contracts). Revision D is current; a successor revision has been in development - verify."
+    official_url: "https://www.sae.org/standards/content/as9100d/"
     versions:
-      - {label: Original authorization, date: "2006", change_summary: "Congress directed DHS to issue risk-based security regulations for high-risk chemical facilities."}
-      - {label: Interim final rule, date: "2007-04-09", change_summary: "Established 6 CFR Part 27; the list of chemicals of interest followed later in 2007."}
-      - {label: Protecting and Securing Chemical Facilities from Terrorist Attacks Act, date: "2014-12-18", change_summary: "Provided multi-year statutory authorization, later extended several times."}
-      - {label: Statutory authority lapsed, date: "2023-07-28", change_summary: "Authority expired without reauthorization; enforcement and compliance activities stopped."}
+      - {label: AS9100 Revision D, date: "2016", change_summary: "Aligned with ISO 9001:2015 and added requirements on product safety, counterfeit parts prevention and human factors."}
     details:
-      scope: While authorized, covered facilities holding chemicals of interest at or above screening thresholds that DHS determined to be high risk; such facilities developed security plans addressing risk-based performance standards.
-      applicability: Do not treat CFATS as an active compliance obligation. CISA offers ChemLock, a voluntary chemical security program, which CISA describes as complementary and not a replacement. If Congress reauthorizes the program, obligations could resume; check the CISA page for current status.
-      relevant_controls:
-        - Voluntary chemical security assessments and planning
-        - Access control and personnel security practices
-        - Inventory accountability for sensitive chemicals
-        - Cyber-physical security integration
-    sources: [cisa-cfats, cisa-cfats-lapse]
-    related: ["guidance:security-governance", "guidance:inventory-accountability", "guidance:personnel-security", "org:cisa"]
-    last_verified: 2026-12-14
+      scope: "Quality management system requirements including configuration management, risk management, first article inspection, counterfeit parts prevention, product safety and supplier control."
+      applicability: "Organisations that design, produce or maintain aviation, space and defense products; certification is through accredited registrars."
+      relevant_controls: [counterfeit-parts-prevention, configuration-change-control, supplier-flowdown]
+    sources: [sae-as9100]
+    related: ["regulation:counterfeit-parts-dfars", "facility:precision-machine-shop", "category:component-suppliers", "segment:aerospace"]
+    last_verified: 2026-12-19
+
+  - slug: section-1260h
+    name: "Section 1260H list of Chinese military companies"
+    category: Supply chain rules
+    summary: A statutory requirement for DoD to publish and update a list of entities it identifies as Chinese military companies operating in the United States. Later legislation added contracting prohibitions linked to the list.
+    issuing_authority: U.S. Congress; list published by the U.S. Department of Defense
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2021"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. The list is updated periodically; FY2024 NDAA provisions phase in prohibitions on DoD contracting with listed entities directly and indirectly - verify dates and implementing DFARS text."
+    official_url: null
+    versions:
+      - {label: Section 1260H enacted, date: "2021", change_summary: "Created in the William M. (Mac) Thornberry National Defense Authorization Act for Fiscal Year 2021."}
+      - {label: Contracting prohibitions, date: "2023", change_summary: "The FY2024 NDAA added phased prohibitions on DoD contracting involving listed entities (verify section number and effective dates)."}
+    details:
+      scope: "Identification of entities as Chinese military companies, annual list publication in the Federal Register, and related procurement restrictions."
+      applicability: "DoD contractors evaluating suppliers, partners and products. Supplier due diligence should include screening against the current list."
+      relevant_controls: [supplier-flowdown, risk-assessment]
+    sources: [crs, federal-register, uscode]
+    related: ["regulation:section-889", "guidance:supply-chain-illumination", "threat:foreign-influence-elicitation"]
+    last_verified: 2026-12-19
+
+  - slug: truthful-cost-pricing
+    name: Truthful Cost or Pricing Data statute (formerly the Truth in Negotiations Act)
+    category: Acquisition pricing
+    summary: A statute requiring contractors to submit certified cost or pricing data for certain negotiated contracts and modifications above a dollar threshold, so the government can negotiate fair prices.
+    issuing_authority: U.S. Congress; implemented in FAR Part 15 and the DFARS
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1962"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force. Codified for DoD in chapter 271 of title 10 following the title 10 reorganisation (verify citation); the threshold is adjusted periodically - check FAR 15.403-4."
+    official_url: "https://www.acquisition.gov/far/15.403-4"
+    versions:
+      - {label: Truth in Negotiations Act, date: "1962", change_summary: "Original enactment."}
+    details:
+      scope: "When certified cost or pricing data is required, exceptions (adequate price competition, prices set by law or regulation, commercial products and services, waivers), certificates of current cost or pricing data, and price reduction for defective data."
+      applicability: "Prime contractors and subcontractors on negotiated contracts above the current threshold that do not qualify for an exception. Affects how suppliers maintain estimating and accounting systems."
+      relevant_controls: [supplier-flowdown]
+    sources: [acquisition-gov, uscode, dau]
+    related: ["org:dcma", "org:dau", "course:defense-acquisition-basics", "course:industrial-base-economics"]
+    last_verified: 2026-12-19

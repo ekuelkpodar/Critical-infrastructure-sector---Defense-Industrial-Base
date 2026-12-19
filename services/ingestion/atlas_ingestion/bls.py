@@ -1,4 +1,4 @@
-"""BLS Public Data API v1 (keyless): producer price indexes and employment for chemical manufacturing."""
+"""BLS Public Data API v1 (keyless): producer price indexes and employment for defense-relevant manufacturing."""
 from __future__ import annotations
 
 from datetime import date
@@ -8,15 +8,14 @@ from .core import ObservationRecord, Snapshot, http_client, request_with_retry
 API = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 # series id -> (metric, entity_key, label, unit, scale)
 SERIES = {
-    "PCU325---325---": ("producer-price-index", "naics:325", "Chemical manufacturing", "index", 1),
-    "PCU3251--3251--": ("producer-price-index", "naics:3251", "Basic chemical manufacturing", "index", 1),
-    "PCU3252--3252--": ("producer-price-index", "naics:3252", "Resin, synthetic rubber, and artificial and synthetic fibers and filaments manufacturing", "index", 1),
-    "PCU3253--3253--": ("producer-price-index", "naics:3253", "Pesticide, fertilizer, and other agricultural chemical manufacturing", "index", 1),
-    "PCU325311325311": ("producer-price-index", "naics:325311", "Nitrogenous fertilizer manufacturing", "index", 1),
-    "PCU325312325312": ("producer-price-index", "naics:325312", "Phosphatic fertilizer manufacturing", "index", 1),
-    "PCU3254--3254--": ("producer-price-index", "naics:3254", "Pharmaceutical and medicine manufacturing", "index", 1),
-    "PCU325120325120": ("producer-price-index", "naics:325120", "Industrial gas manufacturing", "index", 1),
-    "CES3232500001": ("employment", "naics:325", "Chemical manufacturing", "employees", 1000),
+    "PCU336411336411": ("producer-price-index", "naics:336411", "Aircraft manufacturing", "index", 1),
+    "PCU336412336412": ("producer-price-index", "naics:336412", "Aircraft engine and engine parts manufacturing", "index", 1),
+    "PCU336413336413": ("producer-price-index", "naics:336413", "Other aircraft parts and auxiliary equipment manufacturing", "index", 1),
+    "PCU336414336414": ("producer-price-index", "naics:336414", "Guided missile and space vehicle manufacturing", "index", 1),
+    "PCU336611336611": ("producer-price-index", "naics:336611", "Ship building and repairing", "index", 1),
+    "PCU332992332992": ("producer-price-index", "naics:332992", "Small arms ammunition manufacturing", "index", 1),
+    "PCU334511334511": ("producer-price-index", "naics:334511", "Search, detection, navigation and guidance instrument manufacturing", "index", 1),
+    "CES3133640001": ("employment", "naics:3364", "Aerospace product and parts manufacturing", "employees", 1000),
 }
 
 
@@ -52,7 +51,7 @@ def parse_bls(payload: dict) -> tuple[list[ObservationRecord], list[str]]:
 def fetch(start_year: int | None = None, end_year: int | None = None) -> Snapshot:
     end_year = end_year or date.today().year
     start_year = start_year or end_year - 9  # API v1 returns at most ten years per request
-    snap = Snapshot(dataset="bls-chemical-series", adapter="bls", version_label=date.today().isoformat(), retrieved_at=date.today(),
+    snap = Snapshot(dataset="bls-defense-series", adapter="bls", version_label=date.today().isoformat(), retrieved_at=date.today(),
                     source_urls=[API + sid for sid in SERIES])
     with http_client(60) as client:
         r = request_with_retry(client, "POST", API, json={"seriesid": list(SERIES), "startyear": str(start_year), "endyear": str(end_year)})

@@ -1,198 +1,186 @@
-# Broader chemical-sector ecosystem categories that sit OUTSIDE NAICS 325.
-# Crosswalk codes and titles checked on 2026-12-14 against the official 2022 NAICS code file.
-# A crosswalk entry means "businesses doing this activity are usually classified here"; the listed
-# NAICS industries also serve many non-chemical customers, so their statistics must never be added
-# to chemical manufacturing totals.
+# Tiers and categories of the Defense Industrial Base ecosystem. The DIB is defined by who it serves,
+# not by an industry code, so each category maps only loosely to NAICS. A crosswalk entry means
+# "businesses doing this activity are often classified here"; every listed NAICS industry also serves
+# non-defense customers, so its statistics must never be read as a defense-only total.
+# Crosswalk codes and titles are those in ../taxonomy.yaml (checked against the official 2022 NAICS file).
 table: industry_categories
 items:
-  - slug: chemical-storage
-    name: Chemical storage
-    category: Storage and distribution
-    summary: Warehouses, tank terminals and other sites that hold chemical products between production, transport and use.
+  - slug: prime-contractors
+    name: Prime contractors
+    category: Industrial tiers
+    summary: Companies that hold contracts directly with the government to deliver complete weapon systems or major services, and that manage large supplier networks beneath them.
     details:
-      role: Storage smooths out the difference between when chemicals are made and when customers need them. It gives producers and users a buffer against transport delays and seasonal demand, such as the spring fertilizer season.
-      examples: [Bulk liquid terminals, Packaged chemical warehouses, Refrigerated and temperature-controlled storage, Agricultural retail storage, On-site storage at customer plants]
-      relationship_to_naics_325: Storage businesses are not NAICS 325 establishments. Independent storage is usually classified under Warehousing and Storage (NAICS 493); storage operated by a manufacturer at its own plant is counted with that plant. The crosswalk industries also store many non-chemical goods.
+      role: Primes integrate subsystems from many suppliers into complete platforms, take responsibility for performance and delivery, and flow down contract requirements - including cybersecurity, export control and quality clauses - to their subcontractors.
+      examples: ["Aircraft, ship and vehicle integrators", Missile and space system integrators, Large systems integration and services firms]
+      relationship_to_naics: A prime is identified by its contract role, not its industry. Primes are classified by their main activity, most often aircraft, guided missile, shipbuilding or armored vehicle manufacturing, or engineering services.
     crosswalk:
-      - {system: NAICS2022, code: "493110", title: General Warehousing and Storage, note: Packaged goods of all kinds; only a portion handles chemicals.}
-      - {system: NAICS2022, code: "493190", title: Other Warehousing and Storage, note: Includes bulk petroleum and specialised storage; not chemical-specific.}
-      - {system: NAICS2022, code: "424690", title: Other Chemical and Allied Products Merchant Wholesalers, note: Distributors often operate their own storage.}
-    sources: [census-naics, cisa-chemical-sector]
-    related: ["category:chemical-distribution", "category:transportation-and-logistics", "facility:distribution-centers", "RELATED_TO industry:325"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "336411", title: Aircraft Manufacturing, note: Includes commercial aircraft makers.}
+      - {system: NAICS2022, code: "336414", title: Guided Missile and Space Vehicle Manufacturing, note: Includes commercial and civil space.}
+      - {system: NAICS2022, code: "336611", title: Ship Building and Repairing, note: Includes commercial shipbuilding and repair.}
+      - {system: NAICS2022, code: "336992", title: "Military Armored Vehicle, Tank, and Tank Component Manufacturing", note: Defense-specific industry.}
+    sources: [cisa-dib-sector, dau, census-naics, applied-insight-editorial]
+    related: ["category:subsystem-suppliers", "control:supplier-flowdown", "facility:final-assembly-plant", "org:lockheed-martin", "org:rtx", "org:general-dynamics", "org:boeing", "org:northrop-grumman", "org:huntington-ingalls"]
+    last_verified: 2026-12-19
 
-  - slug: chemical-distribution
-    name: Chemical distribution
-    category: Storage and distribution
-    summary: Wholesalers and distributors that buy chemicals from producers, repackage or blend them, and deliver them to many smaller customers.
+  - slug: subsystem-suppliers
+    name: Subsystem suppliers
+    category: Industrial tiers
+    summary: Companies that design and build major subsystems such as engines, radars, landing gear, propulsion plants and mission computers for primes.
     details:
-      role: Distributors connect a relatively small number of large producers with a very large number of users. They break bulk shipments into smaller packages, provide local inventory, and pass along product stewardship and safety information.
-      examples: [Industrial chemical distributors, Plastics resin distributors, Agricultural input retailers and wholesalers, Laboratory chemical suppliers, Repackaging and blending services]
-      relationship_to_naics_325: Distributors are wholesale trade businesses, not NAICS 325 manufacturers, even when they blend or repackage products. They are classified mainly under Chemical and Allied Products Merchant Wholesalers (NAICS 4246).
+      role: Subsystem suppliers, often called tier 1 suppliers, own significant engineering and intellectual property. Their performance and capacity often determine a platform's schedule.
+      examples: [Engine makers, Radar and sensor makers, Landing gear and actuation suppliers, Solid rocket motor producers, Communications and avionics suppliers]
+      relationship_to_naics: Commonly classified in aircraft engine and parts, propulsion unit, search and navigation instrument, or communications equipment manufacturing.
     crosswalk:
-      - {system: NAICS2022, code: "4246", title: Chemical and Allied Products Merchant Wholesalers, note: Primary classification for chemical distributors.}
-      - {system: NAICS2022, code: "424610", title: Plastics Materials and Basic Forms and Shapes Merchant Wholesalers, note: Resin and plastics distribution.}
-      - {system: NAICS2022, code: "424690", title: Other Chemical and Allied Products Merchant Wholesalers, note: Industrial and specialty chemical distribution.}
-    sources: [census-naics, cisa-chemical-sector]
-    related: ["category:chemical-storage", "category:transportation-and-logistics", "facility:distribution-centers", "RELATED_TO industry:325"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "336412", title: Aircraft Engine and Engine Parts Manufacturing, note: Serves commercial and military engines.}
+      - {system: NAICS2022, code: "336415", title: Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing, note: Rocket motors and engines.}
+      - {system: NAICS2022, code: "334511", title: "Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing", note: Radar, sonar and guidance.}
+      - {system: NAICS2022, code: "334220", title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing, note: Radios and data links.}
+    sources: [cisa-dib-sector, census-naics, applied-insight-editorial]
+    related: ["category:prime-contractors", "category:component-suppliers", "capability:aircraft-engines", "capability:radar-sensors", "org:rtx", "org:l3harris", "org:bae-systems-inc"]
+    last_verified: 2026-12-19
 
-  - slug: transportation-and-logistics
-    name: Transportation and logistics
-    category: Storage and distribution
-    summary: Rail, truck, barge, ship and pipeline services, and the firms that arrange freight, that move chemical feedstocks and products.
+  - slug: component-suppliers
+    name: Component suppliers
+    category: Industrial tiers
+    summary: Firms that make parts and assemblies - castings, forgings, machined parts, circuit boards, valves, bearings and connectors - to a buyer's specification.
     details:
-      role: Chemicals are made in a limited number of places and used almost everywhere, so the sector depends on freight transportation. Carriers and logistics providers move raw materials in and products out, under hazardous materials transportation rules where those apply.
-      examples: [Rail freight, Tank truck and specialised trucking, Inland barge and ocean shipping, Pipelines, Freight forwarding and logistics planning, Marine cargo handling]
-      relationship_to_naics_325: Carriers and logistics firms belong to the Transportation and Warehousing sector (NAICS 48-49), not NAICS 325. They are also part of a different critical infrastructure sector, Transportation Systems. The crosswalk industries carry all kinds of freight, not only chemicals.
+      role: Component suppliers convert materials into the parts that subsystems and platforms are built from. Many are mid-sized firms that also serve commercial markets.
+      examples: [Casting and forging houses, Precision machine shops, Printed circuit board assemblers, "Valve, pump and bearing makers", Composite part fabricators]
+      relationship_to_naics: Spread across fabricated metal products, electronic components and aircraft parts manufacturing.
     crosswalk:
-      - {system: NAICS2022, code: "482", title: Rail Transportation, note: All rail freight and passenger service.}
-      - {system: NAICS2022, code: "483", title: Water Transportation, note: Deep sea, coastal, Great Lakes and inland water transport.}
-      - {system: NAICS2022, code: "484", title: Truck Transportation, note: General and specialised freight trucking.}
-      - {system: NAICS2022, code: "484230", title: "Specialized Freight (except Used Goods) Trucking, Long-Distance", note: Includes bulk liquid and hazardous materials trucking among other specialised freight.}
-      - {system: NAICS2022, code: "486", title: Pipeline Transportation, note: Crude oil, natural gas, refined products and other pipelines.}
-      - {system: NAICS2022, code: "488510", title: Freight Transportation Arrangement, note: Freight forwarders and brokers.}
-    sources: [census-naics, phmsa-hmr, cisa-chemical-sector]
-    related: ["category:chemical-distribution", "category:chemical-storage", "facility:general-logistics-infrastructure", "REGULATED_BY regulation:hazmat-transportation", "RELATED_TO sector:transportation-systems"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "336413", title: Other Aircraft Parts and Auxiliary Equipment Manufacturing, note: Aerostructures and aircraft parts.}
+      - {system: NAICS2022, code: "3344", title: Semiconductor and Other Electronic Component Manufacturing, note: Electronic components and boards.}
+      - {system: NAICS2022, code: "332", title: Fabricated Metal Product Manufacturing, note: Machined, forged and fabricated parts; mostly commercial.}
+    sources: [census-naics, nist-mep, applied-insight-editorial]
+    related: ["category:subsystem-suppliers", "category:sub-tier-suppliers", "facility:precision-machine-shop", "facility:foundry-forge", "facility:electronics-assembly", "threat:counterfeit-parts"]
+    last_verified: 2026-12-19
 
-  - slug: industrial-research-laboratories
-    name: Industrial research laboratories
-    category: Knowledge and services
-    summary: Corporate, contract, university and government laboratories that develop new chemical products and processes and test materials.
+  - slug: sub-tier-suppliers
+    name: Sub-tier suppliers
+    category: Industrial tiers
+    summary: The many small firms deep in the supply chain that provide specialised processes, raw parts and services, often without knowing which end program they support.
     details:
-      role: Research laboratories create the new molecules, materials, catalysts and processes that the industry later scales up. Testing laboratories check product quality and regulatory compliance.
-      examples: [Corporate research and development centres, Contract research organisations, University chemistry and chemical engineering laboratories, National laboratories, Analytical testing laboratories]
-      relationship_to_naics_325: Stand-alone research and testing laboratories are classified under professional, scientific and technical services (NAICS 5417 and 541380), not NAICS 325. A laboratory located inside a manufacturing plant is usually counted with that plant.
+      role: Sub-tier suppliers perform heat treating, plating, coating, testing, small-part machining and distribution. They are numerous and often small, which makes the base hard to see and vulnerable to financial and cyber shocks.
+      examples: [Heat treaters and platers, Specialty coating shops, Small machine shops, Fastener makers, Electronic parts distributors]
+      relationship_to_naics: Classified across many manufacturing and wholesale industries; most of their output is commercial.
     crosswalk:
-      - {system: NAICS2022, code: "5417", title: Scientific Research and Development Services, note: Industry group covering physical, engineering and life sciences research.}
-      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: Includes chemistry and chemical engineering research.}
-      - {system: NAICS2022, code: "541380", title: Testing Laboratories and Services, note: Analytical and product testing.}
-    sources: [census-naics]
-    related: ["facility:chemical-research-laboratories", "category:engineering-services", "RELATED_TO industry:325"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "332", title: Fabricated Metal Product Manufacturing, note: Includes coating, heat treating and machining.}
+      - {system: NAICS2022, code: "3329", title: Other Fabricated Metal Product Manufacturing, note: Valves, bearings and fittings.}
+    sources: [gao, nist-mep, applied-insight-editorial]
+    related: ["category:component-suppliers", "guidance:supply-chain-illumination", "guidance:financial-resilience-small-suppliers", "control:supplier-flowdown", "org:nist-mep-centers", "guidance:cmmc-level-1"]
+    last_verified: 2026-12-19
 
-  - slug: chemical-recycling
-    name: Chemical recycling
-    category: Circular economy and environment
-    summary: Businesses that recover materials such as plastics, solvents and catalysts so they can be used again as feedstock or product.
+  - slug: organic-industrial-base
+    name: Organic industrial base
+    category: Government-owned base
+    summary: Government-owned arsenals, depots, ammunition plants and naval shipyards that manufacture, maintain and overhaul military equipment.
     details:
-      role: Recycling returns used materials to the value chain. It includes sorting and mechanical recovery, solvent recovery, and newer processes that break plastics down into chemical building blocks. It reduces demand for virgin feedstock and the quantity of waste needing disposal.
-      examples: [Materials recovery facilities, Solvent recovery, Plastics recycling and reprocessing, Catalyst and precious-metal recovery, Advanced (chemical) recycling of plastics]
-      relationship_to_naics_325: Classification depends on the activity. Sorting recyclables is Materials Recovery Facilities (NAICS 562920). Reformulating recycled plastics into resin compounds can fall inside NAICS 325 (325991, Custom Compounding of Purchased Resins). How newer advanced-recycling plants are classified varies with what they produce, so this crosswalk is approximate.
+      role: The organic industrial base provides capabilities that private industry cannot or will not sustain, such as certain ammunition and energetics production, and heavy maintenance of aircraft, ships, vehicles and missiles. Some sites are government-owned and government-operated; others are government-owned and contractor-operated.
+      examples: [Army arsenals and ammunition plants, Army and Marine Corps depots, Navy public shipyards and fleet readiness centers, Air Force air logistics complexes]
+      relationship_to_naics: Government establishments are mostly excluded from County Business Patterns, so the organic base is largely invisible in standard industry statistics even though its work falls in industries such as ammunition manufacturing and ship repair.
     crosswalk:
-      - {system: NAICS2022, code: "562920", title: Materials Recovery Facilities, note: Sorting and preparing recyclable materials.}
-      - {system: NAICS2022, code: "562211", title: Hazardous Waste Treatment and Disposal, note: Includes some solvent and hazardous material recovery combined with treatment.}
-      - {system: NAICS2022, code: "325991", title: Custom Compounding of Purchased Resins, note: Inside NAICS 325; includes reformulating resins from recycled plastics.}
-    sources: [census-naics, epa-p2]
-    related: ["facility:chemical-recycling-facilities", "category:waste-management", "category:environmental-services", "RELATED_TO industry:325991"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "332993", title: Ammunition (except Small Arms) Manufacturing, note: Contractor-operated plants may be counted; government-operated sites usually are not.}
+      - {system: NAICS2022, code: "336611", title: Ship Building and Repairing, note: Public naval shipyards are excluded from CBP.}
+    sources: [gao, crs, cisa-dib-sector, applied-insight-editorial]
+    related: ["facility:ammunition-plant", "facility:maintenance-depot", "facility:shipyard", "segment:munitions-energetics", "segment:shipbuilding", "category:logistics-sustainment"]
+    last_verified: 2026-12-19
 
-  - slug: waste-management
-    name: Waste management
-    category: Circular economy and environment
-    summary: Services that collect, treat and dispose of the hazardous and non-hazardous wastes generated by chemical operations.
+  - slug: materials-processors
+    name: Materials producers and processors
+    category: Industrial tiers
+    summary: Mines, refiners, mills and chemical producers that turn raw resources into the metals, alloys, magnets, composites and energetic materials the base relies on.
     details:
-      role: Chemical manufacturing produces wastes that must be treated, recycled, burned for energy recovery or disposed of under environmental rules. Specialised waste firms provide this capacity when it is not available on site.
-      examples: [Hazardous waste collection, Hazardous waste treatment and disposal, Incineration and energy recovery, Wastewater treatment services, Site remediation]
-      relationship_to_naics_325: Commercial waste firms are classified under Waste Management and Remediation Services (NAICS 562), not NAICS 325. Waste treatment units that a manufacturer runs at its own plant are counted with that plant.
+      role: Materials processors sit at the bottom of the supply chain. Concentration of processing in few countries is one of the most widely reported industrial base risks.
+      examples: [Specialty steel and titanium mills, Superalloy melters, Rare earth separation and magnet makers, Carbon fiber producers, Energetics precursor producers]
+      relationship_to_naics: Primary metals, mining and chemical manufacturing industries, which are outside this Atlas's core taxonomy. The Atlas links to them through the materials pages and the Chemical and Critical Manufacturing sector relationships.
     crosswalk:
-      - {system: NAICS2022, code: "562", title: Waste Management and Remediation Services, note: Subsector covering collection, treatment, disposal and remediation.}
-      - {system: NAICS2022, code: "562112", title: Hazardous Waste Collection, note: ""}
-      - {system: NAICS2022, code: "562211", title: Hazardous Waste Treatment and Disposal, note: ""}
-      - {system: NAICS2022, code: "562213", title: Solid Waste Combustors and Incinerators, note: ""}
-      - {system: NAICS2022, code: "562910", title: Remediation Services, note: ""}
-    sources: [census-naics, epa-rcra, epa-tri]
-    related: ["facility:waste-treatment-facilities", "category:chemical-recycling", "category:environmental-services", "REGULATED_BY regulation:rcra"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "332", title: Fabricated Metal Product Manufacturing, note: Downstream forming of processed metals; primary metal production is classified elsewhere.}
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["material:rare-earth-elements", "material:titanium", "material:specialty-steel", "material:energetic-materials", "sector:chemical", "sector:critical-manufacturing", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
 
-  - slug: equipment-manufacturing
-    name: Equipment manufacturing
-    category: Technology and equipment
-    summary: Makers of the vessels, heat exchangers, pumps, compressors, valves, piping and machinery that chemical plants are built from.
+  - slug: defense-services
+    name: Defense services
+    category: Services
+    summary: Firms that provide engineering, technical assistance, program support, training and professional services to defense organizations.
     details:
-      role: Chemical processes run inside engineered equipment. Equipment manufacturers supply new plants and provide the replacement parts that keep existing plants running safely. Long lead times for specialised equipment are a common factor in how quickly a plant can recover from damage.
-      examples: [Pressure vessels and storage tanks, Heat exchangers and boilers, Pumps and compressors, Industrial valves, Fabricated pipe and fittings, Process furnaces]
-      relationship_to_naics_325: Equipment makers are classified under fabricated metal product and machinery manufacturing (NAICS 332 and 333), not NAICS 325. They belong to the Critical Manufacturing sector and sell to many industries besides chemicals.
+      role: Services firms support program offices and operational units, often working on government networks or with large volumes of controlled unclassified information.
+      examples: [Systems engineering and technical assistance, Program management support, Training and simulation, Logistics analysis]
+      relationship_to_naics: Mostly classified in professional, scientific and technical services, particularly engineering services.
     crosswalk:
-      - {system: NAICS2022, code: "332410", title: Power Boiler and Heat Exchanger Manufacturing, note: ""}
-      - {system: NAICS2022, code: "332420", title: Metal Tank (Heavy Gauge) Manufacturing, note: ""}
-      - {system: NAICS2022, code: "332911", title: Industrial Valve Manufacturing, note: ""}
-      - {system: NAICS2022, code: "332996", title: Fabricated Pipe and Pipe Fitting Manufacturing, note: ""}
-      - {system: NAICS2022, code: "333248", title: All Other Industrial Machinery Manufacturing, note: Includes chemical processing machinery among many other types.}
-      - {system: NAICS2022, code: "333912", title: Air and Gas Compressor Manufacturing, note: ""}
-      - {system: NAICS2022, code: "333914", title: "Measuring, Dispensing, and Other Pumping Equipment Manufacturing", note: ""}
-      - {system: NAICS2022, code: "333994", title: Industrial Process Furnace and Oven Manufacturing, note: ""}
-    sources: [census-naics]
-    related: ["category:engineering-services", "category:industrial-automation", "RELATED_TO sector:critical-manufacturing"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Common classification for defense engineering support.}
+      - {system: NAICS2022, code: "541", title: "Professional, Scientific, and Technical Services", note: Parent sector of most services work.}
+    sources: [usaspending, census-naics, applied-insight-editorial]
+    related: ["segment:sustainment-services", "category:software-it-providers", "guidance:cui-basics", "regulation:dfars-252-204-7012", "org:leidos"]
+    last_verified: 2026-12-19
 
-  - slug: engineering-services
-    name: Engineering services
-    category: Knowledge and services
-    summary: Engineering, design, construction-support and maintenance firms that plan, build, inspect and repair chemical facilities.
+  - slug: research-institutions
+    name: Research institutions, FFRDCs and UARCs
+    category: Research and innovation
+    summary: Government laboratories, federally funded research and development centers, university affiliated research centers and universities that perform defense research.
     details:
-      role: Engineering firms design processes and plants, manage construction projects, and carry out studies such as hazard analyses. Maintenance contractors perform inspections, repairs and planned shutdown work (turnarounds).
-      examples: [Process and plant design, Engineering, procurement and construction management, Process hazard analysis facilitation, Inspection and testing, Industrial maintenance and turnaround services]
-      relationship_to_naics_325: Engineering and maintenance firms are service businesses classified under NAICS 541330 and related codes, not NAICS 325, even when their staff work full time at a chemical plant.
+      role: These institutions conduct basic and applied research, provide independent technical advice to government and help mature technologies for transition to industry.
+      examples: [Federally funded research and development centers, University affiliated research centers, Service and defense laboratories, University research groups]
+      relationship_to_naics: Nonprofit and private research organizations are classified in scientific research and development services; government laboratories are generally outside business statistics.
     crosswalk:
-      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Primary classification for engineering design firms.}
-      - {system: NAICS2022, code: "541380", title: Testing Laboratories and Services, note: Inspection and materials testing.}
-      - {system: NAICS2022, code: "541690", title: Other Scientific and Technical Consulting Services, note: Includes safety and technical consulting.}
-      - {system: NAICS2022, code: "811310", title: "Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance", note: Industrial equipment repair and maintenance.}
-    sources: [census-naics]
-    related: ["category:equipment-manufacturing", "category:industrial-automation", "category:safety-and-emergency-management"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: Includes commercial research.}
+      - {system: NAICS2022, code: "5417", title: Scientific Research and Development Services, note: Parent industry group.}
+    sources: [dod-cto, darpa, openalex, applied-insight-editorial]
+    related: ["org:mitre", "org:rand", "org:aerospace-corporation", "org:mit-lincoln-laboratory", "org:jhu-apl", "org:darpa", "facility:research-laboratory", "threat:foreign-influence-elicitation"]
+    last_verified: 2026-12-19
 
-  - slug: industrial-automation
-    name: Industrial automation
-    category: Technology and equipment
-    summary: Suppliers of the instruments, control systems, software and integration services that monitor and run chemical processes.
+  - slug: software-it-providers
+    name: Software and IT providers
+    category: Services
+    summary: Companies that develop mission and enterprise software, operate IT and cloud services and provide cybersecurity services to defense customers and contractors.
     details:
-      role: Automation suppliers provide sensors, analyzers, control systems, safety instrumented systems and the software that connects the plant floor to business systems. System integrators configure and maintain these systems. Their products are the operational technology that industrial cybersecurity aims to protect.
-      examples: [Process instruments and analyzers, Distributed control systems and programmable logic controllers, Safety instrumented systems, Industrial software and historians, Control system integration services]
-      relationship_to_naics_325: Automation vendors and integrators are classified under instrument and electrical equipment manufacturing (NAICS 3345 and 3353) or computer systems design (NAICS 5415), not NAICS 325.
+      role: Software increasingly determines system capability. IT and managed service providers also hold privileged access to many contractors' networks, which makes their security important to the whole base.
+      examples: [Mission software developers, Cloud service providers, Managed service and security providers, Enterprise IT integrators]
+      relationship_to_naics: Mostly classified in computer systems design and related services, within professional, scientific and technical services.
     crosswalk:
-      - {system: NAICS2022, code: "334513", title: "Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables", note: Process instruments and control hardware.}
-      - {system: NAICS2022, code: "334516", title: Analytical Laboratory Instrument Manufacturing, note: Laboratory and process analyzers.}
-      - {system: NAICS2022, code: "335314", title: Relay and Industrial Control Manufacturing, note: Industrial controls and motor control equipment.}
-      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Includes control system integrators among many other IT service firms.}
-    sources: [census-naics, nist-sp-800-82r3]
-    related: ["technology:dcs", "technology:plc", "category:equipment-manufacturing", "category:engineering-services", "GUIDED_BY regulation:isa-iec-62443"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "541", title: "Professional, Scientific, and Technical Services", note: Includes computer systems design and related services.}
+    sources: [dod-cio-cmmc, fedramp, applied-insight-editorial]
+    related: ["capability:command-control-software", "guidance:external-service-providers", "threat:managed-service-provider-compromise", "control:external-service-provider-oversight", "regulation:fedramp-equivalency", "sector:information-technology"]
+    last_verified: 2026-12-19
 
-  - slug: environmental-services
-    name: Environmental services
-    category: Circular economy and environment
-    summary: Consultants, laboratories and remediation firms that help chemical businesses measure, report and reduce their environmental effects.
+  - slug: innovative-small-businesses
+    name: Innovative small businesses and new entrants
+    category: Research and innovation
+    summary: Start-ups and small firms bringing commercial technology and new approaches to defense, often through prototype agreements and small business research programs.
     details:
-      role: Environmental service providers support permitting, emissions monitoring, release reporting, pollution prevention projects and clean-up of contaminated sites. Government environmental agencies set and enforce the rules.
-      examples: [Environmental consulting and permitting support, Air and water monitoring, Environmental laboratory analysis, Site remediation, Sustainability and pollution prevention advice]
-      relationship_to_naics_325: These are service businesses and government programmes classified under NAICS 541620, 562910 and 92411, not NAICS 325.
+      role: New entrants broaden the supplier base and bring commercial innovation, but face hurdles in contracting, security clearances, compliance and the transition from prototype to production.
+      examples: [Venture-backed defense technology firms, SBIR and STTR awardees, Commercial firms adapting dual-use products]
+      relationship_to_naics: Classified by their main activity, often research and development services or electronics manufacturing.
     crosswalk:
-      - {system: NAICS2022, code: "541620", title: Environmental Consulting Services, note: Primary classification for environmental consultants.}
-      - {system: NAICS2022, code: "541380", title: Testing Laboratories and Services, note: Environmental sample analysis.}
-      - {system: NAICS2022, code: "562910", title: Remediation Services, note: Clean-up of contaminated sites.}
-      - {system: NAICS2022, code: "92411", title: "Administration of Air and Water Resource and Solid Waste Management Programs", note: Government environmental programme administration.}
-    sources: [census-naics, epa-tri, epa-p2]
-    related: ["category:waste-management", "category:chemical-recycling", "GUIDED_BY regulation:iso-14001"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: Common for research-stage firms.}
+    sources: [sbir, diu, applied-insight-editorial]
+    related: ["org:diu", "org:sba", "guidance:dual-use-commercial-base", "guidance:financial-resilience-small-suppliers", "capability:uncrewed-systems"]
+    last_verified: 2026-12-19
 
-  - slug: safety-and-emergency-management
-    name: Safety and emergency management
-    category: Knowledge and services
-    summary: Fire services, hazardous materials responders, safety consultants, trainers and security providers that help prevent incidents and respond when they occur.
+  - slug: logistics-sustainment
+    name: Logistics and sustainment
+    category: Services
+    summary: The organizations that store, distribute, maintain and supply spare parts for military equipment throughout its service life.
     details:
-      role: Chemical facilities plan for emergencies together with local fire departments, emergency planning committees and specialised response contractors. Safety consultants and trainers support hazard analysis and workforce competence, and security firms provide guard and monitoring services.
-      examples: [Public fire departments and hazardous materials teams, Industrial emergency response contractors, Process safety consulting, Safety and emergency response training, Security guard and security system services]
-      relationship_to_naics_325: Public responders are government activities (NAICS 922) and belong to the Emergency Services sector. Private safety, training and security providers are service businesses. None are NAICS 325 establishments; a plant's own emergency response team is counted with the plant.
+      role: Logistics and sustainment keep fielded systems available. They include government supply agencies, depots, contractor logistics support and commercial carriers.
+      examples: [Spare parts supply and distribution, Contractor logistics support, "Maintenance, repair and overhaul", Transportation and storage]
+      relationship_to_naics: Spread across engineering services, repair and maintenance, wholesale trade and transportation industries, many outside this Atlas's core taxonomy.
     crosswalk:
-      - {system: NAICS2022, code: "922160", title: Fire Protection, note: Government fire departments.}
-      - {system: NAICS2022, code: "922190", title: "Other Justice, Public Order, and Safety Activities", note: Includes government emergency planning and management offices.}
-      - {system: NAICS2022, code: "541690", title: Other Scientific and Technical Consulting Services, note: Includes safety consulting.}
-      - {system: NAICS2022, code: "611430", title: Professional and Management Development Training, note: Includes workplace safety training providers.}
-      - {system: NAICS2022, code: "561612", title: Security Guards and Patrol Services, note: ""}
-      - {system: NAICS2022, code: "561621", title: Security Systems Services (except Locksmiths), note: ""}
-    sources: [census-naics, fema-preparedness, epa-epcra]
-    related: ["category:engineering-services", "RELATED_TO sector:emergency-services", "REGULATED_BY regulation:epcra", "REGULATED_BY regulation:osha-psm"]
-    last_verified: 2026-12-14
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Logistics engineering and support analysis.}
+    sources: [dla, gao, applied-insight-editorial]
+    related: ["org:dla", "facility:distribution-depot", "facility:maintenance-depot", "category:organic-industrial-base", "sector:transportation-systems", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: test-evaluation
+    name: Test and evaluation
+    category: Research and innovation
+    summary: Ranges, laboratories and organizations that test systems to verify performance, safety and suitability before and after fielding.
+    details:
+      role: Test and evaluation provides evidence for acquisition decisions. Test infrastructure is costly and shared across programs, so its capacity can limit development speed.
+      examples: [Open-air ranges, Wind tunnels and propulsion test facilities, Environmental and electromagnetic test laboratories, Software and cyber test environments]
+      relationship_to_naics: Commercial test laboratories are classified in architectural, engineering and related services; government ranges are outside business statistics.
+    crosswalk:
+      - {system: NAICS2022, code: "5413", title: "Architectural, Engineering, and Related Services", note: Includes testing laboratories.}
+    sources: [dod-cto, gao, applied-insight-editorial]
+    related: ["facility:test-range", "facility:research-laboratory", "capability:hypersonic-systems", "safety:range-safety", "technology:test-instrumentation"]
+    last_verified: 2026-12-19

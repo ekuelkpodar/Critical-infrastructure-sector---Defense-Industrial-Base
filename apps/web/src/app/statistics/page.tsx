@@ -5,14 +5,14 @@ import { Badge, Callout, Loading } from "@atlas/ui";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { StatExplorer } from "@/components/StatExplorer";
 
-export const metadata: Metadata = { title: "Production Statistics", description: "National production indicators for the chemical sector: fertilizer production and use by nutrient and the number of chemicals reported to EPA, each as dated observations." };
+export const metadata: Metadata = { title: "Procurement Statistics", description: "DoD contract obligations by fiscal year, component, industry and state, each as a dated observation from USAspending.gov." };
 
 export default function Page() {
   return (
     <div>
-      <PageHeader title="Production Statistics" crumbs={crumbsFor("/statistics")} badges={<Badge tone="accent">Public statistics</Badge>} description="National production indicators for the chemical sector: fertilizer production and use by nutrient and the number of chemicals reported to EPA, each as dated observations." />
-      <div className="mb-5"><Callout title="What is and is not here">Loaded: FAOSTAT fertilizer production and agricultural use by nutrient, and the count of chemicals reported under EPA Chemical Data Reporting. Not loaded: CDR production volumes, USGS mineral commodity data and Census product shipments. A reporting population is never presented as the whole industry.</Callout></div>
-      <Suspense fallback={<Loading />}><StatExplorer domains={["production"]} defaultMetric="fertilizer-production" /></Suspense>
+      <PageHeader title="Procurement Statistics" crumbs={crumbsFor("/statistics")} badges={<Badge tone="accent">Public statistics</Badge>} description="DoD contract obligations by fiscal year, component, industry (NAICS as coded on each award) and state of performance, each as a dated observation." />
+      <div className="mb-5"><Callout title="What is and is not here">Loaded: USAspending.gov DoD contract obligations (award types A–D), fiscal years 2017–2025, nationally, by component, by the top 25 NAICS codes and by state of performance. Not loaded: grants and other transaction agreements, subcontract flows, budget authority, RDT&E appropriations and production quantities. Obligations are not outlays or contractor revenue, and nominal dollars are not adjusted for inflation.</Callout></div>
+      <Suspense fallback={<Loading />}><StatExplorer domains={["procurement"]} defaultMetric="dod-contract-obligations" /></Suspense>
     </div>
   );
 }

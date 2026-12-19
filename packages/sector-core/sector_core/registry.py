@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from . import models as m
+from .settings import get_settings
 
 
 @dataclass(frozen=True)
@@ -24,11 +25,11 @@ class ContentType:
 
     def route_for(self, record: Any) -> str:
         if self.table == "guidance_topics":
-            base = {"physical-security": "/physical-security", "emergency-preparedness": "/emergency", "resilience": "/resilience"}
+            base = {"physical-security": "/physical-security", "emergency-preparedness": "/emergency", "resilience": "/resilience", "cmmc": "/cmmc"}
             return f"{base.get(record.module, '/resilience')}/{record.slug}"
         if self.table == "technologies" and (record.category or "") == "Emerging technologies":
             return f"/emerging-tech/{record.slug}"
-        if self.table == "segments" and record.slug == "fertilizers":
+        if self.table == "segments" and record.slug == "fertilizers" and get_settings().sector == "chemical":
             return "/fertilizer"
         return self.route.format(slug=record.slug)
 
@@ -38,11 +39,12 @@ CONTENT_TYPES: dict[str, ContentType] = {c.table: c for c in [
     ContentType("threat_categories", m.ThreatCategory, "threat", "HazardCategory", "Threat category", "/cyber/{slug}"),
     ContentType("security_controls", m.SecurityControl, "control", "SecurityControl", "Security control", "/cyber-defense/{slug}"),
     ContentType("safety_controls", m.SafetyControl, "safety", "SafetyControl", "Process safety topic", "/process-safety/{slug}"),
-    ContentType("guidance_topics", m.GuidanceTopic, "guidance", "SafetyControl", "Guidance topic", "/resilience/{slug}", columns=("module",)),
+    ContentType("guidance_topics", m.GuidanceTopic, "guidance", "SafetyControl", "Guidance topic", "/resilience/{slug}", columns=("module",),
+                extras=("family_id", "family_abbrev", "requirements_rev2")),
     ContentType("facility_types", m.FacilityType, "facility", "FacilityType", "Facility type", "/facilities/{slug}"),
     ContentType("regulatory_documents", m.RegulatoryDocument, "regulation", "Regulation", "Regulation or standard", "/regulations/{slug}",
                 columns=("issuing_authority", "jurisdiction", "doc_type", "publication_date", "revision_date", "effective_date", "legal_status", "official_url"),
-                children=("versions",)),
+                extras=("verify",), children=("versions",)),
     ContentType("incidents", m.Incident, "incident", "Incident", "Incident", "/incidents/{slug}",
                 columns=("date", "incident_category", "investigation_status", "official_url"), children=("lessons",)),
     ContentType("chemical_families", m.ChemicalFamily, "family", "ChemicalFamily", "Chemical family", "/chemicals?family={slug}"),
@@ -57,7 +59,7 @@ CONTENT_TYPES: dict[str, ContentType] = {c.table: c for c in [
                 columns=("level",), children=("modules", "quiz")),
     ContentType("simulation_models", m.SimulationModel, "simulation", "LearningModule", "Simulation model", "/simulation?model={slug}"),
     ContentType("assessment_templates", m.AssessmentTemplate, "assessment", "LearningModule", "Assessment template", "/assessment"),
-    ContentType("products", m.Product, "product", "Product", "Product family", "/chemicals"),
+    ContentType("products", m.Product, "capability", "Product", "Capability area", "/capabilities/{slug}", extras=("naics",)),
     ContentType("hazard_categories", m.HazardCategory, "hazard", "HazardCategory", "Hazard category", "/process-safety"),
     ContentType("organization_categories", m.OrganizationCategory, "orgcat", "Organization", "Organization category", "/organizations?type={slug}"),
 ]}

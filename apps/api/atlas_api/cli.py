@@ -12,7 +12,7 @@ from sector_core.db import session_scope
 from sector_core.publication import ROLES, transition, utcnow
 from sector_core.settings import REPO_ROOT, get_settings
 
-app = typer.Typer(no_args_is_help=True, add_completion=False, help="Chemical Intelligence Atlas administration")
+app = typer.Typer(no_args_is_help=True, add_completion=False, help="Defense Industrial Base Intelligence Atlas administration")
 
 
 @app.command()
@@ -45,14 +45,14 @@ def seed(quiet: bool = False) -> None:
 
 
 @app.command()
-def ingest(adapter: str = typer.Argument(..., help="cbp | bls | faostat | tri | pubchem | openalex | trade"),
+def ingest(adapter: str = typer.Argument(..., help="usaspending | cbp | bls | openalex | trade | verify-regulations"),
            load: bool = typer.Option(True, help="Load the new snapshot into the database as 'validated' and queue it for review")) -> None:
     """Download from an official source, write a snapshot file, and queue the new version for review."""
-    from atlas_ingestion import bls, cbp, census_api, faostat, openalex, pubchem, tri
+    from atlas_ingestion import bls, cbp, census_api, openalex, regcheck, usaspending
     from atlas_ingestion.core import load_snapshot
 
-    adapters = {"cbp": cbp.fetch, "bls": bls.fetch, "faostat": faostat.fetch, "tri": tri.fetch, "pubchem": pubchem.fetch,
-                "openalex": openalex.fetch, "trade": census_api.fetch}
+    adapters = {"usaspending": usaspending.fetch, "cbp": cbp.fetch, "bls": bls.fetch, "openalex": openalex.fetch,
+                "trade": census_api.fetch, "verify-regulations": regcheck.fetch}
     if adapter not in adapters:
         raise typer.BadParameter(f"unknown adapter; choose from {', '.join(adapters)}")
     try:

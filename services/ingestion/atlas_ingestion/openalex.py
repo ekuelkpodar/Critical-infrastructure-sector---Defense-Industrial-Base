@@ -1,4 +1,4 @@
-"""OpenAlex works metadata for the Research Intelligence module."""
+"""OpenAlex works metadata for the Research and Development Intelligence module."""
 from __future__ import annotations
 
 from datetime import date
@@ -9,14 +9,14 @@ from .core import RateLimiter, Snapshot, http_client, request_with_retry
 
 API = "https://api.openalex.org/works"
 QUERIES = {
-    "Process safety": "chemical process safety management",
-    "Industrial cybersecurity": "industrial control system cybersecurity",
-    "Supply chain resilience": "chemical supply chain resilience",
-    "Green chemistry": "green chemistry sustainable chemical manufacturing",
-    "Fertilizer and food systems": "nitrogen fertilizer food security",
-    "Chemical recycling": "chemical recycling of plastics",
-    "Industrial AI": "machine learning chemical process industry",
-    "Critical infrastructure": "critical infrastructure interdependencies",
+    "Defense industrial base": "defense industrial base",
+    "Defense acquisition and procurement": "defense acquisition procurement",
+    "Supply chain resilience": "defense supply chain resilience critical minerals",
+    "Supply chain cybersecurity": "cybersecurity supply chain risk management",
+    "Hardware security and microelectronics": "hardware security trusted microelectronics",
+    "Advanced manufacturing": "additive manufacturing aerospace",
+    "Hypersonics": "hypersonic vehicle",
+    "Dual-use innovation": "dual-use technology military innovation",
 }
 FIELDS = "id,doi,title,publication_year,cited_by_count,primary_location,authorships,open_access,topics,type"
 
@@ -36,7 +36,7 @@ def parse_work(w: dict, theme: str, query: str) -> dict | None:
 
 
 def fetch(per_query: int = 15) -> Snapshot:
-    snap = Snapshot(dataset="openalex-chemical-sector-works", adapter="openalex", version_label=date.today().isoformat(),
+    snap = Snapshot(dataset="openalex-dib-works", adapter="openalex", version_label=date.today().isoformat(),
                     retrieved_at=date.today(), source_urls=[API])
     key = get_settings().openalex_api_key
     limiter = RateLimiter(2)

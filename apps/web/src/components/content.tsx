@@ -23,8 +23,8 @@ const REL_LABEL: Record<string, [string, string]> = {
   DEPENDS_ON_CATEGORY: ["Depends on", "Supports"], RELATED_TO: ["Related", "Related"], REPORTED_BY: ["Reported by", "Reports"], DOCUMENTED_IN: ["Documented in", "Documents"],
 };
 const TYPE_PLURAL: Record<string, string> = {
-  Chemical: "Chemicals", ChemicalFamily: "Chemical families", RawMaterial: "Raw materials", Technology: "Technologies", HazardCategory: "Threat categories", SecurityControl: "Security controls",
-  SafetyControl: "Safety and preparedness topics", FacilityType: "Facility types", Regulation: "Regulations and programs", Standard: "Standards and guidance", Incident: "Incident case studies",
+  Product: "Capability areas", RawMaterial: "Critical materials", Technology: "Technologies", HazardCategory: "Threat categories", SecurityControl: "Security controls",
+  SafetyControl: "Safety, security, CMMC and preparedness topics", FacilityType: "Facility types", Regulation: "Regulations and programs", Standard: "Standards and guidance", Incident: "Incident case studies",
   Organization: "Organizations", LearningModule: "Courses and simulations", Industry: "Industries", IndustrySubsector: "Industry categories", CriticalInfrastructureSector: "Infrastructure sectors", Dataset: "Datasets",
 };
 

@@ -7,12 +7,14 @@ import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 import { sourceLine } from "@/lib/series";
 
-export const metadata: Metadata = { title: "Industry Ecosystem", description: "The structure of the chemical sector: NAICS 325 manufacturing plus distribution, storage, transport and end users classified elsewhere." };
+export const metadata: Metadata = { title: "Industry Ecosystem", description: "The structure of the defense industrial base: the manufacturing industries where most defense platforms are built, plus the prime, sub-tier, service, research and government roles classified elsewhere." };
 
 export default async function Ecosystem() {
   const d = await api<any>("/industries");
+  const codes = new Set(d.industries.map((i: any) => i.code));
   const by = (parent: string | null) => d.industries.filter((i: any) => i.parent === parent);
-  const tree = by("325").map((g: any, n: number) => ({
+  const roots = d.industries.filter((i: any) => !i.parent || !codes.has(i.parent));
+  const tree = roots.map((g: any, n: number) => ({
     name: `${g.code} ${short(g.title)}`, slot: n, value: g.establishments ?? undefined,
     children: by(g.code).map((c: any) => ({ name: `${c.code} ${short(c.title)}`, value: c.establishments ?? undefined })).filter((c: any) => c.value),
   })).filter((g: any) => g.value);
@@ -20,19 +22,19 @@ export default async function Ecosystem() {
   for (const g of tree) if (g.children.length) delete (g as any).value;
   return (
     <div className="space-y-6">
-      <PageHeader title="Industry Ecosystem" crumbs={crumbsFor("/ecosystem")} badges={<><Badge tone="accent">NAICS 2022</Badge><Badge>{d.industries.length} manufacturing categories</Badge><Badge>{d.ecosystem.length} wider ecosystem categories</Badge></>}
-        description="Chemical manufacturing (NAICS 325) is the statistical core of the sector. The wider ecosystem also includes wholesalers, storage, transport and industrial users that official statistics classify under other codes." />
-      <Callout title="NAICS 325 is not the whole sector">{d.note}</Callout>
+      <PageHeader title="Industry Ecosystem" crumbs={crumbsFor("/ecosystem")} badges={<><Badge tone="accent">NAICS 2022</Badge><Badge>{d.industries.length} industry categories</Badge><Badge>{d.ecosystem.length} wider ecosystem categories</Badge></>}
+        description="Aerospace, shipbuilding, ordnance, armored vehicles and guidance electronics are where most defense platforms are built. The wider ecosystem also includes sub-tier component makers, services, research organisations and government-owned plants that statistics classify elsewhere or not at all." />
+      <Callout title="No NAICS code is defense-only">{d.note}</Callout>
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card>
-          <CardTitle sub={`Inner ring: industry groups. Outer ring: industries with published counts. Sized by establishments, ${d.establishments_period}. Select a segment to zoom.`}>Chemical manufacturing by industry group</CardTitle>
-          <SunburstChart title={`NAICS 325 structure by establishments, ${d.establishments_period}`} unit="establishments" height={430} data={tree} source={sourceLine(d.establishments_provenance)} />
+          <CardTitle sub={`Inner ring: industry groups. Outer ring: industries with published counts. Sized by establishments, ${d.establishments_period}. Select a segment to zoom.`}>Defense-related manufacturing by industry</CardTitle>
+          <SunburstChart title={`Defense-related manufacturing structure by establishments, ${d.establishments_period}`} unit="establishments" height={430} data={tree} source={sourceLine(d.establishments_provenance)} />
           <p className="mt-2 text-xs text-muted">Only categories with a published national count are drawn; some detailed industries are not in the loaded extract.</p>
         </Card>
         <Card>
-          <CardTitle sub="Seven industry groups under NAICS 325" action={<Link className="link text-sm" href="/industries">Full taxonomy</Link>}>Manufacturing groups</CardTitle>
+          <CardTitle sub="Top-level industries in the taxonomy" action={<Link className="link text-sm" href="/industries">Full taxonomy</Link>}>Manufacturing groups</CardTitle>
           <ul className="divide-y divide-line">
-            {by("325").map((g: any) => (
+            {roots.map((g: any) => (
               <li key={g.code} className="py-2.5">
                 <Link href={`/industries/${g.code}`} className="group flex items-baseline gap-3">
                   <span className="num w-12 shrink-0 font-mono text-sm text-muted">{g.code}</span>
@@ -45,8 +47,8 @@ export default async function Ecosystem() {
         </Card>
       </div>
       <section aria-labelledby="wider">
-        <h2 id="wider" className="text-lg font-semibold">The wider chemical ecosystem</h2>
-        <p className="mb-3 mt-1 max-w-[80ch] text-sm text-muted">Categories that handle, move, store or depend on chemicals but are counted under other NAICS codes. Each profile lists the codes it is cross-referenced to.</p>
+        <h2 id="wider" className="text-lg font-semibold">The wider defense industrial ecosystem</h2>
+        <p className="mb-3 mt-1 max-w-[80ch] text-sm text-muted">Roles across the supplier tiers — primes, sub-tier suppliers, services, research and government industrial facilities — that do not map to a single NAICS code. Each profile lists the codes it is cross-referenced to.</p>
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {d.ecosystem.map((e: any) => (
             <li key={e.slug}><LinkCard href={e.route} title={e.name} meta={e.crosswalk.slice(0, 4).map((c: any) => <Badge key={c.code} title={c.title}>NAICS {c.code}</Badge>)}>{e.summary}</LinkCard></li>

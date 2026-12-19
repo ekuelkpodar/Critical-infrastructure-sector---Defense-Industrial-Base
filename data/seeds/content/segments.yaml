@@ -1,241 +1,275 @@
-# Segment profiles for modules 5-10. Educational, industry-level descriptions. No statistics are
-# stated here: quantitative figures are served from statistical_observations with provenance.
+# Segment profiles of the Defense Industrial Base (Sector 06). Educational, industry-level descriptions.
+# No statistics are stated here: quantitative figures are served from statistical_observations with
+# provenance. No company rankings, facility locations or program budgets.
 table: segments
 items:
-  - slug: fertilizers
-    name: Fertilizer Intelligence
-    category: Agricultural chemicals
-    naics: ["3253"]
-    summary: Fertilizers supply the nitrogen, phosphorus and potassium that crops remove from the soil. The fertilizer industry links natural gas, mined minerals and chemical manufacturing to the food supply.
+  - slug: aerospace
+    name: Military aerospace
+    category: Platforms
+    naics: ["3364", "336411", "336412", "336413"]
+    summary: The industries that design, build and support military aircraft, aircraft engines and the parts that go into them. Most aerospace suppliers also serve commercial aviation, so the two markets share factories, people and materials.
     details:
-      what_it_is: The part of the chemical industry that makes plant nutrients - nitrogen products from ammonia, phosphates from phosphate rock and potassium from mined potash - plus the blenders and distributors that deliver them to farms. Statistically, manufacturers are classified in NAICS 3253 together with pesticide and other agricultural chemical makers.
-      why_it_matters: Harvests carry nutrients off the field, and soils cannot replace them fast enough to sustain modern yields. Fertilizer availability and price therefore feed directly into crop production, food prices and food security, which is why this segment is a core link between the Chemical Sector and the Food and Agriculture Sector.
+      what_it_is: The segment covers fixed-wing combat, mobility and surveillance aircraft, rotorcraft, uncrewed aircraft, engines and the large tier of structures, landing gear, actuation and avionics suppliers beneath them. Statistically, manufacturers sit in NAICS 3364 (Aerospace Product and Parts Manufacturing) alongside commercial aerospace.
+      why_it_matters: Air power depends on aircraft that are produced over long periods and then supported for decades. Because military and commercial aviation draw on the same castings, forgings, engines and skilled workforce, demand shifts in one market affect capacity and lead times in the other.
       major_product_families:
-        - "Nitrogen fertilizers: anhydrous ammonia, urea, ammonium nitrate, urea-ammonium nitrate solutions, ammonium sulfate"
-        - "Phosphate fertilizers: diammonium phosphate (DAP), monoammonium phosphate (MAP), superphosphates"
-        - "Potassium fertilizers: potassium chloride (muriate of potash), potassium sulfate"
-        - NPK blends and compound fertilizers
-        - Organic fertilizers, micronutrients and biofertilizers
-        - Controlled-release and stabilised (enhanced-efficiency) fertilizers
+        - Combat aircraft and bombers
+        - Mobility, tanker and special-mission aircraft
+        - Rotorcraft and tiltrotors
+        - Uncrewed aircraft systems
+        - Aircraft engines and engine parts
+        - Aerostructures, landing gear and flight controls
+        - Avionics and mission systems integrated by electronics suppliers
       value_chain:
-        - "Raw materials: natural gas and air for nitrogen; phosphate rock and sulfur for phosphate; potash ore for potassium"
-        - "Primary manufacturing: ammonia, phosphoric acid and potash processing"
-        - "Finished products: granulation, solutions and compound fertilizers"
-        - "Distribution: terminals, wholesalers, blenders and agricultural retailers"
-        - "Application: farms, guided by soil testing and agronomic advice"
-      key_uses: [Field crops such as corn and wheat, "Fruit, vegetable and specialty crops", Pasture and forage, Turf and ornamental horticulture]
+        - "Materials: titanium, nickel superalloys, aluminum alloys and carbon-fiber composites"
+        - "Parts and components: castings, forgings, machined parts, fasteners and composite structures"
+        - "Subsystems: engines, landing gear, actuation, power, environmental control and avionics"
+        - "Prime integration: final assembly, systems integration and flight test"
+        - "Sustainment: depot maintenance, spare parts, upgrades and modernization over the service life"
+      key_uses: [Air superiority and strike, Airlift and aerial refueling, "Intelligence, surveillance and reconnaissance", Search and rescue, Training]
       trends:
-        - Lower-carbon ammonia made with carbon capture or renewable electricity
-        - Enhanced-efficiency products that reduce nutrient losses
-        - Precision agriculture and variable-rate application
-        - Nutrient recovery and recycling from wastewater and manure
-        - Attention to supply security after recent price volatility
-      sustainability: The main environmental challenges are greenhouse gas emissions from ammonia and nitric acid production, and nutrient losses to water and air after application. The industry and farmers address these through energy efficiency and abatement at plants, lower-carbon production routes and nutrient stewardship in the field.
+        - Digital engineering and model-based design across the life cycle
+        - Collaborative uncrewed aircraft operating with crewed aircraft
+        - Engine durability and propulsion modernization
+        - Supplier capacity constraints in castings, forgings and skilled labor
+        - Additive manufacturing for qualified parts and spares
+      sustainability: Military aircraft are typically supported for decades after production ends, so sustainment - spare parts, obsolescence management and depot capacity - shapes long-term readiness. Workforce considerations include the time needed to train machinists, inspectors and engineers, competition for those skills with commercial aerospace, and retirement of experienced staff.
       sections:
-        - "Why plants need nutrients :: Plants build themselves from carbon dioxide, water and about seventeen essential elements. Nitrogen (N), phosphorus (P) and potassium (K) are the three primary nutrients because crops need them in the largest amounts: nitrogen drives leaf growth and protein, phosphorus supports roots, energy transfer and seed formation, and potassium regulates water use and resilience to stress. Calcium, magnesium and sulfur are secondary nutrients, and micronutrients such as zinc, boron and iron are needed in trace amounts."
-        - "Fertilizer and food security :: Every harvest removes nutrients from the field. Without replacing them, yields decline. Mineral fertilizers allow the same land to produce far more food than natural soil fertility alone, and researchers widely credit synthetic nitrogen with supporting a large share of the world's food production. Because fertilizer is a significant farm input cost, its availability and price affect what farmers plant, how much they harvest and ultimately what food costs."
-        - "Fertilizer and agricultural productivity :: Crop yield responds to nutrients with diminishing returns: the first units applied add the most yield, and beyond the crop's need extra fertilizer adds cost and environmental loss without benefit. Agronomists use soil tests, crop removal estimates and field trials to recommend rates that balance productivity, profitability and environmental protection."
-        - "Nitrogen fertilizers :: Almost all nitrogen fertilizer starts as ammonia, made by combining nitrogen from air with hydrogen, which today comes mostly from natural gas. Ammonia can be applied directly or converted into urea, ammonium nitrate, urea-ammonium nitrate solutions and ammonium sulfate. Because natural gas is both feedstock and fuel, nitrogen fertilizer costs follow gas prices closely."
-        - "Phosphorus fertilizers :: Phosphorus comes from mined phosphate rock, which is treated with sulfuric acid to make phosphoric acid and then combined with ammonia to make products such as DAP and MAP. Phosphate rock has no substitute as an agricultural phosphorus source, and economic deposits are concentrated in a limited number of countries."
-        - "Potassium fertilizers :: Potassium is supplied mainly as potassium chloride, known as muriate of potash, mined from ancient evaporated seabeds. Potassium sulfate is used for chloride-sensitive crops. The United States imports most of the potash it uses, which makes trade and rail logistics important to supply."
-        - "NPK blends and compound fertilizers :: Many crops need more than one nutrient at once. Blenders physically mix granular products to a target ratio, while compound fertilizers combine nutrients in each granule. The three numbers on a fertilizer bag give the guaranteed percentages of nitrogen, phosphate (as P2O5) and potash (as K2O)."
-        - "Organic fertilizers :: Manure, compost, biosolids and other organic materials recycle nutrients and add organic matter that improves soil structure. Their nutrient content is lower and more variable than mineral fertilizers, and nutrients are released as the material decomposes, so they are usually managed alongside mineral sources."
-        - "Micronutrients :: Zinc, boron, manganese, iron, copper and molybdenum are needed in very small amounts, but a deficiency of any one can limit yield. They are supplied as specialty products, often chelated to keep them plant-available, and are applied to soil, to leaves or as coatings on other fertilizers."
-        - "Biofertilizers and biostimulants :: Biofertilizers contain living microorganisms, such as nitrogen-fixing bacteria used with legumes or fungi that help roots reach phosphorus. Biostimulants are substances that support plant growth processes. This is a fast-developing area, and performance depends strongly on crop, soil and conditions."
-        - "Controlled-release and enhanced-efficiency fertilizers :: Coated granules release nutrients gradually, and stabilisers slow the soil processes that convert nitrogen into forms easily lost to air or water. These products aim to keep nutrients available when the crop needs them and to reduce losses."
-        - "Precision agriculture :: Soil sampling, yield maps, satellite and drone imagery, crop sensors and GPS-guided variable-rate equipment let farmers apply different rates in different parts of a field. Digital agronomy tools use weather and crop models to time applications. The goal is to match supply to crop demand as closely as possible."
-        - "Responsible nutrient use and 4R stewardship :: The 4R framework summarises good practice as the right source, at the right rate, at the right time, in the right place. Paired with conservation practices such as cover crops and buffer strips, it helps keep nutrients in the root zone and out of streams, groundwater and the atmosphere."
-        - "Environmental management :: Nutrients that escape the field can cause problems: nitrate can reach groundwater, phosphorus and nitrogen can fuel algal blooms and low-oxygen zones in lakes and coastal waters, and some nitrogen is lost as ammonia or as nitrous oxide, a potent greenhouse gas. At the manufacturing stage, the main issues are carbon dioxide from ammonia production, nitrous oxide from nitric acid production and by-product gypsum from phosphoric acid."
-        - "National and international markets :: Fertilizers are globally traded commodities. Prices respond to energy costs, crop prices, trade measures, weather and events in major producing regions, and can change sharply from one season to the next. The charts in this module show nutrient production, use and trade from FAOSTAT and price indexes from the Bureau of Labor Statistics, each labelled with its source and period."
-        - "Fertilizer trade :: Countries rarely have natural gas, phosphate rock and potash all together, so trade is essential. The United States produces much of its own nitrogen and phosphate but depends on imports for most potash and for part of its nitrogen supply. Seasonal demand means product must move through ports, rivers, railways and pipelines ahead of planting, linking fertilizer supply to the Transportation Systems Sector."
-        - "Affordability :: Fertilizer is one of the largest operating costs for many crop farms. When prices rise faster than crop prices, farmers may reduce rates, switch crops or draw down soil reserves. Affordability concerns are most acute for smallholder farmers in lower-income countries, where reduced use can directly reduce food production."
-        - "Sustainable manufacturing :: Producers improve energy efficiency, capture and use or store carbon dioxide from ammonia plants, install nitrous oxide abatement at nitric acid plants and recover heat for power. Newer projects aim to make ammonia with hydrogen from renewable-powered electrolysis or with carbon capture, often described as green and blue ammonia."
-        - "Emerging fertilizer technologies :: Research areas include low-carbon and small-scale distributed ammonia production, smart coatings that respond to soil conditions, nutrient recovery from wastewater and manure, microbial products that help crops obtain nitrogen, and data-driven decision tools. Many are at an early or demonstration stage, and their eventual scale is uncertain."
-        - "How to read this module responsibly :: This module explains the industry at a national and category level. It does not list product quantities held at specific locations. Statistics shown come from the named sources for the stated years; a blank value means the data has not been ingested or is withheld by the source, not that the value is zero."
-    sources: [usda-ers, usgs-nmic, faostat, census-naics, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3253", "SUPPLIES_CATEGORY sector:food-and-agriculture", "DEPENDS_ON_CATEGORY material:natural-gas", "DEPENDS_ON_CATEGORY material:phosphate-rock", "DEPENDS_ON_CATEGORY material:potash", "family:fertilizers", "chemical:ammonia", "chemical:urea", "chemical:diammonium-phosphate", "chemical:potassium-chloride"]
-    last_verified: 2026-12-14
+        - "Military and commercial overlap :: Many aerospace suppliers sell to both airlines and the military. Shared suppliers can lower costs and keep production lines warm, but they also mean that commercial demand surges or downturns change the capacity available to defense programs."
+        - "How to read this segment :: Industry statistics for NAICS 3364 include commercial aerospace. A rise or fall in employment or establishments does not by itself indicate a change in defense production."
+    sources: [census-naics, cisa-dib-sector, dod-industrial-base-policy, applied-insight-editorial]
+    related: ["BELONGS_TO industry:3364", "capability:combat-aircraft", "capability:mobility-tanker-aircraft", "capability:rotorcraft", "capability:aircraft-engines", "capability:uncrewed-systems", "DEPENDS_ON_CATEGORY material:titanium", "DEPENDS_ON_CATEGORY material:nickel-superalloys", "DEPENDS_ON_CATEGORY material:carbon-fiber-composites", "facility:final-assembly-plant", "facility:composites-fabrication", "SUPPLIES_CATEGORY sector:transportation-systems", "regulation:as9100"]
+    last_verified: 2026-12-19
 
-  - slug: petrochemicals
-    name: Petrochemical Intelligence
-    category: Basic chemicals
-    naics: ["32511"]
-    summary: Petrochemicals are the building-block chemicals made from oil and natural gas. A small number of them start the value chains that end in most plastics, synthetic fibres, rubber and solvents.
+  - slug: shipbuilding
+    name: Naval shipbuilding and repair
+    category: Platforms
+    naics: ["3366", "336611"]
+    summary: Shipyards and their suppliers build, repair and modernize warships, submarines and support ships. The naval shipbuilding base is concentrated in a small number of large yards supported by a wide network of component suppliers.
     details:
-      what_it_is: The segment that converts hydrocarbon feedstocks - ethane, propane, naphtha and refinery streams - into olefins (ethylene, propylene, butadiene), aromatics (benzene, toluene, xylenes) and methanol. NAICS 32511 covers petrochemical manufacturing itself; the derivatives made from these building blocks fall in other basic chemical and resin industries.
-      why_it_matters: Nearly every manufactured product contains something derived from a petrochemical. The segment is capital-intensive and highly integrated, so a disruption at the building-block stage can ripple through many downstream industries.
+      what_it_is: The segment covers new construction of surface combatants, submarines, amphibious and auxiliary ships, plus the maintenance, repair and modernization of ships in service. Private shipyards are classified in NAICS 336611 (Ship Building and Repairing); publicly owned naval shipyards are part of the organic industrial base.
+      why_it_matters: Ships take years to build and serve for decades, so shipyard capacity, workforce and supplier health determine how quickly a navy can grow, replace or repair its fleet. Ship repair availability also directly affects how many ships are ready for operations.
       major_product_families:
-        - "Olefins: ethylene, propylene, butadiene"
-        - "Aromatics: benzene, toluene, xylenes"
-        - Methanol and synthesis-gas derivatives
-        - "First-line derivatives: ethylene oxide, ethylene glycol, styrene, vinyl chloride"
+        - Surface combatants
+        - Submarines
+        - Amphibious and auxiliary ships
+        - Shipboard propulsion, power and auxiliary machinery
+        - Combat systems integrated aboard ships
+        - Repair, maintenance and modernization services
       value_chain:
-        - "Feedstocks: natural gas liquids, naphtha and refinery streams"
-        - "Building blocks: steam cracking, reforming and synthesis-gas processes (described here only at a conceptual level)"
-        - "Intermediates: oxides, glycols, monomers and solvents"
-        - "Polymers and finished chemicals: resins, fibres, rubber, coatings"
-        - "End markets: packaging, construction, automotive, textiles, healthcare, electronics"
-      key_uses: [Plastics and packaging, Synthetic fibres and rubber, "Solvents, coatings and adhesives", Detergent and pharmaceutical intermediates]
+        - "Materials: steel plate, specialty steel, copper-nickel and other alloys"
+        - "Components: valves, pumps, pipe, electrical equipment, castings and forgings"
+        - "Major equipment: propulsion, power generation, combat and navigation systems"
+        - "Shipyard construction: module fabrication, outfitting, integration and testing"
+        - "Delivery, post-delivery work and through-life repair and modernization"
+      key_uses: [Sea control and power projection, Undersea warfare and strategic deterrence, Amphibious operations, Fleet logistics and replenishment]
       trends:
-        - Use of low-cost ethane from shale gas as the dominant United States feedstock
-        - Electrification of process heat and low-carbon hydrogen as fuel
-        - Carbon capture at large emitting units
-        - Recycled and bio-based feedstocks alongside fossil feeds
-        - Exposure of coastal production regions to extreme weather
-      sustainability: Building-block production is among the most energy- and emissions-intensive activities in the chemical industry. Decarbonisation options include efficiency, electrified furnaces, hydrogen firing, carbon capture and alternative feedstocks, alongside product stewardship and plastics circularity.
-      sections:
-        - "From a few molecules to thousands of products :: Seven building blocks - ethylene, propylene, butadiene, benzene, toluene, xylenes and methanol - account for the starting point of most organic chemical value chains. Following one of them downstream, for example ethylene to polyethylene to packaging film, is a good way to understand how the industry is organised."
-        - "Co-products and integration :: Petrochemical plants make several products at once, and the mix depends on the feedstock. Lighter feeds such as ethane yield mostly ethylene, while heavier feeds yield more propylene, butadiene and aromatics. This is why plants are often integrated with refineries and with derivative units, and why a feedstock shift can tighten supply of a co-product."
-        - "Geography in general terms :: Production clusters near feedstock supply, pipelines, storage and ports. Clustering brings efficiency through shared infrastructure, and it also means regional events such as hurricanes or severe freezes can affect a large share of capacity at once. The Geographic Atlas shows only aggregated state-level statistics."
-        - "Safety and environmental context :: These facilities handle large volumes of flammable materials and are subject to process safety, risk management and air-quality regulations. See the Process Safety and Regulatory Intelligence modules for how those frameworks work."
-    sources: [census-naics, eia, census-story-2026-chem, applied-insight-editorial]
-    related: ["BELONGS_TO industry:32511", "DEPENDS_ON_CATEGORY material:natural-gas-liquids", "DEPENDS_ON_CATEGORY material:naphtha", "DEPENDS_ON_CATEGORY sector:energy", "SUPPLIES_CATEGORY segment:polymers-materials", "family:petrochemicals", "chemical:ethylene", "chemical:propylene", "chemical:benzene", "chemical:methanol"]
-    last_verified: 2026-12-14
+        - Modular construction and digital shipyard tools
+        - Investment in supplier capacity and shipyard infrastructure
+        - Workforce recruitment and training programs
+        - Uncrewed surface and undersea vessels
+        - Attention to maintenance backlogs and dry-dock capacity
+      sustainability: Shipbuilding is labor-intensive and depends on welders, pipefitters, electricians and other trades that take years to develop. Through-life maintenance is a large share of a ship's total effort, so dry-dock capacity, spare parts and skilled repair crews are central to readiness.
+    sources: [census-naics, cisa-dib-sector, gao, crs, osha-shipyard, applied-insight-editorial]
+    related: ["BELONGS_TO industry:336611", "capability:surface-combatants", "capability:submarines", "capability:amphibious-auxiliary-ships", "facility:shipyard", "category:organic-industrial-base", "DEPENDS_ON_CATEGORY material:specialty-steel", "safety:shipyard-safety", "safety:hot-work-safety", "org:huntington-ingalls", "org:general-dynamics"]
+    last_verified: 2026-12-19
 
-  - slug: industrial-gases
-    name: Industrial Gases
-    category: Basic chemicals
-    naics: ["32512"]
-    summary: Industrial gas companies separate air and produce hydrogen, carbon dioxide and specialty gases, then deliver them to almost every other industry, from steel mills and refineries to hospitals and chip factories.
+  - slug: munitions-energetics
+    name: Munitions and energetics
+    category: Munitions
+    naics: ["332992", "332993", "332994"]
+    summary: The industries that make ammunition, the explosives and propellants inside it, and the metal parts, fuzes and packaging around it. Much of the ammunition base is government-owned and contractor-operated.
     details:
-      what_it_is: The segment that produces and distributes gases - nitrogen, oxygen, argon, hydrogen, carbon dioxide, helium and specialty gas mixtures - by pipeline, as cryogenic liquids in tankers or as compressed gas in cylinders (NAICS 32512).
-      why_it_matters: Gases are often a small share of a customer's costs but essential to operation and safety. Nitrogen keeps flammable processes inert, oxygen supports patients and steelmaking, and ultra-pure gases are indispensable for semiconductors.
+      what_it_is: The segment spans small arms ammunition, artillery and mortar ammunition, bombs and warheads, fuzes, and the energetic materials - explosives, propellants and pyrotechnics - used in them. Commercial manufacturers are classified in NAICS 332992-332994; government-owned ammunition plants and arsenals are part of the organic industrial base.
+      why_it_matters: Ammunition is consumed in training and in conflict, so production capacity and surge ability determine how long forces can sustain operations. Energetic materials have few producers and long qualification times, which makes them a common single point of failure.
       major_product_families:
-        - "Atmospheric gases: nitrogen, oxygen, argon"
-        - "Process gases: hydrogen, carbon dioxide, carbon monoxide, acetylene"
-        - "Rare and noble gases: helium, neon, krypton, xenon"
-        - Medical gases
-        - Specialty and electronic gases and calibration mixtures
+        - Small arms ammunition
+        - Artillery, tank and mortar ammunition
+        - Bombs, warheads and demolition materials
+        - Fuzes and initiators
+        - Propellants, explosives and pyrotechnics
+        - Metal parts such as projectile bodies and cartridge cases
       value_chain:
-        - "Inputs: air, electricity, natural gas, by-product carbon dioxide, helium-bearing natural gas"
-        - "Production: air separation, hydrogen production, purification and liquefaction"
-        - "Supply modes: on-site plants and pipelines, bulk liquid delivery, packaged cylinders"
-        - "Customers: metals, refining and chemicals, healthcare, food and beverage, electronics, welding and fabrication"
-      key_uses: [Inerting and blanketing for safety and quality, Medical oxygen and other healthcare gases, Steelmaking and metal fabrication, Semiconductor manufacturing, Food freezing and beverage carbonation]
+        - "Chemical precursors and raw materials, including nitrocellulose and other energetic ingredients"
+        - "Energetics production: explosives, propellants and pyrotechnics"
+        - "Metal parts: projectile bodies, cartridge cases and components"
+        - "Load, assemble and pack operations"
+        - "Storage, distribution, surveillance testing and demilitarization"
+      key_uses: [Training and readiness, Fires and indirect fire support, Air-delivered munitions, Replenishment of stocks and allied support]
       trends:
-        - Low-carbon hydrogen from electrolysis or with carbon capture
-        - Carbon dioxide capture, transport and utilisation services
-        - Growing demand for ultra-high-purity gases from new semiconductor plants
-        - Helium conservation and recycling
-        - Remote monitoring and automated operation of plants
-      sustainability: Air separation is electricity-intensive, so emissions depend on the power supply; hydrogen made from natural gas emits carbon dioxide unless it is captured. The segment is also an enabler of other industries' decarbonisation through hydrogen and carbon-capture supply.
+        - Modernization of government-owned ammunition plants
+        - Expansion of artillery ammunition production capacity
+        - Second sources for single-source energetics
+        - Process automation and continuous manufacturing research
+        - Insensitive munitions to improve safety in storage and handling
+      sustainability: Energetics work requires specialised safety training, explosives-safe facilities and long-tenured operators. Aging infrastructure at legacy plants, environmental cleanup obligations and the time needed to qualify new sources are recurring sustainment considerations.
       sections:
-        - "How gases reach customers :: Very large users are supplied by a plant on or next to their site, sometimes through shared pipeline networks. Medium users receive cryogenic liquid by tanker into storage tanks. Small users receive cylinders. Each mode has different resilience characteristics: pipelines depend on plant uptime, while liquid and cylinder supply depends on road logistics and driver availability."
-        - "A cross-sector enabler :: Medical oxygen links this segment to Healthcare and Public Health; carbon dioxide links it to Food and Agriculture; ultra-pure gases link it to Critical Manufacturing and Information Technology hardware; and nitrogen underpins safe operation across the Chemical and Energy sectors."
-        - "By-product supply chains :: Merchant carbon dioxide is mostly captured from other processes such as ammonia and ethanol production, and helium is recovered from a limited number of natural gas fields. When those source plants reduce output, gas supply tightens even though gas demand has not changed."
-        - "Safety context :: Hazards differ by gas: oxygen deficiency in enclosed spaces for inert gases, flammability for hydrogen, fire intensification for oxygen, and cold burns from cryogenic liquids. Suppliers provide Safety Data Sheets and handling guidance for each product."
-    sources: [census-naics, usgs-nmic, applied-insight-editorial]
-    related: ["BELONGS_TO industry:32512", "DEPENDS_ON_CATEGORY material:air", "DEPENDS_ON_CATEGORY material:electricity", "DEPENDS_ON_CATEGORY material:rare-gases", "SUPPLIES_CATEGORY sector:healthcare-and-public-health", "family:industrial-gases", "chemical:nitrogen", "chemical:oxygen", "chemical:hydrogen", "chemical:helium"]
-    last_verified: 2026-12-14
+        - "Safety first :: Explosives manufacturing is governed by explosives safety standards, quantity-distance principles and process safety management. This Atlas describes these practices at a conceptual level only and never describes formulations or production methods."
+    sources: [census-naics, ddesb, atf-explosives, gao, crs, applied-insight-editorial]
+    related: ["BELONGS_TO industry:332993", "industry:332992", "industry:332994", "capability:artillery-ammunition", "capability:small-arms-ammunition", "capability:energetics-propellants", "DEPENDS_ON_CATEGORY material:energetic-materials", "DEPENDS_ON_CATEGORY material:nitrocellulose", "facility:ammunition-plant", "facility:energetics-plant", "safety:explosives-safety-fundamentals", "safety:quantity-distance-principles", "category:organic-industrial-base", "incident:camp-minden-propellant"]
+    last_verified: 2026-12-19
 
-  - slug: specialty-chemicals
-    name: Specialty Chemicals
-    category: Specialty and formulated products
-    naics: ["3255", "3256", "3259"]
-    summary: Specialty chemicals are sold for what they do rather than what they are. They include coatings, adhesives, cleaning products, catalysts, additives, water treatment and electronic chemicals.
+  - slug: missiles-space
+    name: Missiles and space systems
+    category: Platforms
+    naics: ["336414", "336415", "336419"]
+    summary: The makers of guided missiles, rocket motors, satellites and launch vehicles. A small number of integrators and propulsion suppliers support many programs.
     details:
-      what_it_is: A broad group of performance-oriented and formulated products, usually made in smaller volumes than commodity chemicals and tailored to a customer's application. There is no single official definition; this module groups paint, coating and adhesive manufacturing (NAICS 3255), soap and cleaning compounds (3256) and other chemical products and preparations (3259).
-      why_it_matters: Small quantities of a specialty chemical often determine whether a much larger product works - a catalyst in a refinery, an additive in a plastic or a photoresist in a chip. Many have few qualified suppliers, which makes them important to supply chain resilience.
+      what_it_is: The segment covers tactical and strategic missiles, missile defense interceptors, hypersonic systems, solid rocket motors and liquid engines, national security satellites and space launch. Manufacturers are classified in NAICS 336414-336419 together with commercial and civil space producers.
+      why_it_matters: Missiles and space systems give forces long-range precision, warning and communications. Their supply chains rely on specialised propulsion, seekers, energetics and radiation-tolerant electronics, often from very few sources.
       major_product_families:
-        - Paints, coatings, sealants and adhesives
-        - Soaps, detergents, surfactants and personal-care ingredients
-        - Catalysts and process chemicals
-        - Water treatment chemicals
-        - Electronic chemicals and battery materials
-        - Plastic, fuel and lubricant additives
-        - Pigments, inks and photographic chemicals
+        - Tactical missiles and precision-guided rockets
+        - Strategic deterrent systems
+        - Missile defense interceptors and sensors
+        - Hypersonic weapons and test vehicles
+        - Solid rocket motors and liquid rocket engines
+        - Satellites and payloads
+        - Space launch vehicles
       value_chain:
-        - "Inputs: basic chemicals, petrochemical intermediates, minerals and bio-based ingredients"
-        - "Synthesis and formulation: producing active ingredients and blending them to a performance specification"
-        - "Technical service: application testing and customer-specific qualification"
-        - "End markets: construction, automotive, electronics, water utilities, consumer goods, agriculture, energy"
-      key_uses: [Protecting and finishing surfaces, Cleaning and hygiene, Treating drinking water and wastewater, Manufacturing semiconductors and batteries, Improving the performance of plastics and fuels]
+        - "Materials: energetics, carbon-fiber composites, specialty metals and rare earth magnets"
+        - "Components: seekers, guidance electronics, actuators, warheads and fuzes"
+        - "Propulsion: solid rocket motors and liquid engines"
+        - "Integration, environmental testing and flight testing"
+        - "Production, storage, surveillance and life extension"
+      key_uses: [Precision strike, Air and missile defense, Strategic deterrence, "Space-based communications, warning and navigation"]
       trends:
-        - Reformulation toward safer and lower-emission ingredients
-        - Demand growth for battery and semiconductor materials
-        - Bio-based and biodegradable ingredients
-        - Regulatory attention to persistent substances such as PFAS
-        - Digital formulation tools and laboratory automation
-      sustainability: Green chemistry principles - designing products and processes that reduce hazardous substances - are especially influential here. Priorities include low-solvent and water-based formulations, concentrated products that cut packaging and transport, and ingredients that break down safely after use.
-      sections:
-        - "Commodity versus specialty :: Commodity chemicals are sold to a composition specification and compete mainly on price. Specialty chemicals are sold to a performance specification, often with technical support, and switching suppliers may require lengthy requalification. Many products sit somewhere between the two."
-        - "Formulated products :: Paints, adhesives and cleaners are mixtures designed for a job. A coating, for example, combines a resin that forms the film, pigments for colour and hiding, a carrier such as water or solvent, and additives. Formulators buy most ingredients from other chemical producers, creating many-tier supply chains."
-        - "Water treatment as a public service link :: Disinfectants, coagulants and pH-adjustment chemicals connect this segment directly to the Water and Wastewater Systems Sector. Utilities depend on regular deliveries, so supply interruptions are a recognised cross-sector resilience concern."
-        - "Electronics and battery materials :: Ultra-pure wet chemicals, specialty gases, photoresists and battery electrolyte and electrode materials are fast-growing specialties. Their supply chains are global, purity requirements are extreme, and qualified sources are few."
-        - "Statistical note :: Because specialty chemicals are not a single NAICS industry, statistics on this page are the sum of NAICS 3255, 3256 and 3259 where shown, and are labelled as such. Some specialty products are classified in other industry groups."
-    sources: [census-naics, epa-green-chemistry, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3255", "BELONGS_TO industry:3256", "BELONGS_TO industry:3259", "SUPPLIES_CATEGORY sector:water-and-wastewater", "family:specialty-chemicals", "family:coatings", "family:cleaning-compounds", "family:water-treatment-chemicals", "family:electronic-chemicals", "chemical:titanium-dioxide", "chemical:aluminum-sulfate"]
-    last_verified: 2026-12-14
+        - New entrants in solid rocket motors and space launch
+        - Proliferated low Earth orbit satellite architectures
+        - Hypersonic research and testing infrastructure
+        - Multi-year procurement to stabilize missile production
+        - Digital engineering for faster design iterations
+      sustainability: Missile and space programs depend on scarce specialists in propulsion, guidance and systems engineering, and on test ranges that are shared across programs. Stockpiled missiles need periodic surveillance testing and life-extension work, which keeps parts of the supply chain active after production ends.
+    sources: [census-naics, crs, gao, dod-cto, applied-insight-editorial]
+    related: ["BELONGS_TO industry:336414", "industry:336415", "industry:336419", "capability:tactical-missiles", "capability:strategic-deterrent-systems", "capability:hypersonic-systems", "capability:missile-defense", "capability:satellites", "capability:space-launch", "DEPENDS_ON_CATEGORY material:energetic-materials", "DEPENDS_ON_CATEGORY material:rare-earth-elements", "technology:hypersonics", "technology:space-technology", "facility:test-range"]
+    last_verified: 2026-12-19
 
-  - slug: pharmaceutical-chemicals
-    name: Pharmaceutical Chemicals
-    category: Life-science chemicals
-    naics: ["3254"]
-    summary: Pharmaceutical and medicine manufacturing turns chemical and biological inputs into the active ingredients and finished medicines that the healthcare system depends on.
+  - slug: ground-systems
+    name: Ground combat and tactical vehicles
+    category: Platforms
+    naics: ["336992"]
+    summary: The makers of tanks, armored combat vehicles, tactical trucks and the guns and components that go on them. The segment mixes defense-specific producers with automotive and heavy-truck suppliers.
     details:
-      what_it_is: The segment that manufactures medicinal chemicals and botanicals, pharmaceutical preparations, biological products and diagnostic substances (NAICS 3254). It is regulated for product quality by the Food and Drug Administration in addition to the environmental and safety rules that apply to chemical manufacturing generally.
-      why_it_matters: Medicines are only as reliable as the supply of their active ingredients, excipients, solvents and packaging. This segment is the main link between the Chemical Sector and the Healthcare and Public Health Sector.
+      what_it_is: The segment covers main battle tanks, infantry fighting vehicles, armored personnel carriers, self-propelled artillery, tactical wheeled vehicles and their weapons, armor, powertrains and electronics. Armored vehicles are classified in NAICS 336992; tactical trucks and many components are classified in automotive and machinery industries.
+      why_it_matters: Ground forces depend on vehicles that are protected, mobile and maintainable in the field. Armored vehicle production relies on heavy fabrication and armor steel, while tactical vehicles draw on the commercial automotive base.
       major_product_families:
-        - Active pharmaceutical ingredients (APIs) and intermediates
-        - "Finished dosage forms: tablets, capsules, injectables, topicals"
-        - "Biological products: vaccines, antibodies and other biologics"
-        - In-vitro and in-vivo diagnostic substances
-        - Excipients, pharmaceutical solvents and processing aids
+        - Main battle tanks and armored combat vehicles
+        - Self-propelled artillery
+        - Tactical wheeled vehicles and trailers
+        - Vehicle armor and survivability kits
+        - Powertrains, suspensions and tracks
+        - Turrets, weapon stations and fire control
       value_chain:
-        - "Inputs: fine chemicals, solvents, reagents, cell-culture media and single-use materials"
-        - "Drug substance: chemical synthesis or biological production of the active ingredient"
-        - "Drug product: formulation, filling and packaging under good manufacturing practice"
-        - "Distribution: wholesalers, pharmacies, hospitals"
-      key_uses: [Prescription and over-the-counter medicines, Vaccines and biologic therapies, Diagnostic tests, Veterinary medicines]
+        - "Materials: armor and specialty steel, aluminum alloys, ceramics and composites"
+        - "Components: castings, forgings, powertrains, tracks and electronics"
+        - "Hull and turret fabrication and welding"
+        - "Final assembly, integration and acceptance testing"
+        - "Depot reset, recapitalization and upgrade"
+      key_uses: [Maneuver and combined arms, Fires, Protected mobility, Logistics transport]
       trends:
-        - Efforts to diversify and strengthen sources of essential medicines and their ingredients
-        - Continuous manufacturing in place of batch processes
-        - Growth of biologics and advanced therapies
-        - Greener solvents and process intensification
-        - Digital quality systems and data integrity requirements
-      sustainability: Pharmaceutical manufacturing traditionally uses large amounts of solvent per unit of product, which makes solvent selection, recovery and process redesign the main green chemistry opportunities, together with responsible management of pharmaceutical residues in wastewater.
-      sections:
-        - "Small molecules and biologics :: Small-molecule medicines such as acetaminophen are made by chemical synthesis. Biologics such as vaccines and antibodies are made by living cells. Both rely on chemical-sector inputs: reagents and solvents for the former, and media, buffers, gases and purification materials for the latter."
-        - "Quality regulation :: Manufacturers follow current good manufacturing practice, which requires validated processes, controlled materials and extensive documentation. This protects patients, and it also means changing a supplier or a process step takes time, which shapes how the segment responds to disruptions."
-        - "Supply resilience :: Production of many active ingredients and starting materials is geographically concentrated and globally traded. Drug shortages have drawn attention to manufacturing reliability and supply diversity. This module discusses those issues only at an industry level."
-        - "Statistical note :: The Census Bureau has highlighted growth in this industry group between the 2017 and 2022 Economic Censuses; figures shown on this page are labelled with their source and reference year."
-    sources: [census-naics, census-story-2026-chem, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3254", "SUPPLIES_CATEGORY sector:healthcare-and-public-health", "family:pharmaceutical-chemicals", "family:solvents", "chemical:acetaminophen", "chemical:aspirin"]
-    last_verified: 2026-12-14
+        - Vehicle electrification and hybrid power research
+        - Active protection systems
+        - Modular open systems for electronics upgrades
+        - Optionally crewed and robotic ground vehicles
+        - Reset and upgrade of existing fleets
+      sustainability: Armored vehicles are recapitalized and upgraded several times over their service lives, largely in government depots. Skilled welders, machinists and vehicle technicians are central, and depot workloads rise sharply after periods of heavy use.
+    sources: [census-naics, crs, gao, applied-insight-editorial]
+    related: ["BELONGS_TO industry:336992", "capability:armored-combat-vehicles", "capability:tactical-wheeled-vehicles", "capability:artillery-ammunition", "DEPENDS_ON_CATEGORY material:specialty-steel", "DEPENDS_ON_CATEGORY material:aluminum-alloys", "facility:final-assembly-plant", "facility:maintenance-depot", "facility:foundry-forge", "SUPPLIES_CATEGORY sector:critical-manufacturing"]
+    last_verified: 2026-12-19
 
-  - slug: polymers-materials
-    name: Polymers and Materials
-    category: Materials
-    naics: ["3252"]
-    summary: Resin, synthetic rubber and fibre manufacturers link small molecules into the long chains that make plastics, elastomers and synthetic textiles.
+  - slug: electronics-c4isr
+    name: Defense electronics and C4ISR
+    category: Electronics and software
+    naics: ["334511", "334220", "3345", "3342"]
+    summary: The sensors, radios, processors and software that let forces see, communicate and decide. Electronics now account for much of the capability in modern weapon systems.
     details:
-      what_it_is: The segment that polymerises monomers into plastics materials and resins, synthetic rubber, and artificial and synthetic fibres and filaments (NAICS 3252). Converting those resins into finished plastic and rubber products is a separate industry (NAICS 326).
-      why_it_matters: Polymers are light, strong, mouldable and inexpensive, which has made them basic materials for packaging, construction, transport, healthcare and electronics. Managing them at end of life is one of the industry's central sustainability challenges.
+      what_it_is: The segment covers radar, sonar and electro-optical sensors, electronic warfare, tactical communications and data links, positioning, navigation and timing, and command and control software. Manufacturers are classified mainly in NAICS 334511 and 334220; software and integration work is classified in professional services.
+      why_it_matters: Sensors and networks connect platforms into a combined force. Because electronics change faster than airframes or hulls, upgrades to C4ISR systems are a main way forces modernize existing platforms.
       major_product_families:
-        - "Commodity thermoplastics: polyethylene, polypropylene, PVC, polystyrene, PET"
-        - "Engineering plastics: nylon, polycarbonate, ABS"
-        - "Thermosets: epoxy, polyurethane and unsaturated polyester resins"
-        - "Synthetic rubber: styrene-butadiene, polybutadiene and specialty elastomers"
-        - "Synthetic and cellulosic fibres: polyester, nylon, acrylic, rayon"
+        - Radar and sensors
+        - Electronic warfare systems
+        - Tactical radios, satellite terminals and data links
+        - Positioning, navigation and timing equipment
+        - Command and control software and mission systems
+        - Electro-optical and infrared systems
       value_chain:
-        - "Monomers: ethylene, propylene, vinyl chloride, styrene, butadiene and others from petrochemical plants"
-        - "Polymerisation: producing resin pellets, powders, rubber bales or fibres"
-        - "Compounding: adding colourants, stabilisers, fillers and reinforcements"
-        - "Conversion: moulding, extrusion and spinning into products (NAICS 326 and textile industries)"
-        - "End of life: reuse, mechanical recycling, chemical recycling, energy recovery or disposal"
-      key_uses: [Packaging, Pipe and building products, Vehicles and tyres, Textiles and apparel, Medical devices and electronics]
+        - "Materials and components: semiconductors, gallium and germanium, rare earth magnets, printed circuit boards"
+        - "Modules and assemblies: transmit and receive modules, processors, power supplies"
+        - "Systems: radars, radios, EW suites and mission computers"
+        - "Software development, integration and certification"
+        - "Fielding, upgrades and software sustainment"
+      key_uses: [Surveillance and targeting, Communications and networking, Electronic attack and protection, Navigation and timing, Command and control]
       trends:
-        - Recycled-content commitments and design for recyclability
-        - Chemical (advanced) recycling projects
-        - Bio-based and biodegradable polymers
-        - Lightweight composites for vehicles, aircraft and wind energy
-        - Policy action on plastic waste and packaging
-      sustainability: Priorities are keeping plastics out of the environment, raising recycling rates, reducing the carbon footprint of resin production and phasing out additives of concern. Mechanical recycling is established for some resins; chemical recycling and bio-based routes are developing.
-      sections:
-        - "Thermoplastics, thermosets and elastomers :: Thermoplastics soften when heated and can be remelted, which is why they can be mechanically recycled. Thermosets cure into a permanent network and cannot be remelted. Elastomers are polymers that stretch and recover, such as tyre rubber."
-        - "Resin identification :: The numbered resin identification codes on packaging indicate the type of plastic, such as PET or high-density polyethylene. They identify the material and do not by themselves mean an item is accepted for recycling locally."
-        - "Dependence on petrochemicals :: Most monomers come from the petrochemical segment, so polymer supply follows olefin and aromatics supply. An outage at a building-block plant can constrain several resins at once."
-        - "Circular economy :: A circular approach keeps materials in use through reuse and recycling and treats waste as feedstock. See the Environmental Intelligence module for definitions and for the limits of what release and waste statistics can tell you."
-    sources: [census-naics, epa-p2, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3252", "DEPENDS_ON_CATEGORY segment:petrochemicals", "DEPENDS_ON_CATEGORY material:recycled-materials", "family:polymers", "chemical:polyethylene", "chemical:polypropylene", "chemical:polyvinyl-chloride", "chemical:polyethylene-terephthalate", "chemical:styrene", "chemical:butadiene"]
-    last_verified: 2026-12-14
+        - Modular open systems approaches for faster upgrades
+        - Software-defined radios and sensors
+        - Gallium nitride and other wide-bandgap devices
+        - Artificial intelligence for data processing and decision support
+        - Resilient positioning, navigation and timing alternatives
+      sustainability: Electronics face rapid component obsolescence, so programs manage diminishing manufacturing sources over long service lives. Software sustainment needs a continuing workforce of engineers with security clearances and up-to-date skills.
+    sources: [census-naics, dod-cto, crs, applied-insight-editorial]
+    related: ["BELONGS_TO industry:334511", "industry:334220", "capability:radar-sensors", "capability:electronic-warfare", "capability:tactical-communications", "capability:command-control-software", "capability:positioning-navigation-timing", "DEPENDS_ON_CATEGORY material:gallium", "DEPENDS_ON_CATEGORY material:germanium", "facility:electronics-assembly", "technology:integrated-sensing-cyber", "threat:counterfeit-parts", "SUPPLIES_CATEGORY sector:communications"]
+    last_verified: 2026-12-19
+
+  - slug: microelectronics
+    name: Microelectronics
+    category: Electronics and software
+    naics: ["3344", "334413"]
+    summary: The integrated circuits, devices and advanced packaging that every modern weapon system relies on. Defense buys a small share of a global commercial industry but needs assured, trusted supply.
+    details:
+      what_it_is: The segment covers design, fabrication, packaging and test of integrated circuits and discrete devices, including specialised radiation-hardened, compound semiconductor and trusted parts. Fabrication is classified in NAICS 334413; other components fall elsewhere in NAICS 3344.
+      why_it_matters: Weapon systems, satellites and communications all depend on microelectronics. Leading-edge fabrication is concentrated outside the United States, and counterfeit or tampered parts are a known risk, so assured access and trust are national security concerns.
+      major_product_families:
+        - Integrated circuits and processors
+        - Field-programmable gate arrays
+        - Radiation-hardened devices
+        - Compound semiconductor devices such as gallium nitride
+        - Advanced packaging and heterogeneous integration
+        - Printed circuit boards and assemblies
+      value_chain:
+        - "Materials: high-purity silicon, gallium, germanium, specialty gases and chemicals"
+        - "Design and intellectual property"
+        - "Wafer fabrication"
+        - "Packaging, assembly and test"
+        - "Board assembly and integration into subsystems"
+      key_uses: [Processing and memory in weapon systems, Radar and communications front ends, Space electronics, Secure cryptographic equipment]
+      trends:
+        - Trusted and assured access programs
+        - Domestic investment in fabrication and advanced packaging
+        - Secure supply chain and provenance verification
+        - Chiplet and heterogeneous integration architectures
+        - Wide-bandgap semiconductors for power and radio frequency uses
+      sustainability: Fabrication and packaging require highly specialised engineers and technicians. Long defense service lives collide with short commercial product cycles, so obsolescence planning and lifetime buys are common sustainment practices.
+    sources: [census-naics, dod-cto, crs, sae-as5553, applied-insight-editorial]
+    related: ["BELONGS_TO industry:334413", "capability:microelectronics-components", "facility:microelectronics-fab", "technology:microelectronics-tech", "DEPENDS_ON_CATEGORY material:gallium", "DEPENDS_ON_CATEGORY material:germanium", "threat:counterfeit-parts", "control:counterfeit-parts-prevention", "regulation:counterfeit-parts-dfars", "SUPPLIES_CATEGORY sector:information-technology"]
+    last_verified: 2026-12-19
+
+  - slug: sustainment-services
+    name: Sustainment, engineering and services
+    category: Services
+    naics: ["541330", "541715", "5413", "5417"]
+    summary: The engineering, research, maintenance, logistics and IT services that keep defense systems designed, supported and modernized. Services make up a large part of defense contracting.
+    details:
+      what_it_is: The segment covers systems engineering and technical assistance, research and development, maintenance and repair, logistics support, training and information technology services. Engineering and research firms are classified mainly in NAICS 5413 and 5417; maintenance is also done in government depots.
+      why_it_matters: Most of a weapon system's life-cycle effort occurs after it is delivered. Services firms and depots keep systems available, upgrade them and develop the next generation, and they handle large amounts of controlled unclassified information.
+      major_product_families:
+        - Systems engineering and technical assistance
+        - Research, development, test and evaluation services
+        - Maintenance, repair and overhaul
+        - Logistics and supply chain support
+        - Training and simulation services
+        - Information technology and cybersecurity services
+      value_chain:
+        - "Requirements and engineering support to program offices"
+        - "Research and prototyping"
+        - "Field and depot maintenance"
+        - "Supply support and distribution"
+        - "Modernization, upgrades and eventual disposal"
+      key_uses: [Program management support, Weapon system sustainment, Research and prototyping, Enterprise IT operations]
+      trends:
+        - Performance-based logistics and condition-based maintenance
+        - Digital twins and predictive maintenance
+        - CMMC requirements for contractors handling CUI
+        - Cloud adoption with FedRAMP-equivalent services
+        - Partnerships between depots and industry
+      sustainability: Services depend almost entirely on people, many of whom need security clearances. Clearance processing times, retention of experienced engineers and the cybersecurity obligations that come with handling CUI are the main workforce considerations.
+    sources: [census-naics, dau, usaspending, dod-cio-cmmc, applied-insight-editorial]
+    related: ["BELONGS_TO industry:541330", "industry:541715", "category:defense-services", "category:logistics-sustainment", "category:research-institutions", "facility:maintenance-depot", "facility:research-laboratory", "guidance:cmmc-overview", "regulation:dfars-252-204-7012", "org:dcma", "org:dla"]
+    last_verified: 2026-12-19

@@ -66,22 +66,23 @@ describe("chart helpers", () => {
 
 describe("navigation", () => {
   const modules = NAV.flatMap((g) => g.modules);
-  it("has seven groups and thirty-six modules with unique routes", () => {
+  it("has seven groups and thirty-eight modules with unique routes", () => {
     expect(NAV).toHaveLength(7);
-    expect(modules).toHaveLength(36);
-    expect(new Set(modules.map((m) => m.href)).size).toBe(36);
+    expect(modules).toHaveLength(38);
+    expect(new Set(modules.map((m) => m.href)).size).toBe(38);
   });
   it("links only to routes that exist (no dead navigation)", () => {
     const app = fileURLToPath(new URL("../app", import.meta.url));
     const routed = (href: string) => {
       if (existsSync(`${app}${href}/page.tsx`)) return true;
-      const parent = href.slice(0, href.lastIndexOf("/"));            // e.g. /segments/petrochemicals -> /segments/[slug]
+      const parent = href.slice(0, href.lastIndexOf("/"));            // e.g. /segments/aerospace -> /segments/[slug]
       return ["[slug]", "[code]"].some((d) => existsSync(`${app}${parent}/${d}/page.tsx`));
     };
     for (const m of [...modules, ...EXTRA_LINKS]) expect(routed(m.href), m.href).toBe(true);
   });
   it("resolves detail pages to their module", () => {
-    expect(findModule("/chemicals/ammonia")?.module.href).toBe("/chemicals");
+    expect(findModule("/capabilities/combat-aircraft")?.module.href).toBe("/capabilities");
+    expect(findModule("/cmmc/cmmc-level-2")?.module.href).toBe("/cmmc");
     expect(findModule("/cyber-defense/network-segmentation")?.module.href).toBe("/cyber-defense");
     expect(findModule("/nope")).toBeNull();
   });

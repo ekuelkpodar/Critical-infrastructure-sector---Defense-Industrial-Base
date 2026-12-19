@@ -1,212 +1,229 @@
-# Raw materials and feedstock categories (module 15). Category-level, educational descriptions only;
-# no statistics are stated here - quantitative data belongs in statistical_observations with provenance.
+# Critical and strategic materials for the Defense Industrial Base. Category-level, educational
+# descriptions only. No percentages, tonnages, prices or country shares are stated here: import
+# reliance and production figures are published by USGS in the Mineral Commodity Summaries and must be
+# ingested with provenance before they are shown.
 table: materials
 items:
-  - slug: natural-gas
-    name: Natural gas
-    category: Hydrocarbon feedstocks
-    summary: Natural gas, mostly methane, is both a fuel and a raw material. It supplies the hydrogen for ammonia and methanol and the energy for many chemical processes.
+  - slug: rare-earth-elements
+    name: Rare earth elements
+    category: Critical minerals
+    summary: A group of seventeen metallic elements used in high-strength permanent magnets, lasers and specialty alloys. Mining, separation and magnet making are concentrated in few countries.
     details:
-      what_it_is: A fossil hydrocarbon gas delivered mainly by pipeline, consisting largely of methane.
-      role_in_chemical_sector: Used as a feedstock for hydrogen, ammonia, methanol and their derivatives, and as fuel for process heat, steam and on-site power.
-      typical_sources: [Domestic gas production delivered through the pipeline network, Associated gas from oil production, Renewable natural gas in small volumes]
-      derived_product_categories: [Hydrogen, Ammonia and nitrogen fertilizers, Methanol and derivatives, Process heat and steam]
-      resilience_considerations: Price swings and delivery interruptions, for example during extreme cold, affect both cost and the ability to run. Operators plan for curtailment and consider fuel flexibility and contractual arrangements.
-    sources: [eia, applied-insight-editorial]
-    related: ["DEPENDS_ON_CATEGORY sector:energy", "chemical:ammonia", "chemical:methanol", "chemical:hydrogen", "segment:fertilizers"]
-    last_verified: 2026-12-14
-  - slug: natural-gas-liquids
-    name: Natural gas liquids
-    category: Hydrocarbon feedstocks
-    summary: Ethane, propane and butanes separated from natural gas. In the United States they are the main feedstock for making ethylene and propylene.
+      what_it_is: The fifteen lanthanides plus scandium and yttrium. Elements such as neodymium, praseodymium, dysprosium, terbium and samarium are especially important for magnets.
+      role_in_defense_industrial_base: Permanent magnets for actuators, motors, guidance systems and generators; rare earths are also used in lasers, optics and some sensors.
+      typical_sources: ["Mined ore, followed by separation into individual oxides, metal making, alloying and magnet manufacturing", "Import reliance and producer countries are reported annually by USGS", "Recycling of magnets and scrap at small scale"]
+      derived_product_categories: [Neodymium-iron-boron magnets, Samarium-cobalt magnets, Laser and optical materials, Specialty alloys]
+      resilience_considerations: The separation and magnet stages, not only mining, are the main bottlenecks. Federal efforts include stockpiling, Defense Production Act investments in domestic mining, separation and magnet capacity, and sourcing restrictions on certain foreign magnets in defense systems.
+    sources: [usgs-nmic, dla-strategic-materials, dod-industrial-base-policy, applied-insight-editorial]
+    related: ["USED_IN capability:tactical-missiles", "USED_IN capability:combat-aircraft", "USED_IN capability:uncrewed-systems", "category:materials-processors", "regulation:defense-production-act", "regulation:specialty-metals", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: titanium
+    name: Titanium
+    category: Structural metals
+    summary: A light, strong and corrosion-resistant metal used in airframes, engines and naval systems.
     details:
-      what_it_is: Light hydrocarbons recovered at gas processing plants and moved by pipeline to fractionators and petrochemical plants.
-      role_in_chemical_sector: Converted in steam crackers and dehydrogenation units into olefins, the building blocks of plastics.
-      typical_sources: [Gas processing plants, Fractionation facilities, Refinery gas streams]
-      derived_product_categories: [Ethylene and polyethylene, Propylene and polypropylene, Butadiene and synthetic rubber]
-      resilience_considerations: Feedstock supply relies on pipeline and storage infrastructure concentrated in a few regions, so regional weather events can affect many producers at once.
-    sources: [eia, applied-insight-editorial]
-    related: ["chemical:ethylene", "chemical:propylene", "segment:petrochemicals", "material:natural-gas"]
-    last_verified: 2026-12-14
-  - slug: crude-oil-and-refinery-streams
-    name: Crude oil and refinery streams
-    category: Hydrocarbon feedstocks
-    summary: Refineries turn crude oil into fuels and also supply the chemical industry with propylene, aromatics and other feedstock streams.
+      what_it_is: A metal produced from titanium mineral concentrates through titanium sponge, then melted into ingot and processed into mill products such as plate, bar and forgings.
+      role_in_defense_industrial_base: Airframe structures, engine fan and compressor parts, landing gear, armor and submarine and ship components.
+      typical_sources: ["Mineral concentrates processed into sponge, then melted and converted into mill products", "Import reliance for mineral concentrates and sponge is reported by USGS", "Recycled titanium scrap from machining"]
+      derived_product_categories: [Titanium mill products, Forgings and castings, Aerospace fasteners, Armor plate]
+      resilience_considerations: Titanium is a specialty metal under defense domestic sourcing rules. Sponge production capacity, melt capacity and forging capacity are each potential bottlenecks, and aerospace demand from commercial aircraft competes for the same supply.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:combat-aircraft", "USED_IN capability:aircraft-engines", "USED_IN capability:submarines", "regulation:specialty-metals", "facility:foundry-forge", "segment:aerospace"]
+    last_verified: 2026-12-19
+
+  - slug: gallium
+    name: Gallium
+    category: Critical minerals
+    summary: A soft metal recovered mainly as a by-product of aluminum production and used to make compound semiconductors such as gallium nitride and gallium arsenide.
     details:
-      what_it_is: Crude oil and the intermediate streams produced when it is refined, some of which are routed to chemical production rather than fuel.
-      role_in_chemical_sector: Source of aromatics (benzene, toluene, xylenes), refinery-grade propylene, heavy oils for carbon black, and recovered sulfur.
-      typical_sources: [Petroleum refineries, Integrated refinery and petrochemical complexes]
-      derived_product_categories: [Aromatics and their derivatives, Propylene, Carbon black, Sulfur and sulfuric acid]
-      resilience_considerations: Chemical feedstock availability moves with refinery operating rates and fuel demand, linking the two industries' disruptions.
-    sources: [eia, applied-insight-editorial]
-    related: ["DEPENDS_ON_CATEGORY sector:energy", "chemical:benzene", "chemical:toluene", "chemical:p-xylene", "material:naphtha", "material:sulfur"]
-    last_verified: 2026-12-14
-  - slug: naphtha
-    name: Naphtha
-    category: Hydrocarbon feedstocks
-    summary: A light liquid fraction of crude oil. Worldwide it is a leading petrochemical feedstock, yielding both olefins and aromatics.
+      what_it_is: A by-product metal recovered during processing of bauxite into alumina, and to a lesser extent zinc processing, then refined to high purity.
+      role_in_defense_industrial_base: Gallium nitride and gallium arsenide devices for radar, electronic warfare, communications and power electronics.
+      typical_sources: ["By-product recovery from alumina and zinc refining", "Import reliance is reported by USGS", "Recovery from semiconductor manufacturing scrap"]
+      derived_product_categories: [Gallium nitride devices, Gallium arsenide devices, Light-emitting diodes and lasers, Some solar cells]
+      resilience_considerations: Because gallium is a by-product, supply depends on decisions made in other industries. Foreign export restrictions announced in recent years highlighted the risk; options include recovery from domestic processing streams, recycling and stockpiling.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:radar-sensors", "USED_IN capability:electronic-warfare", "USED_IN capability:microelectronics-components", "segment:microelectronics", "segment:electronics-c4isr"]
+    last_verified: 2026-12-19
+
+  - slug: germanium
+    name: Germanium
+    category: Critical minerals
+    summary: A semiconductor element used in infrared optics, fiber optics and solar cells for spacecraft.
     details:
-      what_it_is: A mixture of light hydrocarbons produced by refining crude oil or from gas condensate.
-      role_in_chemical_sector: Cracked to make ethylene, propylene and butadiene, and reformed to make aromatics. It is used more heavily in Europe and Asia than in the United States, where ethane dominates.
-      typical_sources: [Petroleum refineries, Condensate splitters]
-      derived_product_categories: [Olefins, Aromatics, Butadiene and other co-products]
-      resilience_considerations: The choice between naphtha and gas-liquid feedstocks affects co-product supply; shifts toward lighter feeds can tighten supply of co-products such as butadiene.
-    sources: [applied-insight-editorial]
-    related: ["material:crude-oil-and-refinery-streams", "segment:petrochemicals", "chemical:butadiene"]
-    last_verified: 2026-12-14
-  - slug: air
-    name: Air
-    category: Atmospheric and water resources
-    summary: Air is the raw material for nitrogen, oxygen and argon, which are separated in air separation units.
+      what_it_is: A metalloid recovered mainly as a by-product of zinc processing and from coal fly ash, then refined into high-purity metal and compounds.
+      role_in_defense_industrial_base: Lenses and windows for thermal imaging and night vision, substrates for space solar cells, and fiber optics.
+      typical_sources: ["By-product recovery from zinc refining", "Recycling of manufacturing scrap and optics", "Import reliance is reported by USGS"]
+      derived_product_categories: [Infrared lenses and windows, Space solar cell substrates, Fiber optic components, Semiconductor devices]
+      resilience_considerations: As a by-product metal, germanium supply is not driven by defense demand. Foreign export restrictions, recycling, stockpiling and alternative infrared materials are the main resilience topics.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:soldier-systems", "USED_IN capability:radar-sensors", "USED_IN capability:satellites", "segment:electronics-c4isr", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: tungsten
+    name: Tungsten
+    category: Critical minerals
+    summary: A very dense, hard metal with the highest melting point of any metal. It is used in armor-piercing ammunition, cutting tools and high-temperature parts.
     details:
-      what_it_is: The atmosphere, a mixture mainly of nitrogen and oxygen with a small share of argon and other gases.
-      role_in_chemical_sector: Compressed, cooled and distilled to produce industrial gases; nitrogen from air is also the nitrogen source for ammonia.
-      typical_sources: [Air separation units located near large customers, On-site gas generators]
-      derived_product_categories: [Nitrogen, Oxygen, Argon and rare gases]
-      resilience_considerations: The raw material is free and everywhere, so reliability depends on electricity supply, plant uptime and delivery logistics rather than on feedstock.
-    sources: [applied-insight-editorial]
-    related: ["chemical:nitrogen", "chemical:oxygen", "chemical:argon", "segment:industrial-gases", "material:electricity"]
-    last_verified: 2026-12-14
-  - slug: water
-    name: Water
-    category: Atmospheric and water resources
-    summary: Chemical plants use water for cooling, steam, cleaning and as an ingredient or solvent in many products.
+      what_it_is: A metal produced from tungsten ore concentrates into intermediate chemicals, powder and then carbide or heavy alloys.
+      role_in_defense_industrial_base: Kinetic energy penetrators, tungsten heavy alloys, cemented carbide cutting tools used throughout machining, and high-temperature components.
+      typical_sources: ["Mined ore concentrates processed into ammonium paratungstate and metal powder", "Recycling of tungsten carbide scrap", "Import reliance is reported by USGS"]
+      derived_product_categories: [Tungsten carbide tools, Heavy alloy penetrators and counterweights, Electrical contacts, High-temperature components]
+      resilience_considerations: Cutting tools made from tungsten carbide are used across the whole manufacturing base, so tungsten supply affects production well beyond munitions. Statutory restrictions limit sourcing of tungsten from certain foreign countries for defense use.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:armored-combat-vehicles", "USED_IN capability:artillery-ammunition", "facility:precision-machine-shop", "regulation:specialty-metals"]
+    last_verified: 2026-12-19
+
+  - slug: antimony
+    name: Antimony
+    category: Critical minerals
+    summary: A metalloid used in ammunition primers, flame retardants, hardened lead alloys and some infrared detectors.
     details:
-      what_it_is: Fresh, brackish or recycled water drawn from surface sources, groundwater or municipal systems and treated to the quality each use requires.
-      role_in_chemical_sector: Removes heat, carries energy as steam, serves as a reaction medium and solvent, and is itself a raw material, for example in chlor-alkali production and electrolytic hydrogen.
-      typical_sources: [Rivers and lakes, Groundwater, Municipal supply, Recycled and reclaimed water]
-      derived_product_categories: [Steam and cooling utilities, Water-based formulations, Hydrogen by electrolysis]
-      resilience_considerations: Drought, flooding and water-quality changes can limit operations. Plants manage this through reuse, alternative sources and coordination with water utilities and regulators.
-    sources: [applied-insight-editorial, epa-cwa]
-    related: ["DEPENDS_ON_CATEGORY sector:water-and-wastewater", "family:water-treatment-chemicals"]
-    last_verified: 2026-12-14
-  - slug: salt-and-brine
-    name: Salt and brine
-    category: Minerals
-    summary: Common salt (sodium chloride), as rock salt or brine, is the raw material for chlorine, caustic soda and soda ash.
+      what_it_is: An element produced from mined stibnite ore or recovered from lead refining and recycling, and processed into metal and trioxide.
+      role_in_defense_industrial_base: Primers and percussion compounds, hardening lead in ammunition, flame retardants, and some semiconductor and infrared applications.
+      typical_sources: ["Mined ore and by-product recovery from other metal processing", "Recycling of lead-acid batteries", "Import reliance is reported by USGS"]
+      derived_product_categories: [Ammunition primers, Lead alloys, Flame retardants, Semiconductor compounds]
+      resilience_considerations: Domestic mining and processing have been limited. Foreign export restrictions announced in recent years and the importance of antimony to ammunition have prompted federal investment in domestic production.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:small-arms-ammunition", "USED_IN capability:artillery-ammunition", "segment:munitions-energetics", "regulation:defense-production-act"]
+    last_verified: 2026-12-19
+
+  - slug: cobalt
+    name: Cobalt
+    category: Critical minerals
+    summary: A metal used in superalloys for jet engines, in samarium-cobalt magnets and in lithium-ion battery cathodes.
     details:
-      what_it_is: Sodium chloride obtained by mining rock salt, solution mining of underground deposits or evaporating seawater and natural brines.
-      role_in_chemical_sector: Electrolysis of brine produces chlorine, sodium hydroxide and hydrogen together; salt is also a route to synthetic soda ash and other sodium chemicals.
-      typical_sources: [Solution-mined salt domes and beds, Rock salt mines, Solar evaporation ponds]
-      derived_product_categories: [Chlorine and chlorinated products, Sodium hydroxide, Soda ash, Water treatment chemicals]
-      resilience_considerations: Salt is abundant; the main dependencies are electricity for electrolysis and the balance of demand between chlorine and caustic soda, which are always made together.
+      what_it_is: A metal produced mostly as a by-product of copper and nickel mining, then refined into metal, powder and chemicals.
+      role_in_defense_industrial_base: Nickel- and cobalt-based superalloys for turbine engines, samarium-cobalt magnets for high-temperature uses, cemented carbides and batteries.
+      typical_sources: ["By-product of copper and nickel mining, followed by refining", "Recycling of superalloy scrap and batteries", "Import reliance is reported by USGS"]
+      derived_product_categories: [Superalloys, Samarium-cobalt magnets, Battery cathode materials, Cemented carbide binders]
+      resilience_considerations: Mining and refining are geographically concentrated. The National Defense Stockpile, superalloy recycling and battery chemistries that use less cobalt are among the resilience options.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:aircraft-engines", "material:nickel-superalloys", "material:rare-earth-elements", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: lithium
+    name: Lithium
+    category: Critical minerals
+    summary: The lightest metal, essential to lithium-ion and lithium primary batteries for portable and vehicle power.
+    details:
+      what_it_is: A metal produced from brines and hard-rock minerals and converted into lithium carbonate, hydroxide and metal.
+      role_in_defense_industrial_base: Batteries for soldier equipment, radios, uncrewed systems, munitions, vehicles and submarines and spacecraft.
+      typical_sources: ["Brine and hard-rock mining followed by chemical conversion", "Battery recycling", "Import reliance is reported by USGS"]
+      derived_product_categories: [Lithium-ion cells and packs, Lithium primary batteries, Lithium-aluminum alloys, Lubricating greases]
+      resilience_considerations: The largest constraints are often in chemical conversion and battery cell manufacturing rather than mining. Defense demand is small relative to electric vehicles, so it depends on commercial battery supply chains.
     sources: [usgs-nmic, applied-insight-editorial]
-    related: ["chemical:chlorine", "chemical:sodium-hydroxide", "chemical:sodium-carbonate", "material:electricity"]
-    last_verified: 2026-12-14
-  - slug: phosphate-rock
-    name: Phosphate rock
-    category: Minerals
-    summary: Phosphate rock is the mined mineral from which almost all phosphorus fertilizers are made.
+    related: ["USED_IN capability:soldier-systems", "USED_IN capability:uncrewed-systems", "sector:energy", "technology:renewable-energy-storage"]
+    last_verified: 2026-12-19
+
+  - slug: beryllium
+    name: Beryllium
+    category: Critical minerals
+    summary: A very light, stiff metal used in precision optics, satellites, aircraft and nuclear applications. Its dust is hazardous, so it is handled under strict controls.
     details:
-      what_it_is: Sedimentary or igneous rock rich in phosphate minerals. It has no substitute as a source of phosphorus for agriculture.
-      role_in_chemical_sector: Reacted with sulfuric acid to produce phosphoric acid, which is then converted into fertilizers such as DAP and MAP and into feed, food and industrial phosphates.
-      typical_sources: [Domestic phosphate mines, Imported rock from a small number of producing countries]
-      derived_product_categories: [Phosphoric acid, Phosphate fertilizers, Animal-feed and food phosphates]
-      resilience_considerations: Economic deposits are concentrated in relatively few countries, so trade policy and logistics matter. Phosphorus recovery from wastewater and manure is a developing complementary source.
+      what_it_is: A metal produced from beryl and bertrandite ores into beryllium hydroxide, then metal, beryllium-copper alloys and beryllia ceramics.
+      role_in_defense_industrial_base: Lightweight mirrors and optical structures, satellite components, guidance systems, connectors and springs in beryllium-copper, and nuclear applications.
+      typical_sources: ["Mined ore processed into hydroxide, metal and alloys", "Recycling of beryllium-containing scrap", "Supply and import reliance are reported by USGS"]
+      derived_product_categories: [Beryllium metal and structures, Beryllium-copper alloys, Beryllia ceramics]
+      resilience_considerations: Beryllium has few producers and few substitutes for its highest-performance uses. Worker protection requirements for beryllium shape where and how parts can be machined.
+    sources: [usgs-nmic, dla-strategic-materials, osha-beryllium, applied-insight-editorial]
+    related: ["USED_IN capability:satellites", "USED_IN capability:radar-sensors", "safety:beryllium-safety", "regulation:defense-production-act"]
+    last_verified: 2026-12-19
+
+  - slug: specialty-steel
+    name: Specialty and armor steel
+    category: Structural metals
+    summary: High-strength, armor, stainless and other specialty steels used for ship hulls, armored vehicles, projectiles and many components.
+    details:
+      what_it_is: Steels with specialised chemistry and processing, including armor plate, high-yield naval steels, maraging and tool steels and stainless steels.
+      role_in_defense_industrial_base: Submarine and ship hulls, armored vehicle hulls, artillery projectile bodies, gun barrels, landing gear and bearings.
+      typical_sources: ["Steel melting, alloying, rolling and heat treatment at specialty mills", "Scrap-based electric arc furnace production", "Alloying elements such as nickel, chromium and molybdenum, whose import reliance is reported by USGS"]
+      derived_product_categories: [Armor plate, Naval hull plate, Forgings and bar, Projectile steel, Stainless components]
+      resilience_considerations: Some armor and naval grades have only a few qualified mills. Specialty metal domestic sourcing rules apply, and large forgings and castings are recurring bottlenecks for shipbuilding and munitions.
+    sources: [usgs-nmic, crs, applied-insight-editorial]
+    related: ["USED_IN capability:submarines", "USED_IN capability:surface-combatants", "USED_IN capability:armored-combat-vehicles", "USED_IN capability:artillery-ammunition", "regulation:specialty-metals", "facility:foundry-forge"]
+    last_verified: 2026-12-19
+
+  - slug: nickel-superalloys
+    name: Nickel-based superalloys
+    category: Structural metals
+    summary: Alloys of nickel with chromium, cobalt and other elements that keep their strength at very high temperatures. They are essential to turbine engines.
+    details:
+      what_it_is: High-performance alloys produced by vacuum melting and remelting and formed into castings, forgings and powder-metallurgy parts.
+      role_in_defense_industrial_base: Turbine blades, disks and combustors for jet engines and rocket engines, and high-temperature components in missiles and ships.
+      typical_sources: ["Nickel and alloying metals refined, then vacuum melted and remelted at specialty mills", "Revert and scrap recycling", "Import reliance for nickel and alloying elements is reported by USGS"]
+      derived_product_categories: [Single-crystal turbine blades, Turbine disks, Combustor parts, Powder metallurgy parts]
+      resilience_considerations: Melt, casting and forging capacity is shared with commercial engines, and qualification of new sources is lengthy. Recycling of high-value revert alloys is an important part of supply.
+    sources: [usgs-nmic, crs, applied-insight-editorial]
+    related: ["USED_IN capability:aircraft-engines", "USED_IN capability:space-launch", "material:cobalt", "facility:foundry-forge", "regulation:specialty-metals"]
+    last_verified: 2026-12-19
+
+  - slug: aluminum-alloys
+    name: Aluminum alloys
+    category: Structural metals
+    summary: Light, strong alloys used in airframes, armored vehicles, ships and munitions.
+    details:
+      what_it_is: Aluminum produced from alumina by electrolysis or from recycled scrap, alloyed with copper, zinc, magnesium, lithium or other elements and formed into plate, sheet, extrusions and forgings.
+      role_in_defense_industrial_base: Airframe skins and structures, armored vehicle hulls, ship superstructures, missile bodies and cartridge components.
+      typical_sources: ["Primary aluminum smelting from alumina", "Secondary production from recycled scrap", "Import reliance for bauxite and alumina is reported by USGS"]
+      derived_product_categories: [Aerospace plate and sheet, Armor plate, Extrusions, Forgings]
+      resilience_considerations: Primary smelting is energy-intensive and domestic capacity has declined, while aerospace-grade plate and armor plate come from a small number of mills.
     sources: [usgs-nmic, applied-insight-editorial]
-    related: ["chemical:phosphoric-acid", "chemical:diammonium-phosphate", "segment:fertilizers", "material:sulfur"]
-    last_verified: 2026-12-14
-  - slug: potash
-    name: Potash
-    category: Minerals
-    summary: Potash is the collective name for mined potassium salts, the source of the potassium in fertilizers.
+    related: ["USED_IN capability:combat-aircraft", "USED_IN capability:armored-combat-vehicles", "sector:energy", "material:gallium"]
+    last_verified: 2026-12-19
+
+  - slug: carbon-fiber-composites
+    name: Carbon fiber and composites
+    category: Engineered materials
+    summary: Carbon fiber reinforced polymers and related composites that give aircraft, missiles and spacecraft high strength at low weight.
     details:
-      what_it_is: Potassium-bearing salts, chiefly potassium chloride, mined from underground evaporite deposits or recovered from brines.
-      role_in_chemical_sector: Processed into fertilizer-grade potassium chloride and other potassium fertilizers, and into potassium chemicals for industry.
-      typical_sources: [Underground and solution mines, Brine operations, Imports, which supply most United States demand]
-      derived_product_categories: [Potassium fertilizers, NPK blends, Potassium hydroxide and other potassium chemicals]
-      resilience_considerations: The United States relies heavily on imports from a small number of supplier countries, so trade disruptions and rail or port logistics are the main supply risks.
+      what_it_is: Carbon fibers made from precursor polymers, combined with resins into prepregs and laminates, and also carbon-carbon and ceramic matrix composites for high temperatures.
+      role_in_defense_industrial_base: Airframe and wing structures, rotor blades, missile and rocket motor cases, satellite structures and thermal protection.
+      typical_sources: ["Precursor fibers, carbonized and treated at fiber plants", "Resin systems from the chemical industry", "Prepreg and composite fabrication by specialised suppliers"]
+      derived_product_categories: [Prepregs, Composite airframe structures, Rocket motor cases, Carbon-carbon and ceramic matrix composites]
+      resilience_considerations: Aerospace-qualified fibers and resin systems have few suppliers, and qualification of a new material on a platform takes years. Precursor and resin supply link composites to the chemical sector.
+    sources: [crs, applied-insight-editorial]
+    related: ["USED_IN capability:combat-aircraft", "USED_IN capability:hypersonic-systems", "facility:composites-fabrication", "safety:hazardous-materials-composites", "sector:chemical", "technology:advanced-materials"]
+    last_verified: 2026-12-19
+
+  - slug: energetic-materials
+    name: Energetic materials
+    category: Energetics
+    summary: Explosives, propellants and pyrotechnics, and the chemical precursors used to make them. This Atlas describes their role and supply only, never their composition or manufacture.
+    details:
+      what_it_is: A family of materials that release energy rapidly and are used in warheads, gun and rocket propellants, initiators and pyrotechnics.
+      role_in_defense_industrial_base: Every munition, missile and rocket motor depends on energetic materials, which makes them a foundation of munitions production.
+      typical_sources: ["Government-owned and commercial energetics plants", "Chemical precursors from the chemical industry, some imported", "Research centers developing new energetic materials"]
+      derived_product_categories: [High explosives, Gun and rocket propellants, Pyrotechnics, Initiators and primers]
+      resilience_considerations: Many energetic materials and precursors have a single domestic source or foreign dependence. New sources require extensive safety and qualification work, so resilience planning must start years ahead of need.
+    sources: [crs, gao, ddesb, applied-insight-editorial]
+    related: ["USED_IN capability:energetics-propellants", "USED_IN capability:artillery-ammunition", "USED_IN capability:tactical-missiles", "facility:energetics-plant", "safety:explosives-safety-fundamentals", "sector:chemical", "guidance:sole-source-mitigation"]
+    last_verified: 2026-12-19
+
+  - slug: nitrocellulose
+    name: Nitrocellulose
+    category: Energetics
+    summary: A cellulose-based energetic material that is the main ingredient of many gun propellants. Production has historically been concentrated in very few sites.
+    details:
+      what_it_is: A material made by treating cellulose from cotton linters or wood pulp. This Atlas does not describe the production process.
+      role_in_defense_industrial_base: The base of single-, double- and triple-base gun propellants used in small arms, artillery and tank ammunition.
+      typical_sources: ["Government-owned propellant production", "Cellulose feedstocks such as cotton linters and wood pulp", "Imports and allied sources"]
+      derived_product_categories: [Gun propellants, Propellant charges, Some commercial lacquers and inks]
+      resilience_considerations: Nitrocellulose has been identified in public reports as a single-point-of-failure material for ammunition. Cellulose feedstock availability and plant modernization are both resilience concerns.
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["USED_IN capability:artillery-ammunition", "USED_IN capability:small-arms-ammunition", "material:energetic-materials", "facility:energetics-plant", "sector:food-and-agriculture"]
+    last_verified: 2026-12-19
+
+  - slug: magnesium
+    name: Magnesium
+    category: Structural metals
+    summary: The lightest structural metal, used in alloys, aluminum alloying, flares and in producing titanium.
+    details:
+      what_it_is: A metal produced from brines, seawater or dolomite and used as metal, alloys and powder.
+      role_in_defense_industrial_base: Alloying element for aluminum, lightweight castings, reducing agent in titanium sponge production, and pyrotechnics such as decoy flares.
+      typical_sources: ["Electrolytic or thermal reduction from brines and minerals", "Recycling of magnesium scrap", "Import reliance is reported by USGS"]
+      derived_product_categories: [Aluminum alloys, Magnesium castings, Titanium sponge production, Pyrotechnic compositions]
+      resilience_considerations: Domestic primary production has been very limited, and magnesium is a link in titanium and aluminum supply chains, so a disruption can spread to other materials.
     sources: [usgs-nmic, applied-insight-editorial]
-    related: ["chemical:potassium-chloride", "segment:fertilizers", "DEPENDS_ON_CATEGORY sector:transportation-systems"]
-    last_verified: 2026-12-14
-  - slug: sulfur
-    name: Sulfur
-    category: Minerals
-    summary: Sulfur is recovered mainly as a by-product of cleaning up oil and natural gas, and is burned to make sulfuric acid.
-    details:
-      what_it_is: An element recovered at refineries and gas plants when sulfur is removed from fuels, and from metal smelter gases.
-      role_in_chemical_sector: Converted to sulfuric acid, most of which is used to process phosphate rock; also used in rubber vulcanisation and chemical manufacturing.
-      typical_sources: [Petroleum refineries, Natural gas processing plants, Metal smelters (as by-product acid)]
-      derived_product_categories: [Sulfuric acid, Phosphate fertilizers, Rubber chemicals]
-      resilience_considerations: Because supply is a by-product, it follows refinery and gas-plant activity rather than sulfur demand, which can create surpluses or shortages.
-    sources: [usgs-nmic, applied-insight-editorial]
-    related: ["chemical:sulfuric-acid", "material:crude-oil-and-refinery-streams", "material:phosphate-rock"]
-    last_verified: 2026-12-14
-  - slug: limestone
-    name: Limestone
-    category: Minerals
-    summary: Limestone is heated to make lime, a low-cost base used across the chemical, steel, water treatment and construction industries.
-    details:
-      what_it_is: A widely available sedimentary rock composed mainly of calcium carbonate.
-      role_in_chemical_sector: Source of lime and of carbon dioxide for some processes, used for neutralisation, flue-gas cleaning and in making soda ash and calcium chemicals.
-      typical_sources: [Quarries located near lime kilns and customers]
-      derived_product_categories: [Quicklime and hydrated lime, Calcium chemicals, Flue-gas treatment reagents]
-      resilience_considerations: Limestone is abundant and usually sourced locally; the main challenge is the carbon dioxide released when it is converted to lime.
-    sources: [usgs-nmic, applied-insight-editorial]
-    related: ["chemical:calcium-oxide", "chemical:sodium-carbonate"]
-    last_verified: 2026-12-14
-  - slug: electricity
-    name: Electricity
-    category: Energy inputs
-    summary: Electricity drives motors, compressors and control systems in every plant and is the main input for electrochemical processes and air separation.
-    details:
-      what_it_is: Electric power from the grid or from on-site generation, including combined heat and power.
-      role_in_chemical_sector: Acts almost as a raw material for chlor-alkali production, industrial gases and electrolytic hydrogen, and powers the automation and safety systems that keep processes under control.
-      typical_sources: [Regional power grids, On-site combined heat and power, Contracted renewable generation]
-      derived_product_categories: [Chlorine and caustic soda, Industrial gases, Electrolytic hydrogen, Plant utilities]
-      resilience_considerations: Loss of power can force rapid shutdowns, so plants plan for safe shutdown, backup power for critical safety functions and coordinated restart with their utility.
-    sources: [eia, applied-insight-editorial]
-    related: ["DEPENDS_ON_CATEGORY sector:energy", "material:air", "material:salt-and-brine"]
-    last_verified: 2026-12-14
-  - slug: biomass-and-renewable-feedstocks
-    name: Biomass and renewable feedstocks
-    category: Renewable and circular feedstocks
-    summary: Sugars, starches, plant oils, animal fats and agricultural residues that can replace fossil feedstocks for some chemicals.
-    details:
-      what_it_is: Renewable biological materials, from corn starch and sugar to vegetable oils, wood and crop residues.
-      role_in_chemical_sector: Fermented or chemically converted into ethanol, organic acids, surfactants, glycerol, bioplastics and renewable fuels.
-      typical_sources: [Grain and sugar crops, Vegetable oils and animal fats, Forestry and crop residues, Used cooking oil]
-      derived_product_categories: [Ethanol and bio-based solvents, Organic acids and bioplastics, Oleochemicals and surfactants]
-      resilience_considerations: Supply depends on harvests, weather and competition with food and fuel uses; sustainability depends on how feedstocks are grown and sourced.
-    sources: [epa-green-chemistry, applied-insight-editorial]
-    related: ["family:bio-based-chemicals", "chemical:ethanol", "chemical:lactic-acid", "chemical:glycerol", "DEPENDS_ON_CATEGORY sector:food-and-agriculture"]
-    last_verified: 2026-12-14
-  - slug: recycled-materials
-    name: Recycled materials
-    category: Renewable and circular feedstocks
-    summary: Used plastics, solvents, catalysts and other recovered materials that are processed back into feedstock, reducing the need for virgin resources.
-    details:
-      what_it_is: Post-consumer and post-industrial materials collected, sorted and reprocessed by mechanical or chemical means.
-      role_in_chemical_sector: Mechanically recycled resins re-enter plastics manufacturing; chemical recycling breaks polymers into feedstocks; spent solvents, acids and catalyst metals are recovered and reused.
-      typical_sources: [Municipal and commercial recycling programmes, Industrial scrap and off-specification material, Solvent and catalyst recovery services]
-      derived_product_categories: [Recycled resins, Recovered monomers and oils, Reclaimed solvents and metals]
-      resilience_considerations: Volumes and quality depend on collection and sorting systems, which vary widely by region and material.
-    sources: [epa-p2, applied-insight-editorial]
-    related: ["family:polymers", "segment:polymers-materials", "chemical:polyethylene-terephthalate"]
-    last_verified: 2026-12-14
-  - slug: lithium-and-battery-minerals
-    name: Lithium and other battery minerals
-    category: Minerals
-    summary: Lithium, nickel, cobalt, manganese and graphite are refined into the chemicals and materials used in rechargeable batteries.
-    details:
-      what_it_is: Minerals and brines that are mined and then chemically refined to battery-grade purity.
-      role_in_chemical_sector: Chemical processing converts mineral concentrates and brines into lithium carbonate and hydroxide, metal sulfates and other precursors for cathode and anode materials.
-      typical_sources: [Lithium brines and hard-rock mines, Nickel and cobalt mining and refining, Natural and synthetic graphite, Battery recycling]
-      derived_product_categories: [Lithium chemicals, Cathode and anode materials, Electrolyte salts]
-      resilience_considerations: Mining and especially refining are concentrated in a few countries; diversification, domestic processing and recycling are common resilience strategies.
-    sources: [usgs-nmic, applied-insight-editorial]
-    related: ["family:battery-materials", "chemical:lithium-carbonate", "chemical:lithium-hexafluorophosphate"]
-    last_verified: 2026-12-14
-  - slug: rare-gases
-    name: Helium and rare gases
-    category: Atmospheric and water resources
-    summary: Helium, neon, krypton and xenon are scarce gases needed for semiconductors, medical imaging, lighting and aerospace.
-    details:
-      what_it_is: Helium is recovered from certain natural gas fields; neon, krypton and xenon are present in air in trace amounts and recovered at large air separation units.
-      role_in_chemical_sector: Purified and distributed by industrial gas companies for uses where no practical substitute exists, such as cooling MRI magnets and chip lithography.
-      typical_sources: [Helium-bearing natural gas fields, Large air separation units with rare-gas recovery]
-      derived_product_categories: [Liquid and gaseous helium, Neon and laser gas mixtures, Krypton and xenon]
-      resilience_considerations: Supply comes from few sources worldwide and has experienced repeated shortages; users respond with recycling, conservation and diversified contracts.
-    sources: [usgs-nmic, applied-insight-editorial]
-    related: ["chemical:helium", "chemical:argon", "segment:industrial-gases", "family:electronic-chemicals"]
-    last_verified: 2026-12-14
+    related: ["material:titanium", "material:aluminum-alloys", "material:energetic-materials", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19

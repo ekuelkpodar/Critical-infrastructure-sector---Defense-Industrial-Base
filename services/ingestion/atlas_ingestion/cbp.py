@@ -1,4 +1,4 @@
-"""Census County Business Patterns: NAICS 325 by state, from the official bulk "complete" files.
+"""Census County Business Patterns: defense-relevant manufacturing industries by state, from the official bulk "complete" files.
 
 The Census Data API now requires a key, so this adapter uses the keyless bulk downloads instead.
 """
@@ -15,19 +15,26 @@ from .core import ObservationRecord, Snapshot, download, http_client, sha256_fil
 from .regions import STATE_FIPS
 
 BASE = "https://www2.census.gov/programs-surveys/cbp/datasets/{year}/cbp{yy}{geo}.zip"
-# Industries extracted: the subsector, its seven industry groups, and three industries the Atlas profiles.
+# Defense-relevant manufacturing industries. None of these is "defense only": aerospace, shipbuilding and
+# instruments also serve civil markets. Military armored vehicles and the ordnance industries are the most
+# defense-specific codes NAICS offers.
 INDUSTRIES = {
-    "325": "Chemical manufacturing",
-    "3251": "Basic chemical manufacturing",
-    "3252": "Resin, synthetic rubber, and artificial and synthetic fibers and filaments manufacturing",
-    "3253": "Pesticide, fertilizer, and other agricultural chemical manufacturing",
-    "3254": "Pharmaceutical and medicine manufacturing",
-    "3255": "Paint, coating, and adhesive manufacturing",
-    "3256": "Soap, cleaning compound, and toilet preparation manufacturing",
-    "3259": "Other chemical product and preparation manufacturing",
-    "32511": "Petrochemical manufacturing",
-    "32512": "Industrial gas manufacturing",
-    "32531": "Fertilizer and compost manufacturing",
+    "336": "Transportation equipment manufacturing",
+    "3364": "Aerospace product and parts manufacturing",
+    "336411": "Aircraft manufacturing",
+    "336412": "Aircraft engine and engine parts manufacturing",
+    "336413": "Other aircraft parts and auxiliary equipment manufacturing",
+    "336414": "Guided missile and space vehicle manufacturing",
+    "336415": "Guided missile and space vehicle propulsion unit and propulsion unit parts manufacturing",
+    "336419": "Other guided missile and space vehicle parts and auxiliary equipment manufacturing",
+    "3366": "Ship and boat building",
+    "336611": "Ship building and repairing",
+    "336992": "Military armored vehicle, tank, and tank component manufacturing",
+    "3329": "Other fabricated metal product manufacturing",
+    "332992": "Small arms ammunition manufacturing",
+    "332993": "Ammunition (except small arms) manufacturing",
+    "332994": "Small arms, ordnance, and ordnance accessories manufacturing",
+    "334511": "Search, detection, navigation, guidance, aeronautical, and nautical system and instrument manufacturing",
 }
 NAICS_VINTAGE = {2017: "NAICS 2017", 2022: "NAICS 2017", 2023: "NAICS 2022"}
 NOISE = {"G": "noise infusion under 2%", "H": "noise infusion 2% to under 5%", "J": "noise infusion 5% or more",
@@ -48,9 +55,6 @@ def parse_cbp(text: str, year: int, national: bool) -> list[ObservationRecord]:
     for row in reader:
         code = _clean(row["naics"])
         if code not in INDUSTRIES or row.get("lfo", "-") != "-":
-            continue
-        # Only the padded aggregate rows ("325///", "32511/") are used; 6-digit rows are skipped.
-        if len(row["naics"].strip()) == 6 and "/" not in row["naics"] and len(code) == 6:
             continue
         region = "US" if national else row["fipstate"].zfill(2)
         if region != "US" and region not in STATE_FIPS:
@@ -92,7 +96,7 @@ def parse_cbp(text: str, year: int, national: bool) -> list[ObservationRecord]:
 
 def fetch(years: tuple[int, ...] = (2017, 2022, 2023)) -> Snapshot:
     raw = get_settings().raw_dir / "cbp"
-    snap = Snapshot(dataset="census-cbp-naics325", adapter="cbp", version_label=date.today().isoformat(), retrieved_at=date.today())
+    snap = Snapshot(dataset="census-cbp-defense-manufacturing", adapter="cbp", version_label=date.today().isoformat(), retrieved_at=date.today())
     with http_client() as client:
         for year in years:
             for geo, national in (("us", True), ("st", False)):
@@ -103,5 +107,5 @@ def fetch(years: tuple[int, ...] = (2017, 2022, 2023)) -> Snapshot:
                 with zipfile.ZipFile(path) as zf:
                     text = zf.read(zf.namelist()[0]).decode("latin-1")
                 snap.records.extend(parse_cbp(text, year, national))
-    snap.notes.append("Extracted NAICS 325, its industry groups and 32511/32512/32531. Payroll converted from $1,000 to dollars.")
+    snap.notes.append("Extracted NAICS 336, 3364, 3366, 3329 and twelve defense-relevant 6-digit industries. Payroll converted from $1,000 to dollars.")
     return snap

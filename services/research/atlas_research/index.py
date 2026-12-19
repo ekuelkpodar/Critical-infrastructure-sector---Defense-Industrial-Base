@@ -23,8 +23,12 @@ _STOP = frozenset("a an and are as at be by for from has have how in is it its o
 # Light query expansion so beginners find things by common abbreviations and synonyms.
 _SYNONYMS = {"ot": ["operational", "technology"], "it": ["enterprise", "information", "technology"], "ics": ["industrial", "control", "systems"],
              "psm": ["process", "safety", "management"], "rmp": ["risk", "management", "program"], "mfa": ["multifactor", "authentication"],
-             "npk": ["nitrogen", "phosphorus", "potassium"], "plastics": ["polymers", "resins"], "fertiliser": ["fertilizer"],
-             "fertilisers": ["fertilizers"], "cyber": ["cybersecurity"], "regs": ["regulations"], "naics": ["industry", "classification"]}
+             "cmmc": ["cybersecurity", "maturity", "model", "certification"], "cui": ["controlled", "unclassified", "information"],
+             "fci": ["federal", "contract", "information"], "dib": ["defense", "industrial", "base"], "dfars": ["defense", "acquisition", "regulation"],
+             "c3pao": ["assessment", "organization", "certification"], "sprs": ["supplier", "performance", "risk"], "poam": ["plan", "action", "milestones"],
+             "itar": ["arms", "export", "controls"], "ear": ["export", "administration", "regulations"], "dod": ["defense", "department"],
+             "ffrdc": ["research", "development", "center"], "rdte": ["research", "development", "test", "evaluation"],
+             "cyber": ["cybersecurity"], "regs": ["regulations"], "naics": ["industry", "classification"]}
 
 
 def tokenize(text: str) -> list[str]:

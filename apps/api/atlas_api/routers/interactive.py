@@ -69,9 +69,9 @@ def assistant_status() -> dict:
     return {"mode": "generative" if gen else "extractive", "generative": gen,
             "description": ("Answers are written by an AI model from retrieved Atlas passages and cite them." if gen else
                             "No AI model is configured. The assistant retrieves and shows the most relevant Atlas passages with their sources."),
-            "examples": ["What is the chemical sector?", "How does the fertilizer industry support agriculture?", "What is the difference between IT and OT?",
-                         "What is process safety management?", "How can chemical companies improve cybersecurity?", "What is the role of industrial gases?",
-                         "How does chemical manufacturing relate to water treatment?", "What regulations should an organization investigate?"]}
+            "examples": ["What is the Defense Industrial Base?", "What is the difference between CMMC Level 1 and Level 2?", "What is Controlled Unclassified Information?",
+                         "How quickly must a contractor report a cyber incident to DoD?", "What is a C3PAO?", "Why do sole-source suppliers matter?",
+                         "What does DFARS 252.204-7012 require?", "What are contract obligations in USAspending?"]}
 
 
 @router.post("/assistant/ask", tags=["assistant"], dependencies=[Depends(strict_limit("ask", 12))])

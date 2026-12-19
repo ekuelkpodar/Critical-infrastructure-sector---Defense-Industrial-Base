@@ -1,109 +1,125 @@
 table: assessment_templates
 items:
-  - slug: chemical-sector-maturity-v1
-    name: Chemical sector security and resilience self-assessment
+  - slug: cmmc-readiness-v1
+    name: CMMC Level 2 readiness self-assessment (educational)
     category: Self-assessment
-    summary: A voluntary, private, educational self-assessment across thirteen domains. It is a platform-specific learning tool - not a NIST certification, an audit or a regulatory compliance determination.
-    sources: [nist-csf-2, nist-sp-800-82r3, cisa-cpg, applied-insight-editorial]
-    last_verified: 2026-12-14
+    summary: A voluntary, private, educational readiness check across sixteen domains - the fourteen NIST SP 800-171 families plus scoping and supply chain. It is a learning tool, not a CMMC assessment, not an SPRS score and not a certification.
+    sources: [dod-cio-cmmc, cmmc-program-rule, nist-sp-800-171r2, nist-sp-800-171a, applied-insight-editorial]
+    last_verified: 2026-12-19
     details:
-      disclaimer: "This maturity model is specific to the Chemical Intelligence Atlas and is for education and internal discussion only. It is not an official NIST, CISA, OSHA or EPA assessment, does not certify anything and does not determine legal or regulatory compliance. Do not enter sensitive operational details: a level and a short non-sensitive note are all that is needed."
+      disclaimer: "This readiness self-assessment is specific to the Defense Industrial Base Intelligence Atlas and is for education and internal discussion only. It is not a CMMC assessment, it does not produce an SPRS score under the NIST SP 800-171 DoD Assessment Methodology, and it is not a certification or a determination of compliance with 32 CFR Part 170, DFARS 252.204-7012 or any contract. The statements are plain-language readiness prompts, not the text of NIST SP 800-171 requirements or assessment objectives; use the official publications and an authorized assessor for any real assessment. Do not enter CUI, FCI, system names, network details or other sensitive information: a level and a short non-sensitive note are all that is needed."
       scale:
         - "0 :: Not assessed :: The practice has not been reviewed yet."
         - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
-        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
-        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
-        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
-        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent across the CUI environment."
+        - "3 :: Defined :: Documented in the System Security Plan, approved and applied consistently across the CUI environment."
+        - "4 :: Managed :: Evidence is collected, reviewed on a schedule and gaps are corrected when found."
+        - "5 :: Continuously improving :: Exercises, monitoring results and lessons learned routinely drive improvement."
       domains:
-        - key: governance
-          name: Governance
+        - key: governance-scoping
+          name: Governance and scoping
           practices:
-            - {key: gov-1, text: "Senior leadership has assigned accountability for cybersecurity and operational resilience.", evidence: "Named accountable executive; charter or policy approval record"}
-            - {key: gov-2, text: "Security policies cover both enterprise IT and operational technology and are reviewed on a schedule.", evidence: "Current policy set with review dates"}
-            - {key: gov-3, text: "Cyber risk is assessed and reported alongside safety, environmental and business risk.", evidence: "Risk register entries; leadership reporting"}
-            - {key: gov-4, text: "Applicable legal, regulatory and contractual obligations are identified and tracked.", evidence: "Obligations register with owners"}
-        - key: asset-management
-          name: Asset management
+            - {key: gs-1, text: "We know which contracts involve FCI or CUI and which CMMC level each is likely to require.", evidence: "Contract register noting FCI/CUI and expected level"}
+            - {key: gs-2, text: "The boundary of our CUI environment is defined, including the people, sites, systems and providers in scope.", evidence: "Scoping diagram and asset categorization (kept internal)"}
+            - {key: gs-3, text: "A current System Security Plan describes the environment and how each requirement is met.", evidence: "System Security Plan with revision date"}
+            - {key: gs-4, text: "Open gaps are tracked in a plan of action with owners and target dates.", evidence: "Plan of action and milestones with owners"}
+            - {key: gs-5, text: "A senior official understands the affirmation they will make and receives regular status reports.", evidence: "Leadership briefing records"}
+        - key: access-control
+          name: Access control
           practices:
-            - {key: am-1, text: "An authorised inventory of IT and OT hardware, software and data flows is maintained.", evidence: "Inventory with owners and last-reviewed dates"}
-            - {key: am-2, text: "Every critical asset has a named owner and a criticality rating.", evidence: "Ownership and criticality fields populated"}
-            - {key: am-3, text: "Technology lifecycle, including unsupported systems, is planned and risk-accepted where needed.", evidence: "Lifecycle plan; documented risk acceptances"}
-            - {key: am-4, text: "Configuration baselines exist and changes are recorded.", evidence: "Baseline documents; change records"}
-        - key: identity-security
-          name: Identity security
+            - {key: ac-1, text: "Only authorized people, processes and devices can use systems that hold CUI.", evidence: "Account list reconciled with personnel records"}
+            - {key: ac-2, text: "People get only the access their job needs, and administrative rights are limited and separate from daily accounts.", evidence: "Role definitions; privileged account list"}
+            - {key: ac-3, text: "Remote access and wireless connections to the CUI environment are controlled and monitored.", evidence: "Remote access policy; configuration review record"}
+            - {key: ac-4, text: "Flow of CUI to external systems, mobile devices and public-facing sites is controlled.", evidence: "Data flow map; mobile device policy"}
+        - key: awareness-training
+          name: Awareness and training
           practices:
-            - {key: id-1, text: "Multifactor authentication protects remote access and privileged accounts.", evidence: "Access policy; configuration review record"}
-            - {key: id-2, text: "Access follows least privilege and is removed promptly when roles change.", evidence: "Joiner-mover-leaver procedure; sample checks"}
-            - {key: id-3, text: "Privileged and shared accounts are inventoried, controlled and monitored.", evidence: "Privileged account list; review record"}
-            - {key: id-4, text: "Access rights are reviewed periodically by asset owners.", evidence: "Completed access review records"}
-        - key: network-protection
-          name: Network protection
+            - {key: at-1, text: "Everyone with access to CUI receives security awareness training when they start and periodically afterwards.", evidence: "Training completion records"}
+            - {key: at-2, text: "Training covers recognizing and reporting phishing, social engineering and insider threat indicators.", evidence: "Training content outline"}
+            - {key: at-3, text: "Staff with security roles receive training suited to their duties.", evidence: "Role-based training records"}
+        - key: audit-accountability
+          name: Audit and accountability
           practices:
-            - {key: net-1, text: "Enterprise IT and OT networks are separated, with controlled and documented connections.", evidence: "Approved architecture description; conduit list"}
-            - {key: net-2, text: "OT networks are segmented by function and criticality.", evidence: "Zone definitions; rule review record"}
-            - {key: net-3, text: "Remote access to OT is brokered, approved, time-bound and logged.", evidence: "Remote access procedure; session records"}
-            - {key: net-4, text: "Network changes follow change management that includes operations and safety review.", evidence: "Change records with operations sign-off"}
-        - key: ot-security
-          name: Operational technology security
+            - {key: au-1, text: "Systems that hold CUI record security-relevant events so that actions can be traced to individual users.", evidence: "Logging configuration summary"}
+            - {key: au-2, text: "Logs are reviewed regularly and alerts are investigated.", evidence: "Log review records; alert tickets"}
+            - {key: au-3, text: "Logs are protected from tampering and kept long enough to support investigations.", evidence: "Log retention and access settings"}
+            - {key: au-4, text: "System clocks are synchronized so events can be correlated.", evidence: "Time synchronization setting"}
+        - key: configuration-management
+          name: Configuration management
           practices:
-            - {key: ot-1, text: "OT security requirements are defined with operations, engineering and safety personnel.", evidence: "OT security standard or programme document"}
-            - {key: ot-2, text: "Patches and updates for OT are risk-assessed, tested and scheduled with operations.", evidence: "OT patch procedure; test records"}
-            - {key: ot-3, text: "Safety instrumented systems are kept independent and changes to them are strictly controlled.", evidence: "SIS management procedure; change approvals"}
-            - {key: ot-4, text: "Removable media and transient devices used in OT are controlled.", evidence: "Media handling procedure; scanning station records"}
-        - key: monitoring
-          name: Monitoring
+            - {key: cm-1, text: "An inventory of hardware and software in the CUI environment is maintained.", evidence: "Inventory with last-reviewed date"}
+            - {key: cm-2, text: "Secure baseline configurations are documented and applied.", evidence: "Baseline documents"}
+            - {key: cm-3, text: "Changes are reviewed, approved and recorded before they are made.", evidence: "Change records"}
+            - {key: cm-4, text: "Unneeded programs, functions, ports and services are removed or disabled, and software use is controlled.", evidence: "Hardening checklist; application control policy"}
+        - key: identification-authentication
+          name: Identification and authentication
           practices:
-            - {key: mon-1, text: "Security-relevant logs from key IT and OT systems are collected centrally and retained.", evidence: "Log source list; retention setting"}
-            - {key: mon-2, text: "OT network activity is monitored passively for unexpected behaviour.", evidence: "Monitoring coverage description"}
-            - {key: mon-3, text: "Alerts are triaged with defined severity and escalation paths that include operations.", evidence: "Triage procedure; escalation contacts"}
-            - {key: mon-4, text: "Detection coverage is reviewed after incidents, exercises and significant changes.", evidence: "Review notes; tuning records"}
+            - {key: ia-1, text: "Every user and device has a unique identity; shared accounts are avoided or tightly controlled.", evidence: "Account naming standard; exceptions list"}
+            - {key: ia-2, text: "Multifactor authentication is used for privileged accounts and for network access to CUI systems.", evidence: "MFA policy; configuration review record"}
+            - {key: ia-3, text: "Password and authenticator practices are set and enforced.", evidence: "Authentication policy settings"}
         - key: incident-response
           name: Incident response
           practices:
-            - {key: ir-1, text: "A documented incident response plan covers IT and OT and names decision makers.", evidence: "Approved plan with roles and contacts"}
-            - {key: ir-2, text: "Incidents are classified by impact on safety, environment, production and data.", evidence: "Classification scheme"}
-            - {key: ir-3, text: "Internal, regulatory, customer and public communications are planned in advance.", evidence: "Communications plan; templates"}
-            - {key: ir-4, text: "The plan is exercised at least annually with operations and safety staff.", evidence: "Exercise reports and action tracking"}
-        - key: recovery
-          name: Recovery
+            - {key: ir-1, text: "An incident response plan covers preparation, detection, containment, recovery and lessons learned.", evidence: "Incident response plan with revision date"}
+            - {key: ir-2, text: "The plan includes reporting cyber incidents to DoD within 72 hours through DIBNet and notifying the prime or higher-tier customer.", evidence: "Reporting procedure; medium assurance certificate status"}
+            - {key: ir-3, text: "We know how to preserve system images and relevant data and how to submit malicious software to DC3.", evidence: "Preservation procedure"}
+            - {key: ir-4, text: "The incident response capability is tested through exercises and improved afterwards.", evidence: "Exercise reports; action tracker"}
+        - key: maintenance
+          name: Maintenance
           practices:
-            - {key: rec-1, text: "Backups of critical IT and OT systems, including control system configurations, are kept offline or immutable.", evidence: "Backup scope list; storage description"}
-            - {key: rec-2, text: "Restoration is tested on a schedule and results are recorded.", evidence: "Restore test records"}
-            - {key: rec-3, text: "Recovery time and recovery point objectives are defined for critical processes.", evidence: "Business impact analysis"}
-            - {key: rec-4, text: "Safe restart after a cyber event follows approved operating procedures.", evidence: "Restart procedure referencing cyber scenarios"}
-        - key: third-party
-          name: Third-party management
+            - {key: ma-1, text: "System maintenance is planned, performed by authorized people and recorded.", evidence: "Maintenance log"}
+            - {key: ma-2, text: "Remote maintenance sessions use strong authentication and are ended when complete.", evidence: "Remote maintenance procedure"}
+            - {key: ma-3, text: "Equipment removed for off-site repair is cleared of CUI, and maintenance visitors are supervised.", evidence: "Sanitization records; escort records"}
+        - key: media-protection
+          name: Media protection
           practices:
-            - {key: tp-1, text: "Suppliers and service providers with access to systems or data are inventoried and risk-ranked.", evidence: "Supplier register with risk tier"}
-            - {key: tp-2, text: "Security expectations and incident notification are written into contracts.", evidence: "Contract clauses"}
-            - {key: tp-3, text: "Vendor remote access and on-site work on OT is authorised and supervised.", evidence: "Work authorisation records"}
-            - {key: tp-4, text: "Single-source dependencies for critical inputs and services are identified with contingency options.", evidence: "Dependency review; contingency notes"}
-        - key: workforce
-          name: Workforce preparedness
+            - {key: mp-1, text: "Paper and digital media containing CUI are marked, stored securely and access to them is limited.", evidence: "Media handling procedure"}
+            - {key: mp-2, text: "Media are sanitized or destroyed before disposal or reuse.", evidence: "Destruction or sanitization records"}
+            - {key: mp-3, text: "Use of removable media is controlled, and CUI on portable media is encrypted.", evidence: "Removable media policy; encryption settings"}
+        - key: personnel-security
+          name: Personnel security
           practices:
-            - {key: wf-1, text: "All staff receive role-appropriate security awareness training, including phishing and social engineering.", evidence: "Training completion records"}
-            - {key: wf-2, text: "Engineers and operators are trained on OT-specific security practices.", evidence: "OT training curriculum"}
-            - {key: wf-3, text: "Staff know how to report suspicious activity and are encouraged to do so without blame.", evidence: "Reporting channel; reporting statistics"}
-            - {key: wf-4, text: "Critical roles have trained deputies and documented procedures.", evidence: "Succession and cross-training records"}
-        - key: physical-security
-          name: Physical security
+            - {key: ps-1, text: "People are screened before they are given access to CUI.", evidence: "Screening procedure"}
+            - {key: ps-2, text: "Access is removed and equipment recovered promptly when people leave or change roles.", evidence: "Leaver checklist; sample records"}
+            - {key: ps-3, text: "Managers and HR know to notify IT and security of role changes.", evidence: "Joiner-mover-leaver process"}
+        - key: physical-protection
+          name: Physical protection
           practices:
-            - {key: ps-1, text: "Access to sites and sensitive areas is controlled and reviewed.", evidence: "Access procedure; periodic review"}
-            - {key: ps-2, text: "Visitors and contractors are registered, briefed and escorted as required.", evidence: "Visitor procedure; logs"}
-            - {key: ps-3, text: "Physical and cyber security teams share information and plan jointly.", evidence: "Joint meeting notes; shared procedures"}
-            - {key: ps-4, text: "Inventory accountability processes detect and investigate discrepancies.", evidence: "Reconciliation procedure"}
-        - key: process-safety
-          name: Process safety coordination
+            - {key: pe-1, text: "Physical access to areas and equipment that handle CUI is limited to authorized people.", evidence: "Access control list; badge procedure"}
+            - {key: pe-2, text: "Visitors are escorted and their access is logged.", evidence: "Visitor logs"}
+            - {key: pe-3, text: "Alternate work sites, including home offices, have safeguards for CUI.", evidence: "Remote work security policy"}
+        - key: risk-assessment
+          name: Risk assessment
           practices:
-            - {key: psc-1, text: "Cybersecurity scenarios are considered in process hazard analyses where relevant.", evidence: "PHA methodology note"}
-            - {key: psc-2, text: "Management of change covers control system, network and software changes.", evidence: "MOC procedure scope"}
-            - {key: psc-3, text: "Cybersecurity and process safety staff review significant changes together.", evidence: "Joint review records"}
-            - {key: psc-4, text: "Human oversight and manual operating capability are maintained for critical functions.", evidence: "Operating procedures; drill records"}
-        - key: emergency-preparedness
-          name: Emergency preparedness
+            - {key: ra-1, text: "Risk to operations, assets and people from the CUI environment is assessed periodically.", evidence: "Risk assessment report with date"}
+            - {key: ra-2, text: "Systems are scanned for vulnerabilities on a schedule and when new threats are announced.", evidence: "Scan schedule; recent scan summary"}
+            - {key: ra-3, text: "Vulnerabilities are fixed in order of risk and exceptions are documented.", evidence: "Remediation tracker"}
+        - key: security-assessment
+          name: Security assessment
           practices:
-            - {key: ep-1, text: "Emergency response plans are current and coordinated with local responders.", evidence: "Plan revision date; coordination record"}
-            - {key: ep-2, text: "Drills include scenarios with loss of control system visibility or communications.", evidence: "Drill scenarios and reports"}
-            - {key: ep-3, text: "Business continuity plans cover loss of key suppliers, utilities and IT services.", evidence: "Continuity plan"}
-            - {key: ep-4, text: "Lessons from drills and real events are tracked to closure.", evidence: "Action tracker"}
+            - {key: ca-1, text: "We periodically check whether our security controls are implemented and working.", evidence: "Internal assessment records"}
+            - {key: ca-2, text: "Deficiencies found are recorded in a plan of action and closed on time.", evidence: "Plan of action close-out records"}
+            - {key: ca-3, text: "Controls are monitored on an ongoing basis, and the System Security Plan is kept up to date.", evidence: "Monitoring summary; plan revision history"}
+            - {key: ca-4, text: "Our self-assessment method follows the official NIST SP 800-171 DoD Assessment Methodology when an SPRS score is required.", evidence: "Methodology reference; SPRS submission record"}
+        - key: system-communications-protection
+          name: System and communications protection
+          practices:
+            - {key: sc-1, text: "Communications at the boundary of the CUI environment are monitored and controlled.", evidence: "Boundary architecture summary (kept internal)"}
+            - {key: sc-2, text: "Publicly accessible systems are separated from internal networks.", evidence: "Network segmentation summary"}
+            - {key: sc-3, text: "CUI is protected in transit and at rest with validated cryptography where required.", evidence: "Encryption inventory; module validation references"}
+            - {key: sc-4, text: "Network traffic is denied by default and allowed by exception.", evidence: "Firewall policy review record"}
+        - key: system-information-integrity
+          name: System and information integrity
+          practices:
+            - {key: si-1, text: "Security flaws are identified, reported and corrected in a timely way.", evidence: "Patch management records"}
+            - {key: si-2, text: "Malicious code protection is in place and kept current.", evidence: "Endpoint protection console summary"}
+            - {key: si-3, text: "Security alerts and advisories are received and acted upon.", evidence: "Advisory subscription; action records"}
+            - {key: si-4, text: "Systems are monitored to detect attacks and unauthorized use.", evidence: "Monitoring procedure; alert records"}
+        - key: supply-chain
+          name: Supply chain and external providers
+          practices:
+            - {key: sp-1, text: "We know which external service providers, including cloud and managed service providers, store, process or transmit our CUI or security data.", evidence: "Provider inventory"}
+            - {key: sp-2, text: "Cloud services used for CUI meet the FedRAMP Moderate or equivalent requirement and we hold the evidence.", evidence: "Provider documentation; customer responsibility matrix"}
+            - {key: sp-3, text: "Required clauses, including CUI safeguarding, incident reporting and CMMC requirements, are flowed down to subcontractors that receive FCI or CUI.", evidence: "Subcontract clause checklist"}
+            - {key: sp-4, text: "We confirm suppliers' readiness, such as their CMMC status, before sharing FCI or CUI with them.", evidence: "Supplier status records"}
+            - {key: sp-5, text: "Parts and software come from trusted sources, with processes to detect counterfeits and track software components.", evidence: "Approved source list; counterfeit prevention procedure"}

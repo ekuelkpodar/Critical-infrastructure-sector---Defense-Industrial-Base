@@ -85,6 +85,10 @@ class Snapshot(BaseModel):
         return cls.model_validate_json(path.read_text())
 
 
+# Metrics published net of reversals, where a negative value is a real observation (e.g. deobligations exceeding
+# new obligations), not a data error. Every other non-percentage metric must be non-negative.
+NET_METRICS = frozenset({"dod-contract-obligations"})
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -178,7 +182,7 @@ def validate_records(session: Session, records: list[ObservationRecord]) -> tupl
             reject("missing_value_without_reason", rec)
         elif rec.value is not None and rec.suppression_status in ("suppressed_by_source", "suppressed_by_platform"):
             reject("suppressed_but_has_value", rec)
-        elif rec.value is not None and rec.value < 0 and metrics[rec.metric].unit != "percent":
+        elif rec.value is not None and rec.value < 0 and metrics[rec.metric].unit != "percent" and rec.metric not in NET_METRICS:
             reject("negative_value", rec)
         elif rec.unit != metrics[rec.metric].unit:
             reject("unit_mismatch", rec)

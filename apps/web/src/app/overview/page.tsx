@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { Kpi, Observation } from "@atlas/types";
+import type { Kpi } from "@atlas/types";
 import { Badge, Callout, Card, CardTitle, NotAvailableCard, SourceList, StatCard, formatValue } from "@atlas/ui";
 import { BarChart, LineChart, TreemapChart } from "@/components/charts";
 import { PageHeader, crumbsFor } from "@/components/PageHeader";
@@ -8,43 +8,49 @@ import { Tour } from "@/components/Tour";
 import { api } from "@/lib/api";
 import { getObs, sourceLine, toSeries } from "@/lib/series";
 
-export const metadata: Metadata = { title: "National Overview", description: "Executive dashboard for the U.S. chemical sector: establishments, shipments, employment, prices, fertilizer and environmental reporting, each with its source." };
+export const metadata: Metadata = { title: "National Overview", description: "Executive dashboard for the U.S. Defense Industrial Base: DoD contract obligations, defense-relevant manufacturing establishments and employment, each with its source and limitations." };
 
-const GROUPS = ["Economy", "Production", "Trade", "Environment"];
-const SHORT: Record<string, string> = { "naics:3251": "Basic chemicals", "naics:3252": "Resins, rubber and fibers", "naics:3253": "Agricultural chemicals", "naics:3254": "Pharmaceuticals and medicines", "naics:3255": "Paints, coatings and adhesives", "naics:3256": "Soaps and cleaning compounds", "naics:3259": "Other chemical products", "naics:325": "All chemical manufacturing" };
+const GROUPS = ["Procurement", "Industry"];
+const CBP = "census-cbp-defense-manufacturing";
+const USA = "usaspending-dod-contracts";
+const SHORT: Record<string, string> = {
+  "naics:336411": "Aircraft", "naics:336412": "Aircraft engines", "naics:336413": "Other aircraft parts", "naics:336414": "Guided missiles and space vehicles",
+  "naics:336415": "Missile and space propulsion", "naics:336419": "Other missile and space parts", "naics:336611": "Ship building and repairing",
+  "naics:336992": "Military armored vehicles", "naics:332992": "Small arms ammunition", "naics:332993": "Ammunition (except small arms)",
+  "naics:332994": "Small arms and ordnance", "naics:334511": "Navigation and guidance instruments", "naics:3364": "Aerospace products and parts",
+};
+const SIX = Object.keys(SHORT).filter((k) => k.length === 12);
 
 export default async function Overview() {
-  const [o, ind, ppi, ces, fert, tri] = await Promise.all([
-    api<{ sector: any; kpis: Kpi[]; comparison: Observation[]; not_available: { label: string; reason: string }[]; coverage: any; datasets: any[] }>("/overview"),
-    api<{ industries: any[]; establishments_period: string; establishments_provenance: any }>("/industries"),
-    getObs("metric=producer-price-index&region=US&limit=5000"),
-    getObs("metric=employment&entity=naics:325&region=US&dataset=bls-chemical-series&limit=5000"),
-    getObs("metric=fertilizer-production&region=US&limit=5000"),
-    getObs("entity=naics:325&region=US&dataset=epa-tri-naics325&limit=500"),
+  const [o, nat, emp] = await Promise.all([
+    api<{ sector: any; kpis: Kpi[]; not_available: { label: string; reason: string }[]; coverage: any; datasets: any[] }>("/overview"),
+    getObs(`dataset=${USA}&region=US&limit=5000`),
+    getObs(`dataset=${CBP}&metric=employment&region=US&limit=5000`),
   ]);
-  const groups = ind.industries.filter((i) => i.level === 4 && i.establishments != null);
-  const growth = o.comparison.filter((c) => c.metric.slug === "establishment-growth");
-  const ppiSeries = toSeries(ppi.rows, "entity_key", SHORT, ["naics:325", "naics:3251", "naics:3253", "naics:3254"]);
-  const triWaste = ["tri-waste-recycled", "tri-waste-energy-recovery", "tri-waste-treated", "tri-waste-released"];
-  const triYears = Array.from(new Set(tri.rows.map((r) => r.period))).sort();
-  const triName: Record<string, string> = { "tri-waste-recycled": "Recycled", "tri-waste-energy-recovery": "Energy recovery", "tri-waste-treated": "Treated", "tri-waste-released": "Disposed of or released" };
+  const total = nat.rows.filter((r) => r.entity_key === "sector:defense-industrial-base");
+  const comps = ["agency:USN", "agency:USA", "agency:USAF", "agency:DLA"];
+  const empYear = emp.rows.reduce((m, r) => (r.period > m ? r.period : m), "");
+  const sixLatest = emp.rows.filter((r) => SIX.includes(r.entity_key) && r.period === empYear && r.value != null).sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
+  const trendKeys = ["naics:3364", "naics:336611", "naics:336414", "naics:332993", "naics:336992"];
+  const cbpSrc = sourceLine(emp.provenance[CBP]);
+  const usaSrc = sourceLine(nat.provenance[USA]);
 
   return (
     <div className="space-y-6">
       <PageHeader title="National Overview" crumbs={crumbsFor("/overview")}
-        description={<>The U.S. chemical sector at a glance. Every figure is a dated observation from a named public source; open <em>Definition and source</em> on any card to see how it was measured and what it does not cover.</>}
+        description={<>The U.S. Defense Industrial Base at a glance. Every figure is a dated observation from a named public source; open <em>Definition and source</em> on any card to see how it was measured and what it does not cover.</>}
         badges={<><Badge tone="accent">Public statistics</Badge><Badge>{o.coverage.observations.toLocaleString()} observations · {o.coverage.first_year}–{o.coverage.last_year}</Badge><Badge>{o.coverage.datasets_loaded} of {o.coverage.datasets_registered} registered datasets loaded</Badge></>} />
       <Tour />
 
       <Card id="tour-sector">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
           <div>
-            <h2 className="text-base font-semibold">What is the Chemical Sector?</h2>
+            <h2 className="text-base font-semibold">What is the Defense Industrial Base Sector?</h2>
             <p className="mt-1 max-w-[80ch] text-[0.95rem]">{o.sector.description}</p>
-            <p className="mt-2 text-sm text-muted">Sector Risk Management Agency: {o.sector.srma}</p>
+            <p className="mt-2 text-sm text-muted">Sector Risk Management Agency: {o.sector.srma} · Sector {String(o.sector.number).padStart(2, "0")} of 16</p>
           </div>
           <dl className="grid grid-cols-3 gap-4 self-start text-center lg:w-80">
-            {[[o.coverage.industry_categories, "NAICS categories"], [o.coverage.chemicals_profiled, "chemicals profiled"], [16, "infrastructure sectors"]].map(([v, l]) => (
+            {[[o.coverage.industry_categories, "NAICS categories"], [o.coverage.capabilities_profiled, "capability areas"], [o.coverage.controls, "defensive controls"]].map(([v, l]) => (
               <div key={l as string} className="rounded-md bg-surface-2 px-2 py-3"><dd className="num text-xl font-semibold">{v}</dd><dt className="text-xs text-muted">{l}</dt></div>
             ))}
           </dl>
@@ -55,48 +61,39 @@ export default async function Overview() {
         const ks = o.kpis.filter((k) => k.group === g);
         if (!ks.length) return null;
         return (
-          <section key={g} aria-labelledby={`g-${g}`} id={g === "Economy" ? "tour-kpis" : undefined}>
-            <h2 id={`g-${g}`} className="mb-2 text-lg font-semibold">{g}</h2>
+          <section key={g} aria-labelledby={`g-${g}`} id={g === "Procurement" ? "tour-kpis" : undefined}>
+            <h2 id={`g-${g}`} className="mb-2 text-lg font-semibold">{g === "Procurement" ? "Government procurement (DoD contract obligations)" : "Defense-relevant industries (County Business Patterns)"}</h2>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{ks.map((k) => <StatCard key={k.id} kpi={k} />)}</div>
           </section>
         );
       })}
 
-      <Callout tone="caution" title="Two establishment counts, two programs">
-        The Economic Census and County Business Patterns both count chemical manufacturing establishments but differ in scope and method, so their figures for the same year do not match. The Atlas shows both, labelled, and never mixes them in one series.
+      <Callout tone="caution" title="Two kinds of number, never combined">
+        Procurement figures are DoD contract obligations (commitments of funds, by fiscal year). Industry figures are Census counts of private establishments, employees and payroll (by calendar reference year) in industries that also serve commercial customers. The Atlas shows both, labelled, and never divides one by the other.
       </Callout>
 
       <div className="grid gap-5 xl:grid-cols-2" id="tour-charts">
         <Card>
-          <CardTitle sub="Percent change in the number of establishments, 2017 to 2022 (Economic Census)">Chemical manufacturing grew while manufacturing overall shrank</CardTitle>
-          <BarChart title="Change in establishments 2017 to 2022" description="Chemical manufacturing compared with all manufacturing." unit="percent" horizontal diverging labels height={150}
-            categories={growth.map((c) => c.entity.label ?? c.entity.key)} series={[{ name: "Change 2017–2022", data: growth.map((c) => c.value) }]} source={sourceLine(growth[0])} />
+          <CardTitle sub="All Department of Defense contract obligations, nominal dollars" action={<Link className="link text-sm" href="/procurement">Government Procurement</Link>}>DoD contract obligations by fiscal year</CardTitle>
+          <BarChart title="DoD contract obligations by fiscal year" unit="USD" categories={total.map((r) => `FY${r.period}`)} series={[{ name: "Obligations", data: total.map((r) => r.value) }]} source={usaSrc} />
         </Card>
         <Card>
-          <CardTitle sub={`Establishments with paid employees by industry group, ${ind.establishments_period}. Select a tile to open the industry.`}>Where the establishments are, by industry group</CardTitle>
-          <TreemapChart title={`Chemical manufacturing establishments by industry group, ${ind.establishments_period}`} unit="establishments" height={300}
-            data={groups.map((i, n) => ({ name: SHORT[`naics:${i.code}`] ?? i.title, value: i.establishments, slot: n, href: `/industries/${i.code}` }))} source={sourceLine(ind.establishments_provenance)} />
+          <CardTitle sub="Obligations by the military departments and the Defense Logistics Agency">Who buys</CardTitle>
+          <LineChart title="DoD contract obligations by component" unit="USD" zeroBased series={toSeries(nat.rows.filter((r) => comps.includes(r.entity_key)), "entity_key", undefined, comps)} source={usaSrc} />
         </Card>
         <Card>
-          <CardTitle sub="Producer Price Index by industry (index, not seasonally adjusted). Prices, not volumes.">Producer prices since 2017</CardTitle>
-          <LineChart title="Producer price index for chemical manufacturing industries" description="Monthly index values by industry group." unit="index" series={ppiSeries} source={sourceLine(ppi.provenance["bls-chemical-series"])} />
+          <CardTitle sub={`Paid employees, mid-March ${empYear}. Select a tile to open the industry.`} action={<Link className="link text-sm" href="/industries">Defense Manufacturing</Link>}>Where the manufacturing jobs are</CardTitle>
+          <TreemapChart title={`Employment in defense-relevant manufacturing industries, ${empYear}`} unit="employees" height={300}
+            data={sixLatest.map((r, n) => ({ name: SHORT[r.entity_key] ?? r.entity_label ?? r.entity_key, value: r.value ?? undefined, slot: n % 8, href: `/industries/${r.entity_key.split(":")[1]}` }))} source={cbpSrc} />
+          <p className="mt-2 text-xs text-muted">These industries also serve commercial customers; CBP does not separate defense work.</p>
         </Card>
         <Card>
-          <CardTitle sub="All employees, chemical manufacturing, monthly (Current Employment Statistics)">Employment since 2017</CardTitle>
-          <LineChart title="Employment in chemical manufacturing" description="Monthly employment estimate." unit="employees" area series={toSeries(ces.rows, "entity_key", { "naics:325": "Employees" })} source={sourceLine(ces.provenance["bls-chemical-series"])} />
+          <CardTitle sub="Paid employees in the pay period including March 12, for the reference years loaded">Employment in key industries</CardTitle>
+          <BarChart title="Employment in selected defense-relevant industries by year" unit="employees"
+            categories={trendKeys.map((k) => SHORT[k])}
+            series={Array.from(new Set(emp.rows.map((r) => r.period))).sort().map((p, i) => ({ name: p, slot: i, data: trendKeys.map((k) => emp.rows.find((r) => r.entity_key === k && r.period === p)?.value ?? null) }))} source={cbpSrc} />
+          <p className="mt-2 text-xs text-muted">2017 and 2022 are tabulated on a NAICS 2017 basis and 2023 on NAICS 2022; the codes shown did not change between the two.</p>
         </Card>
-        <Card>
-          <CardTitle sub="U.S. production by nutrient, tonnes of nutrient (FAOSTAT)" action={<Link className="link text-sm" href="/fertilizer">Fertilizer Intelligence</Link>}>Fertilizer production since 1961</CardTitle>
-          <LineChart title="United States fertilizer production by nutrient" unit="tonnes" zeroBased series={toSeries(fert.rows, "entity_key", undefined, ["nutrient:N", "nutrient:P2O5", "nutrient:K2O"])} source={sourceLine(fert.provenance["faostat-fertilizers-nutrient"])} />
-        </Card>
-        {triYears.length > 0 && (
-          <Card>
-            <CardTitle sub="Production-related waste managed by TRI-reporting chemical manufacturers, pounds" action={<Link className="link text-sm" href="/environment">Environmental Intelligence</Link>}>How reported waste is managed</CardTitle>
-            <BarChart title="Production-related waste managed by method, NAICS 325" unit="pounds" stacked categories={triYears}
-              series={triWaste.map((mt, i) => ({ name: triName[mt], slot: [2, 3, 0, 7][i], data: triYears.map((y) => tri.rows.find((r) => r.metric === mt && r.period === y)?.value ?? null) }))} source={sourceLine(tri.provenance["epa-tri-naics325"])} />
-            <p className="mt-2 text-xs text-muted">A reported quantity is not a measure of exposure, toxicity, environmental harm or regulatory violation.</p>
-          </Card>
-        )}
       </div>
 
       <section aria-labelledby="na">

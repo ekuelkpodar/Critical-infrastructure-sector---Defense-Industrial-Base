@@ -17,7 +17,8 @@ from .settings import get_settings
 ALLOWED_GEO_LEVELS = ("nation", "region", "state")
 
 # Entity types that may carry public statistical observations. There is intentionally no "facility".
-ALLOWED_OBSERVATION_ENTITIES = ("industry", "sector", "nutrient", "series", "dataset", "chemical_family")
+# "agency" is a federal awarding organisation (a DoD component), never a contractor.
+ALLOWED_OBSERVATION_ENTITIES = ("industry", "sector", "agency", "series", "dataset", "nutrient", "chemical_family")
 
 # Field names that must never appear in a public payload, whatever their source.
 FORBIDDEN_PUBLIC_FIELDS = frozenset({

@@ -6,12 +6,21 @@ from typing import Any
 LEVELS = ["Not assessed", "Initial", "Developing", "Defined", "Managed", "Continuously improving"]
 # Where to read more for each domain (application routes).
 DOMAIN_LINKS = {
-    "governance": "/cyber-defense?category=Governance", "asset-management": "/cyber-defense?category=Asset%20management",
-    "identity-security": "/cyber-defense?category=Identity%20and%20access%20security", "network-protection": "/cyber-defense?category=Network%20security",
-    "ot-security": "/technology", "monitoring": "/cyber-defense?category=Monitoring%20and%20detection",
-    "incident-response": "/cyber-defense?category=Incident%20response%20and%20recovery", "recovery": "/resilience",
-    "third-party": "/cyber/third-party-compromise", "workforce": "/academy", "physical-security": "/physical-security",
-    "process-safety": "/process-safety", "emergency-preparedness": "/emergency",
+    "governance-scoping": "/cmmc/cmmc-scoping", "supply-chain": "/cmmc/external-service-providers",
+    "access-control": "/cmmc/family-access-control",
+    "awareness-training": "/cmmc/family-awareness-training",
+    "audit-accountability": "/cmmc/family-audit-accountability",
+    "configuration-management": "/cmmc/family-configuration-management",
+    "identification-authentication": "/cmmc/family-identification-authentication",
+    "incident-response": "/cmmc/family-incident-response",
+    "maintenance": "/cmmc/family-maintenance",
+    "media-protection": "/cmmc/family-media-protection",
+    "personnel-security": "/cmmc/family-personnel-security",
+    "physical-protection": "/cmmc/family-physical-protection",
+    "risk-assessment": "/cmmc/family-risk-assessment",
+    "security-assessment": "/cmmc/family-security-assessment",
+    "system-communications-protection": "/cmmc/family-system-communications-protection",
+    "system-information-integrity": "/cmmc/family-system-information-integrity",
 }
 TARGET = 3  # "Defined" is the illustrative baseline the roadmap works towards
 

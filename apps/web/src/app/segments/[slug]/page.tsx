@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { ContentDetailPage, detailMetadata } from "@/components/content";
 import { SegmentStats } from "@/components/SegmentStats";
 
@@ -8,6 +7,5 @@ const ORDER = ["what_it_is", "why_it_matters", "major_product_families", "value_
 
 export default async function Segment({ params }: P) {
   const { slug } = await params;
-  if (slug === "fertilizers") redirect("/fertilizer");
   return <ContentDetailPage table="segments" slug={slug} moduleHref={`/segments/${slug}`} order={ORDER} before={(d) => <SegmentStats codes={d.naics ?? []} />} />;
 }

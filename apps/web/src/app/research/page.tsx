@@ -4,7 +4,7 @@ import { PageHeader, crumbsFor } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 import { ResearchList } from "./ResearchList";
 
-export const metadata: Metadata = { title: "Research Intelligence", description: "Scholarly publications on chemical process safety, industrial cybersecurity, resilience, sustainability and manufacturing technology, indexed from OpenAlex." };
+export const metadata: Metadata = { title: "Research Intelligence", description: "Scholarly publications on defense acquisition, supply chain resilience and cybersecurity, microelectronics, advanced manufacturing and dual-use innovationfacturing technology, indexed from OpenAlex." };
 export default async function Page() {
   const d = await api<any>("/research");
   return (

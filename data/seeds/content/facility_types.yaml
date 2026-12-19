@@ -1,283 +1,264 @@
-# Educational profiles of generic facility TYPES. Nothing here describes a real site.
-# No locations, layouts, inventories, system details or security postures are included by design.
+# Educational profiles of generic facility TYPES in the Defense Industrial Base. Nothing here describes a
+# real site. No names, locations, layouts, inventories, system details, production rates or security
+# postures are included by design. Safety and security content is conceptual and defensive only.
 table: facility_types
 items:
-  - slug: chemical-manufacturing-plants
-    name: Chemical manufacturing plants
+  - slug: final-assembly-plant
+    name: Final assembly and integration plant
     category: Manufacturing
-    summary: Sites that turn raw materials into chemical products through reactions, separations and blending. This is the general type; the more specific plant types below are variations of it.
+    summary: A plant where a prime contractor joins major sections and subsystems into a complete aircraft, vehicle or missile and tests it before delivery.
     details:
-      purpose: Convert feedstocks such as natural gas liquids, minerals, air and water into chemicals that other industries use as ingredients.
-      economic_role: Chemical plants sit near the start of many supply chains. Their output becomes plastics, fertilizers, medicines, coatings, cleaning products and thousands of other goods, so a large share of manufactured products depends on them.
-      product_categories: [Basic organic and inorganic chemicals, Intermediates sold to other chemical producers, Formulated products]
-      resource_requirements: [Hydrocarbon or mineral feedstocks, Electricity and fuel for process heat, Steam and cooling water, Process water, Skilled operations and maintenance staff, Inbound and outbound freight capacity]
-      workforce_roles: [Process operators, Chemical and process engineers, Maintenance technicians and instrument technicians, Laboratory and quality staff, Environmental health and safety specialists, Control system and IT/OT staff, Logistics coordinators]
-      manufacturing_functions: [Receiving and storing raw materials, Reaction, Separation and purification, Blending and finishing, Quality testing, Packaging and loading, Utilities and waste handling]
-      environmental_considerations: Plants manage air emissions, wastewater and solid and hazardous wastes under permits, and many report releases and waste management quantities to public programmes such as the Toxics Release Inventory.
-      safety_practices: [Process hazard analysis, Written operating procedures and operator training, Management of change, Mechanical integrity inspection programmes, Permit-to-work systems, Emergency planning with local responders, Incident investigation and sharing of lessons]
-      cybersecurity_requirements: [Maintain an inventory of control system assets, Separate business networks from control networks, Control and monitor remote access, Keep safety systems independent from basic control, Keep tested offline backups of control system configurations, Review cybersecurity changes with operations and process safety staff before applying them]
-      regulations: [osha-psm, epa-rmp, osha-hazcom, clean-air-act, clean-water-act, rcra, epcra, tsca, nist-csf-2, nist-sp-800-82, isa-iec-62443, iec-61511]
-      sustainability_opportunities: [Energy efficiency and heat integration, Lower-carbon electricity and process heat, Waste minimisation and solvent recovery, Water reuse, Use of recycled or bio-based feedstocks]
-    sources: [cisa-chemical-sector, osha-psm, epa-rmp, nist-sp-800-82r3, applied-insight-editorial]
-    related: ["BELONGS_TO industry:325", "REGULATED_BY regulation:osha-psm", "REGULATED_BY regulation:epa-rmp", "GUIDED_BY regulation:nist-sp-800-82"]
-    last_verified: 2026-12-14
+      purpose: Integrate structures, engines, electronics and software from many suppliers into a finished system and verify that it works.
+      economic_role: Final assembly is the visible end of a supply chain that can include thousands of suppliers. Delays anywhere in that chain show up here.
+      product_categories: [Aircraft and rotorcraft, Armored vehicles, Missiles and munitions all-up rounds, Spacecraft]
+      resource_requirements: [Large assembly bays and tooling, Reliable power and compressed air, Inbound logistics for large components, Skilled assemblers and inspectors, Secure areas for controlled information]
+      workforce_roles: [Assembly mechanics and technicians, Quality inspectors, Manufacturing and systems engineers, Test technicians, Supply chain planners, Security and IT staff]
+      manufacturing_functions: [Receiving and inspection, Structural joining, Systems installation, Wiring and integration, Functional testing, Final acceptance and delivery]
+      environmental_considerations: Plants manage coatings, sealants, solvents and hazardous wastes, and track energy use in large climate-controlled buildings.
+      safety_practices: [Foreign object debris prevention programs, Fall protection for work at height, Hazardous energy control, Hazardous materials handling for coatings and sealants]
+      cybersecurity_requirements: [Protect CUI in engineering and production systems, Segment factory operational technology from business networks, Control removable media, Flow down cybersecurity requirements to suppliers]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, as9100, nispom, counterfeit-parts-dfars]
+      sustainability_opportunities: [Energy-efficient lighting and climate control, Low-emission coatings, Digital work instructions to reduce rework]
+    sources: [dcma, dod-cio-cmmc, sae-as9100, applied-insight-editorial]
+    related: ["category:prime-contractors", "safety:foreign-object-debris", "safety:hazardous-energy-control", "technology:mes", "REGULATED_BY regulation:dfars-252-204-7012", "REGULATED_BY regulation:itar", "GUIDED_BY regulation:as9100"]
+    last_verified: 2026-12-19
 
-  - slug: petrochemical-complexes
-    name: Petrochemical complexes
+  - slug: shipyard
+    name: Shipyard
     category: Manufacturing
-    summary: Large integrated sites that convert oil- and gas-derived feedstocks into building-block chemicals such as ethylene, propylene and aromatics, and often into plastics.
+    summary: A waterfront facility that builds, repairs and modernizes ships and submarines, combining heavy fabrication with complex outfitting.
     details:
-      purpose: Produce the small set of high-volume hydrocarbon building blocks from which most organic chemicals and plastics are made.
-      economic_role: A handful of building-block chemicals feed a very wide range of downstream products. Complexes are capital intensive, run continuously, and are often clustered near feedstock supply, pipelines and ports.
-      product_categories: [Olefins such as ethylene and propylene, Aromatics such as benzene and xylenes, Derivatives and intermediates, Plastics resins made in integrated units]
-      resource_requirements: [Natural gas liquids or refinery-derived feedstocks, Large quantities of fuel and electricity, Steam and cooling water systems, Pipeline, rail and marine access, Large specialised workforce and contractor base]
-      workforce_roles: [Board and field operators, Process and reliability engineers, Turnaround planners, Inspectors, Instrument and electrical technicians, Process safety engineers, Emergency response team members]
-      manufacturing_functions: [Feedstock receipt, High-temperature cracking, Compression and refrigeration, Distillation and purification, Derivative and polymer production, Storage and shipment]
-      environmental_considerations: Energy use and combustion emissions are significant, so complexes focus on energy efficiency, flare minimisation, leak detection and repair, and wastewater treatment.
-      safety_practices: [Layered protection with alarms, interlocks and relief systems, Rigorous mechanical integrity programmes, Planned turnarounds for inspection and repair, Management of change, Control of work for contractors, Site-wide emergency response organisation]
-      cybersecurity_requirements: [Segment control networks by unit and by function, Protect engineering workstations and safety system access, Manage vendor and contractor remote access, Monitor control networks for abnormal activity, Exercise manual and safe-shutdown procedures for loss of control system visibility]
-      regulations: [osha-psm, epa-rmp, clean-air-act, clean-water-act, rcra, epcra, hazmat-transportation, nist-sp-800-82, isa-iec-62443, iec-61511, cisa-cpg]
-      sustainability_opportunities: [Furnace efficiency and electrification research, Carbon capture, Use of recycled plastic-derived or bio-based feedstock, Flare gas recovery, Heat integration between units]
-    sources: [cisa-chemical-sector, osha-psm, epa-rmp, csb, applied-insight-editorial]
-    related: ["BELONGS_TO industry:325110", "segment:petrochemicals", "facility:polymer-manufacturing-facilities", "REGULATED_BY regulation:osha-psm"]
-    last_verified: 2026-12-14
+      purpose: Fabricate hull modules, outfit them with machinery, piping, electrical and combat systems, join them, launch the ship and test it at sea, or repair and modernize ships already in service.
+      economic_role: Shipyards are among the largest industrial employers in their regions and anchor networks of local and national suppliers.
+      product_categories: [Surface combatants, Submarines, Amphibious and auxiliary ships, Repair and modernization]
+      resource_requirements: [Dry docks and building ways, Heavy cranes and steel fabrication shops, Large skilled trades workforce, Steel plate and marine equipment supply, Utilities including shore power]
+      workforce_roles: [Welders and shipfitters, Pipefitters and electricians, Naval architects and engineers, Test and trials staff, Planners and supply chain staff]
+      manufacturing_functions: [Steel cutting and module fabrication, Outfitting, Module erection and joining, Systems installation and testing, Launch and sea trials, Repair and overhaul]
+      environmental_considerations: Shipyards manage stormwater, coatings, abrasive blasting residues and hazardous wastes on the waterfront under environmental permits.
+      safety_practices: [Shipyard employment safety standards, Hot work permits and fire watch, Confined space entry procedures, Fall protection, Hazardous energy control]
+      cybersecurity_requirements: [Protect ship design data and CUI, Segment shipyard operational technology, Control contractor and supplier access, Monitor networks for intrusion]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, nispom, itar, specialty-metals]
+      sustainability_opportunities: [Shore power and electrified equipment, Low-emission coatings, Waste minimization in blasting and painting]
+    sources: [osha-shipyard, crs, applied-insight-editorial]
+    related: ["segment:shipbuilding", "capability:surface-combatants", "capability:submarines", "safety:shipyard-safety", "safety:hot-work-safety", "category:organic-industrial-base", "sector:transportation-systems"]
+    last_verified: 2026-12-19
 
-  - slug: fertilizer-manufacturing-plants
-    name: Fertilizer manufacturing plants
+  - slug: ammunition-plant
+    name: Ammunition plant
+    category: Munitions
+    summary: A facility that produces metal parts for ammunition or loads, assembles and packs finished rounds. Many are government-owned and contractor-operated.
+    details:
+      purpose: Produce ammunition components and combine them with energetic materials into finished, packaged rounds.
+      economic_role: Ammunition plants determine how quickly stocks can be replenished, which makes their capacity and surge ability a national security concern.
+      product_categories: [Artillery and mortar ammunition, Small arms ammunition, Fuzes and components, Packaging]
+      resource_requirements: [Explosives-safe buildings separated by required distances, Trained explosives workers, Energetic materials and metal parts supply, Utilities and environmental controls]
+      workforce_roles: [Explosives operators, Process and safety engineers, Quality assurance specialists, Maintenance technicians, Environmental and safety staff]
+      manufacturing_functions: [Metal parts forming, Loading of energetic materials, Assembly, Packing, Inspection and lot acceptance, Storage and shipping]
+      environmental_considerations: Plants manage energetic wastes, wastewater and legacy contamination, and many have long-term environmental restoration programs.
+      safety_practices: [Explosives safety standards and site planning, Quantity-distance principles, Ignition source control, Process hazard analysis, Personnel and material limits]
+      cybersecurity_requirements: [Segment production control systems, Secure remote access for vendors, Protect production planning data, Maintain manual and safe-state procedures]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, defense-production-act]
+      sustainability_opportunities: [Modernized and automated processes, Energy-efficient equipment, Reduction of hazardous waste streams]
+    sources: [ddesb, atf-explosives, gao, applied-insight-editorial]
+    related: ["segment:munitions-energetics", "capability:artillery-ammunition", "capability:small-arms-ammunition", "safety:explosives-safety-fundamentals", "safety:quantity-distance-principles", "category:organic-industrial-base", "control:ot-security-program"]
+    last_verified: 2026-12-19
+
+  - slug: energetics-plant
+    name: Energetics plant
+    category: Munitions
+    summary: A facility that produces explosives, propellants or pyrotechnics for munitions and rocket motors. This Atlas describes such plants only at the level of purpose and safety principles.
+    details:
+      purpose: Produce energetic materials to specification for munitions and propulsion customers.
+      economic_role: Energetics plants supply every downstream munition, and many materials have only one domestic source.
+      product_categories: [High explosives, Propellants, Pyrotechnics, Solid rocket motor propellant]
+      resource_requirements: [Separated explosives-safe buildings, Chemical precursors, Specialised trained staff, Utilities and waste treatment]
+      workforce_roles: [Chemical operators, Chemical and safety engineers, Laboratory analysts, Environmental specialists]
+      manufacturing_functions: [Receipt of precursors, Processing, Quality testing, Packaging and storage]
+      environmental_considerations: Plants manage air and water permits and energetic waste treatment, and some carry legacy contamination obligations.
+      safety_practices: [Process safety management for explosives, Management of change, Quantity-distance principles, Ignition source control, Incident investigation]
+      cybersecurity_requirements: [Treat process control systems as safety-critical, Separate safety systems from basic control, Strictly control remote access, Protect process data]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, defense-production-act]
+      sustainability_opportunities: [Process modernization, Waste minimization, Energy efficiency]
+    sources: [ddesb, osha-psm, crs, applied-insight-editorial]
+    related: ["capability:energetics-propellants", "material:energetic-materials", "material:nitrocellulose", "safety:psm-explosives", "safety:process-hazard-analysis", "sector:chemical", "incident:camp-minden-propellant"]
+    last_verified: 2026-12-19
+
+  - slug: precision-machine-shop
+    name: Precision machine shop
     category: Manufacturing
-    summary: Plants that make nitrogen, phosphate or blended fertilizers that supply crops with nutrients.
+    summary: A small or mid-sized shop that machines metal and plastic parts to tight tolerances. Thousands of such shops form much of the sub-tier supply base.
     details:
-      purpose: Convert natural gas, air and mined minerals into plant nutrients in forms farmers can store and apply.
-      economic_role: Fertilizers support crop yields and therefore food supply. Demand is seasonal and regional, which makes storage and transportation important parts of the system.
-      product_categories: [Nitrogen fertilizers, Phosphate fertilizers, Blended and compound (NPK) fertilizers, Industrial products made from the same intermediates]
-      resource_requirements: [Natural gas as feedstock and fuel for nitrogen products, Phosphate rock and sulfur for phosphate products, Potash for blends, Water and electricity, Rail, barge and truck capacity for seasonal shipping]
-      workforce_roles: [Process operators, Chemical engineers, Maintenance and reliability technicians, Agronomists and product specialists, Environmental health and safety staff, Logistics and terminal staff]
-      manufacturing_functions: [Feedstock preparation, Synthesis of nutrient intermediates, Granulation or solution preparation, Blending, Storage, Loading and distribution]
-      environmental_considerations: Nitrogen production is energy intensive and a source of greenhouse gas emissions; phosphate production generates large volumes of by-product material that must be managed. Responsible nutrient use downstream reduces losses to water and air.
-      safety_practices: [Process hazard analysis, Product stewardship and safe storage practices described in industry and regulatory guidance, Operator training and procedures, Mechanical integrity programmes, Coordination with local emergency planners, Hazard communication to customers and carriers]
-      cybersecurity_requirements: [Separate control systems from business and customer-facing systems, Protect remote monitoring and terminal automation, Maintain offline backups, Train staff to recognise phishing and social engineering, Plan for manual operation during the peak season]
-      regulations: [osha-psm, epa-rmp, osha-hazcom, clean-air-act, clean-water-act, epcra, rcra, hazmat-transportation, nist-csf-2, nist-sp-800-82]
-      sustainability_opportunities: [Low-carbon ammonia using carbon capture or renewable hydrogen, Energy efficiency, Enhanced-efficiency and controlled-release products, Nutrient recovery and recycling, Support for precision agriculture]
-    sources: [cisa-chemical-sector, csb, usgs-nmic, epa-rmp, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3253", "segment:fertilizers", "SUPPLIES_CATEGORY sector:food-and-agriculture", "REGULATED_BY regulation:epa-rmp"]
-    last_verified: 2026-12-14
+      purpose: Make precision parts from drawings and models supplied by customers.
+      economic_role: Machine shops supply parts to almost every platform, frequently serving commercial customers as well. Many are small family-owned businesses.
+      product_categories: [Machined structural parts, Engine and gearbox parts, Housings and brackets, Fittings and fasteners]
+      resource_requirements: [CNC machine tools, Cutting tools and materials, Skilled machinists and programmers, Inspection equipment, Access to customer technical data]
+      workforce_roles: [Machinists, CNC programmers, Quality inspectors, Owners and managers who also handle compliance]
+      manufacturing_functions: [Programming, Machining, Deburring and finishing, Inspection, Packaging and shipping]
+      environmental_considerations: Shops manage cutting fluids, metal chips and small quantities of hazardous waste.
+      safety_practices: [Machine guarding, Hazardous energy control, Personal protective equipment, Beryllium controls where applicable]
+      cybersecurity_requirements: [Protect CUI drawings and models received from customers, Use multifactor authentication, Secure CNC and engineering workstations, Meet CMMC Level 1 or Level 2 requirements as the contract requires]
+      regulations: [far-52-204-21, dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, as9100]
+      sustainability_opportunities: [Coolant recycling, Chip recycling, Energy-efficient machine tools]
+    sources: [nist-mep, dod-cio-cmmc, applied-insight-editorial]
+    related: ["category:sub-tier-suppliers", "category:component-suppliers", "technology:cnc-machining", "guidance:cmmc-level-2", "safety:hazardous-energy-control", "org:nist-mep-centers"]
+    last_verified: 2026-12-19
 
-  - slug: industrial-gas-production-facilities
-    name: Industrial gas production facilities
+  - slug: foundry-forge
+    name: Foundry and forge
     category: Manufacturing
-    summary: Plants that separate air into oxygen, nitrogen and argon, or produce gases such as hydrogen and carbon dioxide, for industrial and medical users.
+    summary: Facilities that cast molten metal into shapes or forge heated metal under pressure. Large and specialised castings and forgings are frequent bottlenecks.
     details:
-      purpose: Supply gases that other industries need for making steel, chemicals, electronics, food and for medical care.
-      economic_role: Industrial gases are essential inputs that are hard to substitute. Plants are often built next to large customers and supply them by pipeline, with other customers served by truck.
-      product_categories: [Atmospheric gases such as oxygen, nitrogen and argon, Hydrogen, Carbon dioxide, Specialty and electronic gases, Medical gases]
-      resource_requirements: [Large and reliable electricity supply, Natural gas for hydrogen production, Cooling water, Cryogenic storage and transport equipment, Trained drivers and technicians]
-      workforce_roles: [Plant operators (often remote operations centre staff), Maintenance technicians, Cryogenic transport drivers, Process engineers, Quality and regulatory staff for medical gases]
-      manufacturing_functions: [Air compression and purification, Cryogenic separation, Gas production by reforming or electrolysis, Liquefaction, Cylinder filling, Pipeline and bulk delivery]
-      environmental_considerations: Air separation has low direct emissions but high electricity use, so its footprint depends on the power source. Hydrogen from natural gas produces carbon dioxide that can be captured.
-      safety_practices: [Controls for pressure, cryogenic temperature and oxygen-enriched or oxygen-deficient atmospheres, Equipment cleanliness standards for oxygen service, Operator and driver training, Customer site safety assessments, Emergency response planning]
-      cybersecurity_requirements: [Secure remote operations centres and their links to unattended plants, Strong authentication for remote access, Network segmentation between sites, Monitoring of control networks, Tested procedures for local operation if remote links are lost]
-      regulations: [osha-psm, osha-hazcom, epa-rmp, hazmat-transportation, clean-air-act, nist-sp-800-82, isa-iec-62443, cisa-cpg]
-      sustainability_opportunities: [Renewable electricity supply, Low-carbon and electrolytic hydrogen, Carbon dioxide capture and reuse, Efficiency improvements in compression]
-    sources: [cisa-chemical-sector, nist-sp-800-82r3, applied-insight-editorial]
-    related: ["BELONGS_TO industry:325120", "segment:industrial-gases", "SUPPLIES_CATEGORY sector:healthcare-and-public-health", "DEPENDS_ON_CATEGORY sector:energy"]
-    last_verified: 2026-12-14
+      purpose: Produce near-net-shape metal parts such as turbine blades, structural castings, propeller and hull components, projectile bodies and landing gear forgings.
+      economic_role: Castings and forgings are long-lead items for engines, ships, vehicles and munitions. The number of suppliers able to make the largest or most demanding parts is small.
+      product_categories: [Investment castings, Sand castings, Open-die and closed-die forgings, Ring rolling]
+      resource_requirements: [Furnaces and presses, High-temperature alloys and steel, Large energy supply, Skilled metallurgists and operators]
+      workforce_roles: [Melt and pour operators, Forge operators, Metallurgists, Non-destructive testing inspectors]
+      manufacturing_functions: [Melting, Casting or forging, Heat treatment, Machining, Non-destructive inspection]
+      environmental_considerations: Foundries and forges are energy-intensive and manage air emissions, sand and slag.
+      safety_practices: [Molten metal safety, Heat stress management, Hazardous energy control, Hot work controls]
+      cybersecurity_requirements: [Protect part designs and process specifications, Segment furnace and press control systems, Secure supplier portals]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, specialty-metals, as9100]
+      sustainability_opportunities: [Scrap and revert recycling, Energy efficiency in furnaces, Waste sand reuse]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["material:nickel-superalloys", "material:specialty-steel", "material:titanium", "capability:aircraft-engines", "guidance:sole-source-mitigation", "safety:hot-work-safety"]
+    last_verified: 2026-12-19
 
-  - slug: polymer-manufacturing-facilities
-    name: Polymer manufacturing facilities
-    category: Manufacturing
-    summary: Plants that link small molecules (monomers) into long chains to make plastics resins, synthetic rubber and synthetic fibers.
+  - slug: electronics-assembly
+    name: Electronics assembly facility
+    category: Electronics
+    summary: A facility that assembles circuit boards, modules and electronic systems such as radars, radios and mission computers.
     details:
-      purpose: Produce the resins, elastomers and fibers that converters turn into packaging, pipes, vehicle parts, textiles, medical devices and countless other goods.
-      economic_role: Polymers are among the largest-volume chemical products. Resin plants supply thousands of plastics and rubber product manufacturers.
-      product_categories: [Thermoplastic resins, Thermoset resins, Synthetic rubber, Synthetic and artificial fibers, Compounded resins]
-      resource_requirements: [Monomers from petrochemical plants, Catalysts and additives, Electricity, steam and cooling water, Railcars and bulk trucks for pellet shipment]
-      workforce_roles: [Process operators, Polymer scientists and process engineers, Maintenance technicians, Quality laboratory staff, Packaging and logistics staff]
-      manufacturing_functions: [Monomer receipt and purification, Polymerisation, Devolatilisation and finishing, Extrusion and pelletising, Compounding with additives, Bulk storage and loading]
-      environmental_considerations: Plants manage emissions of volatile organic compounds, prevent loss of plastic pellets to the environment, and increasingly incorporate recycled content.
-      safety_practices: [Controls to keep reactions within safe temperature and pressure limits, Combustible dust management, Process hazard analysis and management of change, Mechanical integrity programmes, Emergency planning]
-      cybersecurity_requirements: [Asset inventory for control and packaging automation, Network segmentation, Controlled vendor access for equipment support, Change control for control logic and recipes, Backups of recipes and configurations]
-      regulations: [osha-psm, epa-rmp, osha-hazcom, clean-air-act, clean-water-act, rcra, epcra, tsca, nist-sp-800-82, isa-iec-62443]
-      sustainability_opportunities: [Mechanical and chemical recycling, Bio-based monomers, Design for recyclability, Pellet loss prevention, Energy efficiency]
-    sources: [cisa-chemical-sector, osha-psm, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3252", "segment:polymers-materials", "facility:petrochemical-complexes", "facility:chemical-recycling-facilities"]
-    last_verified: 2026-12-14
+      purpose: Build and test electronic assemblies from components and boards.
+      economic_role: Electronics assembly converts commercial components into defense-grade systems and is where counterfeit parts must be caught.
+      product_categories: [Circuit card assemblies, Radio frequency modules, Cable harnesses, Electronic systems]
+      resource_requirements: [Surface-mount assembly lines, Electrostatic discharge controls, Clean and controlled environments, Test equipment, Traceable component supply]
+      workforce_roles: [Assembly technicians, Test engineers, Quality inspectors, Component engineers]
+      manufacturing_functions: [Component receiving and inspection, Board assembly, Soldering and inspection, Environmental stress screening, Functional test]
+      environmental_considerations: Facilities manage solder, flux and cleaning chemicals and electronic waste.
+      safety_practices: [Chemical handling, Electrical safety, Ergonomics]
+      cybersecurity_requirements: [Protect designs and test software, Secure firmware loading stations, Detect counterfeit and tampered parts, Control supplier data exchange]
+      regulations: [counterfeit-parts-dfars, dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, section-889]
+      sustainability_opportunities: [Lead-free processes where allowed, Electronic waste recycling, Energy-efficient test equipment]
+    sources: [sae-as5553, acquisition-gov, applied-insight-editorial]
+    related: ["segment:electronics-c4isr", "threat:counterfeit-parts", "control:counterfeit-parts-prevention", "capability:radar-sensors", "capability:tactical-communications"]
+    last_verified: 2026-12-19
 
-  - slug: specialty-chemical-facilities
-    name: Specialty chemical facilities
-    category: Manufacturing
-    summary: Plants, often batch operated, that make lower-volume, higher-value chemicals sold for what they do, such as additives, catalysts, coatings ingredients and electronic chemicals.
+  - slug: microelectronics-fab
+    name: Microelectronics fabrication and packaging facility
+    category: Electronics
+    summary: A cleanroom facility that fabricates integrated circuits on wafers or packages and tests finished chips.
     details:
-      purpose: Make performance products tailored to specific customer needs, frequently in many grades using shared, multi-purpose equipment.
-      economic_role: Specialty chemicals are a small share of a finished product's cost but can be essential to its performance, so customers depend on consistent quality and supply.
-      product_categories: [Additives and catalysts, Coatings, adhesives and sealant ingredients, Water treatment chemicals, Electronic chemicals, Surfactants and personal care ingredients, Flavors, fragrances and other fine chemicals]
-      resource_requirements: [A wide range of purchased chemical intermediates, Solvents, Utilities, Packaging materials, Technical service and laboratory capability]
-      workforce_roles: [Batch operators, Chemists and formulators, Process engineers, Quality control analysts, Technical service representatives, Environmental health and safety staff]
-      manufacturing_functions: [Raw material weighing and charging, Batch reaction, Blending and formulation, Filtration and drying, Quality release testing, Packaging in drums, totes and smaller containers]
-      environmental_considerations: Frequent product changes create cleaning wastes and solvent use, so solvent recovery and waste minimisation are common priorities.
-      safety_practices: [Evaluation of reaction hazards before a new product or recipe is run, Management of change for recipes and equipment, Written batch procedures, Operator training on each product, Hazard communication for many different materials]
-      cybersecurity_requirements: [Protect recipe and formulation data, Control changes to batch control systems, Separate laboratory, business and control networks, Manage access for third-party support, Backups of batch records and configurations]
-      regulations: [osha-psm, osha-hazcom, epa-rmp, tsca, clean-air-act, clean-water-act, rcra, epcra, nist-csf-2, isa-iec-62443]
-      sustainability_opportunities: [Green chemistry design of products and processes, Solvent substitution and recovery, Bio-based raw materials, Products that improve customers' energy or resource efficiency]
-    sources: [cisa-chemical-sector, csb, epa-green-chemistry, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3259", "segment:specialty-chemicals", "GUIDED_BY regulation:tsca"]
-    last_verified: 2026-12-14
+      purpose: Make, package and test semiconductor devices, including trusted and specialised parts for defense.
+      economic_role: Fabrication is highly capital-intensive and concentrated globally. Trusted domestic capacity is a defense priority.
+      product_categories: [Integrated circuits, Compound semiconductor devices, Advanced packages, Radiation-hardened parts]
+      resource_requirements: [Cleanrooms, Ultra-pure water and specialty gases, Large reliable power supply, Highly skilled engineers and technicians]
+      workforce_roles: [Process engineers, Equipment technicians, Device and test engineers, Yield analysts]
+      manufacturing_functions: [Wafer processing, Metrology, Dicing and packaging, Test and screening]
+      environmental_considerations: Fabs use large amounts of water, energy and specialty chemicals and gases, and manage emissions and wastewater under permits.
+      safety_practices: [Hazardous gas and chemical controls, Cleanroom safety, Emergency response planning]
+      cybersecurity_requirements: [Protect design and process intellectual property, Secure tool and factory automation networks, Supply chain provenance and trust]
+      regulations: [counterfeit-parts-dfars, dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, ear]
+      sustainability_opportunities: [Water recycling, Abatement of process gases, Energy efficiency]
+    sources: [dod-cto, crs, applied-insight-editorial]
+    related: ["segment:microelectronics", "capability:microelectronics-components", "technology:microelectronics-tech", "material:gallium", "sector:information-technology"]
+    last_verified: 2026-12-19
 
-  - slug: pharmaceutical-chemical-plants
-    name: Pharmaceutical chemical plants
-    category: Manufacturing
-    summary: Plants that make active pharmaceutical ingredients and other chemical inputs for medicines under strict quality rules.
+  - slug: maintenance-depot
+    name: Maintenance depot
+    category: Sustainment
+    summary: A government or contractor facility that overhauls, repairs, upgrades and remanufactures aircraft, vehicles, ships, missiles and components.
     details:
-      purpose: Produce the active ingredients and intermediates that are later formulated into tablets, injections and other dosage forms.
-      economic_role: Medicine supply depends on a reliable supply of chemical ingredients. Production is global, and quality problems or disruptions at ingredient plants can contribute to drug shortages.
-      product_categories: [Active pharmaceutical ingredients, Pharmaceutical intermediates, Excipients, Biological products made in related facilities]
-      resource_requirements: [High-purity raw materials and solvents, Purified water and clean utilities, Controlled environments, Validated equipment and computer systems, Highly trained staff]
-      workforce_roles: [Manufacturing technicians, Process chemists and engineers, Quality assurance and quality control staff, Validation specialists, Regulatory affairs staff, Environmental health and safety staff]
-      manufacturing_functions: [Multi-step batch synthesis or fermentation, Purification and crystallisation, Drying and milling, In-process and release testing, Controlled packaging and labelling]
-      environmental_considerations: Processes can use large amounts of solvent per unit of product, so solvent recovery, wastewater treatment and green chemistry are important.
-      safety_practices: [Containment for potent compounds, Reaction hazard evaluation, Good manufacturing practice procedures and training, Change control, Occupational exposure monitoring]
-      cybersecurity_requirements: [Protect the integrity of batch and quality records, Validate and control changes to computerised systems, Segment manufacturing, laboratory and business networks, Manage supplier and contract manufacturer connections, Plan for recovery of validated systems]
-      regulations: [osha-hazcom, osha-psm, clean-air-act, clean-water-act, rcra, tsca, nist-csf-2, nist-sp-800-82, isa-iec-62443]
-      sustainability_opportunities: [Solvent reduction and recovery, Continuous manufacturing, Biocatalysis and other green chemistry routes, Water and energy efficiency]
-    sources: [cisa-chemical-sector, epa-green-chemistry, applied-insight-editorial]
-    related: ["BELONGS_TO industry:3254", "segment:pharmaceutical-chemicals", "SUPPLIES_CATEGORY sector:healthcare-and-public-health"]
-    last_verified: 2026-12-14
+      purpose: Restore and upgrade equipment beyond what field units can do, keeping fleets available over decades.
+      economic_role: Depots carry much of the life-cycle workload for weapon systems and are a core part of the organic industrial base.
+      product_categories: [Aircraft overhaul, Vehicle reset and recapitalization, Component repair, Missile and electronics repair]
+      resource_requirements: [Hangars and heavy maintenance shops, Technical data and repair manuals, Spare parts supply, Skilled maintainers]
+      workforce_roles: [Aircraft and vehicle mechanics, Electronics technicians, Engineers, Quality inspectors, Logistics planners]
+      manufacturing_functions: [Induction and inspection, Disassembly, Repair and parts replacement, Reassembly and upgrade, Functional check and return]
+      environmental_considerations: Depots manage paint stripping, coatings, fuels and hazardous wastes.
+      safety_practices: [Hazardous energy control, Fall protection, Hazardous materials handling, Foreign object debris prevention]
+      cybersecurity_requirements: [Protect technical data, Secure maintenance information systems, Control test equipment and removable media]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, counterfeit-parts-dfars, itar]
+      sustainability_opportunities: [Repair instead of replace, Additive manufacturing for obsolete parts, Low-emission paint removal]
+    sources: [gao, dla, applied-insight-editorial]
+    related: ["category:organic-industrial-base", "category:logistics-sustainment", "segment:sustainment-services", "technology:additive-manufacturing", "safety:foreign-object-debris"]
+    last_verified: 2026-12-19
 
-  - slug: chemical-research-laboratories
-    name: Chemical research laboratories
+  - slug: test-range
+    name: Test range
+    category: Test and evaluation
+    summary: A large controlled area of land, sea or airspace used to test aircraft, missiles, munitions and other systems safely.
+    details:
+      purpose: Provide controlled conditions, instrumentation and safety for developmental and operational testing.
+      economic_role: Ranges are shared infrastructure; their capacity and instrumentation affect how fast programs can develop and field systems.
+      product_categories: [Flight test, Weapons test, Electronic warfare test, Space launch and missile test]
+      resource_requirements: [Restricted airspace or sea areas, Tracking and telemetry instrumentation, Range safety staff, Targets]
+      workforce_roles: [Test engineers, Range safety officers, Instrumentation technicians, Data analysts]
+      manufacturing_functions: [Test planning, Instrumentation and tracking, Test execution, Data reduction and reporting]
+      environmental_considerations: Ranges manage noise, munitions residues, wildlife and land use.
+      safety_practices: [Range safety planning, Hazard area clearance, Explosives safety, Unexploded ordnance management]
+      cybersecurity_requirements: [Protect telemetry and test data, Secure range control networks, Segregate test environments]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, itar]
+      sustainability_opportunities: [Modeling and simulation to reduce live testing, Habitat stewardship, Munitions residue management]
+    sources: [dod-cto, ddesb, applied-insight-editorial]
+    related: ["category:test-evaluation", "safety:range-safety", "technology:test-instrumentation", "capability:hypersonic-systems", "capability:space-launch"]
+    last_verified: 2026-12-19
+
+  - slug: research-laboratory
+    name: Research laboratory
     category: Research
-    summary: Laboratories and pilot plants where new chemicals, materials and processes are discovered, tested and scaled up.
+    summary: A government, university, nonprofit or company laboratory that conducts defense-related research and prototyping.
     details:
-      purpose: Develop new products and processes, improve existing ones, and provide analytical testing.
-      economic_role: Research keeps the industry competitive and is the source of safer, cleaner and more efficient chemistry. Universities and national laboratories also train the future workforce.
-      product_categories: [Research results and intellectual property, Small quantities of sample materials, Analytical and testing services, Pilot-scale process data]
-      resource_requirements: [Small quantities of many different chemicals, Laboratory instruments and ventilation systems, Computing resources, Scientists and technicians, Research funding]
-      workforce_roles: [Research chemists and materials scientists, Chemical engineers, Laboratory technicians, Analytical chemists, Laboratory safety officers, Data scientists]
-      manufacturing_functions: [Bench-scale experimentation, Analytical testing, Pilot-scale trials, Process modelling and simulation, Technology transfer to manufacturing]
-      environmental_considerations: Laboratories generate small quantities of many kinds of waste, which calls for careful segregation, labelling and disposal.
-      safety_practices: [Chemical hygiene plans, Hazard review before new experiments and before scale-up, Ventilation and personal protective equipment, Chemical inventory management, Training and supervision of new researchers]
-      cybersecurity_requirements: [Protect research data and intellectual property, Manage access for visiting researchers and collaborators, Secure networked laboratory instruments, Back up research data, Train staff on phishing and data handling]
-      regulations: [osha-hazcom, tsca, rcra, clean-air-act, nist-csf-2]
-      sustainability_opportunities: [Green chemistry research, Safer solvent selection, Energy-efficient ventilation, Microscale experimentation and modelling to reduce material use]
-    sources: [epa-green-chemistry, osha-hazcom, applied-insight-editorial]
-    related: ["category:industrial-research-laboratories", "GUIDED_BY regulation:osha-hazcom"]
-    last_verified: 2026-12-14
+      purpose: Generate new knowledge and mature technologies for future defense capabilities.
+      economic_role: Laboratories feed the innovation pipeline, train scientists and engineers, and support technology transition to industry.
+      product_categories: [Basic and applied research, Prototypes, Technical assessments]
+      resource_requirements: [Scientists and engineers, Specialised equipment, Computing resources, Research funding]
+      workforce_roles: [Researchers, Engineers, Technicians, Research security staff]
+      manufacturing_functions: [Experimentation, Modeling and simulation, Prototyping, Publication and technology transfer]
+      environmental_considerations: Laboratories manage chemical, biological and radiological materials under applicable rules.
+      safety_practices: [Laboratory chemical safety, Hazard analysis for experiments, Beryllium and other hazardous material controls where applicable]
+      cybersecurity_requirements: [Protect controlled research data, Apply research security practices, Manage foreign collaboration and export control obligations]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, itar, ear, cui-program]
+      sustainability_opportunities: [Energy-efficient laboratories, Green chemistry, Shared equipment]
+    sources: [dod-cto, darpa, applied-insight-editorial]
+    related: ["category:research-institutions", "threat:foreign-influence-elicitation", "threat:state-sponsored-espionage", "regulation:ear", "org:darpa"]
+    last_verified: 2026-12-19
 
-  - slug: distribution-centers
-    name: Distribution centers
-    category: Storage and logistics
-    summary: Warehouses and terminals where distributors receive chemicals in bulk, store them, repackage or blend them, and ship them to customers.
+  - slug: composites-fabrication
+    name: Composites fabrication facility
+    category: Manufacturing
+    summary: A facility that lays up, cures, machines and inspects composite structures for aircraft, missiles and spacecraft.
     details:
-      purpose: Make chemicals available locally, in the quantities and packages that smaller customers need.
-      economic_role: Distribution centers connect large producers to many thousands of customers, including small manufacturers, water utilities, farms and laboratories.
-      product_categories: [Packaged industrial chemicals, Bulk liquids and solids, Blended or diluted products, Agricultural inputs]
-      resource_requirements: [Warehouse and tank storage space, Material handling equipment, Truck and rail access, Inventory management systems, Trained warehouse staff and drivers]
-      workforce_roles: [Warehouse operators, Drivers, Blending and repackaging technicians, Customer service and sales staff, Regulatory and safety coordinators]
-      manufacturing_functions: [Receiving, Storage with segregation of incompatible product classes, Repackaging, Simple blending or dilution, Order picking and loading, Delivery]
-      environmental_considerations: Spill prevention, secondary containment and stormwater management are the main environmental concerns.
-      safety_practices: [Storage arrangements that follow safety data sheet and fire code guidance, Hazard communication and labelling, Employee and driver training, Spill response planning, Inventory accountability and customer verification]
-      cybersecurity_requirements: [Protect order, inventory and customer systems, Verify changes to orders and payment details, Secure warehouse automation and building systems, Keep backups of business systems, Train staff to recognise fraudulent orders and phishing]
-      regulations: [osha-hazcom, hazmat-transportation, epcra, rcra, clean-water-act, epa-rmp, nist-csf-2, cisa-cpg]
-      sustainability_opportunities: [Reusable and returnable packaging, Route optimisation, Take-back and recycling services, Energy-efficient warehousing]
-    sources: [cisa-chemical-sector, osha-hazcom, phmsa-hmr, applied-insight-editorial]
-    related: ["category:chemical-distribution", "category:chemical-storage", "REGULATED_BY regulation:hazmat-transportation"]
-    last_verified: 2026-12-14
+      purpose: Produce lightweight composite structures from fibers and resins.
+      economic_role: Composite structures are central to modern aircraft and missiles, and qualified suppliers are limited.
+      product_categories: [Airframe skins and spars, Rotor blades, Rocket motor cases, Radomes and fairings]
+      resource_requirements: [Clean layup rooms, Autoclaves and ovens, Cold storage for prepreg, Skilled technicians, Non-destructive inspection]
+      workforce_roles: [Composite technicians, Process engineers, Inspectors, Machinists]
+      manufacturing_functions: [Material receipt and cold storage, Layup, Curing, Trimming and machining, Inspection]
+      environmental_considerations: Facilities manage resin and solvent emissions and composite waste, which is difficult to recycle.
+      safety_practices: [Hazardous materials handling for resins and fibers, Dust control during machining, Respiratory protection]
+      cybersecurity_requirements: [Protect process specifications and part designs, Secure automated layup and cure control systems]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, as9100]
+      sustainability_opportunities: [Composite recycling research, Out-of-autoclave processing, Energy-efficient curing]
+    sources: [crs, applied-insight-editorial]
+    related: ["material:carbon-fiber-composites", "safety:hazardous-materials-composites", "segment:aerospace", "technology:advanced-materials"]
+    last_verified: 2026-12-19
 
-  - slug: chemical-recycling-facilities
-    name: Chemical recycling facilities
-    category: Circular economy
-    summary: Facilities that recover used solvents, plastics, catalysts and other materials so they can re-enter the chemical value chain.
+  - slug: distribution-depot
+    name: Distribution depot
+    category: Sustainment
+    summary: A warehouse and distribution center that receives, stores and ships spare parts, supplies and equipment for military customers.
     details:
-      purpose: Turn used or off-specification materials back into usable products or feedstocks.
-      economic_role: Recycling reduces demand for virgin raw materials and waste disposal capacity, and helps manufacturers meet recycled-content goals.
-      product_categories: [Recovered solvents, Recycled plastics resins, Feedstocks derived from waste plastics, Recovered metals and catalysts]
-      resource_requirements: [A steady supply of collected and sorted material, Energy for separation and processing, Processing equipment, Quality testing, Customers willing to use recycled material]
-      workforce_roles: [Plant operators, Process engineers, Sorting and material handling staff, Quality analysts, Environmental compliance staff]
-      manufacturing_functions: [Receiving and sorting, Cleaning and pre-treatment, Distillation, depolymerisation or other recovery steps, Purification, Testing and shipment]
-      environmental_considerations: Benefits depend on energy use, yield and what the recovered material replaces; variable incoming material makes emissions and residue management important.
-      safety_practices: [Screening and characterisation of incoming material, Process hazard analysis that accounts for feed variability, Fire prevention in storage areas, Operator training, Waste handling procedures]
-      cybersecurity_requirements: [Asset inventory and network segmentation, Controlled remote support access, Protect material tracking and certification records, Backups, Staff awareness training]
-      regulations: [rcra, clean-air-act, clean-water-act, osha-hazcom, osha-psm, epcra, tsca, nist-csf-2]
-      sustainability_opportunities: [Higher recovery yields, Renewable energy for processing, Design-for-recycling partnerships with producers, Transparent accounting of recycled content]
-    sources: [epa-rcra, epa-p2, applied-insight-editorial]
-    related: ["category:chemical-recycling", "facility:waste-treatment-facilities", "REGULATED_BY regulation:rcra"]
-    last_verified: 2026-12-14
-
-  - slug: waste-treatment-facilities
-    name: Waste treatment facilities
-    category: Circular economy
-    summary: On-site units and commercial facilities that treat wastewater and hazardous or non-hazardous waste from chemical operations.
-    details:
-      purpose: Make wastes safer and smaller in volume before discharge, reuse or disposal.
-      economic_role: Treatment capacity is a condition for operating. Without it, production units cannot run within their permits.
-      product_categories: [Treated wastewater, Recovered energy, Treated residues for disposal, Recovered materials]
-      resource_requirements: [Treatment chemicals, Electricity and fuel, Laboratory analysis, Permits, Trained operators]
-      workforce_roles: [Treatment plant operators, Environmental engineers, Laboratory analysts, Waste coordinators, Compliance specialists]
-      manufacturing_functions: [Waste receiving and characterisation, Neutralisation and physical-chemical treatment, Biological treatment, Thermal treatment and energy recovery, Monitoring and reporting, Residue disposal]
-      environmental_considerations: Treatment performance directly determines discharges to air and water, so monitoring, record keeping and permit compliance are central.
-      safety_practices: [Waste characterisation and segregation by compatibility class, Written acceptance procedures, Operator training, Confined space and exposure controls, Emergency planning]
-      cybersecurity_requirements: [Protect treatment control systems and monitoring data, Network segmentation from business systems, Controlled remote access, Alarm and data integrity checks, Manual operating procedures for loss of automation]
-      regulations: [rcra, clean-water-act, clean-air-act, osha-hazcom, epcra, iso-14001, nist-sp-800-82]
-      sustainability_opportunities: [Waste reduction at source, Water reuse, Energy recovery, Recovery of materials from waste streams]
-    sources: [epa-rcra, epa-cwa, epa-tri, applied-insight-editorial]
-    related: ["category:waste-management", "facility:chemical-recycling-facilities", "REGULATED_BY regulation:rcra", "REGULATED_BY regulation:clean-water-act"]
-    last_verified: 2026-12-14
-
-  - slug: industrial-utility-systems
-    name: Industrial utility systems
-    category: Supporting systems
-    summary: The steam, power, cooling water, compressed air, nitrogen and water treatment systems that every process unit on a site relies on.
-    details:
-      purpose: Provide the energy and services that keep process units running and allow them to shut down safely.
-      economic_role: Utilities are shared by many units, so their reliability strongly influences the reliability of the whole site. Many sites generate part of their own steam and power.
-      product_categories: [Steam, Electricity (including combined heat and power), Cooling water, Compressed air and nitrogen, Treated process water]
-      resource_requirements: [Fuel and grid electricity, Raw water, Water treatment chemicals, Boilers, turbines, cooling towers and compressors, Skilled utility operators]
-      workforce_roles: [Utility and boiler operators, Electrical and instrument technicians, Reliability engineers, Water treatment specialists, Energy managers]
-      manufacturing_functions: [Steam and power generation, Cooling water circulation, Compressed gas supply, Water treatment, Electrical distribution, Backup and emergency power]
-      environmental_considerations: Utilities account for much of a site's fuel use, combustion emissions and water withdrawal.
-      safety_practices: [Planning for loss of each utility in process hazard analyses, Backup power for critical instruments and safety systems, Boiler and pressure equipment inspection, Electrical safety programmes, Water treatment controls]
-      cybersecurity_requirements: [Treat utility control systems as critical assets, Segment them from process units and business networks, Control vendor remote access to packaged equipment, Monitor for abnormal commands and changes, Exercise recovery from loss of utility control]
-      regulations: [clean-air-act, clean-water-act, osha-psm, nist-sp-800-82, isa-iec-62443, iec-61511, cisa-cpg]
-      sustainability_opportunities: [Combined heat and power, Waste heat recovery, Electrification with low-carbon power, Water recycling, Leak reduction in steam and compressed air systems]
-    sources: [nist-sp-800-82r3, osha-psm, applied-insight-editorial]
-    related: ["facility:chemical-manufacturing-plants", "DEPENDS_ON_CATEGORY sector:energy", "DEPENDS_ON_CATEGORY sector:water-and-wastewater"]
-    last_verified: 2026-12-14
-
-  - slug: packaging-facilities
-    name: Packaging facilities
-    category: Storage and logistics
-    summary: Operations that fill chemical products into drums, totes, bags, cylinders and consumer containers and label them for safe transport and use.
-    details:
-      purpose: Put products into containers that protect the product, the people handling it and the environment, with labels that communicate hazards.
-      economic_role: Packaging is the last manufacturing step before a product reaches customers, and for consumer products it is a major part of the operation.
-      product_categories: [Drummed and tote-packaged industrial chemicals, Bagged solids, Filled gas cylinders, Consumer-packaged cleaning and personal care products]
-      resource_requirements: [Containers and packaging materials, Filling and labelling lines, Label and safety data sheet information, Warehouse space, Line operators]
-      workforce_roles: [Filling line operators, Packaging engineers, Quality inspectors, Labelling and regulatory specialists, Forklift and warehouse operators]
-      manufacturing_functions: [Container preparation, Filling and weighing, Closing and sealing, Labelling and coding, Palletising, Quality checks]
-      environmental_considerations: Packaging waste, container cleaning residues and spill prevention are the main issues; reusable containers reduce waste.
-      safety_practices: [Ventilation and exposure controls at filling points, Static electricity controls where relevant, Correct labelling under hazard communication rules, Container inspection, Ergonomics and machine guarding]
-      cybersecurity_requirements: [Protect label and formulation data from unauthorised change, Secure packaging line controllers and printers, Segment packaging automation from business systems, Manage vendor remote support]
-      regulations: [osha-hazcom, hazmat-transportation, rcra, epcra, nist-csf-2]
-      sustainability_opportunities: [Returnable and reusable containers, Recycled-content and lighter packaging, Concentrated products, Reduced product loss during filling]
-    sources: [osha-hazcom, phmsa-hmr, applied-insight-editorial]
-    related: ["facility:distribution-centers", "REGULATED_BY regulation:osha-hazcom", "REGULATED_BY regulation:hazmat-transportation"]
-    last_verified: 2026-12-14
-
-  - slug: general-logistics-infrastructure
-    name: General logistics infrastructure
-    category: Storage and logistics
-    summary: The shared rail, road, port, waterway and pipeline networks, and the loading facilities that connect chemical sites to them.
-    details:
-      purpose: Move feedstocks to plants and products to customers across the country and abroad.
-      economic_role: Chemical producers are among the major users of freight transportation. Disruptions to transport, from weather to labour or equipment shortages, quickly affect both producers and their customers.
-      product_categories: [Rail freight services, Trucking services, Barge and ocean shipping, Pipeline transport, Loading, transloading and terminal services]
-      resource_requirements: [Rail, road, port and waterway networks, Specialised railcars, tank trucks and containers, Qualified drivers and crews, Shipment tracking and scheduling systems]
-      workforce_roles: [Logistics planners, Loaders and terminal operators, Drivers and train crews, Hazardous materials compliance specialists, Customer service coordinators]
-      manufacturing_functions: [Scheduling, Loading and unloading, Shipment documentation, In-transit tracking, Transloading between modes, Equipment cleaning and maintenance]
-      environmental_considerations: Transport emissions and prevention of releases during loading and transit are the key concerns.
-      safety_practices: [Hazardous materials training for shippers and carriers, Proper classification, packaging, marking and documentation, Loading and unloading procedures, Carrier qualification, Transportation emergency response planning]
-      cybersecurity_requirements: [Protect scheduling, tracking and shipping-document systems, Verify the identity of carriers and changes to delivery instructions, Secure loading automation, Plan for manual dispatch if systems are unavailable]
-      regulations: [hazmat-transportation, osha-hazcom, epcra, nist-csf-2, cisa-cpg]
-      sustainability_opportunities: [Shifting freight to lower-emission modes, Route and load optimisation, Lower-emission vehicles, Reusable transport packaging]
-    sources: [phmsa-hmr, cisa-chemical-sector, applied-insight-editorial]
-    related: ["category:transportation-and-logistics", "RELATED_TO sector:transportation-systems", "REGULATED_BY regulation:hazmat-transportation"]
-    last_verified: 2026-12-14
+      purpose: Hold inventory and deliver it to units, depots and ships when needed.
+      economic_role: Distribution depots link suppliers to users and buffer against supply disruptions.
+      product_categories: [Spare parts, Consumables, Clothing and individual equipment, Hazardous materials]
+      resource_requirements: [Warehouses, Material handling equipment, Inventory systems, Transportation links]
+      workforce_roles: [Warehouse workers, Inventory managers, Transportation planners, Hazardous materials specialists]
+      manufacturing_functions: [Receiving, Storage, Picking and packing, Shipping, Inventory control]
+      environmental_considerations: Depots manage hazardous materials storage and packaging waste.
+      safety_practices: [Forklift and material handling safety, Hazardous materials storage, Fire protection]
+      cybersecurity_requirements: [Protect inventory and logistics systems, Secure warehouse automation, Verify supplier part authenticity]
+      regulations: [counterfeit-parts-dfars, dfars-252-204-7012, nist-sp-800-171r2]
+      sustainability_opportunities: [Energy-efficient warehouses, Packaging reduction, Electrified handling equipment]
+    sources: [dla, gao, applied-insight-editorial]
+    related: ["category:logistics-sustainment", "org:dla", "sector:transportation-systems", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19

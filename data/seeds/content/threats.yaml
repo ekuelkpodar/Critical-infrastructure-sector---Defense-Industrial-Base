@@ -1,683 +1,618 @@
 table: threat_categories
+# Defensive, educational threat categories for the Defense Industrial Base (Sector 06).
+# Framing: business consequences and defensive practice only. No attack techniques, tooling or targeting.
 items:
-  - slug: ransomware
-    name: Ransomware
-    category: Extortion and disruption
-    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so that criminals can demand payment. Many groups also steal data first and threaten to publish it.
+  - slug: state-sponsored-espionage
+    name: State-sponsored cyber espionage
+    category: Espionage and intellectual property theft
+    summary: Foreign intelligence services and the groups they sponsor try to steal defense technology, program information and controlled unclassified information (CUI) from contractors of every size. Small suppliers are attractive because they hold pieces of sensitive designs but often have fewer security resources than prime contractors.
     details:
       business_consequences:
-        - Loss of business systems used for orders, scheduling, shipping documents and invoicing
-        - Precautionary or forced production slowdowns when plant and business systems are interdependent
-        - Recovery costs, contractual penalties and lost sales
-        - Exposure of employee, customer or proprietary information
-        - Regulatory notifications and reputational harm
+        - Loss of proprietary designs and engineering data that took years to develop
+        - Erosion of the warfighter's technological advantage when stolen data helps foreign programs
+        - Contract, reporting and investigation obligations after a CUI compromise
+        - Loss of customer trust and possible effects on future awards
+        - Long, costly investigations because espionage activity is often quiet and persistent
       defensive_principles:
-        - Assume business IT could be lost and design OT to keep operating, or to shut down safely, without it
-        - Limit how far an intrusion can spread through separation and least privilege
-        - Make recovery dependable through backups that an intruder cannot reach
-        - Decide in advance who has authority to isolate networks or halt production
+        - Know exactly where CUI and other sensitive engineering data live and who can reach them
+        - Make credentials hard to steal and hard to reuse through multifactor authentication and least privilege
+        - Assume a patient adversary and invest in visibility, not only in perimeter defenses
+        - Share and use threat information through government and industry channels
       prevention:
-        - Require multifactor authentication for remote access, email and privileged accounts
-        - Remediate known exploited vulnerabilities on internet-facing systems promptly
-        - Separate IT and OT networks and restrict the connections between them
-        - Reduce exposure to malicious email and web content and train staff to report it
-        - Limit administrative privileges and protect privileged credentials
+        - Map CUI data flows and keep CUI in a defined, protected environment
+        - Require multifactor authentication for remote, privileged and cloud access
+        - Patch internet-facing systems promptly, prioritising known exploited vulnerabilities
+        - Limit standing administrative privileges and protect privileged accounts
+        - Train staff, especially engineers and program staff, about targeted approaches
       detection:
-        - Centralise logs and alert on unusual authentication and administrative activity
-        - Monitor for unexpected large-scale file changes or data transfers
-        - Watch the IT/OT boundary for traffic that does not match approved flows
-        - Use endpoint protection capable of flagging suspicious behaviour, where operationally suitable
+        - Collect and review logs for unusual sign-ins, new accounts and privilege changes
+        - Watch for unexpected large or unusual data transfers out of engineering repositories
+        - Use endpoint detection on systems that store or process CUI
+        - Compare activity against published government advisories for the sector
       incident_response:
-        - Activate the incident response plan and establish clear leadership early
-        - Isolate affected systems while involving operations and safety staff in any decision that touches the plant
-        - Preserve evidence and engage legal, insurance and specialist responders as planned
-        - Report to CISA or the FBI and meet any regulatory notification duties
+        - Follow the incident response plan and preserve evidence and images
+        - Report qualifying cyber incidents affecting covered defense information within the DFARS 252.204-7012 timeline (72 hours) through DIBNet
+        - Coordinate with the contracting officer, DC3 and law enforcement as required
+        - Avoid tipping off an intruder before containment is planned
       recovery:
-        - Restore from offline, tested backups in a prioritised order agreed beforehand
+        - Rebuild compromised systems from trusted media and reset exposed credentials
+        - Close the access path that was used and verify that persistence has been removed
+        - Review which programs and partners may be affected and notify as required
+        - Feed lessons learned into the system security plan and POA&M
+      workforce_education:
+        - Recognising targeted messages and unexpected requests for technical data
+        - Why CUI marking and handling rules matter
+        - How and to whom to report suspicious activity quickly
+      guidance:
+        - CISA, FBI and NSA joint advisory on threats to cleared defense contractor networks (AA22-047A)
+        - NSA Cybersecurity Collaboration Center services for the DIB
+        - DC3 DIB Collaborative Information Sharing Environment
+        - NIST SP 800-171 Rev. 2 and NIST SP 800-172 enhanced requirements
+    sources: [cisa-aa22-047a, nsa-ccc, dc3, nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - threat:credential-phishing
+      - threat:foreign-influence-elicitation
+      - threat:managed-service-provider-compromise
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:cui-data-flow-mapping"
+      - "MITIGATED_BY control:logging-monitoring"
+      - "MITIGATED_BY control:dfars-incident-reporting"
+      - "GUIDED_BY regulation:nist-sp-800-171r2"
+      - "GUIDED_BY regulation:nist-sp-800-172"
+      - "DOCUMENTED_IN incident:cleared-contractor-targeting-2022"
+      - "DOCUMENTED_IN incident:c17-data-theft-case"
+      - "STUDIED_IN course:cyber-threats-to-dib"
+    last_verified: 2026-12-19
+
+  - slug: ransomware
+    name: Ransomware and data extortion
+    category: Extortion and disruption
+    summary: Ransomware makes systems or data unusable, usually by encrypting them, so criminals can demand payment, and many groups also steal data first and threaten to publish it. For a defense supplier, that can halt production and expose CUI or export-controlled technical data at the same time.
+    details:
+      business_consequences:
+        - Stopped or slowed production, shipping and invoicing
+        - Missed delivery dates on defense programs and knock-on delays for primes
+        - Exposure of CUI, export-controlled data or employee information
+        - Reporting obligations to the DoD and possibly other regulators
+        - Recovery costs, lost revenue and reputational harm
+      defensive_principles:
+        - Plan as if business systems could be lost and make recovery dependable
+        - Limit how far an intrusion can spread through segmentation and least privilege
+        - Keep backups that an intruder cannot reach or alter
+        - Decide in advance who may isolate networks or pause production
+      prevention:
+        - Require multifactor authentication for email, remote access and administrators
+        - Remediate known exploited vulnerabilities on internet-facing systems quickly
+        - Segment CUI enclaves and shop-floor networks from general business IT
+        - Filter malicious email and web content and train staff to report it
+        - Remove unnecessary administrative rights
+      detection:
+        - Alert on unusual authentication, new administrator accounts and disabled security tools
+        - Monitor for mass file changes and unusual outbound transfers
+        - Use endpoint detection and response on servers and workstations
+      incident_response:
+        - Activate the incident response plan and establish leadership early
+        - Isolate affected systems while protecting evidence
+        - Assess whether covered defense information was involved and report through DIBNet within 72 hours where required
+        - Engage legal counsel, insurers and law enforcement as planned
+      recovery:
+        - Restore from offline, tested backups in an agreed priority order
         - Rebuild or verify systems before reconnecting them
         - Reset credentials that may have been exposed
-        - Restart operations under normal operating and safety procedures
-        - Review lessons learned and update plans
+        - Update the system security plan, POA&M and lessons learned
       workforce_education:
         - How to recognise and report suspicious messages and system behaviour
-        - What to do, and not do, when a ransom note or unusual lockout appears
-        - Manual and fallback procedures for critical business processes
+        - What to do, and not do, when a ransom note or lockout appears
+        - Manual workarounds for critical processes such as shipping and timekeeping
       guidance:
         - CISA StopRansomware Guide
         - CISA Cross-Sector Cybersecurity Performance Goals
-        - NIST SP 800-61 incident response recommendations
-        - NIST SP 800-82 Rev. 3 for OT considerations
-    sources: [cisa-stopransomware, cisa-cpg, nist-sp-800-61, nist-sp-800-82r3]
+        - NIST SP 800-61 incident handling recommendations
+        - DFARS 252.204-7012 incident reporting requirements
+    sources: [cisa-stopransomware, cisa-cpg, nist-sp-800-61, dibnet, applied-insight-editorial]
     related:
-      - threat:phishing
-      - threat:credential-compromise
-      - threat:service-disruption
-      - "MITIGATED_BY control:offline-backups"
-      - "MITIGATED_BY control:it-ot-separation"
-      - "MITIGATED_BY control:multifactor-authentication"
-      - "MITIGATED_BY control:incident-response-plans"
-      - "MITIGATED_BY control:restoration-testing"
-    last_verified: 2026-12-14
-
-  - slug: phishing
-    name: Phishing
-    category: Social engineering
-    summary: Phishing is the use of deceptive emails, text messages, phone calls or websites to trick people into revealing credentials, opening harmful files or taking an action such as changing payment details.
-    details:
-      business_consequences:
-        - Stolen usernames and passwords that open the way to further intrusion
-        - Malware introduced onto business systems
-        - Fraudulent payments or changes to supplier bank details
-        - Disclosure of sensitive commercial or personal information
-      defensive_principles:
-        - Expect that some deceptive messages will get through and that someone will eventually be fooled
-        - Make a single mistaken click insufficient to cause serious harm
-        - Encourage fast, blame-free reporting
-      prevention:
-        - Use email authentication and filtering to reduce spoofed and malicious messages
-        - Require phishing-resistant multifactor authentication where feasible, and multifactor authentication everywhere else
-        - Verify payment and bank detail changes through a separate, known channel
-        - Restrict execution of unapproved software and macros
-      detection:
-        - Provide a simple way for staff to report suspicious messages and act on reports quickly
-        - Monitor for logins from unusual locations or devices
-        - Alert on new mail-forwarding rules and similar account changes
-      incident_response:
-        - Remove the malicious message from other mailboxes
-        - Reset affected credentials and end active sessions
-        - Check for follow-on activity from the affected account
-        - Notify finance and affected partners if payment fraud is suspected
-      recovery:
-        - Restore or rebuild any affected devices
-        - Review access granted to the compromised account
-        - Share what happened with staff as a learning example
-      workforce_education:
-        - Common signs of deceptive messages, including urgency and unusual requests
-        - Checking requests for payments, credentials or sensitive data by another channel
-        - Reporting promptly even after clicking
-        - Extra care for engineers and operators with access to plant systems
-      guidance:
-        - CISA Cross-Sector Cybersecurity Performance Goals
-        - CISA StopRansomware Guide (initial access prevention)
-        - NIST Cybersecurity Framework 2.0
-    sources: [cisa-cpg, cisa-stopransomware, nist-csf-2]
-    related:
-      - threat:credential-compromise
-      - threat:ai-social-engineering
-      - threat:ransomware
-      - "MITIGATED_BY control:security-training"
-      - "MITIGATED_BY control:multifactor-authentication"
-      - "MITIGATED_BY control:incident-escalation"
-    last_verified: 2026-12-14
-
-  - slug: credential-compromise
-    name: Credential compromise
-    category: Identity
-    summary: Credential compromise occurs when someone other than the rightful user obtains working login details, such as passwords, tokens or keys, and uses them to act as that user.
-    details:
-      business_consequences:
-        - Unauthorised access that looks like legitimate activity and is hard to spot
-        - Access to email, engineering documents, remote access portals or cloud services
-        - Greater impact when the account has administrative or engineering privileges
-        - Potential stepping stone from business systems towards plant systems
-      defensive_principles:
-        - Do not rely on a password alone for anything important
-        - Give each account only the access it needs
-        - Use separate accounts and credentials for IT and OT
-        - Treat shared and default credentials as a risk to be eliminated or tightly controlled
-      prevention:
-        - Enforce multifactor authentication, prioritising remote and privileged access
-        - Change default passwords before equipment is put into service
-        - Use unique credentials per system and a secure way to store them
-        - Disable accounts promptly when people leave or change role
-        - Manage privileged credentials through dedicated controls
-      detection:
-        - Alert on repeated failed logins, logins at unusual times and impossible travel
-        - Monitor use of privileged and service accounts
-        - Review access periodically for accounts that are no longer needed
-      incident_response:
-        - Disable or reset the affected credentials and revoke sessions
-        - Determine what the account could reach and review activity logs
-        - Check whether the same credentials were used elsewhere
-      recovery:
-        - Reissue credentials through a trusted process
-        - Remove any access or settings added during the compromise
-        - Address the root cause, such as a missing second factor
-      workforce_education:
-        - Using strong, unique passwords and approved password managers
-        - Never sharing credentials or approving unexpected authentication prompts
-        - Reporting lost devices and suspected exposure immediately
-      guidance:
-        - CISA Cross-Sector Cybersecurity Performance Goals
-        - NIST Cybersecurity Framework 2.0
-        - NIST SP 800-82 Rev. 3
-    sources: [cisa-cpg, nist-csf-2, nist-sp-800-82r3]
-    related:
-      - threat:phishing
-      - threat:unauthorized-remote-access
-      - "MITIGATED_BY control:multifactor-authentication"
-      - "MITIGATED_BY control:privileged-access-management"
-      - "MITIGATED_BY control:account-lifecycle-management"
-      - "MITIGATED_BY control:periodic-access-reviews"
-    last_verified: 2026-12-14
-
-  - slug: insider-threats
-    name: Insider threats
-    category: People
-    summary: An insider threat is the potential for someone with authorised access, such as an employee, contractor or partner, to harm the organisation. The harm may be deliberate, but it more often results from mistakes or carelessness.
-    details:
-      business_consequences:
-        - Loss or disclosure of proprietary formulations, process know-how or customer data
-        - Accidental changes that disrupt systems or production
-        - Deliberate damage, fraud or theft in rare cases
-        - Erosion of trust within the workforce if handled poorly
-      defensive_principles:
-        - Combine technical controls with a supportive, fair workplace culture
-        - Limit access to what each role requires and separate critical duties
-        - Focus on behaviours and actions, with respect for privacy and legal requirements
-        - Bring together security, human resources, legal and operations
-      prevention:
-        - Apply least privilege and remove access promptly on role change or departure
-        - Require a second person for critical actions such as changes to safety-related settings
-        - Screen personnel for sensitive roles in line with law and policy
-        - Give contractors the same expectations, training and oversight as employees
-        - Provide confidential ways to raise concerns
-      detection:
-        - Log and review access to sensitive information and critical systems
-        - Watch for unusual data transfers or access outside normal duties
-        - Encourage colleagues and supervisors to report concerns through defined channels
-      incident_response:
-        - Follow a pre-agreed process involving human resources and legal counsel
-        - Preserve relevant records
-        - Adjust access proportionately while facts are established
-        - Involve law enforcement where criminal activity is suspected
-      recovery:
-        - Restore affected systems or data
-        - Review and correct the access or process gap that was exploited
-        - Communicate appropriately to maintain workforce trust
-      workforce_education:
-        - Handling of sensitive information and acceptable use of systems
-        - How honest mistakes should be reported and why reporting is valued
-        - Recognising and reporting concerning behaviour
-      guidance:
-        - CISA Chemical Sector resources
-        - NIST Cybersecurity Framework 2.0
-        - ISO/IEC 27001
-    sources: [cisa-chemical-sector, nist-csf-2, iso-27001]
-    related:
-      - threat:information-theft
-      - threat:misconfiguration
-      - guidance:insider-risk
-      - "MITIGATED_BY control:least-privilege"
-      - "MITIGATED_BY control:periodic-access-reviews"
-      - "MITIGATED_BY control:behavioral-analytics"
-      - "MITIGATED_BY control:security-training"
-    last_verified: 2026-12-14
-
-  - slug: third-party-compromise
-    name: Third-party and supplier compromise
-    category: Supply chain
-    summary: Third-party compromise happens when an intrusion at a supplier, contractor, service provider or business partner is used to reach, or otherwise affects, the organisations that depend on it.
-    details:
-      business_consequences:
-        - Intrusion through trusted connections or shared accounts
-        - Loss of a service the business depends on, such as logistics, maintenance or managed IT
-        - Exposure of data held by the supplier
-        - Simultaneous impact on many customers of the same provider
-      defensive_principles:
-        - Know which third parties have access to systems or data and why
-        - Extend security expectations to suppliers through contracts and oversight
-        - Limit and monitor what each third party can reach
-        - Plan for the loss of important providers
-      prevention:
-        - Assess suppliers' security in proportion to the access and importance they have
-        - Include security, notification and access requirements in contracts
-        - Give vendors individual, time-limited, monitored access instead of standing connections
-        - Segment systems maintained by third parties
-      detection:
-        - Log and review third-party sessions
-        - Monitor for vendor account use outside agreed windows
-        - Track supplier security notifications and public advisories
-      incident_response:
-        - Suspend the affected supplier's access until the situation is understood
-        - Obtain facts from the supplier about scope and timing
-        - Check for related activity in the organisation's own environment
-        - Coordinate communications with the supplier and other stakeholders
-      recovery:
-        - Re-establish connections only after verification
-        - Rotate credentials and keys shared with the supplier
-        - Reassess the relationship and contract terms
-      workforce_education:
-        - Procurement and engineering awareness of supplier security requirements
-        - Verifying the identity of people claiming to be from a vendor
-        - Escorting and supervising contractors working on plant systems
-      guidance:
-        - NIST Cybersecurity Framework 2.0 (supply chain risk management)
-        - CISA Cross-Sector Cybersecurity Performance Goals
-        - ISA/IEC 62443 series (supplier and integrator requirements)
-    sources: [nist-csf-2, cisa-cpg, isa-62443]
-    related:
-      - threat:software-supply-chain
-      - threat:unauthorized-remote-access
-      - "MITIGATED_BY control:supplier-governance"
-      - "MITIGATED_BY control:remote-access-governance"
+      - threat:credential-phishing
+      - threat:managed-service-provider-compromise
+      - threat:ot-disruption
+      - "MITIGATED_BY control:backup-recovery"
       - "MITIGATED_BY control:network-segmentation"
-    last_verified: 2026-12-14
-
-  - slug: unauthorized-remote-access
-    name: Unauthorized remote access
-    category: Access
-    summary: Unauthorized remote access is the use of remote connection methods, such as virtual private networks, remote desktop tools or vendor support links, by someone who is not permitted to use them or in ways that were not approved.
-    details:
-      business_consequences:
-        - Direct reach into business or plant systems from outside the site
-        - Possible viewing or alteration of operational settings
-        - Bypassing of the separation between IT and OT
-        - Difficulty proving what was or was not changed
-      defensive_principles:
-        - Treat every remote pathway as a deliberate, documented exception
-        - Route remote access to OT through a controlled intermediate point
-        - Require strong authentication and approval for each session
-        - Keep local operators aware of, and able to end, remote sessions
-      prevention:
-        - Inventory all remote access methods, including vendor tools and modems
-        - Remove or disable pathways that are not needed
-        - Require multifactor authentication and individual accounts
-        - Avoid exposing control system interfaces directly to the internet
-        - Limit remote sessions to specific systems and time windows
-      detection:
-        - Log remote sessions and review them against approvals
-        - Alert on remote connections at unusual times or from unexpected sources
-        - Periodically check for unapproved remote access software
-      incident_response:
-        - Terminate the session and disable the pathway
-        - Have operations verify the state of affected systems and settings
-        - Review logs to determine what was done
-        - Reset associated credentials
-      recovery:
-        - Compare configurations with known-good backups and restore where needed
-        - Re-enable remote access only with corrected controls
-        - Update the remote access inventory and procedures
-      workforce_education:
-        - Requesting and approving remote access through the defined process
-        - Not installing unapproved remote tools on plant workstations
-        - Operators' authority to question or stop remote activity
-      guidance:
-        - NIST SP 800-82 Rev. 3
-        - CISA Cross-Sector Cybersecurity Performance Goals
-        - CISA Industrial Control Systems resources
-    sources: [nist-sp-800-82r3, cisa-cpg, cisa-ics]
-    related:
-      - threat:credential-compromise
-      - threat:third-party-compromise
-      - threat:cyber-physical
-      - "MITIGATED_BY control:remote-access-governance"
-      - "MITIGATED_BY control:secure-remote-access-architecture"
       - "MITIGATED_BY control:multifactor-authentication"
-    last_verified: 2026-12-14
+      - "MITIGATED_BY control:incident-response-plan"
+      - "MITIGATED_BY control:vulnerability-management"
+      - "REGULATED_BY regulation:dfars-252-204-7012"
+      - "DOCUMENTED_IN incident:kaseya-msp-ransomware"
+      - "DOCUMENTED_IN incident:moveit-mass-exploitation"
+    last_verified: 2026-12-19
 
-  - slug: information-theft
-    name: Information theft
-    category: Data
-    summary: Information theft is the unauthorised copying or removal of sensitive data. For chemical companies this can include formulations, process designs, research results, commercial plans and personal information.
+  - slug: credential-phishing
+    name: Credential phishing
+    category: Social engineering
+    summary: Phishing tricks people into revealing passwords or approving sign-ins through messages that look legitimate, such as fake contract notices or document-sharing links. Stolen credentials are one of the most common first steps in intrusions against defense suppliers.
     details:
       business_consequences:
-        - Loss of competitive advantage built on proprietary processes and research
-        - Legal and contractual exposure where personal or partner data is involved
-        - Use of stolen data for extortion
-        - Disclosure of information that could aid further intrusion
+        - Unauthorised access to email, file shares and CUI repositories
+        - A foothold for espionage, ransomware or business email compromise
+        - Time and cost to investigate, reset accounts and notify affected parties
+        - Possible reportable incidents if covered defense information is accessed
       defensive_principles:
-        - Know what information is most valuable and where it is kept
-        - Restrict access to those who need it
-        - Protect sensitive engineering and security documentation with particular care
-        - Make large or unusual movements of data visible
+        - Assume some messages will get through and make a stolen password insufficient on its own
+        - Prefer phishing-resistant multifactor authentication for high-value accounts
+        - Make reporting easy and reward it, rather than punishing mistakes
       prevention:
-        - Classify information and apply handling rules
-        - Apply least privilege to document stores and engineering repositories
-        - Encrypt sensitive data on portable devices and in transit
-        - Control use of removable media and personal cloud storage
-        - Set expectations for partners and joint ventures who receive sensitive data
+        - Enforce multifactor authentication on all remote and cloud accounts
+        - Use email authentication (SPF, DKIM, DMARC) and filtering
+        - Mark external email clearly and block known malicious links and attachments
+        - Run regular, constructive awareness training
       detection:
-        - Monitor for unusual downloads, transfers or access patterns
-        - Log access to high-value repositories
-        - Review access rights to sensitive data regularly
+        - Monitor for impossible travel, unusual sign-in locations and repeated MFA prompts
+        - Provide a one-click report button and triage reports quickly
+        - Alert on new mailbox forwarding rules and unusual consent to applications
       incident_response:
-        - Establish what was taken and whose data is affected
-        - Contain the route used
-        - Meet notification duties to regulators, partners and individuals
-        - Involve legal counsel and, where appropriate, law enforcement
+        - Reset the affected credentials and revoke active sessions
+        - Check mailbox rules, connected applications and recent access to sensitive data
+        - Determine whether CUI or covered defense information was accessed and report if required
       recovery:
-        - Change any credentials or secrets contained in the stolen material
-        - Reassess protections for the affected information
-        - Support affected individuals and partners
+        - Restore any altered mailbox or account settings
+        - Search for and remove similar messages from other mailboxes
+        - Share indicators with peers and information-sharing partners
       workforce_education:
-        - Recognising sensitive information and handling it correctly
-        - Care when sharing technical detail publicly, at conferences or online
-        - Reporting lost devices and misdirected messages
+        - Signs of a phishing message and how to verify unexpected requests
+        - Never approving an MFA prompt you did not start
+        - How to report quickly, even after clicking
       guidance:
-        - NIST Cybersecurity Framework 2.0
-        - ISO/IEC 27001
         - CISA Cross-Sector Cybersecurity Performance Goals
-    sources: [nist-csf-2, iso-27001, cisa-cpg]
+        - NIST SP 800-171 Rev. 2 awareness and training and identification and authentication families
+        - NSA Cybersecurity Collaboration Center protective services for eligible DIB companies
+    sources: [cisa-cpg, nist-sp-800-171r2, nsa-ccc, applied-insight-editorial]
     related:
-      - threat:insider-threats
+      - threat:business-email-compromise
+      - threat:state-sponsored-espionage
       - threat:ransomware
-      - "MITIGATED_BY control:least-privilege"
-      - "MITIGATED_BY control:centralized-security-logging"
-      - "MITIGATED_BY control:behavioral-analytics"
-    last_verified: 2026-12-14
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:email-security"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "GUIDED_BY guidance:family-identification-authentication"
+      - "GUIDED_BY guidance:family-awareness-training"
+    last_verified: 2026-12-19
 
-  - slug: industrial-malware
-    name: Industrial malware
-    category: Operational technology
-    summary: Industrial malware is malicious software that affects industrial environments, either because it was written to interact with control or safety equipment or because ordinary malware spreads onto the computers that support plant operations.
+  - slug: business-email-compromise
+    name: Business email compromise
+    category: Social engineering
+    summary: Business email compromise uses a hijacked or look-alike email account to redirect payments, change banking details or extract sensitive documents. Defense supply chains, with many invoices and purchase orders flowing between primes and suppliers, give criminals plenty of plausible pretexts.
     details:
       business_consequences:
-        - Loss of operator visibility or control, leading to shutdown
-        - Unplanned outages and restart costs
-        - Potential equipment damage or safety and environmental consequences in severe cases
-        - Lengthy verification before systems can be trusted again
+        - Direct financial loss from redirected payments
+        - Leakage of drawings, quotes or CUI requested under false pretences
+        - Damaged supplier and customer relationships
+        - Time spent on recovery, legal action and insurance claims
       defensive_principles:
-        - Keep the plant able to reach and hold a safe state independently of compromised systems
-        - Limit the routes by which software can enter the OT environment
-        - Maintain independent safety layers and human oversight
-        - Know what normal looks like so that deviations stand out
+        - Never rely on email alone to change payment details or release sensitive data
+        - Protect mailboxes with strong authentication and monitoring
+        - Build verification steps into finance and contracts processes
       prevention:
-        - Separate OT from IT and the internet and control the remaining pathways
-        - Control removable media and maintenance laptops used in the plant
-        - Allow only approved software to run on OT workstations and servers
-        - Obtain software and updates from trusted sources and verify them
-        - Protect engineering workstations and controller programming access
+        - Require out-of-band verification, using known contact details, for any banking change
+        - Enforce multifactor authentication and email authentication (DMARC)
+        - Flag look-alike domains and external senders
+        - Limit who can approve payments and release technical data
       detection:
-        - Use passive industrial network monitoring to identify unusual communications
-        - Detect unexpected changes to controller logic or configuration
-        - Encourage operators to report abnormal system behaviour
-        - Follow CISA advisories relevant to installed equipment
+        - Alert on new forwarding rules and sign-ins from unusual locations
+        - Review requests that create urgency or bypass normal approval
+        - Reconcile supplier banking changes against a controlled master record
       incident_response:
-        - Put process safety first and involve operations and safety professionals in every decision
-        - Isolate affected segments in a planned way
-        - Preserve evidence and engage the equipment vendor and specialist responders
-        - Report to CISA
+        - Contact the bank immediately to attempt to recall funds
+        - Report to law enforcement and notify affected partners
+        - Secure the compromised mailbox and review what was sent or accessed
       recovery:
-        - Restore controllers and workstations from verified, offline backups
-        - Validate control and safety functions before returning to service
-        - Restart under approved operating procedures
-        - Apply lessons through management of change
+        - Tighten payment and data-release procedures based on what happened
+        - Notify suppliers and customers of the verified process
+        - Review insurance coverage and claims
       workforce_education:
-        - Rules for removable media and transient devices in the plant
-        - Recognising and reporting abnormal control system behaviour
-        - Joint exercises for operations, engineering and security staff
+        - Finance and contracts staff training on payment-change fraud
+        - Recognising urgency, secrecy and authority pressure in messages
+        - How to verify a request through a separate channel
       guidance:
-        - NIST SP 800-82 Rev. 3
-        - CISA Industrial Control Systems resources
-        - ISA/IEC 62443 series
-        - MITRE ATT&CK for ICS, used as a defensive reference for detection and mitigation planning
-    sources: [nist-sp-800-82r3, cisa-ics, isa-62443, mitre-attack-ics]
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-171 Rev. 2 awareness and training family
+    sources: [cisa-cpg, nist-sp-800-171r2, applied-insight-editorial]
     related:
-      - threat:cyber-physical
-      - threat:software-supply-chain
-      - technology:sis
-      - "MITIGATED_BY control:application-allowlisting"
-      - "MITIGATED_BY control:industrial-anomaly-detection"
-      - "MITIGATED_BY control:safety-system-independence"
-      - "MITIGATED_BY control:it-ot-separation"
-    last_verified: 2026-12-14
+      - threat:credential-phishing
+      - "MITIGATED_BY control:email-security"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:logging-monitoring"
+    last_verified: 2026-12-19
 
-  - slug: software-supply-chain
+  - slug: software-supply-chain-compromise
     name: Software supply chain compromise
     category: Supply chain
-    summary: A software supply chain compromise occurs when software, an update or a component is tampered with, or contains a serious flaw, before it reaches the organisation, so that the problem arrives through a trusted channel.
+    summary: Attackers sometimes compromise a trusted software product or update so that it carries malicious code into every customer that installs it. Defense contractors depend on many commercial and open-source components, so a single compromised product can affect many organisations at once.
     details:
       business_consequences:
-        - Malicious or vulnerable code running inside trusted systems
-        - Many organisations affected at once, straining vendor and responder capacity
-        - Difficult decisions about whether to keep using affected products
-        - Extended effort to confirm which systems are affected
+        - Broad, simultaneous exposure across business and engineering systems
+        - Difficult, lengthy investigations to determine what was accessed
+        - Emergency removal or replacement of widely used software
+        - Possible reporting obligations and customer notifications
       defensive_principles:
-        - Know what software and components are in use
-        - Obtain software only from authentic sources and verify it
-        - Test updates before applying them to critical systems
-        - Limit what any single piece of software is allowed to do or reach
+        - Know what software you run and where it came from
+        - Limit what any single product can reach through segmentation and least privilege
+        - Expect suppliers to follow secure development practices and share component information
       prevention:
-        - Maintain a software inventory, including embedded components where suppliers provide that information
-        - Set security expectations for suppliers, including vulnerability disclosure and update integrity
-        - Verify digital signatures or checksums on software and firmware
-        - Stage updates through a test environment before production, especially in OT
-        - Restrict outbound network access from servers
+        - Maintain a software inventory and request software bills of materials (SBOMs) where available
+        - Prefer suppliers that attest to secure development practices such as the NIST SSDF
+        - Restrict outbound network access from management servers
+        - Test and stage updates where operationally practical
       detection:
-        - Subscribe to vendor and CISA advisories for products in use
-        - Monitor trusted software for unexpected network connections or behaviour
-        - Match advisories against the software inventory quickly
+        - Monitor management and monitoring servers for unusual outbound connections
+        - Track vendor and government advisories for products you use
+        - Compare SBOM components against newly announced vulnerabilities
       incident_response:
-        - Identify affected versions and where they are installed
-        - Follow vendor and CISA mitigation guidance
-        - Isolate or disable affected components where operationally safe
-        - Look for signs that the weakness was used
+        - Follow government emergency guidance for affected products
+        - Isolate affected systems and hunt for follow-on activity
+        - Report incidents involving covered defense information as required
       recovery:
-        - Apply the verified fix through change management
-        - Rebuild systems if integrity cannot be confirmed
-        - Review supplier arrangements and update requirements
+        - Rebuild affected systems from trusted sources
+        - Reset credentials the product could reach
+        - Reassess supplier risk and contract requirements
       workforce_education:
-        - Downloading software and firmware only from approved sources
-        - Following update procedures instead of installing ad hoc
-        - Procurement awareness of software assurance questions
+        - IT staff awareness of supplier advisories and update hygiene
+        - Procurement awareness of software assurance questions to ask
       guidance:
-        - NIST Cybersecurity Framework 2.0 (supply chain risk management)
-        - ISA/IEC 62443 series (secure product development and supplier requirements)
-        - CISA Cross-Sector Cybersecurity Performance Goals
-    sources: [nist-csf-2, isa-62443, cisa-cpg]
+        - NIST SP 800-218 Secure Software Development Framework (SSDF)
+        - NIST SP 800-161 Rev. 1 cybersecurity supply chain risk management
+        - CISA resources on the SolarWinds Orion compromise
+    sources: [nist-ssdf, nist-sp-800-161r1, cisa-solarwinds, applied-insight-editorial]
     related:
-      - threat:third-party-compromise
-      - threat:industrial-malware
-      - "MITIGATED_BY control:approved-software-management"
-      - "MITIGATED_BY control:tested-software-updates"
-      - "MITIGATED_BY control:supplier-governance"
-    last_verified: 2026-12-14
+      - threat:managed-service-provider-compromise
+      - threat:state-sponsored-espionage
+      - "MITIGATED_BY control:software-assurance-sbom"
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:supplier-flowdown"
+      - "GUIDED_BY regulation:nist-sp-800-161"
+      - "DOCUMENTED_IN incident:solarwinds-supply-chain"
+      - "DOCUMENTED_IN incident:moveit-mass-exploitation"
+    last_verified: 2026-12-19
 
-  - slug: misconfiguration
-    name: Misconfiguration
-    category: Hygiene
-    summary: Misconfiguration is any system setting that leaves a system less secure or less reliable than intended, such as default passwords, unnecessary open services, overly broad permissions or storage that is unintentionally public.
+  - slug: managed-service-provider-compromise
+    name: Managed service provider compromise
+    category: Supply chain
+    summary: Many small and mid-sized defense suppliers rely on managed service providers (MSPs) or cloud providers to run their IT. An intruder who compromises a provider's tools or accounts can reach many customers at once, so the provider's security becomes part of the contractor's own security boundary.
     details:
       business_consequences:
-        - Unintended exposure of systems or data to the internet
-        - Easier movement between networks that were meant to be separate
-        - Outages caused by incorrect changes
-        - Audit findings and loss of customer confidence
+        - Simultaneous outage or data exposure across the provider's customers
+        - Loss of control over systems that hold CUI
+        - Uncertainty about who must investigate and report
+        - CMMC scoping and assessment implications when a provider handles security functions
       defensive_principles:
-        - Define what a secure configuration looks like for each type of system
-        - Make changes deliberately, with review, and record them
-        - Check regularly that reality still matches the intended design
-        - Remove what is not needed
+        - Treat providers that touch CUI or security functions as part of the assessment scope
+        - Write security responsibilities into contracts and a shared responsibility matrix
+        - Apply least privilege and strong authentication to provider access
       prevention:
-        - Establish hardened baseline configurations and build systems from them
-        - Change default credentials and disable unused services and ports
-        - Review firewall rules and cloud permissions periodically
-        - Use change management with peer review, and safety review for OT
-        - Automate configuration where it reduces manual error, outside safety-critical contexts unless engineered for it
+        - Require multifactor authentication and named accounts for provider staff
+        - Limit provider remote access to what is needed, and log it
+        - Confirm a cloud service provider holding CUI meets FedRAMP Moderate or equivalent requirements
+        - Document the division of responsibilities in the system security plan
       detection:
-        - Compare running configurations against baselines
-        - Check which of the organisation's own systems are visible from the internet
-        - Review alerts from cloud configuration assessment tools
-        - Audit rule sets on devices at the IT/OT boundary
+        - Monitor and review provider sign-ins and administrative actions
+        - Ask providers how and when they will notify you of incidents
+        - Watch for unexpected remote management tool activity
       incident_response:
-        - Correct the setting through the change process, or by emergency change if exposure is serious
-        - Determine how long the weakness existed and whether it was used
-        - Check for the same error on similar systems
+        - Agree in advance how incidents are escalated between provider and customer
+        - Isolate provider access paths if compromise is suspected
+        - Determine reporting duties for any covered defense information involved
       recovery:
-        - Restore known-good configurations from backup
-        - Update baselines, templates and procedures to prevent recurrence
-        - Share the lesson with administrators and engineers
+        - Restore from backups the contractor can access independently of the provider
+        - Reissue credentials and review provider access after an incident
       workforce_education:
-        - Secure configuration practices for administrators and control engineers
-        - The importance of following change procedures under time pressure
-        - Reporting discovered weaknesses without fear of blame
+        - Contract and IT staff understanding of shared responsibility
+        - How to verify provider requests for access or changes
       guidance:
-        - CISA Cross-Sector Cybersecurity Performance Goals
-        - NIST SP 800-82 Rev. 3
-        - NIST Cybersecurity Framework 2.0
-    sources: [cisa-cpg, nist-sp-800-82r3, nist-csf-2]
+        - CMMC guidance on external service providers and cloud service providers
+        - CISA guidance from the Kaseya VSA incident
+        - NIST SP 800-161 Rev. 1
+    sources: [dod-cio-cmmc, cisa-kaseya, nist-sp-800-161r1, fedramp, applied-insight-editorial]
     related:
-      - threat:unauthorized-remote-access
-      - technology:industrial-cloud
-      - "MITIGATED_BY control:secure-configuration-management"
-      - "MITIGATED_BY control:configuration-management"
-      - "MITIGATED_BY control:engineering-change-management"
-    last_verified: 2026-12-14
+      - threat:software-supply-chain-compromise
+      - threat:ransomware
+      - "MITIGATED_BY control:external-service-provider-oversight"
+      - "MITIGATED_BY control:remote-access-control"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "GUIDED_BY guidance:external-service-providers"
+      - "REGULATED_BY regulation:fedramp-equivalency"
+      - "DOCUMENTED_IN incident:kaseya-msp-ransomware"
+    last_verified: 2026-12-19
 
-  - slug: service-disruption
-    name: Service disruption
-    category: Availability
-    summary: Service disruption is the loss or degradation of digital services that the business depends on, whether caused by deliberate overload of online services, failure at a provider, a faulty update or another outage.
+  - slug: insider-threat
+    name: Insider threat
+    category: People and access
+    summary: An insider threat comes from someone with legitimate access, such as an employee, contractor or partner, who misuses it on purpose or by accident. In the defense industrial base this can mean theft of technical data, unauthorised exports or sabotage, and cleared contractors are required to run insider threat programs.
     details:
       business_consequences:
-        - Customers and suppliers unable to place orders or exchange documents
-        - Loss of communications, cloud applications or remote monitoring
-        - Delays in logistics and shipping
-        - Knock-on effects for production planning
+        - Loss of trade secrets, CUI or classified information
+        - Export control violations with legal and financial penalties
+        - Damage to facility clearances and customer trust
+        - Disruption from sabotage or destruction of data
       defensive_principles:
-        - Identify which digital services are essential and what depends on them
-        - Design operations to continue safely when external services are unavailable
-        - Avoid single points of failure for critical functions
-        - Practise working in degraded modes
+        - Give people only the access their role needs and remove it promptly when roles change
+        - Combine human resources, security, IT and legal perspectives in one program
+        - Focus on early support and intervention, not only on detection
+        - Respect privacy and civil liberties in every monitoring activity
       prevention:
-        - Use protective services for public-facing websites and portals
-        - Build redundancy into network connections and key services
-        - Agree availability and support expectations with providers
-        - Stage updates so that a faulty one does not affect everything at once
+        - Apply least privilege and separation of duties for sensitive data
+        - Screen personnel before granting access to CUI
+        - Run account lifecycle processes tied to hiring, transfers and departures
+        - Control removable media and large data transfers
       detection:
-        - Monitor availability and performance of critical services
-        - Receive status notifications from providers
-        - Give users a clear route to report outages
+        - Use user activity monitoring where policy and law allow, with clear notice
+        - Encourage reporting of concerning behaviour through confidential channels
+        - Review access to sensitive repositories against job need
       incident_response:
-        - Activate continuity procedures and communicate status to staff and customers
-        - Work with the provider or network operator on mitigation
-        - Check whether the disruption is masking other malicious activity
+        - Involve the insider threat program, legal counsel and human resources early
+        - Preserve evidence carefully and follow reporting requirements for cleared contractors
+        - Coordinate with government security officials as required
       recovery:
-        - Restore services in priority order
-        - Reconcile transactions handled manually during the outage
-        - Review dependencies and update continuity plans
+        - Remove access, recover company data and assess what left the organisation
+        - Review controls and culture issues the case revealed
       workforce_education:
-        - Manual fallback procedures for ordering, shipping and communications
-        - Who to contact and how when normal channels are down
-        - Participation in continuity exercises
+        - Recognising and reporting potential risk indicators
+        - Export control and CUI handling responsibilities
+        - Where employees can find support before problems escalate
       guidance:
-        - ISO 22301 business continuity management
-        - NIST Cybersecurity Framework 2.0
+        - National Insider Threat Task Force resources
+        - NISPOM (32 CFR Part 117) insider threat program requirements for cleared contractors
+        - NIST SP 800-171 Rev. 2 personnel security and awareness and training families
+    sources: [ncsc-insider, dcsa, nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - threat:cui-mishandling
+      - threat:foreign-influence-elicitation
+      - "MITIGATED_BY control:insider-threat-program"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:personnel-screening"
+      - "MITIGATED_BY control:account-lifecycle"
+      - "REGULATED_BY regulation:nispom"
+      - "DOCUMENTED_IN incident:insider-export-violation-lessons"
+      - "STUDIED_IN course:insider-threat-awareness"
+    last_verified: 2026-12-19
+
+  - slug: cui-mishandling
+    name: CUI mishandling and data spillage
+    category: People and access
+    summary: CUI mishandling happens when controlled unclassified information is stored, shared or marked incorrectly, such as emailing drawings to a personal account or uploading them to an unapproved cloud service. It is usually accidental, but it can still expose sensitive information and create contractual and reporting problems.
+    details:
+      business_consequences:
+        - Exposure of CUI outside protected systems
+        - Possible reportable incidents and contract compliance findings
+        - Costly clean-up of data that has spread across systems
+        - Weaker results in assessments and customer audits
+      defensive_principles:
+        - Make the secure way the easy way by providing approved tools for CUI
+        - Know which information is CUI and where it is allowed to go
+        - Mark and label information consistently
+      prevention:
+        - Map CUI data flows and define a CUI enclave or boundary
+        - Train staff on CUI identification, marking and handling
+        - Block or control unapproved cloud storage and personal email for CUI
+        - Encrypt CUI in transit and on portable media
+      detection:
+        - Use data loss prevention tools where practical
+        - Review sharing logs on collaboration platforms
+        - Encourage prompt self-reporting of mistakes
+      incident_response:
+        - Contain the spill by removing copies from unapproved locations
+        - Assess whether the event meets incident reporting thresholds
+        - Notify the contracting officer or government owner as required
+      recovery:
+        - Confirm deletion or sanitisation of copies
+        - Fix the process or tool gap that caused the spill
+      workforce_education:
+        - What CUI is and how to recognise markings
+        - Approved tools and locations for CUI
+        - What to do if you send or receive CUI by mistake
+      guidance:
+        - NARA CUI Registry and 32 CFR Part 2002
+        - DoD Instruction 5200.48 on CUI
+        - NIST SP 800-171 Rev. 2 media protection and access control families
+    sources: [nara-cui, dod-issuances, nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - threat:insider-threat
+      - threat:cloud-misconfiguration
+      - "MITIGATED_BY control:cui-data-flow-mapping"
+      - "MITIGATED_BY control:cui-encryption"
+      - "MITIGATED_BY control:media-protection"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "GUIDED_BY guidance:cui-basics"
+      - "REGULATED_BY regulation:cui-program"
+      - "REGULATED_BY regulation:dodi-5200-48"
+      - "STUDIED_IN course:cui-handling"
+    last_verified: 2026-12-19
+
+  - slug: cloud-misconfiguration
+    name: Cloud misconfiguration
+    category: Configuration and exposure
+    summary: Cloud services are powerful but easy to set up incorrectly, for example leaving a storage location publicly readable or an administrator account without multifactor authentication. As defense suppliers move CUI into cloud environments, configuration mistakes become a common cause of exposure.
+    details:
+      business_consequences:
+        - Public exposure of CUI or proprietary data
+        - Unauthorised access to email, files and engineering tools
+        - Assessment findings if the cloud service or configuration does not meet requirements
+      defensive_principles:
+        - Use cloud services authorised for the data they will hold
+        - Understand the shared responsibility model for each service
+        - Define secure baselines and check them continuously
+      prevention:
+        - Choose cloud services that meet FedRAMP Moderate or equivalent requirements when they store CUI
+        - Apply secure configuration baselines and restrict public sharing by default
+        - Require multifactor authentication for all administrative access
+        - Control changes through a documented process
+      detection:
+        - Use configuration monitoring tools to flag drift from baselines
+        - Review audit logs for sharing changes and new administrators
+        - Periodically review externally exposed resources
+      incident_response:
+        - Remove public exposure and preserve logs of access
+        - Determine what data was exposed and to whom
+        - Report as required if covered defense information was involved
+      recovery:
+        - Correct the baseline and add automated checks to prevent recurrence
+        - Rotate exposed keys and credentials
+      workforce_education:
+        - Cloud administrator training on secure configuration and shared responsibility
+        - Awareness that default settings may not be appropriate for CUI
+      guidance:
+        - FedRAMP program resources
+        - DoD guidance on FedRAMP Moderate equivalency for cloud service providers
+        - NIST SP 800-171 Rev. 2 configuration management family
+    sources: [fedramp, dod-cio-cmmc, nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - threat:cui-mishandling
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:configuration-change-control"
+      - "MITIGATED_BY control:external-service-provider-oversight"
+      - "REGULATED_BY regulation:fedramp-equivalency"
+      - "GUIDED_BY guidance:family-configuration-management"
+    last_verified: 2026-12-19
+
+  - slug: ot-disruption
+    name: Disruption of production and facility OT
+    category: Extortion and disruption
+    summary: Production lines, test stands and building systems in defense plants increasingly run on networked operational technology (OT). Intrusions or malware that spread from business IT, or that target these systems directly, can stop production or create safety risks in places that handle energetics or heavy machinery.
+    details:
+      business_consequences:
+        - Halted production and missed deliveries for defense programs
+        - Damaged equipment, scrapped parts or quality escapes
+        - Safety risks where control systems manage hazardous processes
+        - Loss of confidence in the integrity of manufactured parts
+      defensive_principles:
+        - Safety and availability come first; security changes to OT are engineered and tested
+        - Separate OT from business IT and control every connection between them
+        - Keep the ability to operate or shut down safely without business IT
+      prevention:
+        - Inventory OT assets and document their connections
+        - Segment OT networks and restrict remote access to approved, monitored paths
+        - Protect engineering workstations and control removable media
+        - Keep tested backups of controller logic and machine programs
+      detection:
+        - Monitor traffic at the IT/OT boundary for unapproved flows
+        - Use OT-aware monitoring that does not disturb control systems
+        - Watch for unexpected program or configuration changes
+      incident_response:
+        - Involve operations, engineering and safety staff in every containment decision
+        - Move to manual or safe-state operation if needed
+        - Report incidents as required by contract and to CISA
+      recovery:
+        - Restore known-good controller programs and verify process behaviour
+        - Restart under normal operating and safety procedures
+        - Update plans, drawings and inventories based on lessons learned
+      workforce_education:
+        - Operator awareness of abnormal system behaviour and how to report it
+        - Engineering staff training on secure remote access and change control
+      guidance:
+        - NIST SP 800-82 Rev. 3 Guide to Operational Technology Security
+        - ISA/IEC 62443 series
         - CISA Cross-Sector Cybersecurity Performance Goals
-    sources: [iso-22301, nist-csf-2, cisa-cpg]
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg, applied-insight-editorial]
     related:
       - threat:ransomware
-      - threat:third-party-compromise
-      - "MITIGATED_BY control:business-continuity"
-      - "MITIGATED_BY control:communications-planning"
-      - "MITIGATED_BY control:recovery-exercises"
-    last_verified: 2026-12-14
+      - "MITIGATED_BY control:ot-security-program"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:remote-access-control"
+      - "MITIGATED_BY control:backup-recovery"
+      - "ASSOCIATED_WITH technology:facility-ot"
+      - "ASSOCIATED_WITH technology:cnc-machining"
+    last_verified: 2026-12-19
 
-  - slug: ai-social-engineering
-    name: AI-enabled social engineering
-    category: Social engineering
-    summary: AI-enabled social engineering is deception that uses generative AI to produce convincing text, cloned voices or synthetic video, making impersonation of colleagues, executives or suppliers more believable and easier to produce at scale.
+  - slug: counterfeit-parts
+    name: Counterfeit and tampered parts
+    category: Supply chain
+    summary: Counterfeit electronic parts, recycled components sold as new, and tampered hardware can enter defense systems through brokers and unauthorised distributors. They can fail early, perform unpredictably or carry hidden functions, so prevention focuses on trusted sourcing and inspection.
     details:
       business_consequences:
-        - Fraudulent payments or data disclosure after a convincing impersonation
-        - Staff persuaded to reset credentials or grant access
-        - Reduced reliability of familiar warning signs such as poor writing
-        - Reputational harm from fabricated statements attributed to the company
+        - Field failures that can affect mission readiness and safety
+        - Costly rework, recalls and investigations
+        - Contractual and regulatory consequences under DFARS counterfeit parts rules
+        - Damage to the supplier's reputation and qualification status
       defensive_principles:
-        - Rely on process, not on a person's ability to judge whether a voice or message is genuine
-        - Verify unusual or high-impact requests through a separate, pre-agreed channel
-        - Make it acceptable to pause and check, whoever appears to be asking
+        - Buy from original manufacturers or their authorised distributors whenever possible
+        - Treat any purchase from other sources as higher risk requiring inspection and testing
+        - Keep traceability records from source to installation
       prevention:
-        - Require independent verification and dual approval for payments, bank detail changes and access requests
-        - Strengthen help desk identity checks for password and authentication resets
-        - Use phishing-resistant multifactor authentication
-        - Limit publicly available detail about staff roles and internal processes where practical
-        - Set rules for staff use of external AI tools with company information
+        - Maintain a counterfeit parts detection and avoidance system
+        - Flow down sourcing and reporting requirements to sub-tier suppliers
+        - Follow standards such as SAE AS5553 for electronic parts
+        - Plan for obsolescence to reduce reliance on brokers
       detection:
-        - Treat urgency, secrecy and requests to bypass process as warning signs
-        - Provide an easy reporting route for suspicious calls and messages
-        - Monitor for impersonation of the company's domains and brands
+        - Inspect and test parts from non-authorised sources
+        - Check documentation and traceability for gaps
+        - Watch government and industry alerts about suspect parts
       incident_response:
-        - Halt any pending transaction and contact the bank immediately if money has moved
-        - Reset any credentials or access that were granted
-        - Warn staff about the specific approach used
-        - Report fraud to law enforcement
+        - Quarantine suspect parts and stop their use
+        - Report suspect or confirmed counterfeit parts as contracts require, including through GIDEP where applicable
+        - Notify affected customers and investigate where parts were installed
       recovery:
-        - Review the process step that was bypassed and strengthen it
-        - Support the employee who was targeted
-        - Update awareness material with the real example
+        - Replace affected parts and review sourcing decisions
+        - Strengthen supplier qualification based on lessons learned
       workforce_education:
-        - Awareness that voices, images and writing styles can be imitated
-        - Call-back and verification procedures for sensitive requests
-        - Particular attention for finance, help desk, executive support and plant engineering staff
+        - Purchasing staff awareness of counterfeit risk indicators
+        - Receiving inspection training
       guidance:
-        - CISA Cross-Sector Cybersecurity Performance Goals
-        - NIST Cybersecurity Framework 2.0
-    sources: [cisa-cpg, nist-csf-2, applied-insight-editorial]
+        - DFARS counterfeit electronic parts requirements (252.246-7007 and 252.246-7008)
+        - SAE AS5553 counterfeit electronic parts standard
+        - NIST SP 800-161 Rev. 1
+    sources: [sae-as5553, acquisition-gov, nist-sp-800-161r1, applied-insight-editorial]
     related:
-      - threat:phishing
-      - threat:credential-compromise
-      - technology:industrial-ai
-      - "MITIGATED_BY control:security-training"
-      - "MITIGATED_BY control:multifactor-authentication"
-      - "MITIGATED_BY control:security-policies"
-    last_verified: 2026-12-14
+      - threat:software-supply-chain-compromise
+      - "MITIGATED_BY control:counterfeit-parts-prevention"
+      - "MITIGATED_BY control:supplier-flowdown"
+      - "REGULATED_BY regulation:counterfeit-parts-dfars"
+      - "ASSOCIATED_WITH capability:microelectronics-components"
+      - "DOCUMENTED_IN incident:counterfeit-parts-investigation"
+    last_verified: 2026-12-19
 
-  - slug: cyber-physical
-    name: Industrial cyber-physical security concerns
-    category: Operational technology
-    summary: Cyber-physical concerns arise where a digital event could affect the physical world, for example by interfering with how a process is controlled or monitored. In the chemical sector this is why cybersecurity is treated as part of protecting people, the environment and equipment.
+  - slug: foreign-influence-elicitation
+    name: Foreign elicitation and influence
+    category: Espionage and intellectual property theft
+    summary: Some foreign collection efforts do not involve hacking at all; they use conferences, unsolicited requests, recruitment offers, investment or joint-venture approaches to obtain technology. Defense companies, especially innovative small businesses, need to recognise these approaches and report them.
     details:
       business_consequences:
-        - Possible harm to workers, the public or the environment in severe scenarios
-        - Equipment damage and extended outages
-        - Loss of confidence in control or safety systems, requiring shutdown until verified
-        - Regulatory, legal and community consequences
+        - Loss of technology and know-how through seemingly legitimate channels
+        - Export control violations if controlled technical data is shared
+        - Foreign ownership or influence issues affecting facility clearances
+        - Investment reviews and possible unwinding of transactions
       defensive_principles:
-        - Start from process safety and ask which hazardous scenarios could be influenced digitally
-        - Maintain protection layers that do not depend on the systems most exposed to cyber risk
-        - Keep safety systems independent and tightly controlled
-        - Keep qualified people in authority over the process
-        - Make cybersecurity and process safety teams work together
+        - Know what technology is export-controlled before discussing it with anyone
+        - Route unsolicited requests and foreign visits through a defined review
+        - Understand who is investing in the company and why
       prevention:
-        - Consider cyber causes within process hazard analysis and protection layer reviews
-        - Retain non-programmable safeguards, such as relief devices, where hazard studies call for them
-        - Separate and segment control and safety networks
-        - Govern engineering access, bypasses and changes strictly
-        - Design systems to fail to a safe state
+        - Classify technical data for export control (ITAR or EAR) and train staff accordingly
+        - Use a foreign visit and technology control process
+        - Review investment and partnership offers with legal and security advisers
+        - Brief employees before foreign travel and conferences
       detection:
-        - Monitor for unauthorised changes to control and safety system logic
-        - Use independent indications to cross-check critical measurements
-        - Empower operators to act on abnormal process behaviour regardless of cause
+        - Encourage reporting of unusual contacts, requests and offers
+        - Track patterns of requests for the same technology
       incident_response:
-        - Follow emergency and operating procedures to bring the process to a safe condition
-        - Involve process safety professionals alongside cyber responders
-        - Coordinate with authorities and emergency services as plans require
-        - Preserve evidence without delaying safety actions
+        - Report suspicious contacts as required, for example to DCSA for cleared contractors
+        - Consult export control counsel about any possible unauthorised disclosure
+        - Make voluntary disclosures to regulators where appropriate
       recovery:
-        - Verify the integrity of control and safety systems before restart
-        - Use pre-startup safety review and approved restart procedures
-        - Feed findings into hazard analyses and security plans
+        - Tighten technology control plans and training
+        - Review partner and investor relationships
       workforce_education:
-        - Shared training for operators, engineers and security staff on each other's priorities
-        - Exercises that combine a cyber event with an operational response
-        - Clear authority for operators to take the process to a safe state
+        - Recognising elicitation techniques at conferences and online
+        - Export control basics for engineers and sales staff
+        - Reporting duties for cleared employees
       guidance:
-        - NIST SP 800-82 Rev. 3
-        - IEC 61511 (security risk assessment of safety instrumented systems)
-        - ISA/IEC 62443 series
-        - CCPS process safety guidance
-        - CISA Chemical Sector resources
-    sources: [nist-sp-800-82r3, iec-61511, isa-62443, ccps, cisa-chemical-sector]
+        - DCSA counterintelligence resources
+        - DDTC (ITAR) and BIS (EAR) compliance resources
+        - CFIUS information for businesses
+    sources: [dcsa, ddtc, bis, cfius, applied-insight-editorial]
     related:
-      - threat:industrial-malware
-      - threat:unauthorized-remote-access
-      - technology:sis
-      - safety:independent-protection-layers
-      - safety:pha
-      - "MITIGATED_BY control:safety-system-independence"
-      - "MITIGATED_BY control:cyber-process-safety-coordination"
-      - "MITIGATED_BY control:human-oversight"
-      - "MITIGATED_BY control:safe-operational-recovery"
-    last_verified: 2026-12-14
+      - threat:state-sponsored-espionage
+      - threat:insider-threat
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:insider-threat-program"
+      - "REGULATED_BY regulation:itar"
+      - "REGULATED_BY regulation:ear"
+      - "REGULATED_BY regulation:cfius-firrma"
+      - "GUIDED_BY guidance:foreign-visit-controls"
+      - "STUDIED_IN course:export-controls-basics"
+    last_verified: 2026-12-19

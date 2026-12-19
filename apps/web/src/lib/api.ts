@@ -1,3 +1,4 @@
+import { BRAND } from "./site";
 // Server-side data access. Client components use `useApi` from ./client.
 const BASE = process.env.ATLAS_API_URL ?? "http://127.0.0.1:8000";
 
@@ -20,5 +21,4 @@ export async function apiOrNull<T = any>(path: string): Promise<T | null> {
   try { return await api<T>(path); } catch (e) { if (e instanceof ApiError && e.status === 404) return null; throw e; }
 }
 
-export const SITE = { name: "Chemical Intelligence Atlas", org: "Applied Insight", tagline: "Understanding, Visualizing and Protecting America's Chemical Critical Infrastructure",
-  url: process.env.ATLAS_PUBLIC_URL ?? "http://localhost:3000" };
+export const SITE = { ...BRAND, url: process.env.ATLAS_PUBLIC_URL ?? "http://localhost:3000" };

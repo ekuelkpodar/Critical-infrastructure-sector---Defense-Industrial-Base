@@ -13,8 +13,9 @@ from .core import ObservationRecord, Snapshot, http_client, request_with_retry
 
 ENDPOINTS = {"exports": ("https://api.census.gov/data/timeseries/intltrade/exports/naics", "ALL_VAL_YR", "trade-exports-value"),
              "imports": ("https://api.census.gov/data/timeseries/intltrade/imports/naics", "GEN_VAL_YR", "trade-imports-value")}
-CODES = {"325": "Chemical manufacturing", "3251": "Basic chemicals", "3252": "Resin, synthetic rubber, and fibers",
-         "3253": "Pesticides, fertilizers and other agricultural chemicals", "3254": "Pharmaceuticals and medicines"}
+CODES = {"3364": "Aerospace products and parts", "336411": "Aircraft", "336414": "Guided missiles and space vehicles",
+         "3366": "Ships and boats", "336992": "Military armored vehicles, tanks and tank components",
+         "332993": "Ammunition (except small arms)", "332994": "Small arms, ordnance and ordnance accessories"}
 
 
 class MissingCredential(RuntimeError):

@@ -1,367 +1,243 @@
 table: incidents
-# Historical incidents summarized from authoritative public reporting for lessons learned.
-# Facts verified on 2026-12-14 against the cited official pages unless listed under `unknowns`.
-# No causes are stated beyond what investigators published. No procedures are described.
-sources:
-  - {slug: csb-bp-texas-city, name: "CSB news release on the final report into the March 2005 BP Texas City disaster", publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/u-s-chemical-safety-board-concludes-organizational-and-safety-deficiencies-at-all-levels-of-the-bp-corporation-caused-march-2005-texas-city-disaster-that-killed-15-injured-180/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: csb-west-fertilizer, name: West Fertilizer Explosion and Fire - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/west-fertilizer-explosion-and-fire-/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: csb-t2-laboratories, name: "CSB news release on the T2 Laboratories final report", publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: csb-williams-olefins, name: Williams Olefins Plant Explosion and Fire - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/williams-olefins-plant-explosion-and-fire-/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: csb-dupont-la-porte, name: CSB Releases Final Report into Fatal 2014 Incident at DuPont La Porte Facility, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/-csb-releases-final-report-into-fatal-2014-incident-at-dupont-la-porte-facility-final-report-cites-numerous-safety-deficiencies/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: csb-freedom-industries, name: Freedom Industries Chemical Release - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/freedom-industries-chemical-release-/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: csb-arkema, name: "Arkema Inc. Chemical Plant Fire - investigation", publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/arkema-inc-chemical-plant-fire-/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: csb-biolab, name: Bio-Lab Lake Charles Chemical Fire and Release - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/bio-lab-lake-charles-chemical-fire-and-release-/", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: doe-colonial-pipeline, name: Colonial Pipeline Cyber Incident, publisher: U.S. Department of Energy, url: "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: merck-10k-2017, name: "Merck & Co., Inc. Form 10-K for fiscal year 2017", publisher: U.S. Securities and Exchange Commission (EDGAR), url: "https://www.sec.gov/Archives/edgar/data/310158/000031015818000005/mrk1231201710k.htm", license: Public filing, access_method: manual}
-  - {slug: eia-uri-ethane, name: "Today in Energy: February 2021 winter weather and Gulf Coast petrochemical feedstock demand", publisher: U.S. Energy Information Administration, url: "https://www.eia.gov/todayinenergy/detail.php?id=48016", license: U.S. Government work (public domain), access_method: manual}
-  - {slug: ferc-nerc-uri, name: "Final report on February 2021 freeze", publisher: Federal Energy Regulatory Commission / NERC, url: "https://ferc.gov/news-events/news/final-report-february-2021-freeze-underscores-winterization-recommendations", license: U.S. Government work (public domain), access_method: manual}
+# Sector 06 - Defense Industrial Base. Historical incidents and composite cases summarised from
+# authoritative public reporting for defensive lessons learned. Facts verified on 2026-12-19 against the
+# cited official pages unless listed under `unknowns`. No causes are stated beyond what officials
+# published, no attacker procedures are described beyond public advisory summaries, and no counts are
+# given where the official source was not checked. No facility-level details of real sites.
 items:
-  - slug: bp-texas-city-2005
-    name: BP Texas City refinery explosion (2005)
-    category: Industrial accidents
-    summary: An explosion and fire during the startup of a refinery process unit in Texas City, Texas killed 15 people and injured 180. It became a defining case for process safety culture and corporate oversight.
-    date: "2005-03-23"
-    incident_category: Industrial accident
-    investigation_status: CSB investigation complete; final report approved March 2007
-    official_url: "https://www.csb.gov/u-s-chemical-safety-board-concludes-organizational-and-safety-deficiencies-at-all-levels-of-the-bp-corporation-caused-march-2005-texas-city-disaster-that-killed-15-injured-180/"
+  - slug: cleared-contractor-targeting-2022
+    name: Russian state-sponsored targeting of cleared defense contractors (CISA AA22-047A)
+    category: Cyber espionage
+    summary: A joint CISA, FBI and NSA advisory warned that Russian state-sponsored cyber actors had targeted U.S. cleared defense contractors from at least January 2020 through February 2022, obtaining sensitive unclassified and export-controlled information.
+    date: "2022-02-16"
+    incident_category: State-sponsored cyber espionage campaign
+    investigation_status: Joint government advisory published 16 February 2022; no full public damage assessment
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-047a"
     details:
       documented_facts:
-        - The incident occurred on 23 March 2005 during startup of a process unit at the refinery.
-        - The CSB reported 15 deaths and 180 injuries.
-        - Many of those killed were in temporary trailers located near the unit.
-        - The CSB board approved its final report in March 2007.
-      consequences: Loss of life, serious injuries, major facility damage and lasting changes in how industry and regulators view process safety leadership.
+        - CISA, the FBI and NSA published joint Cybersecurity Advisory AA22-047A on 16 February 2022.
+        - The advisory described regular targeting of U.S. cleared defense contractors, large and small, from at least January 2020 through February 2022.
+        - The agencies reported that the actors used common techniques - spearphishing, credential harvesting, brute force and password spray, and exploitation of known vulnerabilities - to gain initial access.
+        - The advisory reported exfiltration of sensitive, unclassified information and proprietary and export-controlled data, including information about U.S. weapons platform development and deployment.
+      consequences: Loss of sensitive unclassified and export-controlled information that, in aggregate, can give an adversary insight into U.S. defense capabilities, technology development and timelines.
       findings:
-        - The CSB concluded that organizational and safety deficiencies at all levels of the corporation contributed to the disaster.
-        - The CSB identified weaknesses in process safety culture, oversight and the use of personal-injury rates as a measure of process safety.
-        - Siting of occupied temporary buildings near hazardous process areas was a key issue.
-      unknowns: []
-      remediation: The CSB issued recommendations to the company, industry bodies and regulators; the CSB reports that nearly all have been closed. Industry guidance on facility siting and process safety indicators was developed afterwards.
-    lessons:
-      - {lesson: "Process safety performance needs its own leading and lagging indicators; low personal-injury rates do not show that major-accident risks are controlled.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Occupied buildings should be sited with regard to the hazards of nearby process units, especially during startups and shutdowns.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Boards and senior leaders should receive and act on process safety information, including audit findings and near misses.", kind: defensive_recommendation, evidence_status: verified}
-    sources: [csb-bp-texas-city, csb]
-    related: ["safety:safety-culture", "safety:psm", "safety:alarm-management", "safety:human-factors", "regulation:osha-psm", "org:csb"]
-    last_verified: 2026-12-14
-
-  - slug: west-fertilizer-2013
-    name: West Fertilizer Company fire and explosion (2013)
-    category: Chemical safety incidents
-    summary: A fire at a fertilizer storage and distribution facility in West, Texas was followed by a detonation of stored ammonium nitrate, causing 15 fatalities, more than 260 injuries and widespread community damage.
-    date: "2013-04-17"
-    incident_category: Chemical safety incident
-    investigation_status: CSB investigation complete; final report released January 2016
-    official_url: "https://www.csb.gov/west-fertilizer-explosion-and-fire-/"
-    details:
-      documented_facts:
-        - The incident occurred on 17 April 2013 at a fertilizer storage and distribution facility.
-        - The CSB reported 15 fatalities and more than 260 injuries.
-        - Most of those killed were emergency responders.
-        - Nearby homes, schools and other buildings were damaged or destroyed.
-      consequences: Loss of life among responders and residents and extensive damage to the surrounding community.
-      findings:
-        - The CSB final report addressed hazard awareness, emergency planning and response, land use planning and regulatory oversight.
-        - The CSB found that responders lacked sufficient hazard information and training for this type of emergency.
-        - Community development close to the facility increased the consequences.
+        - The agencies emphasised that the actors succeeded largely through well-known techniques against weak or reused passwords and unpatched systems rather than novel tools.
+        - Cloud email and collaboration environments of contractors were among the systems the advisory described as targeted.
+        - Small contractors with fewer security resources were described as targets alongside large firms.
       unknowns:
-        - The CSB did not determine a definitive cause of the initial fire.
-      remediation: The CSB issued recommendations on responder training, hazard communication and oversight. The incident prompted a federal executive order on chemical facility safety and security in 2013.
+        - The full set of affected companies and programs has not been published.
+        - A public assessment of the overall damage to national security is not available.
+      remediation: The advisory recommended steps including enforcing multifactor authentication, strong and unique passwords, prompt patching, least privilege, centralised log collection and retention, monitoring for unusual authentication activity, and reporting incidents to the FBI, CISA and - for DoD contractors - through DIBNet.
     lessons:
-      - {lesson: "Emergency responders need advance knowledge of the hazardous materials at local facilities and training specific to those hazards.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Land use planning should account for facilities storing hazardous materials so that homes, schools and care facilities are not placed at undue risk.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Facilities should work with local emergency planning committees so that inventory information leads to practical pre-incident plans.", kind: defensive_recommendation, evidence_status: verified}
-    sources: [csb-west-fertilizer, csb]
-    related: ["safety:emergency-planning", "guidance:lepc-responder-coordination", "guidance:emergency-response-planning", "regulation:epcra", "org:csb"]
-    last_verified: 2026-12-14
+      - {lesson: "Multifactor authentication on email, remote access and cloud accounts removes much of the value of stolen or guessed passwords.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Unclassified information can still be sensitive: aggregated CUI and export-controlled data is a primary espionage target.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Retained, centrally reviewed authentication logs are what let a contractor discover long-running intrusions and support DoD incident reporting.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Prompt patching of internet-facing systems closes the known vulnerabilities that state actors routinely exploit.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-aa22-047a, dibnet, applied-insight-editorial]
+    related: ["threat:state-sponsored-espionage", "threat:credential-phishing", "control:multifactor-authentication", "control:logging-monitoring", "control:vulnerability-management", "control:dfars-incident-reporting", "regulation:dfars-252-204-7012", "org:cisa", "org:nsa-ccc", "course:cyber-threats-to-dib"]
+    last_verified: 2026-12-19
 
-  - slug: t2-laboratories-2007
-    name: T2 Laboratories runaway reaction and explosion (2007)
-    category: Chemical safety incidents
-    summary: A runaway chemical reaction at a small specialty chemical manufacturer in Jacksonville, Florida caused an explosion that killed four employees and injured 32 people.
-    date: "2007-12-19"
-    incident_category: Chemical safety incident
-    investigation_status: CSB investigation complete; final report approved September 2009
-    official_url: "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/"
+  - slug: c17-data-theft-case
+    name: Military aircraft data theft conspiracy (Su Bin case)
+    category: Cyber espionage
+    summary: A Chinese national pleaded guilty in 2016 in a U.S. federal court to conspiring with others to gain unauthorised access to the networks of U.S. defense contractors and steal sensitive military aircraft data, including information on the C-17, F-22 and F-35.
+    date: "2016"
+    incident_category: Criminal prosecution - conspiracy to steal military data
+    investigation_status: Prosecution concluded with a guilty plea and sentence (2016)
+    official_url: null
     details:
       documented_facts:
-        - The explosion occurred on 19 December 2007 during batch production of a gasoline additive.
-        - The CSB reported four employees killed and 32 people injured, including 28 members of the public at nearby businesses.
-        - The CSB final report (No. 2008-3-I-FL) was approved in September 2009.
-      consequences: Loss of life, injuries on and off site, destruction of the facility and damage to neighbouring businesses.
+        - The U.S. Department of Justice announced that Su Bin, a Chinese national, pleaded guilty in 2016 to conspiring to gain unauthorised access to protected computer networks and to steal sensitive military information.
+        - According to the Justice Department, the data sought and stolen included information on the C-17 military transport aircraft and the F-22 and F-35 fighter aircraft.
+        - The Justice Department reported that he was sentenced to 46 months in prison.
+        - The conspiracy involved co-conspirators who carried out the intrusions while he helped direct them toward information of value.
+      consequences: Loss of export-controlled and proprietary aircraft design and program information belonging to U.S. defense contractors.
       findings:
-        - The CSB found the company did not recognize the runaway reaction hazard of the process.
-        - The CSB found the cooling system lacked design redundancy and the pressure relief system could not safely relieve a runaway reaction.
-        - The CSB highlighted gaps in reactive hazard education for chemical engineers.
-      unknowns: []
-      remediation: The CSB recommended that reactive hazard awareness be included in undergraduate chemical engineering education; the CSB later commended the professional society for its response.
-    lessons:
-      - {lesson: "Reactive chemistry hazards must be identified and studied before scale-up, using qualified expertise and testing.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Critical safeguards such as cooling should not depend on a single point of failure, and relief systems should be designed for credible worst cases by competent specialists.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Small companies benefit from external process safety review when in-house expertise is limited.", kind: defensive_recommendation, evidence_status: verified}
-    sources: [csb-t2-laboratories, csb]
-    related: ["safety:pha", "safety:independent-protection-layers", "safety:human-factors", "org:csb"]
-    last_verified: 2026-12-14
-
-  - slug: williams-olefins-2013
-    name: Williams Olefins plant explosion and fire (2013)
-    category: Industrial accidents
-    summary: A heat exchanger ruptured at an olefins plant in Geismar, Louisiana, causing an explosion and fire that killed two workers; 167 others reported injuries.
-    date: "2013-06-13"
-    incident_category: Industrial accident
-    investigation_status: CSB investigation complete; final case study released October 2016
-    official_url: "https://www.csb.gov/williams-olefins-plant-explosion-and-fire-/"
-    details:
-      documented_facts:
-        - The incident occurred on 13 June 2013 at an olefins plant in Geismar, Louisiana.
-        - The CSB reported two workers killed and 167 others reporting injuries, most of them contractors.
-        - The equipment involved was a standby heat exchanger known as a reboiler.
-        - The CSB case study was released on 19 October 2016.
-      consequences: Fatalities, many reported injuries and an extended plant outage.
-      findings:
-        - The CSB found that process safety management program deficiencies over the preceding 12 years left the reboiler without overpressure protection.
-        - The CSB identified weaknesses in management of change, pre-startup safety review, process hazard analysis and procedures.
+        - The case shows the role of people with industry knowledge in directing intrusions toward the most valuable technical files.
+        - The targeted information was held on contractor networks, illustrating why contractor systems are treated as part of national security.
       unknowns:
-        - The CSB could not conclusively determine why certain valves were operated on the day of the incident.
-      remediation: The CSB reported that the company made safety management improvements after the incident and issued recommendations to the company and industry.
+        - The full extent of the data taken and the specific networks involved are not described in public summaries reviewed for this entry.
+      remediation: Public records describe the prosecution rather than company-specific remediation. The case is frequently cited in the policy history that led to stronger DoD contractor safeguarding and reporting requirements.
     lessons:
-      - {lesson: "Management of change and pre-startup safety reviews must be applied rigorously, including to equipment that is idle or on standby.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Process hazard analyses should confirm that every piece of equipment retains its overpressure protection in all operating configurations.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Action items from hazard reviews need tracking to verified completion.", kind: defensive_recommendation, evidence_status: verified}
-    sources: [csb-williams-olefins, csb]
-    related: ["safety:moc", "safety:pha", "safety:mechanical-integrity", "regulation:osha-psm", "org:csb"]
-    last_verified: 2026-12-14
+      - {lesson: "Technical data for major weapon programs is a persistent target; know where it lives and who can reach it.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Monitoring for large or unusual outbound transfers of engineering files helps detect theft in progress.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Reporting suspicious activity to the government lets investigators connect intrusions across many contractors.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [doj, applied-insight-editorial]
+    related: ["threat:state-sponsored-espionage", "control:cui-data-flow-mapping", "control:logging-monitoring", "control:boundary-protection", "capability:combat-aircraft", "capability:mobility-tanker-aircraft", "segment:aerospace", "regulation:itar", "regulation:dfars-252-204-7012"]
+    last_verified: 2026-12-19
 
-  - slug: dupont-la-porte-2014
-    name: DuPont La Porte toxic chemical release (2014)
-    category: Chemical safety incidents
-    summary: A release of methyl mercaptan inside a manufacturing building at a plant in La Porte, Texas killed four workers.
-    date: "2014-11-15"
-    incident_category: Chemical safety incident
-    investigation_status: CSB investigation complete; final report released June 2019
-    official_url: "https://www.csb.gov/-csb-releases-final-report-into-fatal-2014-incident-at-dupont-la-porte-facility-final-report-cites-numerous-safety-deficiencies/"
+  - slug: solarwinds-supply-chain
+    name: SolarWinds Orion software supply chain compromise (2020)
+    category: Software supply chain
+    summary: Malicious code inserted into updates of the SolarWinds Orion network management platform gave a state-sponsored actor potential access to many government and private networks. CISA issued Emergency Directive 21-01 when it was disclosed in December 2020.
+    date: "2020-12-13"
+    incident_category: Software supply chain compromise
+    investigation_status: Government response concluded; attributed by the U.S. government to Russian foreign intelligence (2021)
+    official_url: "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise"
     details:
       documented_facts:
-        - The release occurred on 15 November 2014 in an insecticide production unit.
-        - The CSB reported that four workers died, three operators and a shift supervisor.
-        - The CSB released its final report on 25 June 2019.
-      consequences: Four fatalities. The CSB report notes the company ultimately decided to close the facility.
+        - CISA issued Emergency Directive 21-01 in December 2020 directing federal civilian agencies to disconnect or power down affected SolarWinds Orion products.
+        - The compromise was delivered through trojanised software updates of a widely used IT management product.
+        - Federal agencies and private-sector organisations, including companies in the defense industrial base, used the affected product.
+        - The U.S. government attributed the campaign to the Russian Foreign Intelligence Service (SVR) in 2021.
+      consequences: Many organisations had to treat trusted management software as a potential intrusion path, perform extensive investigation and rebuild affected systems. A smaller number experienced follow-on intrusions.
       findings:
-        - The CSB concluded the release resulted from flawed engineering design and a lack of adequate safeguards.
-        - The CSB cited shortcomings in process safety culture assessment, auditing, management of change, emergency response and toxic gas detection.
-        - The CSB found detector alarm settings and alarm communication practices did not adequately protect workers.
-      unknowns: []
-      remediation: The CSB issued recommendations to the company and others on emergency planning, safeguards and worker participation.
-    lessons:
-      - {lesson: "Buildings that can accumulate toxic gas need engineered safeguards, effective detection and clear, automatic warning to workers.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Emergency response plans should cover credible release scenarios and be practised so that workers are not exposed during response.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Corporate safety reputation is not a substitute for site-level verification through audits and culture assessments.", kind: defensive_recommendation, evidence_status: verified}
-    sources: [csb-dupont-la-porte, csb]
-    related: ["safety:alarm-management", "safety:emergency-planning", "safety:safety-culture", "safety:moc", "org:csb"]
-    last_verified: 2026-12-14
-
-  - slug: freedom-industries-2014
-    name: Freedom Industries chemical release into the Elk River (2014)
-    category: Environmental incidents
-    summary: A storage tank at a chemical distribution site in Charleston, West Virginia leaked into the Elk River upstream of a drinking water intake, disrupting water supply for approximately 300,000 residents.
-    date: "2014-01-09"
-    incident_category: Environmental incident
-    investigation_status: CSB investigation complete; final report issued September 2016 and re-released with revisions in May 2017
-    official_url: "https://www.csb.gov/freedom-industries-chemical-release-/"
-    details:
-      documented_facts:
-        - The leak was discovered on 9 January 2014 at a chemical storage and distribution facility.
-        - The released material was a mixture of crude MCHM and polyglycol ethers.
-        - The CSB reported that drinking water was disrupted for approximately 300,000 residents in nine counties.
-        - The CSB's revised report estimated approximately 11,000 gallons were released.
-      consequences: A do-not-use order for tap water, business closures and public concern about health effects and risk communication.
-      findings:
-        - The CSB found the release occurred because of a lack of preventive maintenance and inspection of the storage tanks.
-        - The CSB found the site had no effective leak prevention or leak detection for the tank.
-        - The CSB noted shortcomings in communicating risk to the public and limited toxicological information about the chemical.
+        - Signed updates from a trusted vendor can carry malicious code; supplier trust is not a substitute for monitoring.
+        - Network management tools with broad privileges are high-value targets because they can reach much of an environment.
       unknowns:
-        - Long-term health effects were not established by the CSB investigation.
-      remediation: West Virginia enacted aboveground storage tank legislation after the incident. The CSB issued recommendations to the water utility and others on source water protection.
+        - The full list of organisations where follow-on activity occurred has not been made public.
+      remediation: Affected organisations followed CISA's directive and supplemental guidance - isolating affected systems, hunting for follow-on activity, resetting credentials and rebuilding where necessary. The incident accelerated federal secure software development and software bill of materials initiatives.
     lessons:
-      - {lesson: "Aboveground storage tanks need inspection and maintenance programs and secondary containment that actually works.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Water utilities and upstream facilities should share information on stored chemicals so source water risks can be planned for.", kind: defensive_recommendation, evidence_status: verified}
-      - {lesson: "Clear, consistent public communication is essential when information about a chemical is limited.", kind: safety_lesson, evidence_status: verified}
-    sources: [csb-freedom-industries, csb]
-    related: ["safety:mechanical-integrity", "safety:environmental-protection", "guidance:community-notification", "regulation:clean-water-act", "org:csb"]
-    last_verified: 2026-12-14
+      - {lesson: "Limit and monitor the privileges and outbound connections of IT management platforms, as they can become a supply chain attack path.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Ask software suppliers about secure development practices and component transparency (for example, an SBOM).", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Incident response plans should include the scenario of a compromised trusted vendor update.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cisa-solarwinds, nist-ssdf, applied-insight-editorial]
+    related: ["threat:software-supply-chain-compromise", "threat:state-sponsored-espionage", "control:software-assurance-sbom", "control:privileged-access-management", "control:logging-monitoring", "control:incident-response-plan", "regulation:nist-sp-800-161", "org:cisa"]
+    last_verified: 2026-12-19
 
-  - slug: arkema-crosby-2017
-    name: Arkema Crosby organic peroxide fires after Hurricane Harvey (2017)
-    category: Natural disasters
-    summary: Flooding from Hurricane Harvey disabled power and refrigeration at a chemical plant in Crosby, Texas. Stored organic peroxides that needed to be kept cold decomposed and burned over several days.
-    date: "2017-08-31"
-    incident_category: Natural disaster
-    investigation_status: CSB investigation complete; final report released May 2018
-    official_url: "https://www.csb.gov/arkema-inc-chemical-plant-fire-/"
+  - slug: moveit-mass-exploitation
+    name: MOVEit Transfer mass exploitation by CL0P (2023)
+    category: Data theft and extortion
+    summary: Beginning in late May 2023, the CL0P ransomware gang exploited a previously unknown vulnerability (CVE-2023-34362) in the MOVEit Transfer file transfer application to steal data from many organisations and extort them.
+    date: "2023"
+    incident_category: Mass exploitation of a third-party application
+    investigation_status: Joint CISA-FBI advisory AA23-158A published June 2023; affected organisations disclosed individually
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a"
     details:
       documented_facts:
-        - Unprecedented rainfall from Hurricane Harvey flooded the site in late August 2017, and equipment failed.
-        - Fires occurred over several days beginning 31 August 2017.
-        - The CSB reported that 21 people sought medical attention after exposure to fumes.
-        - The CSB reported that more than 200 residents within 1.5 miles were evacuated and could not return home for a week.
-      consequences: Evacuation of the surrounding area, medical evaluations of responders, and destruction of product and equipment.
+        - CISA and the FBI published joint advisory AA23-158A on the CL0P ransomware gang's exploitation of CVE-2023-34362 in MOVEit Transfer.
+        - The advisory reported that exploitation began in late May 2023.
+        - The vulnerability was a SQL injection flaw in an internet-facing managed file transfer application; the actors installed a web shell and stole stored data.
+        - The campaign focused on data theft and extortion rather than encryption of victim systems.
+      consequences: Large numbers of organisations, including government bodies and their contractors and service providers, had sensitive data stolen from file transfer servers - in many cases from a vendor's server rather than their own.
       findings:
-        - The CSB found that flooding exceeded what the facility had planned for and that safeguards shared a common vulnerability to flood water.
-        - The CSB called for more robust industry guidance on preparing for extreme weather events.
-      unknowns: []
-      remediation: The CSB recommended that the company and industry groups develop guidance for assessing and mitigating flood and extreme weather risk; industry guidance on natural hazards was subsequently published.
-    lessons:
-      - {lesson: "Natural hazard assessments should consider events beyond historical experience and check whether backup safeguards share the same weakness.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Materials that depend on continuous cooling or power need layered, independent contingency arrangements.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Evacuation zones and transport routes should be managed jointly by the facility and local authorities during prolonged emergencies.", kind: defensive_recommendation, evidence_status: verified}
-    sources: [csb-arkema, csb]
-    related: ["guidance:natural-hazard-preparedness", "guidance:redundancy", "safety:emergency-planning", "safety:pha", "incident:biolab-lake-charles-2020", "org:csb"]
-    last_verified: 2026-12-14
-
-  - slug: biolab-lake-charles-2020
-    name: Bio-Lab Lake Charles fire and release after Hurricane Laura (2020)
-    category: Natural disasters
-    summary: Hurricane Laura damaged buildings at a pool chemical plant near Lake Charles, Louisiana. Rainwater reached stored product, leading to decomposition, a fire and a release of chlorine.
-    date: "2020-08-27"
-    incident_category: Natural disaster
-    investigation_status: CSB investigation complete; final report released April 2023
-    official_url: "https://www.csb.gov/bio-lab-lake-charles-chemical-fire-and-release-/"
-    details:
-      documented_facts:
-        - Hurricane Laura made landfall as a Category 4 storm on 27 August 2020.
-        - Storm winds damaged buildings storing a chlorinating pool chemical, and rainwater contacted the product.
-        - A shelter-in-place order was issued and a portion of Interstate 10 was closed for more than 28 hours.
-        - The CSB reported no injuries from the event.
-      consequences: Community shelter-in-place, a major highway closure and destruction of a production facility.
-      findings:
-        - The CSB found the facility was inadequately prepared for hurricane winds and that buildings were not built to current wind design standards.
-        - The CSB found that a largely nonfunctional fire protection system delayed effective response by about five and a half hours.
-        - The CSB concluded that lessons on extreme weather preparation from the 2017 Arkema incident had not been applied.
-      unknowns: []
-      remediation: The CSB issued recommendations on extreme weather preparation and regulatory coverage of reactive chemicals; CSB records show at least one recommendation closed as acceptable in 2026.
-    lessons:
-      - {lesson: "Water-reactive and moisture-sensitive materials need storage that will remain weather-tight in the design storm for the site.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Emergency systems such as fire protection and backup power must be maintained and tested so they work after a storm.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Organizations should actively apply lessons from incidents at other companies, not only their own.", kind: defensive_recommendation, evidence_status: verified}
-    sources: [csb-biolab, csb]
-    related: ["guidance:natural-hazard-preparedness", "safety:continuous-improvement", "safety:mechanical-integrity", "incident:arkema-crosby-2017", "org:csb"]
-    last_verified: 2026-12-14
-
-  - slug: bhopal-1984
-    name: Bhopal gas release (1984)
-    category: Chemical safety incidents
-    summary: A large release of toxic methyl isocyanate gas from a pesticide plant in Bhopal, India exposed the surrounding population and caused thousands of deaths. It reshaped chemical safety law and practice worldwide.
-    date: "1984-12-03"
-    incident_category: Chemical safety incident
-    investigation_status: Historical; investigated by multiple parties with differing accounts
-    official_url: "https://www.epa.gov/epcra"
-    details:
-      documented_facts:
-        - The release occurred during the night of 2 to 3 December 1984 from a pesticide manufacturing plant.
-        - The gas released was methyl isocyanate.
-        - Densely populated neighbourhoods adjoined the plant.
-        - EPA cites the disaster as a driver for the Emergency Planning and Community Right-to-Know Act of 1986.
-      consequences: Thousands of deaths and many more long-term injuries; lasting legal, environmental and public health consequences.
-      findings:
-        - Widely cited analyses describe multiple safety systems as unavailable or inadequate at the time of the release.
-        - The disaster led to new laws and industry programs on accident prevention, community right-to-know and emergency planning.
+        - Managed file transfer systems concentrate sensitive data and sit on the internet, making them attractive targets for mass exploitation.
+        - Third-party and fourth-party data exposure meant many organisations learned of loss through suppliers.
       unknowns:
-        - Death and injury totals vary widely between official and independent sources and are not stated here.
-        - Accounts of the initiating events differ between parties and are not resolved here.
-      remediation: In the United States the event contributed to EPCRA (1986), the accidental release provisions of the Clean Air Act Amendments of 1990, OSHA's PSM standard and the creation of industry process safety organizations.
+        - The complete set of affected defense industrial base organisations and the CUI involved is not publicly documented.
+      remediation: Vendors issued patches and CISA added the vulnerability to its Known Exploited Vulnerabilities catalogue; the advisory recommended patching, hunting for indicators of compromise, inventorying file transfer services and restricting their exposure.
     lessons:
-      - {lesson: "Communities and responders have a right to know about hazardous chemicals nearby and need workable emergency plans.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Reducing the quantity of highly hazardous materials held, and keeping every protective layer functional, lowers the potential scale of harm.", kind: safety_lesson, evidence_status: preliminary}
-      - {lesson: "Land use around hazardous facilities should be managed to limit the number of people who could be affected.", kind: defensive_recommendation, evidence_status: preliminary}
-    sources: [epa-epcra, csb, ccps]
-    related: ["regulation:epcra", "regulation:epa-rmp", "regulation:osha-psm", "safety:independent-protection-layers", "safety:emergency-planning", "guidance:community-notification"]
-    last_verified: 2026-12-14
+      - {lesson: "Inventory every internet-facing service, including file transfer tools, and prioritise patches for known exploited vulnerabilities.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Minimise the data kept on transfer servers and delete files after transfer.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Supplier contracts should require timely notification when a supplier's systems holding your CUI are compromised.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cisa-moveit, cisa-stopransomware, applied-insight-editorial]
+    related: ["threat:ransomware", "threat:software-supply-chain-compromise", "control:vulnerability-management", "control:asset-inventory", "control:external-service-provider-oversight", "control:supplier-flowdown", "org:cisa"]
+    last_verified: 2026-12-19
 
-  - slug: notpetya-2017
-    name: NotPetya malware outbreak and pharmaceutical manufacturing disruption (2017)
-    category: Cybersecurity incidents
-    summary: Destructive malware spread globally in June 2017 and disrupted many companies. A major pharmaceutical manufacturer publicly reported disruption to its worldwide manufacturing, research and sales operations.
-    date: "2017-06-27"
-    incident_category: Cybersecurity incident
-    investigation_status: Publicly attributed by the United States and United Kingdom governments in February 2018
-    official_url: "https://www.sec.gov/Archives/edgar/data/310158/000031015818000005/mrk1231201710k.htm"
+  - slug: kaseya-msp-ransomware
+    name: Kaseya VSA ransomware attack on managed service providers (2021)
+    category: Managed service provider compromise
+    summary: In July 2021 ransomware actors exploited Kaseya's VSA remote management software to push ransomware through managed service providers (MSPs) to their customers, showing how one provider compromise cascades.
+    date: "2021-07-02"
+    incident_category: Ransomware via managed service provider tooling
+    investigation_status: CISA and FBI issued guidance in July 2021; criminal investigations followed
+    official_url: "https://www.cisa.gov/news-events/news/kaseya-ransomware-attack-guidance-affected-msps-and-their-customers"
     details:
       documented_facts:
-        - The outbreak began on 27 June 2017 and affected organizations in many countries and sectors.
-        - A large pharmaceutical company disclosed that a network cyber-attack disrupted its worldwide operations, including manufacturing, research and sales.
-        - The company reported that some production operations took an extended period to restore.
-        - In February 2018 the White House publicly attributed the attack to the Russian military.
-      consequences: Lost production and sales at affected manufacturers, extended recovery work and wider supply effects for some products.
+        - In July 2021 a ransomware attack leveraged Kaseya VSA, a remote monitoring and management tool used by MSPs.
+        - CISA and the FBI issued guidance for affected MSPs and their customers.
+        - Because MSPs manage many client networks, the attack reached downstream customers of affected providers.
+      consequences: Business disruption at MSPs and at customer organisations that relied on them, including small businesses with no direct relationship to the software vendor.
       findings:
-        - Government statements described the malware as destructive rather than a conventional ransom scheme.
-        - Company disclosures showed that an IT-originated event could halt physical production through dependence on business and manufacturing systems.
+        - Remote management tools hold privileged access to many networks; their compromise multiplies impact.
+        - Small organisations often depend entirely on an MSP for security and may not know which tools have access to their systems.
       unknowns:
-        - Company-level financial impacts vary between reports and are not stated here.
-        - Technical details of how individual companies were affected are not described here.
-      remediation: Affected companies rebuilt systems and reported investments in resilience. Governments issued guidance on patching, segmentation and backups.
+        - How many defense industrial base suppliers were affected is not documented in the sources reviewed.
+      remediation: The guidance advised shutting down affected VSA servers, applying vendor-provided fixes before restoring, enforcing multifactor authentication, limiting remote management access and verifying backups.
     lessons:
-      - {lesson: "Manufacturing can stop when enterprise systems it depends on are unavailable, so recovery plans must cover those dependencies.", kind: defensive_recommendation, evidence_status: verified}
-      - {lesson: "Offline, tested backups and rehearsed rebuild procedures shorten recovery from destructive malware.", kind: defensive_recommendation, evidence_status: verified}
-      - {lesson: "Segmentation between enterprise and plant networks limits how far an incident can spread.", kind: defensive_recommendation, evidence_status: preliminary}
-    sources: [merck-10k-2017, cisa-ics, cisa-stopransomware]
-    related: ["guidance:recovery-objectives", "guidance:business-impact-analysis", "guidance:cyber-physical-integration", "regulation:nist-csf-2", "regulation:nist-sp-800-82", "org:cisa"]
-    last_verified: 2026-12-14
+      - {lesson: "Treat MSPs and their tools as part of your security boundary: know their access, require MFA and review their security in contracts.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Keep offline or immutable backups that a compromised management tool cannot reach.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "For CMMC, an MSP that touches CUI systems is in scope as an external service provider.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cisa-kaseya, cisa-stopransomware, dod-cio-cmmc]
+    related: ["threat:managed-service-provider-compromise", "threat:ransomware", "control:external-service-provider-oversight", "control:remote-access-control", "control:backup-recovery", "control:multifactor-authentication", "guidance:external-service-providers", "category:software-it-providers"]
+    last_verified: 2026-12-19
 
-  - slug: colonial-pipeline-2021
-    name: Colonial Pipeline ransomware incident (2021)
-    category: Cybersecurity incidents
-    summary: A ransomware attack on a fuel pipeline operator's business systems led the company to proactively shut down pipeline operations for several days, causing regional fuel shortages. It is a cross-sector lesson for chemical operators.
-    date: "2021-05-07"
-    incident_category: Cybersecurity incident
-    investigation_status: Investigated by federal authorities; part of the ransom payment was recovered by the Department of Justice in June 2021
-    official_url: "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident"
+  - slug: camp-minden-propellant
+    name: Camp Minden propellant storage explosion and cleanup (Louisiana)
+    category: Explosives safety
+    summary: An October 2012 explosion at a commercial operator's leased bunker area at Camp Minden, Louisiana led to the discovery of millions of pounds of improperly stored M6 artillery propellant, followed by an EPA-overseen disposal using a contained burn system in 2015-2016.
+    date: "2012"
+    incident_category: Explosives storage incident and environmental cleanup
+    investigation_status: Cleanup completed under EPA oversight (2015-2016); state criminal proceedings followed
+    official_url: "https://www.epa.gov/la/camp-minden"
     details:
       documented_facts:
-        - On 7 May 2021 the company proactively shut down its pipeline system in response to a ransomware attack.
-        - Restart began on 12 May 2021 and the company announced the full system had restarted on 13 May 2021.
-        - CISA and the FBI issued a joint advisory with mitigation guidance on 11 May 2021.
-        - The Transportation Security Administration issued a pipeline security directive on 27 May 2021.
-      consequences: Several days of interrupted fuel delivery, regional shortages driven partly by panic buying, emergency government measures and new federal security requirements for pipelines.
+        - In October 2012 an explosion occurred at a bunker area leased by a commercial operator at Camp Minden, Louisiana.
+        - Subsequent investigation found millions of pounds of M6 propellant and other materials stored improperly at the site.
+        - EPA oversaw removal and disposal; after public engagement, a contained burn system was selected instead of open burning.
+        - Disposal operations took place in 2015 and 2016.
+      consequences: Community evacuation concerns, a lengthy and costly cleanup, legal action against the operator and public debate over disposal methods for energetic materials.
       findings:
-        - Public statements indicate the operational shutdown was a precautionary decision by the company.
-        - The event showed that a compromise of business systems can lead to loss of operations even when control systems are not shown to be affected.
+        - Propellant that is stored improperly and allowed to age can become increasingly unstable.
+        - Contracted demilitarisation work needs strong government and regulatory oversight of storage conditions and inventory.
+        - Public participation influenced the choice of a disposal technology with emissions controls.
       unknowns:
-        - Whether operational technology was directly affected was not established in the public statements cited here.
-      remediation: Federal agencies issued mitigation guidance and mandatory pipeline security directives. This incident occurred in the energy sector and is included as a cross-sector lesson.
+        - Quantities and detailed causal findings are not repeated here; consult the EPA site and state records for the official account.
+      remediation: Disposal by a contained burn system with emissions controls under EPA oversight, completed in 2016, with site monitoring.
     lessons:
-      - {lesson: "Decide in advance, with operations and safety staff, the conditions for isolating or shutting down operations during a cyber incident and how to restart safely.", kind: defensive_recommendation, evidence_status: verified}
-      - {lesson: "Strong authentication for remote access and prompt removal of unused accounts are baseline protections.", kind: defensive_recommendation, evidence_status: preliminary}
-      - {lesson: "Chemical supply chains depend on fuel and transport, so continuity plans should consider disruption in other sectors.", kind: safety_lesson, evidence_status: verified}
-    sources: [doe-colonial-pipeline, cisa-stopransomware]
-    related: ["guidance:business-impact-analysis", "guidance:continuity-of-operations", "guidance:crisis-communications", "guidance:cyber-physical-integration", "regulation:cisa-cpg", "org:cisa"]
-    last_verified: 2026-12-14
+      - {lesson: "Energetic materials require storage that meets explosives safety standards, with regular inspection of condition and inventory.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Oversight of contractors handling demilitarisation work must include verification of storage practices, not only contract deliverables.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Engage the surrounding community early when planning disposal of large quantities of energetics.", kind: safety_lesson, evidence_status: verified}
+    sources: [epa-camp-minden, ddesb, atf-explosives]
+    related: ["safety:explosives-safety-fundamentals", "safety:hazard-classification", "safety:quantity-distance-principles", "material:energetic-materials", "capability:energetics-propellants", "capability:artillery-ammunition", "facility:ammunition-plant", "course:explosives-safety-awareness"]
+    last_verified: 2026-12-19
 
-  - slug: winter-storm-uri-2021
-    name: Winter Storm Uri and Gulf Coast petrochemical outages (2021)
-    category: Supply chain interruptions
-    summary: Extreme cold in February 2021 caused widespread power and natural gas disruptions in Texas and nearby states. Most Gulf Coast petrochemical plants went offline, tightening supply of basic chemicals and plastics for months.
-    date: "2021-02-15"
-    incident_category: Supply chain interruption
-    investigation_status: Federal review of the electric and gas system complete; FERC and NERC final report issued November 2021
-    official_url: "https://www.eia.gov/todayinenergy/detail.php?id=48016"
+  - slug: counterfeit-parts-investigation
+    name: Senate Armed Services Committee inquiry into counterfeit electronic parts (2012)
+    category: Supply chain integrity
+    summary: A Senate Armed Services Committee investigation, reported in 2012, documented suspect counterfeit electronic parts in the DoD supply chain and prompted Section 818 of the FY2012 NDAA and the DFARS counterfeit electronic parts rules.
+    date: "2012"
+    incident_category: Congressional investigation
+    investigation_status: Committee report published 2012; legislative and regulatory follow-up complete, with rules amended since
+    official_url: null
     details:
       documented_facts:
-        - Extremely cold weather struck Texas and the South Central United States in mid-February 2021.
-        - EIA reported outages at most petrochemical plants in the Gulf Coast region.
-        - EIA reported unplanned shutdowns at all petrochemical crackers and associated facilities in Texas and at some plants in Louisiana.
-        - EIA described the largest monthly decline in demand for ethane feedstock on record.
-      consequences: Reduced output of ethylene and derivative products, slow restarts and shortages felt by downstream manufacturers.
+        - The Senate Armed Services Committee conducted an investigation into counterfeit electronic parts in the DoD supply chain and published its report in 2012.
+        - The investigation found suspect counterfeit electronic parts in the supply chain for defense systems.
+        - Section 818 of the National Defense Authorization Act for Fiscal Year 2012 required DoD and contractors to strengthen detection and avoidance of counterfeit electronic parts.
+        - DoD implemented the requirements through DFARS rules beginning in 2014.
+      consequences: Risk to the reliability and safety of fielded systems, costs of replacement and rework, and new compliance obligations for contractors and their suppliers.
       findings:
-        - The FERC and NERC report emphasized winterization of generating units and better coordination between the natural gas and electric systems.
-        - EIA noted that reduced cracker operation affected downstream petrochemical units.
+        - Parts bought from unauthorised distributors and brokers posed elevated counterfeit risk.
+        - Reporting of suspect counterfeits to government databases was inconsistent.
+        - Obsolescence, where original manufacturers no longer produce a part, pushed buyers toward riskier sources.
       unknowns:
-        - Estimates of the share of national ethylene capacity offline vary between trade sources and are not stated here.
-        - Plant-specific causes of individual outages are not addressed here.
-      remediation: Regulators adopted cold-weather reliability requirements for the electric sector. Many manufacturers reviewed freeze protection and utility dependencies.
+        - Counts of suspect parts and affected systems are not repeated here; consult the committee report.
+      remediation: Section 818 and the DFARS counterfeit parts rules require contractor detection and avoidance systems, sourcing from original manufacturers or authorised and trusted suppliers, and reporting to GIDEP. Industry standards such as SAE AS5553 support implementation.
     lessons:
-      - {lesson: "Regional concentration of production means a single weather event can interrupt national supply of basic chemicals.", kind: safety_lesson, evidence_status: verified}
-      - {lesson: "Business impact analysis should include loss of electricity, natural gas, water and industrial gases at the same time.", kind: defensive_recommendation, evidence_status: verified}
-      - {lesson: "Cold-weather preparation and safe shutdown and restart planning reduce damage and shorten recovery.", kind: defensive_recommendation, evidence_status: preliminary}
-    sources: [eia-uri-ethane, ferc-nerc-uri]
-    related: ["guidance:natural-hazard-preparedness", "guidance:supplier-diversification", "guidance:inventory-buffers", "guidance:business-impact-analysis", "guidance:restart-readiness"]
-    last_verified: 2026-12-14
+      - {lesson: "Buy electronic parts from original manufacturers or their authorised distributors wherever possible, and document traceability.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for obsolescence early so that programs are not forced onto unverified sources.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Report suspect counterfeits so other buyers can avoid the same parts and suppliers.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [crs, acquisition-gov, sae-as5553]
+    related: ["threat:counterfeit-parts", "control:counterfeit-parts-prevention", "control:supplier-flowdown", "regulation:counterfeit-parts-dfars", "capability:microelectronics-components", "segment:microelectronics", "facility:electronics-assembly"]
+    last_verified: 2026-12-19
+
+  - slug: insider-export-violation-lessons
+    name: Insider and export-control violation lessons (composite case)
+    category: Composite lessons
+    summary: A composite, generic case drawn from recurring patterns in public enforcement actions - not a single event - showing how insiders and weak export-control processes can lead to unauthorised release of controlled technical data.
+    date: null
+    incident_category: Composite lessons
+    investigation_status: Composite educational case - not a single event
+    official_url: null
+    details:
+      documented_facts:
+        - This is a composite educational case. It describes no specific person, company or enforcement action.
+        - Public enforcement announcements by the Justice Department, the State Department and the Commerce Department regularly involve unauthorised export of controlled technical data, including by employees.
+        - Under the ITAR and EAR, releasing controlled technology to a foreign person - including inside the United States - can be an export requiring authorisation.
+      consequences: Typical consequences in such cases include criminal or civil penalties, debarment from export privileges, loss of contracts, damage to reputation and harm to national security.
+      findings:
+        - Recurring patterns include controlled files moved to personal email or storage, technical data shared with foreign persons without a licence, and misclassification of items or data.
+        - Warning signs often existed but were not reported or connected across HR, security and IT.
+        - Gaps in export classification and in tagging of controlled data make inadvertent release more likely.
+      unknowns:
+        - Not applicable - composite case. Consult official enforcement announcements for real cases.
+      remediation: Effective programs combine an export compliance program (classification, licence management, technology control plans), an insider threat program, data loss prevention and access controls, regular training, and voluntary disclosure to regulators when violations are found.
+    lessons:
+      - {lesson: "Classify items and technical data under the ITAR or EAR before sharing them, and mark controlled data so people and systems can recognise it.", kind: defensive_recommendation, evidence_status: unverified}
+      - {lesson: "Use technology control plans and access controls so that foreign-person access to controlled data is authorised and recorded.", kind: defensive_recommendation, evidence_status: unverified}
+      - {lesson: "Connect HR, security, IT and export compliance in an insider threat program so warning signs are seen together.", kind: defensive_recommendation, evidence_status: unverified}
+      - {lesson: "Create a speak-up culture in which employees can raise concerns without fear.", kind: defensive_recommendation, evidence_status: unverified}
+    sources: [ddtc, bis, ncsc-insider, applied-insight-editorial]
+    related: ["threat:insider-threat", "threat:foreign-influence-elicitation", "control:insider-threat-program", "control:least-privilege", "control:cui-data-flow-mapping", "regulation:itar", "regulation:ear", "guidance:foreign-visit-controls", "course:insider-threat-awareness", "course:export-controls-basics"]
+    last_verified: 2026-12-19

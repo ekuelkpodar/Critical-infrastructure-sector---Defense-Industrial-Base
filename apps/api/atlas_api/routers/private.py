@@ -253,9 +253,9 @@ def delete_assessment(assessment_id: int, who: User, db: Db) -> dict:
 # ----------------------------------------------------------------------------- shareable public collections
 # Only public application routes can be placed in a collection. Private areas are excluded by construction.
 _PUBLIC_PATH = re.compile(
-    r"^/(overview|ecosystem|industries|chemicals|fertilizer|segments|facilities|atlas|organizations|supply-chain|raw-materials|statistics|trade|economy|"
-    r"cross-sector|graph|technology|cyber|cyber-defense|physical-security|process-safety|environment|incidents|regulations|emergency|resilience|"
-    r"simulation|research|emerging-tech|academy|data)(/[A-Za-z0-9\-]+)*(\?[A-Za-z0-9\-_=&%:.,+]*)?$")
+    r"^/(overview|ecosystem|industries|capabilities|segments|facilities|atlas|organizations|supply-chain|raw-materials|procurement|statistics|economy|"
+    r"cross-sector|graph|technology|cyber|cyber-defense|cmmc|physical-security|process-safety|incidents|regulations|emergency|resilience|"
+    r"simulation|research|emerging-tech|academy|data|platform)(/[A-Za-z0-9\-]+)*(\?[A-Za-z0-9\-_=&%:.,+]*)?$")
 
 
 def is_public_path(path: str) -> bool:

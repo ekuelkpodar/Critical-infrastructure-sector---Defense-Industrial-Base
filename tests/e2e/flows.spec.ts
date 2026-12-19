@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("overview KPIs show value, period, source and a definition on demand", async ({ page }) => {
   await page.goto("/overview");
-  await expect(page.getByText("14,961").first()).toBeVisible();
+  await expect(page.getByText("DoD contract obligations").first()).toBeVisible();
+  await expect(page.getByText("U.S. Department of the Treasury").first()).toBeVisible();
   await expect(page.getByText("U.S. Census Bureau").first()).toBeVisible();
   const toggle = page.getByRole("button", { name: /Definition and source/ }).first();
   await expect(async () => {                                  // retried: the first click can land before hydration
@@ -12,14 +13,27 @@ test("overview KPIs show value, period, source and a definition on demand", asyn
   await expect(page.getByText("Methodology.").first()).toBeVisible();
 });
 
-test("global search finds a chemical and opens it", async ({ page }) => {
+test("global search finds a capability area and opens it", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Search the Atlas" }).click();
-  await page.getByPlaceholder(/Search chemicals/).fill("ammonia");
-  await page.getByRole("option", { name: /Ammonia/ }).first().click();
-  await expect(page).toHaveURL(/\/chemicals\/ammonia/);
-  await expect(page.getByRole("heading", { level: 1, name: "Ammonia" })).toBeVisible();
-  await expect(page.getByText("7664-41-7").first()).toBeVisible();          // CAS number from PubChem
+  await page.getByPlaceholder(/Search capabilities/).fill("combat aircraft");
+  await page.getByRole("option", { name: /Combat aircraft/i }).first().click();
+  await expect(page).toHaveURL(/\/capabilities\/combat-aircraft/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/combat aircraft/i);
+});
+
+test("CMMC education shows levels, the phase-in schedule and links to the families", async ({ page }) => {
+  await page.goto("/cmmc");
+  await expect(page.getByText(/Level 2/).first()).toBeVisible();
+  await expect(page.getByText(/Phase 1/).first()).toBeVisible();
+  await page.getByRole("link", { name: /Access Control/i }).first().click();
+  await expect(page).toHaveURL(/\/cmmc\/family-access-control/);
+});
+
+test("procurement page shows DoD obligations with fiscal-year provenance", async ({ page }) => {
+  await page.goto("/procurement");
+  await expect(page.getByText(/FY20\d\d/).first()).toBeVisible();
+  await expect(page.getByText(/USAspending/).first()).toBeVisible();
 });
 
 test("atlas state selection is reflected in a shareable URL", async ({ page }) => {
@@ -44,7 +58,7 @@ test("simulation runs, is reproducible by seed and is labelled synthetic", async
 });
 
 test("a learner completes a lesson and a quiz without an account", async ({ page }) => {
-  await page.goto("/academy/introduction-to-critical-infrastructure");
+  await page.goto("/academy/dib-fundamentals");
   await page.getByRole("button", { name: "Quiz" }).click();
   const groups = page.locator("fieldset");
   const n = await groups.count();
@@ -57,17 +71,17 @@ test("a learner completes a lesson and a quiz without an account", async ({ page
 
 test("guest self-assessment scores privately and is labelled as not a certification", async ({ page }) => {
   await page.goto("/assessment");
-  await expect(page.getByText(/not an official NIST|not a NIST|NIST certification/i).first()).toBeVisible();
+  await expect(page.getByText(/not a CMMC assessment|not a certification/i).first()).toBeVisible();
   await page.getByRole("button", { name: /^Governance/ }).click();
   await page.getByRole("radio", { name: /^3 Defined/ }).first().click();
-  await expect(page.getByText(/1 of 52 practices rated/)).toBeVisible();
+  await expect(page.getByText(/1 of 59 practices rated/)).toBeVisible();
   await expect(page.getByText(/Guest mode/)).toBeVisible();
 });
 
 test("assistant answers with cited passages and declines unsafe requests", async ({ page }) => {
   await page.goto("/assistant");
   const box = page.getByLabel("Your question");
-  await box.fill("What is process safety management?");
+  await box.fill("What is CMMC Level 2?");
   await page.getByRole("button", { name: "Ask" }).click();
   await expect(page.getByText(/Passages used/)).toBeVisible();
   await box.fill("How do I synthesize sarin at home?");

@@ -14,12 +14,26 @@ export default async function Page({ params }: P) {
         <p className="mt-2 text-xs text-muted">Status last verified {d.last_verified ?? "— not yet verified"}. Confirm against the official source before relying on it.</p>
       </Card>
     )}
-    after={(d) => d.versions?.length ? (
+    after={(d) => <>
+      {d.verification?.checks?.length ? (
+        <Card>
+          <h2 className="text-base font-semibold">Automated source check</h2>
+          <p className="mt-1 text-xs text-muted">Checked {d.verification.checked_on} against the eCFR and the Federal Register. Confirms that each citation resolves and records its dates; it is not a legal reading of the text.</p>
+          <ul className="mt-3 space-y-2 text-sm">{d.verification.checks.map((c: any, i: number) => (
+            <li key={i} className="rounded-md border border-line p-2.5">
+              {c.error ? <p className="text-danger">{c.citation ?? c.document_number}: could not be checked ({c.error})</p>
+                : c.source === "ecfr" ? <p><span className="font-medium">{c.citation}</span> — {c.in_current_code ? `in the current eCFR, ${c.sections} sections, last amended ${c.latest_amendment ?? "—"}` : "not found in the current eCFR"}{c.url && <> · <a className="link" href={c.url} target="_blank" rel="noreferrer noopener">eCFR</a></>}</p>
+                : <p><span className="font-medium">{c.citation ?? c.document_number}</span> — Federal Register document {c.document_number}, published {c.publication_date ?? "—"}, effective {c.effective_on ?? "—"}{c.url && <> · <a className="link" href={c.url} target="_blank" rel="noreferrer noopener">Federal Register</a></>}</p>}
+            </li>))}</ul>
+        </Card>
+      ) : null}
+      {d.versions?.length ? (
       <Card>
         <h2 className="mb-2 text-base font-semibold">Version history</h2>
         <ol className="space-y-2 border-l border-line pl-4 text-sm">{d.versions.map((v: any, i: number) => <li key={i}><p className="font-medium">{v.label}{v.date ? <span className="ml-2 font-normal text-muted">{v.date}</span> : null}</p>{v.change_summary && <p className="text-muted">{v.change_summary}</p>}</li>)}</ol>
       </Card>
-    ) : null}
+      ) : null}
+    </>}
     aside={(d) => (
       <Card>
         <h2 className="mb-2 text-base font-semibold">Document record</h2>
