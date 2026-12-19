@@ -1,0 +1,1397 @@
+# Publicly documented organizations. Profiles contain only name, website, headquarters country,
+# category and broad publicly disclosed product families. No financial figures, no rankings and no
+# commentary on any organization's security or safety posture. `parent` is set only where certain.
+table: organizations
+sources:
+- slug: organization-public-websites
+  name: Organizations' own public websites
+  publisher: Respective organizations
+  url: ''
+  license: Facts summarised; no content reproduced
+  access_method: manual
+  notes: Name, website, headquarters country and broad product families as publicly described by each organization. No financial figures are stored; those are to be ingested from SEC EDGAR.
+items:
+- slug: dhs
+  name: U.S. Department of Homeland Security
+  category: Government agencies
+  summary: Federal department responsible for homeland security. It is the parent department of CISA, the Sector Risk Management Agency for the Chemical Sector, and of FEMA.
+  website: https://www.dhs.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Critical infrastructure security and resilience
+    - Emergency management
+    educational_resources:
+    - https://www.dhs.gov/
+  sources:
+  - cisa-sectors
+  related:
+  - sector:chemical
+  last_verified: '2026-12-14'
+- slug: cisa
+  name: Cybersecurity and Infrastructure Security Agency (CISA)
+  category: Government agencies
+  summary: Federal agency that leads national efforts to understand and reduce risk to cyber and physical infrastructure. CISA is the Sector Risk Management Agency for the Chemical Sector.
+  website: https://www.cisa.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: dhs
+  details:
+    industry_categories:
+    - Critical infrastructure security and resilience
+    - Cybersecurity guidance
+    - Chemical security
+    research_areas:
+    - Industrial control system security advisories and guidance
+    - Cross-sector cybersecurity performance goals
+    educational_resources:
+    - https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/chemical-sector
+    - https://www.cisa.gov/topics/industrial-control-systems
+    - https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
+  sources:
+  - cisa-chemical-sector
+  - cisa-sectors
+  related:
+  - sector:chemical
+  - org:dhs
+  - regulation:cisa-cpg
+  last_verified: '2026-12-14'
+- slug: fema
+  name: Federal Emergency Management Agency (FEMA)
+  category: Government agencies
+  summary: Federal agency that helps people before, during and after disasters and publishes national preparedness doctrine used by emergency planners.
+  website: https://www.fema.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: dhs
+  details:
+    industry_categories:
+    - Emergency management
+    - Preparedness and recovery
+    educational_resources:
+    - https://www.fema.gov/emergency-managers/national-preparedness
+  sources:
+  - fema-preparedness
+  related:
+  - org:dhs
+  - sector:emergency-services
+  last_verified: '2026-12-14'
+- slug: epa
+  name: U.S. Environmental Protection Agency (EPA)
+  category: Government agencies
+  summary: Federal agency that protects human health and the environment. It administers chemical, air, water and waste laws and publishes the Toxics Release Inventory and Chemical Data Reporting datasets.
+  website: https://www.epa.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Environmental regulation
+    - Chemical regulation
+    - Accident prevention (Risk Management Program)
+    research_areas:
+    - Chemical safety assessment
+    - Green chemistry
+    - Pollution prevention
+    educational_resources:
+    - https://www.epa.gov/rmp
+    - https://www.epa.gov/toxics-release-inventory-tri-program
+    - https://www.epa.gov/chemical-data-reporting
+    - https://www.epa.gov/greenchemistry
+  sources:
+  - epa-rmp
+  - epa-tri
+  - epa-cdr
+  related:
+  - regulation:epa-rmp
+  - regulation:tsca
+  - regulation:epcra
+  - regulation:rcra
+  - regulation:clean-air-act
+  - regulation:clean-water-act
+  last_verified: '2026-12-14'
+- slug: osha
+  name: Occupational Safety and Health Administration (OSHA)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Labor that sets and enforces workplace safety and health standards, including the Process Safety Management and Hazard Communication standards.
+  website: https://www.osha.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Workplace safety regulation
+    educational_resources:
+    - https://www.osha.gov/process-safety-management
+    - https://www.osha.gov/hazcom
+  sources:
+  - osha-psm
+  - osha-hazcom
+  related:
+  - regulation:osha-psm
+  - regulation:osha-hazcom
+  last_verified: '2026-12-14'
+- slug: csb
+  name: U.S. Chemical Safety and Hazard Investigation Board (CSB)
+  category: Government agencies
+  summary: Independent federal agency that investigates industrial chemical accidents and issues safety recommendations. It does not issue fines or regulations.
+  website: https://www.csb.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Incident investigation
+    - Safety recommendations
+    research_areas:
+    - Root causes of chemical incidents
+    educational_resources:
+    - https://www.csb.gov/investigations/
+    - https://www.csb.gov/videos/
+  sources:
+  - csb
+  related: []
+  last_verified: '2026-12-14'
+- slug: nist
+  name: National Institute of Standards and Technology (NIST)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Commerce that develops measurement science, standards and guidance, including the Cybersecurity Framework and the Guide to Operational Technology Security.
+  website: https://www.nist.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Standards and measurement
+    - Cybersecurity guidance
+    research_areas:
+    - Cybersecurity
+    - Chemical and materials measurement science
+    - Manufacturing
+    educational_resources:
+    - https://www.nist.gov/cyberframework
+    - https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    - https://webbook.nist.gov/chemistry/
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  related:
+  - regulation:nist-csf-2
+  - regulation:nist-sp-800-82
+  last_verified: '2026-12-14'
+- slug: census-bureau
+  name: U.S. Census Bureau
+  category: Government agencies
+  summary: Agency of the U.S. Department of Commerce that produces the Economic Census, County Business Patterns, trade statistics and the NAICS classification used throughout this Atlas.
+  website: https://www.census.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Economic statistics
+    educational_resources:
+    - https://www.census.gov/naics/
+    - https://data.census.gov/
+  sources:
+  - census-ecn
+  - census-cbp
+  - census-naics
+  related: []
+  last_verified: '2026-12-14'
+- slug: bls
+  name: U.S. Bureau of Labor Statistics (BLS)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Labor that publishes employment, wage and price statistics, including producer price indexes for chemical industries.
+  website: https://www.bls.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Labor and price statistics
+    educational_resources:
+    - https://www.bls.gov/ppi/
+    - https://www.bls.gov/ces/
+  sources:
+  - bls-ppi
+  - bls-ces
+  related: []
+  last_verified: '2026-12-14'
+- slug: bea
+  name: U.S. Bureau of Economic Analysis (BEA)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Commerce that produces national economic accounts, including input-output tables that show how industries buy from and sell to each other.
+  website: https://www.bea.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Economic statistics
+    educational_resources:
+    - https://www.bea.gov/data/industries/input-output-accounts-data
+  sources:
+  - bea-io
+  related: []
+  last_verified: '2026-12-14'
+- slug: usgs
+  name: U.S. Geological Survey (USGS)
+  category: Government agencies
+  summary: Science agency of the U.S. Department of the Interior. Its National Minerals Information Center publishes statistics on mineral commodities, including fertilizer raw materials such as phosphate rock, potash, sulfur and nitrogen.
+  website: https://www.usgs.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Mineral resource statistics
+    educational_resources:
+    - https://www.usgs.gov/centers/national-minerals-information-center
+  sources:
+  - usgs-nmic
+  related: []
+  last_verified: '2026-12-14'
+- slug: usda
+  name: U.S. Department of Agriculture (USDA)
+  category: Government agencies
+  summary: Federal department for food and agriculture. Its statistical and research services publish data on crop production and on fertilizer use and prices.
+  website: https://www.usda.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Agricultural statistics
+    educational_resources:
+    - https://www.nass.usda.gov/
+    - https://www.ers.usda.gov/data-products/fertilizer-use-and-price
+  sources:
+  - usda-nass
+  - usda-ers
+  related:
+  - sector:food-and-agriculture
+  last_verified: '2026-12-14'
+- slug: eia
+  name: U.S. Energy Information Administration (EIA)
+  category: Government agencies
+  summary: Statistical agency of the U.S. Department of Energy that publishes data on energy production, prices and industrial energy use, including feedstocks used by chemical manufacturers.
+  website: https://www.eia.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Energy statistics
+    educational_resources:
+    - https://www.eia.gov/opendata/
+  sources:
+  - eia
+  related:
+  - sector:energy
+  last_verified: '2026-12-14'
+- slug: phmsa
+  name: Pipeline and Hazardous Materials Safety Administration (PHMSA)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Transportation that regulates the safe transportation of hazardous materials and the safety of pipelines.
+  website: https://www.phmsa.dot.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Hazardous materials transportation regulation
+    - Pipeline safety
+    educational_resources:
+    - https://www.phmsa.dot.gov/hazmat
+  sources:
+  - phmsa-hmr
+  related:
+  - regulation:hazmat-transportation
+  - sector:transportation-systems
+  last_verified: '2026-12-14'
+- slug: isa
+  name: International Society of Automation (ISA)
+  category: Standards organizations
+  summary: Professional association for automation that develops standards, including the ISA/IEC 62443 series on industrial automation and control system security, and provides training and certification.
+  website: https://www.isa.org/
+  hq_country: United States
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories:
+    - Automation standards
+    - Professional education
+    educational_resources:
+    - https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards
+  sources:
+  - isa-62443
+  related:
+  - regulation:isa-iec-62443
+  last_verified: '2026-12-14'
+- slug: iec
+  name: International Electrotechnical Commission (IEC)
+  category: Standards organizations
+  summary: International standards organization for electrical and electronic technologies. It publishes IEC 61511 on safety instrumented systems for the process industry and co-publishes the 62443 series.
+  website: https://www.iec.ch/
+  hq_country: Switzerland
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories:
+    - International standards
+  sources:
+  - iec-61511
+  - isa-62443
+  related:
+  - regulation:iec-61511
+  - regulation:isa-iec-62443
+  last_verified: '2026-12-14'
+- slug: iso
+  name: International Organization for Standardization (ISO)
+  category: Standards organizations
+  summary: International standards body whose management system standards cover information security (ISO/IEC 27001), business continuity (ISO 22301), environment (ISO 14001) and occupational health and safety (ISO 45001).
+  website: https://www.iso.org/
+  hq_country: Switzerland
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories:
+    - International standards
+  sources:
+  - iso-27001
+  - iso-22301
+  - iso-14001
+  - iso-45001
+  related:
+  - regulation:iso-27001
+  - regulation:iso-22301
+  - regulation:iso-14001
+  - regulation:iso-45001
+  last_verified: '2026-12-14'
+- slug: ansi
+  name: American National Standards Institute (ANSI)
+  category: Standards organizations
+  summary: Private non-profit organization that coordinates the U.S. voluntary standards system and represents the United States in ISO and, through its national committee, the IEC.
+  website: https://www.ansi.org/
+  hq_country: United States
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories:
+    - Standards coordination
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: nfpa
+  name: National Fire Protection Association (NFPA)
+  category: Standards organizations
+  summary: Non-profit organization that develops fire, electrical and life safety codes and standards widely used for the storage and handling of hazardous materials and for emergency response.
+  website: https://www.nfpa.org/
+  hq_country: United States
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories:
+    - Fire and life safety codes and standards
+    educational_resources:
+    - https://www.nfpa.org/
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: american-chemistry-council
+  name: American Chemistry Council (ACC)
+  category: Industry associations
+  summary: Trade association representing chemical manufacturers in the United States. It administers the Responsible Care programme for its members.
+  website: https://www.americanchemistry.com/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Chemical manufacturing advocacy
+    - Industry performance programmes
+    safety_commitments: Administers Responsible Care, an environmental, health, safety and security performance initiative that members commit to.
+    educational_resources:
+    - https://www.americanchemistry.com/
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: aiche
+  name: American Institute of Chemical Engineers (AIChE)
+  category: Industry associations
+  summary: Professional society for chemical engineers that provides publications, conferences and continuing education.
+  website: https://www.aiche.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Professional society
+    research_areas:
+    - Chemical engineering practice
+    - Process safety
+    - Sustainability
+    educational_resources:
+    - https://www.aiche.org/
+  sources:
+  - ccps
+  related: []
+  last_verified: '2026-12-14'
+- slug: ccps
+  name: Center for Chemical Process Safety (CCPS)
+  category: Industry associations
+  summary: Technology alliance within AIChE that develops process safety guidelines, books and training used across the process industries.
+  website: https://www.aiche.org/ccps
+  hq_country: United States
+  org_type: Industry associations
+  parent: aiche
+  details:
+    industry_categories:
+    - Process safety guidance
+    research_areas:
+    - Risk based process safety
+    - Process safety metrics
+    - Incident lessons
+    educational_resources:
+    - https://www.aiche.org/ccps
+  sources:
+  - ccps
+  related:
+  - org:aiche
+  last_verified: '2026-12-14'
+- slug: the-fertilizer-institute
+  name: The Fertilizer Institute (TFI)
+  category: Industry associations
+  summary: Trade association representing the U.S. fertilizer industry, including producers, wholesalers, retailers and transporters.
+  website: https://www.tfi.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Fertilizer industry advocacy
+    - Nutrient stewardship
+    educational_resources:
+    - https://www.tfi.org/
+  sources:
+  - organization-public-websites
+  related:
+  - segment:fertilizers
+  last_verified: '2026-12-14'
+- slug: socma
+  name: Society of Chemical Manufacturers and Affiliates (SOCMA)
+  category: Industry associations
+  summary: Trade association for specialty and batch chemical manufacturers in the United States.
+  website: https://www.socma.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Specialty chemical manufacturing advocacy
+    educational_resources:
+    - https://www.socma.org/
+  sources:
+  - organization-public-websites
+  related:
+  - segment:specialty-chemicals
+  last_verified: '2026-12-14'
+- slug: american-chemical-society
+  name: American Chemical Society (ACS)
+  category: Industry associations
+  summary: Scientific society for chemists and related professionals. It publishes journals, operates the CAS registry of chemical substances and provides chemistry education resources.
+  website: https://www.acs.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Scientific society
+    - Scientific publishing
+    research_areas:
+    - Chemistry research publishing
+    - Green chemistry
+    - Chemical safety education
+    educational_resources:
+    - https://www.acs.org/education.html
+    - https://www.acs.org/greenchemistry.html
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: alliance-for-chemical-distribution
+  name: Alliance for Chemical Distribution (ACD)
+  category: Industry associations
+  summary: Trade association for chemical distributors, formerly known as the National Association of Chemical Distributors (NACD). It runs the Responsible Distribution programme for members.
+  website: https://www.acd-chem.com/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Chemical distribution
+    safety_commitments: Runs Responsible Distribution, a third-party-verified environmental, health, safety and security programme for member distributors.
+  sources:
+  - organization-public-websites
+  related:
+  - category:chemical-distribution
+  last_verified: '2026-12-14'
+- slug: idaho-national-laboratory
+  name: Idaho National Laboratory (INL)
+  category: Research institutions
+  summary: U.S. Department of Energy national laboratory whose work includes nuclear energy research and the security of industrial control systems and critical infrastructure.
+  website: https://inl.gov/
+  hq_country: United States
+  org_type: Research institutions
+  parent: null
+  details:
+    research_areas:
+    - Industrial control system cybersecurity
+    - Critical infrastructure resilience
+    - Energy systems
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: pacific-northwest-national-laboratory
+  name: Pacific Northwest National Laboratory (PNNL)
+  category: Research institutions
+  summary: U.S. Department of Energy national laboratory with research in chemistry, catalysis, energy and national security.
+  website: https://www.pnnl.gov/
+  hq_country: United States
+  org_type: Research institutions
+  parent: null
+  details:
+    research_areas:
+    - Chemistry and catalysis
+    - Energy storage
+    - Cybersecurity for energy and industrial systems
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: oak-ridge-national-laboratory
+  name: Oak Ridge National Laboratory (ORNL)
+  category: Research institutions
+  summary: U.S. Department of Energy national laboratory with research in materials, chemistry, manufacturing and computing.
+  website: https://www.ornl.gov/
+  hq_country: United States
+  org_type: Research institutions
+  parent: null
+  details:
+    research_areas:
+    - Materials science
+    - Advanced manufacturing
+    - Chemical sciences
+    - High-performance computing
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: mary-kay-oconnor-process-safety-center
+  name: Mary Kay O'Connor Process Safety Center
+  category: Universities
+  summary: Process safety research and education centre at Texas A&M University.
+  website: https://psc.tamu.edu/
+  hq_country: United States
+  org_type: Universities
+  parent: null
+  details:
+    research_areas:
+    - Process safety research
+    - Process safety education
+    educational_resources:
+    - https://psc.tamu.edu/
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: mit-chemical-engineering
+  name: MIT Department of Chemical Engineering
+  category: Universities
+  summary: Academic department at the Massachusetts Institute of Technology offering chemical engineering education and research.
+  website: https://cheme.mit.edu/
+  hq_country: United States
+  org_type: Universities
+  parent: null
+  details:
+    research_areas:
+    - Chemical engineering research and education
+    educational_resources:
+    - https://ocw.mit.edu/
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: dow
+  name: Dow Inc.
+  category: Chemical manufacturers
+  summary: Publicly traded materials science company that makes plastics, industrial intermediates, coatings and silicones.
+  website: https://www.dow.com/
+  hq_country: United States
+  org_type: Chemical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Basic chemicals
+    - Plastics and resins
+    product_families:
+    - Polyethylene and other plastics
+    - Industrial intermediates
+    - Coatings materials
+    - Silicones
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: basf
+  name: BASF SE
+  category: Chemical manufacturers
+  summary: Publicly traded chemical company with a broad portfolio spanning basic chemicals, materials, industrial solutions, surface technologies, nutrition and care, and agricultural solutions.
+  website: https://www.basf.com/
+  hq_country: Germany
+  org_type: Chemical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Basic chemicals
+    - Specialty chemicals
+    - Agricultural chemicals
+    product_families:
+    - Petrochemicals and intermediates
+    - Performance materials
+    - Catalysts and coatings
+    - Crop protection products
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: dupont
+  name: DuPont de Nemours, Inc.
+  category: Chemical manufacturers
+  summary: Publicly traded company that makes specialty materials for electronics, water treatment, protection and industrial uses.
+  website: https://www.dupont.com/
+  hq_country: United States
+  org_type: Chemical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Specialty materials
+    product_families:
+    - Electronic materials
+    - Water purification and separation materials
+    - Protective and construction materials
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: eastman
+  name: Eastman Chemical Company
+  category: Chemical manufacturers
+  summary: Publicly traded specialty materials company that makes additives, functional products, advanced materials, chemical intermediates and fibers.
+  website: https://www.eastman.com/
+  hq_country: United States
+  org_type: Chemical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Specialty chemicals
+    - Plastics and fibers
+    product_families:
+    - Specialty plastics
+    - Additives and functional products
+    - Chemical intermediates
+    - Acetate fibers
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: cf-industries
+  name: CF Industries Holdings, Inc.
+  category: Agricultural chemical companies
+  summary: Publicly traded manufacturer of ammonia and other nitrogen products for fertilizer and industrial uses.
+  website: https://www.cfindustries.com/
+  hq_country: United States
+  org_type: Agricultural chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Nitrogenous fertilizers
+    product_families:
+    - Ammonia
+    - Urea
+    - Urea ammonium nitrate solutions
+    - Ammonium nitrate
+  sources:
+  - organization-public-websites
+  related:
+  - segment:fertilizers
+  last_verified: '2026-12-14'
+- slug: nutrien
+  name: Nutrien Ltd.
+  category: Agricultural chemical companies
+  summary: Publicly traded producer of potash, nitrogen and phosphate crop nutrients that also operates an agricultural retail network.
+  website: https://www.nutrien.com/
+  hq_country: Canada
+  org_type: Agricultural chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Fertilizers
+    - Agricultural retail
+    product_families:
+    - Potash
+    - Nitrogen fertilizers
+    - Phosphate fertilizers
+    - Agricultural retail products and services
+  sources:
+  - organization-public-websites
+  related:
+  - segment:fertilizers
+  last_verified: '2026-12-14'
+- slug: mosaic
+  name: The Mosaic Company
+  category: Agricultural chemical companies
+  summary: Publicly traded producer of concentrated phosphate and potash crop nutrients.
+  website: https://mosaicco.com/
+  hq_country: United States
+  org_type: Agricultural chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Phosphatic fertilizers
+    - Potash
+    product_families:
+    - Phosphate fertilizers
+    - Potash
+    - Animal feed ingredients
+  sources:
+  - organization-public-websites
+  related:
+  - segment:fertilizers
+  last_verified: '2026-12-14'
+- slug: corteva
+  name: Corteva, Inc.
+  category: Agricultural chemical companies
+  summary: Publicly traded agriculture company that sells seeds and crop protection products.
+  website: https://www.corteva.com/
+  hq_country: United States
+  org_type: Agricultural chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Crop protection products
+    - Seeds
+    product_families:
+    - Herbicides, insecticides and fungicides
+    - Seeds
+    - Biological crop products
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: fmc
+  name: FMC Corporation
+  category: Agricultural chemical companies
+  summary: Publicly traded agricultural sciences company focused on crop protection products.
+  website: https://www.fmc.com/
+  hq_country: United States
+  org_type: Agricultural chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Crop protection products
+    product_families:
+    - Insecticides
+    - Herbicides
+    - Fungicides
+    - Biological crop products
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: linde
+  name: Linde plc
+  category: Industrial gas companies
+  summary: Publicly traded industrial gases and engineering company.
+  website: https://www.linde.com/
+  hq_country: Ireland (place of incorporation)
+  org_type: Industrial gas companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial gases
+    - Gas processing engineering
+    product_families:
+    - Atmospheric gases (oxygen, nitrogen, argon)
+    - Hydrogen and process gases
+    - Medical and specialty gases
+    - Gas plant engineering
+  sources:
+  - organization-public-websites
+  related:
+  - segment:industrial-gases
+  last_verified: '2026-12-14'
+- slug: air-products
+  name: Air Products and Chemicals, Inc.
+  category: Industrial gas companies
+  summary: Publicly traded industrial gases company that supplies atmospheric, process and specialty gases and related equipment.
+  website: https://www.airproducts.com/
+  hq_country: United States
+  org_type: Industrial gas companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial gases
+    product_families:
+    - Atmospheric gases
+    - Hydrogen
+    - Process and specialty gases
+    - Gas production and processing equipment
+  sources:
+  - organization-public-websites
+  related:
+  - segment:industrial-gases
+  last_verified: '2026-12-14'
+- slug: air-liquide
+  name: Air Liquide S.A.
+  category: Industrial gas companies
+  summary: Publicly traded supplier of industrial and medical gases, technologies and services.
+  website: https://www.airliquide.com/
+  hq_country: France
+  org_type: Industrial gas companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial gases
+    - Medical gases
+    product_families:
+    - Atmospheric gases
+    - Hydrogen
+    - Medical gases
+    - Electronics gases
+  sources:
+  - organization-public-websites
+  related:
+  - segment:industrial-gases
+  last_verified: '2026-12-14'
+- slug: ecolab
+  name: Ecolab Inc.
+  category: Specialty chemical companies
+  summary: Publicly traded provider of water, hygiene and infection prevention products and services.
+  website: https://www.ecolab.com/
+  hq_country: United States
+  org_type: Specialty chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Water treatment
+    - Cleaning and sanitation
+    product_families:
+    - Water treatment chemicals and services
+    - Cleaning and sanitizing products
+  sources:
+  - organization-public-websites
+  related:
+  - segment:specialty-chemicals
+  last_verified: '2026-12-14'
+- slug: sherwin-williams
+  name: The Sherwin-Williams Company
+  category: Specialty chemical companies
+  summary: Publicly traded manufacturer and retailer of paints, coatings and related products.
+  website: https://www.sherwin-williams.com/
+  hq_country: United States
+  org_type: Specialty chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Paints and coatings
+    product_families:
+    - Architectural paints
+    - Industrial and protective coatings
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: ppg
+  name: PPG Industries, Inc.
+  category: Specialty chemical companies
+  summary: Publicly traded manufacturer of paints, coatings and specialty materials.
+  website: https://www.ppg.com/
+  hq_country: United States
+  org_type: Specialty chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Paints and coatings
+    product_families:
+    - Industrial and automotive coatings
+    - Aerospace coatings
+    - Architectural paints
+    - Specialty materials
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: albemarle
+  name: Albemarle Corporation
+  category: Specialty chemical companies
+  summary: Publicly traded specialty chemicals company that produces lithium, bromine and catalyst products.
+  website: https://www.albemarle.com/
+  hq_country: United States
+  org_type: Specialty chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Specialty chemicals
+    - Battery materials
+    product_families:
+    - Lithium compounds
+    - Bromine specialties
+    - Refining catalysts
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: evonik
+  name: Evonik Industries AG
+  category: Specialty chemical companies
+  summary: Publicly traded specialty chemicals company.
+  website: https://www.evonik.com/
+  hq_country: Germany
+  org_type: Specialty chemical companies
+  parent: null
+  details:
+    industry_categories:
+    - Specialty chemicals
+    product_families:
+    - Specialty additives
+    - Nutrition and care ingredients
+    - Smart materials
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: pfizer
+  name: Pfizer Inc.
+  category: Pharmaceutical manufacturers
+  summary: Publicly traded biopharmaceutical company that discovers, develops and manufactures medicines and vaccines.
+  website: https://www.pfizer.com/
+  hq_country: United States
+  org_type: Pharmaceutical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Pharmaceutical and medicine manufacturing
+    product_families:
+    - Prescription medicines
+    - Vaccines
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: merck
+  name: Merck & Co., Inc.
+  category: Pharmaceutical manufacturers
+  summary: Publicly traded biopharmaceutical company, known as MSD outside the United States and Canada, that makes prescription medicines, vaccines and animal health products.
+  website: https://www.merck.com/
+  hq_country: United States
+  org_type: Pharmaceutical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Pharmaceutical and medicine manufacturing
+    product_families:
+    - Prescription medicines
+    - Vaccines
+    - Animal health products
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: eli-lilly
+  name: Eli Lilly and Company
+  category: Pharmaceutical manufacturers
+  summary: Publicly traded pharmaceutical company that discovers, develops and manufactures medicines.
+  website: https://www.lilly.com/
+  hq_country: United States
+  org_type: Pharmaceutical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Pharmaceutical and medicine manufacturing
+    product_families:
+    - Prescription medicines
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: johnson-and-johnson
+  name: Johnson & Johnson
+  category: Pharmaceutical manufacturers
+  summary: Publicly traded healthcare company focused on pharmaceuticals and medical technology.
+  website: https://www.jnj.com/
+  hq_country: United States
+  org_type: Pharmaceutical manufacturers
+  parent: null
+  details:
+    industry_categories:
+    - Pharmaceutical and medicine manufacturing
+    - Medical technology
+    product_families:
+    - Prescription medicines
+    - Medical devices
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: flowserve
+  name: Flowserve Corporation
+  category: Industrial equipment providers
+  summary: Publicly traded manufacturer of flow control equipment for the process industries.
+  website: https://www.flowserve.com/
+  hq_country: United States
+  org_type: Industrial equipment providers
+  parent: null
+  details:
+    industry_categories:
+    - Process equipment
+    product_families:
+    - Pumps
+    - Valves
+    - Mechanical seals
+  sources:
+  - organization-public-websites
+  related:
+  - category:equipment-manufacturing
+  last_verified: '2026-12-14'
+- slug: chart-industries
+  name: Chart Industries, Inc.
+  category: Industrial equipment providers
+  summary: Manufacturer of equipment for the storage, transport and processing of gases and cryogenic liquids.
+  website: https://www.chartindustries.com/
+  hq_country: United States
+  org_type: Industrial equipment providers
+  parent: null
+  details:
+    industry_categories:
+    - Process equipment
+    product_families:
+    - Cryogenic storage and transport equipment
+    - Heat exchangers
+    - Gas processing equipment
+  sources:
+  - organization-public-websites
+  related:
+  - category:equipment-manufacturing
+  last_verified: '2026-12-14'
+- slug: alfa-laval
+  name: Alfa Laval AB
+  category: Industrial equipment providers
+  summary: Publicly traded supplier of heat transfer, separation and fluid handling equipment.
+  website: https://www.alfalaval.com/
+  hq_country: Sweden
+  org_type: Industrial equipment providers
+  parent: null
+  details:
+    industry_categories:
+    - Process equipment
+    product_families:
+    - Heat exchangers
+    - Separators
+    - Fluid handling equipment
+  sources:
+  - organization-public-websites
+  related:
+  - category:equipment-manufacturing
+  last_verified: '2026-12-14'
+- slug: emerson
+  name: Emerson Electric Co.
+  category: Automation technology companies
+  summary: Publicly traded technology company that supplies process automation systems, instruments, valves and industrial software.
+  website: https://www.emerson.com/
+  hq_country: United States
+  org_type: Automation technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial automation
+    product_families:
+    - Distributed control systems
+    - Measurement instruments
+    - Control valves
+    - Industrial software
+  sources:
+  - organization-public-websites
+  related:
+  - category:industrial-automation
+  last_verified: '2026-12-14'
+- slug: honeywell
+  name: Honeywell International Inc.
+  category: Automation technology companies
+  summary: Publicly traded diversified technology company whose businesses include process automation and control systems for industrial plants.
+  website: https://www.honeywell.com/
+  hq_country: United States
+  org_type: Automation technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial automation
+    product_families:
+    - Process control and safety systems
+    - Industrial software
+    - Sensors and instruments
+  sources:
+  - organization-public-websites
+  related:
+  - category:industrial-automation
+  last_verified: '2026-12-14'
+- slug: rockwell-automation
+  name: Rockwell Automation, Inc.
+  category: Automation technology companies
+  summary: Publicly traded supplier of industrial automation hardware, software and services.
+  website: https://www.rockwellautomation.com/
+  hq_country: United States
+  org_type: Automation technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial automation
+    product_families:
+    - Programmable controllers
+    - Drives and motion control
+    - Industrial software
+  sources:
+  - organization-public-websites
+  related:
+  - category:industrial-automation
+  last_verified: '2026-12-14'
+- slug: siemens
+  name: Siemens AG
+  category: Automation technology companies
+  summary: Publicly traded technology company whose businesses include industrial automation, process control and industrial software.
+  website: https://www.siemens.com/
+  hq_country: Germany
+  org_type: Automation technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial automation
+    product_families:
+    - Process control systems
+    - Programmable controllers
+    - Industrial software
+    - Electrical equipment
+  sources:
+  - organization-public-websites
+  related:
+  - category:industrial-automation
+  last_verified: '2026-12-14'
+- slug: schneider-electric
+  name: Schneider Electric SE
+  category: Automation technology companies
+  summary: Publicly traded supplier of energy management and industrial automation products and software.
+  website: https://www.se.com/
+  hq_country: France
+  org_type: Automation technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial automation
+    - Energy management
+    product_families:
+    - Process automation and safety systems
+    - Electrical distribution equipment
+    - Industrial software
+  sources:
+  - organization-public-websites
+  related:
+  - category:industrial-automation
+  last_verified: '2026-12-14'
+- slug: abb
+  name: ABB Ltd
+  category: Automation technology companies
+  summary: Publicly traded technology company focused on electrification and automation, including process automation systems.
+  website: https://global.abb/
+  hq_country: Switzerland
+  org_type: Automation technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial automation
+    - Electrification
+    product_families:
+    - Distributed control systems
+    - Measurement and analytics
+    - Drives and motors
+    - Robotics
+  sources:
+  - organization-public-websites
+  related:
+  - category:industrial-automation
+  last_verified: '2026-12-14'
+- slug: yokogawa
+  name: Yokogawa Electric Corporation
+  category: Automation technology companies
+  summary: Publicly traded supplier of industrial automation, control and measurement products.
+  website: https://www.yokogawa.com/
+  hq_country: Japan
+  org_type: Automation technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Industrial automation
+    product_families:
+    - Distributed control systems
+    - Safety instrumented systems
+    - Field instruments and analyzers
+  sources:
+  - organization-public-websites
+  related:
+  - category:industrial-automation
+  last_verified: '2026-12-14'
+- slug: dragos
+  name: Dragos, Inc.
+  category: Industrial cybersecurity providers
+  summary: Company that provides cybersecurity technology and services for industrial control systems and operational technology.
+  website: https://www.dragos.com/
+  hq_country: United States
+  org_type: Industrial cybersecurity providers
+  parent: null
+  details:
+    industry_categories:
+    - Industrial cybersecurity
+    product_families:
+    - OT network monitoring
+    - OT threat intelligence
+    - Incident response services
+    educational_resources:
+    - https://www.dragos.com/resources/
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: claroty
+  name: Claroty
+  category: Industrial cybersecurity providers
+  summary: Company that provides cybersecurity products for industrial, healthcare and other cyber-physical systems.
+  website: https://claroty.com/
+  hq_country: United States
+  org_type: Industrial cybersecurity providers
+  parent: null
+  details:
+    industry_categories:
+    - Industrial cybersecurity
+    product_families:
+    - Asset visibility
+    - Network protection
+    - Secure remote access
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: nozomi-networks
+  name: Nozomi Networks
+  category: Industrial cybersecurity providers
+  summary: Company that provides security and visibility products for operational technology and Internet of Things networks.
+  website: https://www.nozominetworks.com/
+  hq_country: United States
+  org_type: Industrial cybersecurity providers
+  parent: null
+  details:
+    industry_categories:
+    - Industrial cybersecurity
+    product_families:
+    - OT and IoT network monitoring
+    - Asset inventory
+    - Threat detection
+  sources:
+  - organization-public-websites
+  related: []
+  last_verified: '2026-12-14'
+- slug: fluor
+  name: Fluor Corporation
+  category: Engineering firms
+  summary: Publicly traded engineering, procurement and construction company serving energy, chemical and other industrial clients.
+  website: https://www.fluor.com/
+  hq_country: United States
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering services
+    product_families:
+    - Engineering and design
+    - Procurement and construction
+    - Project management
+  sources:
+  - organization-public-websites
+  related:
+  - category:engineering-services
+  last_verified: '2026-12-14'
+- slug: jacobs
+  name: Jacobs Solutions Inc.
+  category: Engineering firms
+  summary: Publicly traded professional services company providing engineering, technical and consulting services.
+  website: https://www.jacobs.com/
+  hq_country: United States
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering services
+    product_families:
+    - Engineering and design
+    - Environmental and water consulting
+    - Project delivery
+  sources:
+  - organization-public-websites
+  related:
+  - category:engineering-services
+  last_verified: '2026-12-14'
+- slug: kbr
+  name: KBR, Inc.
+  category: Engineering firms
+  summary: Publicly traded company that provides engineering services and licenses process technologies for chemical and energy industries.
+  website: https://www.kbr.com/
+  hq_country: United States
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering services
+    - Process technology licensing
+    product_families:
+    - Process technology licences
+    - Engineering and professional services
+  sources:
+  - organization-public-websites
+  related:
+  - category:engineering-services
+  last_verified: '2026-12-14'
+- slug: worley
+  name: Worley Limited
+  category: Engineering firms
+  summary: Publicly traded professional services company providing engineering and project delivery for energy, chemicals and resources clients.
+  website: https://www.worley.com/
+  hq_country: Australia
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering services
+    product_families:
+    - Engineering and design
+    - Project delivery
+    - Asset services
+  sources:
+  - organization-public-websites
+  related:
+  - category:engineering-services
+  last_verified: '2026-12-14'

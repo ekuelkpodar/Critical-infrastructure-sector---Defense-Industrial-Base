@@ -1,0 +1,212 @@
+# Raw materials and feedstock categories (module 15). Category-level, educational descriptions only;
+# no statistics are stated here - quantitative data belongs in statistical_observations with provenance.
+table: materials
+items:
+  - slug: natural-gas
+    name: Natural gas
+    category: Hydrocarbon feedstocks
+    summary: Natural gas, mostly methane, is both a fuel and a raw material. It supplies the hydrogen for ammonia and methanol and the energy for many chemical processes.
+    details:
+      what_it_is: A fossil hydrocarbon gas delivered mainly by pipeline, consisting largely of methane.
+      role_in_chemical_sector: Used as a feedstock for hydrogen, ammonia, methanol and their derivatives, and as fuel for process heat, steam and on-site power.
+      typical_sources: [Domestic gas production delivered through the pipeline network, Associated gas from oil production, Renewable natural gas in small volumes]
+      derived_product_categories: [Hydrogen, Ammonia and nitrogen fertilizers, Methanol and derivatives, Process heat and steam]
+      resilience_considerations: Price swings and delivery interruptions, for example during extreme cold, affect both cost and the ability to run. Operators plan for curtailment and consider fuel flexibility and contractual arrangements.
+    sources: [eia, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "chemical:ammonia", "chemical:methanol", "chemical:hydrogen", "segment:fertilizers"]
+    last_verified: 2026-12-14
+  - slug: natural-gas-liquids
+    name: Natural gas liquids
+    category: Hydrocarbon feedstocks
+    summary: Ethane, propane and butanes separated from natural gas. In the United States they are the main feedstock for making ethylene and propylene.
+    details:
+      what_it_is: Light hydrocarbons recovered at gas processing plants and moved by pipeline to fractionators and petrochemical plants.
+      role_in_chemical_sector: Converted in steam crackers and dehydrogenation units into olefins, the building blocks of plastics.
+      typical_sources: [Gas processing plants, Fractionation facilities, Refinery gas streams]
+      derived_product_categories: [Ethylene and polyethylene, Propylene and polypropylene, Butadiene and synthetic rubber]
+      resilience_considerations: Feedstock supply relies on pipeline and storage infrastructure concentrated in a few regions, so regional weather events can affect many producers at once.
+    sources: [eia, applied-insight-editorial]
+    related: ["chemical:ethylene", "chemical:propylene", "segment:petrochemicals", "material:natural-gas"]
+    last_verified: 2026-12-14
+  - slug: crude-oil-and-refinery-streams
+    name: Crude oil and refinery streams
+    category: Hydrocarbon feedstocks
+    summary: Refineries turn crude oil into fuels and also supply the chemical industry with propylene, aromatics and other feedstock streams.
+    details:
+      what_it_is: Crude oil and the intermediate streams produced when it is refined, some of which are routed to chemical production rather than fuel.
+      role_in_chemical_sector: Source of aromatics (benzene, toluene, xylenes), refinery-grade propylene, heavy oils for carbon black, and recovered sulfur.
+      typical_sources: [Petroleum refineries, Integrated refinery and petrochemical complexes]
+      derived_product_categories: [Aromatics and their derivatives, Propylene, Carbon black, Sulfur and sulfuric acid]
+      resilience_considerations: Chemical feedstock availability moves with refinery operating rates and fuel demand, linking the two industries' disruptions.
+    sources: [eia, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "chemical:benzene", "chemical:toluene", "chemical:p-xylene", "material:naphtha", "material:sulfur"]
+    last_verified: 2026-12-14
+  - slug: naphtha
+    name: Naphtha
+    category: Hydrocarbon feedstocks
+    summary: A light liquid fraction of crude oil. Worldwide it is a leading petrochemical feedstock, yielding both olefins and aromatics.
+    details:
+      what_it_is: A mixture of light hydrocarbons produced by refining crude oil or from gas condensate.
+      role_in_chemical_sector: Cracked to make ethylene, propylene and butadiene, and reformed to make aromatics. It is used more heavily in Europe and Asia than in the United States, where ethane dominates.
+      typical_sources: [Petroleum refineries, Condensate splitters]
+      derived_product_categories: [Olefins, Aromatics, Butadiene and other co-products]
+      resilience_considerations: The choice between naphtha and gas-liquid feedstocks affects co-product supply; shifts toward lighter feeds can tighten supply of co-products such as butadiene.
+    sources: [applied-insight-editorial]
+    related: ["material:crude-oil-and-refinery-streams", "segment:petrochemicals", "chemical:butadiene"]
+    last_verified: 2026-12-14
+  - slug: air
+    name: Air
+    category: Atmospheric and water resources
+    summary: Air is the raw material for nitrogen, oxygen and argon, which are separated in air separation units.
+    details:
+      what_it_is: The atmosphere, a mixture mainly of nitrogen and oxygen with a small share of argon and other gases.
+      role_in_chemical_sector: Compressed, cooled and distilled to produce industrial gases; nitrogen from air is also the nitrogen source for ammonia.
+      typical_sources: [Air separation units located near large customers, On-site gas generators]
+      derived_product_categories: [Nitrogen, Oxygen, Argon and rare gases]
+      resilience_considerations: The raw material is free and everywhere, so reliability depends on electricity supply, plant uptime and delivery logistics rather than on feedstock.
+    sources: [applied-insight-editorial]
+    related: ["chemical:nitrogen", "chemical:oxygen", "chemical:argon", "segment:industrial-gases", "material:electricity"]
+    last_verified: 2026-12-14
+  - slug: water
+    name: Water
+    category: Atmospheric and water resources
+    summary: Chemical plants use water for cooling, steam, cleaning and as an ingredient or solvent in many products.
+    details:
+      what_it_is: Fresh, brackish or recycled water drawn from surface sources, groundwater or municipal systems and treated to the quality each use requires.
+      role_in_chemical_sector: Removes heat, carries energy as steam, serves as a reaction medium and solvent, and is itself a raw material, for example in chlor-alkali production and electrolytic hydrogen.
+      typical_sources: [Rivers and lakes, Groundwater, Municipal supply, Recycled and reclaimed water]
+      derived_product_categories: [Steam and cooling utilities, Water-based formulations, Hydrogen by electrolysis]
+      resilience_considerations: Drought, flooding and water-quality changes can limit operations. Plants manage this through reuse, alternative sources and coordination with water utilities and regulators.
+    sources: [applied-insight-editorial, epa-cwa]
+    related: ["DEPENDS_ON_CATEGORY sector:water-and-wastewater", "family:water-treatment-chemicals"]
+    last_verified: 2026-12-14
+  - slug: salt-and-brine
+    name: Salt and brine
+    category: Minerals
+    summary: Common salt (sodium chloride), as rock salt or brine, is the raw material for chlorine, caustic soda and soda ash.
+    details:
+      what_it_is: Sodium chloride obtained by mining rock salt, solution mining of underground deposits or evaporating seawater and natural brines.
+      role_in_chemical_sector: Electrolysis of brine produces chlorine, sodium hydroxide and hydrogen together; salt is also a route to synthetic soda ash and other sodium chemicals.
+      typical_sources: [Solution-mined salt domes and beds, Rock salt mines, Solar evaporation ponds]
+      derived_product_categories: [Chlorine and chlorinated products, Sodium hydroxide, Soda ash, Water treatment chemicals]
+      resilience_considerations: Salt is abundant; the main dependencies are electricity for electrolysis and the balance of demand between chlorine and caustic soda, which are always made together.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["chemical:chlorine", "chemical:sodium-hydroxide", "chemical:sodium-carbonate", "material:electricity"]
+    last_verified: 2026-12-14
+  - slug: phosphate-rock
+    name: Phosphate rock
+    category: Minerals
+    summary: Phosphate rock is the mined mineral from which almost all phosphorus fertilizers are made.
+    details:
+      what_it_is: Sedimentary or igneous rock rich in phosphate minerals. It has no substitute as a source of phosphorus for agriculture.
+      role_in_chemical_sector: Reacted with sulfuric acid to produce phosphoric acid, which is then converted into fertilizers such as DAP and MAP and into feed, food and industrial phosphates.
+      typical_sources: [Domestic phosphate mines, Imported rock from a small number of producing countries]
+      derived_product_categories: [Phosphoric acid, Phosphate fertilizers, Animal-feed and food phosphates]
+      resilience_considerations: Economic deposits are concentrated in relatively few countries, so trade policy and logistics matter. Phosphorus recovery from wastewater and manure is a developing complementary source.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["chemical:phosphoric-acid", "chemical:diammonium-phosphate", "segment:fertilizers", "material:sulfur"]
+    last_verified: 2026-12-14
+  - slug: potash
+    name: Potash
+    category: Minerals
+    summary: Potash is the collective name for mined potassium salts, the source of the potassium in fertilizers.
+    details:
+      what_it_is: Potassium-bearing salts, chiefly potassium chloride, mined from underground evaporite deposits or recovered from brines.
+      role_in_chemical_sector: Processed into fertilizer-grade potassium chloride and other potassium fertilizers, and into potassium chemicals for industry.
+      typical_sources: [Underground and solution mines, Brine operations, Imports, which supply most United States demand]
+      derived_product_categories: [Potassium fertilizers, NPK blends, Potassium hydroxide and other potassium chemicals]
+      resilience_considerations: The United States relies heavily on imports from a small number of supplier countries, so trade disruptions and rail or port logistics are the main supply risks.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["chemical:potassium-chloride", "segment:fertilizers", "DEPENDS_ON_CATEGORY sector:transportation-systems"]
+    last_verified: 2026-12-14
+  - slug: sulfur
+    name: Sulfur
+    category: Minerals
+    summary: Sulfur is recovered mainly as a by-product of cleaning up oil and natural gas, and is burned to make sulfuric acid.
+    details:
+      what_it_is: An element recovered at refineries and gas plants when sulfur is removed from fuels, and from metal smelter gases.
+      role_in_chemical_sector: Converted to sulfuric acid, most of which is used to process phosphate rock; also used in rubber vulcanisation and chemical manufacturing.
+      typical_sources: [Petroleum refineries, Natural gas processing plants, Metal smelters (as by-product acid)]
+      derived_product_categories: [Sulfuric acid, Phosphate fertilizers, Rubber chemicals]
+      resilience_considerations: Because supply is a by-product, it follows refinery and gas-plant activity rather than sulfur demand, which can create surpluses or shortages.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["chemical:sulfuric-acid", "material:crude-oil-and-refinery-streams", "material:phosphate-rock"]
+    last_verified: 2026-12-14
+  - slug: limestone
+    name: Limestone
+    category: Minerals
+    summary: Limestone is heated to make lime, a low-cost base used across the chemical, steel, water treatment and construction industries.
+    details:
+      what_it_is: A widely available sedimentary rock composed mainly of calcium carbonate.
+      role_in_chemical_sector: Source of lime and of carbon dioxide for some processes, used for neutralisation, flue-gas cleaning and in making soda ash and calcium chemicals.
+      typical_sources: [Quarries located near lime kilns and customers]
+      derived_product_categories: [Quicklime and hydrated lime, Calcium chemicals, Flue-gas treatment reagents]
+      resilience_considerations: Limestone is abundant and usually sourced locally; the main challenge is the carbon dioxide released when it is converted to lime.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["chemical:calcium-oxide", "chemical:sodium-carbonate"]
+    last_verified: 2026-12-14
+  - slug: electricity
+    name: Electricity
+    category: Energy inputs
+    summary: Electricity drives motors, compressors and control systems in every plant and is the main input for electrochemical processes and air separation.
+    details:
+      what_it_is: Electric power from the grid or from on-site generation, including combined heat and power.
+      role_in_chemical_sector: Acts almost as a raw material for chlor-alkali production, industrial gases and electrolytic hydrogen, and powers the automation and safety systems that keep processes under control.
+      typical_sources: [Regional power grids, On-site combined heat and power, Contracted renewable generation]
+      derived_product_categories: [Chlorine and caustic soda, Industrial gases, Electrolytic hydrogen, Plant utilities]
+      resilience_considerations: Loss of power can force rapid shutdowns, so plants plan for safe shutdown, backup power for critical safety functions and coordinated restart with their utility.
+    sources: [eia, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "material:air", "material:salt-and-brine"]
+    last_verified: 2026-12-14
+  - slug: biomass-and-renewable-feedstocks
+    name: Biomass and renewable feedstocks
+    category: Renewable and circular feedstocks
+    summary: Sugars, starches, plant oils, animal fats and agricultural residues that can replace fossil feedstocks for some chemicals.
+    details:
+      what_it_is: Renewable biological materials, from corn starch and sugar to vegetable oils, wood and crop residues.
+      role_in_chemical_sector: Fermented or chemically converted into ethanol, organic acids, surfactants, glycerol, bioplastics and renewable fuels.
+      typical_sources: [Grain and sugar crops, Vegetable oils and animal fats, Forestry and crop residues, Used cooking oil]
+      derived_product_categories: [Ethanol and bio-based solvents, Organic acids and bioplastics, Oleochemicals and surfactants]
+      resilience_considerations: Supply depends on harvests, weather and competition with food and fuel uses; sustainability depends on how feedstocks are grown and sourced.
+    sources: [epa-green-chemistry, applied-insight-editorial]
+    related: ["family:bio-based-chemicals", "chemical:ethanol", "chemical:lactic-acid", "chemical:glycerol", "DEPENDS_ON_CATEGORY sector:food-and-agriculture"]
+    last_verified: 2026-12-14
+  - slug: recycled-materials
+    name: Recycled materials
+    category: Renewable and circular feedstocks
+    summary: Used plastics, solvents, catalysts and other recovered materials that are processed back into feedstock, reducing the need for virgin resources.
+    details:
+      what_it_is: Post-consumer and post-industrial materials collected, sorted and reprocessed by mechanical or chemical means.
+      role_in_chemical_sector: Mechanically recycled resins re-enter plastics manufacturing; chemical recycling breaks polymers into feedstocks; spent solvents, acids and catalyst metals are recovered and reused.
+      typical_sources: [Municipal and commercial recycling programmes, Industrial scrap and off-specification material, Solvent and catalyst recovery services]
+      derived_product_categories: [Recycled resins, Recovered monomers and oils, Reclaimed solvents and metals]
+      resilience_considerations: Volumes and quality depend on collection and sorting systems, which vary widely by region and material.
+    sources: [epa-p2, applied-insight-editorial]
+    related: ["family:polymers", "segment:polymers-materials", "chemical:polyethylene-terephthalate"]
+    last_verified: 2026-12-14
+  - slug: lithium-and-battery-minerals
+    name: Lithium and other battery minerals
+    category: Minerals
+    summary: Lithium, nickel, cobalt, manganese and graphite are refined into the chemicals and materials used in rechargeable batteries.
+    details:
+      what_it_is: Minerals and brines that are mined and then chemically refined to battery-grade purity.
+      role_in_chemical_sector: Chemical processing converts mineral concentrates and brines into lithium carbonate and hydroxide, metal sulfates and other precursors for cathode and anode materials.
+      typical_sources: [Lithium brines and hard-rock mines, Nickel and cobalt mining and refining, Natural and synthetic graphite, Battery recycling]
+      derived_product_categories: [Lithium chemicals, Cathode and anode materials, Electrolyte salts]
+      resilience_considerations: Mining and especially refining are concentrated in a few countries; diversification, domestic processing and recycling are common resilience strategies.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["family:battery-materials", "chemical:lithium-carbonate", "chemical:lithium-hexafluorophosphate"]
+    last_verified: 2026-12-14
+  - slug: rare-gases
+    name: Helium and rare gases
+    category: Atmospheric and water resources
+    summary: Helium, neon, krypton and xenon are scarce gases needed for semiconductors, medical imaging, lighting and aerospace.
+    details:
+      what_it_is: Helium is recovered from certain natural gas fields; neon, krypton and xenon are present in air in trace amounts and recovered at large air separation units.
+      role_in_chemical_sector: Purified and distributed by industrial gas companies for uses where no practical substitute exists, such as cooling MRI magnets and chip lithography.
+      typical_sources: [Helium-bearing natural gas fields, Large air separation units with rare-gas recovery]
+      derived_product_categories: [Liquid and gaseous helium, Neon and laser gas mixtures, Krypton and xenon]
+      resilience_considerations: Supply comes from few sources worldwide and has experienced repeated shortages; users respond with recycling, conservation and diversified contracts.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["chemical:helium", "chemical:argon", "segment:industrial-gases", "family:electronic-chemicals"]
+    last_verified: 2026-12-14

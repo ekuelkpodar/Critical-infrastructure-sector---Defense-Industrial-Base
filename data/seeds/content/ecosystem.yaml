@@ -1,0 +1,198 @@
+# Broader chemical-sector ecosystem categories that sit OUTSIDE NAICS 325.
+# Crosswalk codes and titles checked on 2026-12-14 against the official 2022 NAICS code file.
+# A crosswalk entry means "businesses doing this activity are usually classified here"; the listed
+# NAICS industries also serve many non-chemical customers, so their statistics must never be added
+# to chemical manufacturing totals.
+table: industry_categories
+items:
+  - slug: chemical-storage
+    name: Chemical storage
+    category: Storage and distribution
+    summary: Warehouses, tank terminals and other sites that hold chemical products between production, transport and use.
+    details:
+      role: Storage smooths out the difference between when chemicals are made and when customers need them. It gives producers and users a buffer against transport delays and seasonal demand, such as the spring fertilizer season.
+      examples: [Bulk liquid terminals, Packaged chemical warehouses, Refrigerated and temperature-controlled storage, Agricultural retail storage, On-site storage at customer plants]
+      relationship_to_naics_325: Storage businesses are not NAICS 325 establishments. Independent storage is usually classified under Warehousing and Storage (NAICS 493); storage operated by a manufacturer at its own plant is counted with that plant. The crosswalk industries also store many non-chemical goods.
+    crosswalk:
+      - {system: NAICS2022, code: "493110", title: General Warehousing and Storage, note: Packaged goods of all kinds; only a portion handles chemicals.}
+      - {system: NAICS2022, code: "493190", title: Other Warehousing and Storage, note: Includes bulk petroleum and specialised storage; not chemical-specific.}
+      - {system: NAICS2022, code: "424690", title: Other Chemical and Allied Products Merchant Wholesalers, note: Distributors often operate their own storage.}
+    sources: [census-naics, cisa-chemical-sector]
+    related: ["category:chemical-distribution", "category:transportation-and-logistics", "facility:distribution-centers", "RELATED_TO industry:325"]
+    last_verified: 2026-12-14
+
+  - slug: chemical-distribution
+    name: Chemical distribution
+    category: Storage and distribution
+    summary: Wholesalers and distributors that buy chemicals from producers, repackage or blend them, and deliver them to many smaller customers.
+    details:
+      role: Distributors connect a relatively small number of large producers with a very large number of users. They break bulk shipments into smaller packages, provide local inventory, and pass along product stewardship and safety information.
+      examples: [Industrial chemical distributors, Plastics resin distributors, Agricultural input retailers and wholesalers, Laboratory chemical suppliers, Repackaging and blending services]
+      relationship_to_naics_325: Distributors are wholesale trade businesses, not NAICS 325 manufacturers, even when they blend or repackage products. They are classified mainly under Chemical and Allied Products Merchant Wholesalers (NAICS 4246).
+    crosswalk:
+      - {system: NAICS2022, code: "4246", title: Chemical and Allied Products Merchant Wholesalers, note: Primary classification for chemical distributors.}
+      - {system: NAICS2022, code: "424610", title: Plastics Materials and Basic Forms and Shapes Merchant Wholesalers, note: Resin and plastics distribution.}
+      - {system: NAICS2022, code: "424690", title: Other Chemical and Allied Products Merchant Wholesalers, note: Industrial and specialty chemical distribution.}
+    sources: [census-naics, cisa-chemical-sector]
+    related: ["category:chemical-storage", "category:transportation-and-logistics", "facility:distribution-centers", "RELATED_TO industry:325"]
+    last_verified: 2026-12-14
+
+  - slug: transportation-and-logistics
+    name: Transportation and logistics
+    category: Storage and distribution
+    summary: Rail, truck, barge, ship and pipeline services, and the firms that arrange freight, that move chemical feedstocks and products.
+    details:
+      role: Chemicals are made in a limited number of places and used almost everywhere, so the sector depends on freight transportation. Carriers and logistics providers move raw materials in and products out, under hazardous materials transportation rules where those apply.
+      examples: [Rail freight, Tank truck and specialised trucking, Inland barge and ocean shipping, Pipelines, Freight forwarding and logistics planning, Marine cargo handling]
+      relationship_to_naics_325: Carriers and logistics firms belong to the Transportation and Warehousing sector (NAICS 48-49), not NAICS 325. They are also part of a different critical infrastructure sector, Transportation Systems. The crosswalk industries carry all kinds of freight, not only chemicals.
+    crosswalk:
+      - {system: NAICS2022, code: "482", title: Rail Transportation, note: All rail freight and passenger service.}
+      - {system: NAICS2022, code: "483", title: Water Transportation, note: Deep sea, coastal, Great Lakes and inland water transport.}
+      - {system: NAICS2022, code: "484", title: Truck Transportation, note: General and specialised freight trucking.}
+      - {system: NAICS2022, code: "484230", title: "Specialized Freight (except Used Goods) Trucking, Long-Distance", note: Includes bulk liquid and hazardous materials trucking among other specialised freight.}
+      - {system: NAICS2022, code: "486", title: Pipeline Transportation, note: Crude oil, natural gas, refined products and other pipelines.}
+      - {system: NAICS2022, code: "488510", title: Freight Transportation Arrangement, note: Freight forwarders and brokers.}
+    sources: [census-naics, phmsa-hmr, cisa-chemical-sector]
+    related: ["category:chemical-distribution", "category:chemical-storage", "facility:general-logistics-infrastructure", "REGULATED_BY regulation:hazmat-transportation", "RELATED_TO sector:transportation-systems"]
+    last_verified: 2026-12-14
+
+  - slug: industrial-research-laboratories
+    name: Industrial research laboratories
+    category: Knowledge and services
+    summary: Corporate, contract, university and government laboratories that develop new chemical products and processes and test materials.
+    details:
+      role: Research laboratories create the new molecules, materials, catalysts and processes that the industry later scales up. Testing laboratories check product quality and regulatory compliance.
+      examples: [Corporate research and development centres, Contract research organisations, University chemistry and chemical engineering laboratories, National laboratories, Analytical testing laboratories]
+      relationship_to_naics_325: Stand-alone research and testing laboratories are classified under professional, scientific and technical services (NAICS 5417 and 541380), not NAICS 325. A laboratory located inside a manufacturing plant is usually counted with that plant.
+    crosswalk:
+      - {system: NAICS2022, code: "5417", title: Scientific Research and Development Services, note: Industry group covering physical, engineering and life sciences research.}
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: Includes chemistry and chemical engineering research.}
+      - {system: NAICS2022, code: "541380", title: Testing Laboratories and Services, note: Analytical and product testing.}
+    sources: [census-naics]
+    related: ["facility:chemical-research-laboratories", "category:engineering-services", "RELATED_TO industry:325"]
+    last_verified: 2026-12-14
+
+  - slug: chemical-recycling
+    name: Chemical recycling
+    category: Circular economy and environment
+    summary: Businesses that recover materials such as plastics, solvents and catalysts so they can be used again as feedstock or product.
+    details:
+      role: Recycling returns used materials to the value chain. It includes sorting and mechanical recovery, solvent recovery, and newer processes that break plastics down into chemical building blocks. It reduces demand for virgin feedstock and the quantity of waste needing disposal.
+      examples: [Materials recovery facilities, Solvent recovery, Plastics recycling and reprocessing, Catalyst and precious-metal recovery, Advanced (chemical) recycling of plastics]
+      relationship_to_naics_325: Classification depends on the activity. Sorting recyclables is Materials Recovery Facilities (NAICS 562920). Reformulating recycled plastics into resin compounds can fall inside NAICS 325 (325991, Custom Compounding of Purchased Resins). How newer advanced-recycling plants are classified varies with what they produce, so this crosswalk is approximate.
+    crosswalk:
+      - {system: NAICS2022, code: "562920", title: Materials Recovery Facilities, note: Sorting and preparing recyclable materials.}
+      - {system: NAICS2022, code: "562211", title: Hazardous Waste Treatment and Disposal, note: Includes some solvent and hazardous material recovery combined with treatment.}
+      - {system: NAICS2022, code: "325991", title: Custom Compounding of Purchased Resins, note: Inside NAICS 325; includes reformulating resins from recycled plastics.}
+    sources: [census-naics, epa-p2]
+    related: ["facility:chemical-recycling-facilities", "category:waste-management", "category:environmental-services", "RELATED_TO industry:325991"]
+    last_verified: 2026-12-14
+
+  - slug: waste-management
+    name: Waste management
+    category: Circular economy and environment
+    summary: Services that collect, treat and dispose of the hazardous and non-hazardous wastes generated by chemical operations.
+    details:
+      role: Chemical manufacturing produces wastes that must be treated, recycled, burned for energy recovery or disposed of under environmental rules. Specialised waste firms provide this capacity when it is not available on site.
+      examples: [Hazardous waste collection, Hazardous waste treatment and disposal, Incineration and energy recovery, Wastewater treatment services, Site remediation]
+      relationship_to_naics_325: Commercial waste firms are classified under Waste Management and Remediation Services (NAICS 562), not NAICS 325. Waste treatment units that a manufacturer runs at its own plant are counted with that plant.
+    crosswalk:
+      - {system: NAICS2022, code: "562", title: Waste Management and Remediation Services, note: Subsector covering collection, treatment, disposal and remediation.}
+      - {system: NAICS2022, code: "562112", title: Hazardous Waste Collection, note: ""}
+      - {system: NAICS2022, code: "562211", title: Hazardous Waste Treatment and Disposal, note: ""}
+      - {system: NAICS2022, code: "562213", title: Solid Waste Combustors and Incinerators, note: ""}
+      - {system: NAICS2022, code: "562910", title: Remediation Services, note: ""}
+    sources: [census-naics, epa-rcra, epa-tri]
+    related: ["facility:waste-treatment-facilities", "category:chemical-recycling", "category:environmental-services", "REGULATED_BY regulation:rcra"]
+    last_verified: 2026-12-14
+
+  - slug: equipment-manufacturing
+    name: Equipment manufacturing
+    category: Technology and equipment
+    summary: Makers of the vessels, heat exchangers, pumps, compressors, valves, piping and machinery that chemical plants are built from.
+    details:
+      role: Chemical processes run inside engineered equipment. Equipment manufacturers supply new plants and provide the replacement parts that keep existing plants running safely. Long lead times for specialised equipment are a common factor in how quickly a plant can recover from damage.
+      examples: [Pressure vessels and storage tanks, Heat exchangers and boilers, Pumps and compressors, Industrial valves, Fabricated pipe and fittings, Process furnaces]
+      relationship_to_naics_325: Equipment makers are classified under fabricated metal product and machinery manufacturing (NAICS 332 and 333), not NAICS 325. They belong to the Critical Manufacturing sector and sell to many industries besides chemicals.
+    crosswalk:
+      - {system: NAICS2022, code: "332410", title: Power Boiler and Heat Exchanger Manufacturing, note: ""}
+      - {system: NAICS2022, code: "332420", title: Metal Tank (Heavy Gauge) Manufacturing, note: ""}
+      - {system: NAICS2022, code: "332911", title: Industrial Valve Manufacturing, note: ""}
+      - {system: NAICS2022, code: "332996", title: Fabricated Pipe and Pipe Fitting Manufacturing, note: ""}
+      - {system: NAICS2022, code: "333248", title: All Other Industrial Machinery Manufacturing, note: Includes chemical processing machinery among many other types.}
+      - {system: NAICS2022, code: "333912", title: Air and Gas Compressor Manufacturing, note: ""}
+      - {system: NAICS2022, code: "333914", title: "Measuring, Dispensing, and Other Pumping Equipment Manufacturing", note: ""}
+      - {system: NAICS2022, code: "333994", title: Industrial Process Furnace and Oven Manufacturing, note: ""}
+    sources: [census-naics]
+    related: ["category:engineering-services", "category:industrial-automation", "RELATED_TO sector:critical-manufacturing"]
+    last_verified: 2026-12-14
+
+  - slug: engineering-services
+    name: Engineering services
+    category: Knowledge and services
+    summary: Engineering, design, construction-support and maintenance firms that plan, build, inspect and repair chemical facilities.
+    details:
+      role: Engineering firms design processes and plants, manage construction projects, and carry out studies such as hazard analyses. Maintenance contractors perform inspections, repairs and planned shutdown work (turnarounds).
+      examples: [Process and plant design, Engineering, procurement and construction management, Process hazard analysis facilitation, Inspection and testing, Industrial maintenance and turnaround services]
+      relationship_to_naics_325: Engineering and maintenance firms are service businesses classified under NAICS 541330 and related codes, not NAICS 325, even when their staff work full time at a chemical plant.
+    crosswalk:
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Primary classification for engineering design firms.}
+      - {system: NAICS2022, code: "541380", title: Testing Laboratories and Services, note: Inspection and materials testing.}
+      - {system: NAICS2022, code: "541690", title: Other Scientific and Technical Consulting Services, note: Includes safety and technical consulting.}
+      - {system: NAICS2022, code: "811310", title: "Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance", note: Industrial equipment repair and maintenance.}
+    sources: [census-naics]
+    related: ["category:equipment-manufacturing", "category:industrial-automation", "category:safety-and-emergency-management"]
+    last_verified: 2026-12-14
+
+  - slug: industrial-automation
+    name: Industrial automation
+    category: Technology and equipment
+    summary: Suppliers of the instruments, control systems, software and integration services that monitor and run chemical processes.
+    details:
+      role: Automation suppliers provide sensors, analyzers, control systems, safety instrumented systems and the software that connects the plant floor to business systems. System integrators configure and maintain these systems. Their products are the operational technology that industrial cybersecurity aims to protect.
+      examples: [Process instruments and analyzers, Distributed control systems and programmable logic controllers, Safety instrumented systems, Industrial software and historians, Control system integration services]
+      relationship_to_naics_325: Automation vendors and integrators are classified under instrument and electrical equipment manufacturing (NAICS 3345 and 3353) or computer systems design (NAICS 5415), not NAICS 325.
+    crosswalk:
+      - {system: NAICS2022, code: "334513", title: "Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables", note: Process instruments and control hardware.}
+      - {system: NAICS2022, code: "334516", title: Analytical Laboratory Instrument Manufacturing, note: Laboratory and process analyzers.}
+      - {system: NAICS2022, code: "335314", title: Relay and Industrial Control Manufacturing, note: Industrial controls and motor control equipment.}
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Includes control system integrators among many other IT service firms.}
+    sources: [census-naics, nist-sp-800-82r3]
+    related: ["technology:dcs", "technology:plc", "category:equipment-manufacturing", "category:engineering-services", "GUIDED_BY regulation:isa-iec-62443"]
+    last_verified: 2026-12-14
+
+  - slug: environmental-services
+    name: Environmental services
+    category: Circular economy and environment
+    summary: Consultants, laboratories and remediation firms that help chemical businesses measure, report and reduce their environmental effects.
+    details:
+      role: Environmental service providers support permitting, emissions monitoring, release reporting, pollution prevention projects and clean-up of contaminated sites. Government environmental agencies set and enforce the rules.
+      examples: [Environmental consulting and permitting support, Air and water monitoring, Environmental laboratory analysis, Site remediation, Sustainability and pollution prevention advice]
+      relationship_to_naics_325: These are service businesses and government programmes classified under NAICS 541620, 562910 and 92411, not NAICS 325.
+    crosswalk:
+      - {system: NAICS2022, code: "541620", title: Environmental Consulting Services, note: Primary classification for environmental consultants.}
+      - {system: NAICS2022, code: "541380", title: Testing Laboratories and Services, note: Environmental sample analysis.}
+      - {system: NAICS2022, code: "562910", title: Remediation Services, note: Clean-up of contaminated sites.}
+      - {system: NAICS2022, code: "92411", title: "Administration of Air and Water Resource and Solid Waste Management Programs", note: Government environmental programme administration.}
+    sources: [census-naics, epa-tri, epa-p2]
+    related: ["category:waste-management", "category:chemical-recycling", "GUIDED_BY regulation:iso-14001"]
+    last_verified: 2026-12-14
+
+  - slug: safety-and-emergency-management
+    name: Safety and emergency management
+    category: Knowledge and services
+    summary: Fire services, hazardous materials responders, safety consultants, trainers and security providers that help prevent incidents and respond when they occur.
+    details:
+      role: Chemical facilities plan for emergencies together with local fire departments, emergency planning committees and specialised response contractors. Safety consultants and trainers support hazard analysis and workforce competence, and security firms provide guard and monitoring services.
+      examples: [Public fire departments and hazardous materials teams, Industrial emergency response contractors, Process safety consulting, Safety and emergency response training, Security guard and security system services]
+      relationship_to_naics_325: Public responders are government activities (NAICS 922) and belong to the Emergency Services sector. Private safety, training and security providers are service businesses. None are NAICS 325 establishments; a plant's own emergency response team is counted with the plant.
+    crosswalk:
+      - {system: NAICS2022, code: "922160", title: Fire Protection, note: Government fire departments.}
+      - {system: NAICS2022, code: "922190", title: "Other Justice, Public Order, and Safety Activities", note: Includes government emergency planning and management offices.}
+      - {system: NAICS2022, code: "541690", title: Other Scientific and Technical Consulting Services, note: Includes safety consulting.}
+      - {system: NAICS2022, code: "611430", title: Professional and Management Development Training, note: Includes workplace safety training providers.}
+      - {system: NAICS2022, code: "561612", title: Security Guards and Patrol Services, note: ""}
+      - {system: NAICS2022, code: "561621", title: Security Systems Services (except Locksmiths), note: ""}
+    sources: [census-naics, fema-preparedness, epa-epcra]
+    related: ["category:engineering-services", "RELATED_TO sector:emergency-services", "REGULATED_BY regulation:epcra", "REGULATED_BY regulation:osha-psm"]
+    last_verified: 2026-12-14

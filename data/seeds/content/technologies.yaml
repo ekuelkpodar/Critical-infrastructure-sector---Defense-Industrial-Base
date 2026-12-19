@@ -1,0 +1,957 @@
+table: technologies
+items:
+  - slug: ics
+    name: Industrial control systems (ICS)
+    category: Control systems
+    summary: Industrial control systems are the combined hardware and software that measure, control and automate physical processes such as reactions, distillation, blending and utilities. ICS is the umbrella term covering DCS, PLC, SCADA and the safety systems that sit beside them.
+    details:
+      layer: ot
+      what_it_does: Reads measurements such as temperature, pressure, flow and level, compares them with targets set by operators and engineers, and adjusts valves, pumps and other equipment to keep the process where it should be.
+      why_it_matters: Chemical processes run continuously or in tightly sequenced batches and often cannot be operated by hand at scale. The control system is what keeps production stable, product on specification and the process inside its safe operating limits.
+      role_in_manufacturing: Forms the operational core of a plant, linking field instruments to controllers, operator screens and plant data systems so that people can supervise many process units from a control room.
+      related_systems:
+        - Distributed control systems and programmable logic controllers that execute the control logic
+        - Human-machine interfaces used by operators
+        - Process historians and manufacturing execution systems that consume control data
+        - Safety instrumented systems, which are kept independent of basic control
+      safety_considerations: A control system fault or unauthorised change can move a process outside safe limits. Control systems are therefore treated as one protection layer among several, and are designed, changed and maintained under engineering change management.
+      defensive_practices:
+        - Maintain an authorised inventory of control system assets and their owners
+        - Separate control networks from business networks and restrict the communication between them
+        - Govern remote access and require strong authentication for it
+        - Keep tested, offline copies of control logic and configurations
+        - Route every change through management of change with safety review
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security
+        - ISA/IEC 62443 series on industrial automation and control system security
+        - CISA Industrial Control Systems resources
+    sources: [nist-sp-800-82r3, cisa-ics, isa-62443]
+    related:
+      - technology:ot
+      - technology:dcs
+      - technology:plc
+      - technology:scada
+      - technology:sis
+      - "PROTECTED_BY control:it-ot-separation"
+      - "PROTECTED_BY control:asset-inventory"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-14
+
+  - slug: ot
+    name: Operational technology (OT)
+    category: Control systems
+    summary: Operational technology is the broad family of programmable systems and devices that interact with the physical world, by sensing it or by causing a direct change in it. In a chemical plant, OT is everything from field instruments and controllers to the operator workstations and servers that run the process.
+    details:
+      layer: ot
+      what_it_does: Monitors and controls physical equipment and processes, in contrast to information technology (IT), which stores and processes business information.
+      why_it_matters: OT priorities differ from IT priorities. Safety, availability and predictable behaviour usually come first, equipment may stay in service for decades, and a reboot or an untested update can interrupt production or affect safety.
+      role_in_manufacturing: Provides the real-time layer that runs production, utilities, storage and loading, and supplies the data that planning, quality and maintenance systems rely on.
+      related_systems:
+        - Industrial control systems (DCS, PLC, SCADA)
+        - Safety instrumented systems
+        - Building and utility automation
+        - Enterprise IT systems that exchange production and business data with OT
+      safety_considerations: Because OT acts on physical equipment, security measures that are routine in IT, such as active scanning, automatic patching or forced restarts, need to be assessed for process and safety consequences before use.
+      defensive_practices:
+        - Define and document the boundary between IT and OT and control traffic across it
+        - Apply security changes through engineering change management with operations and safety input
+        - Prefer passive monitoring methods that do not disturb control equipment
+        - Plan for long equipment lifecycles, including compensating controls for systems that cannot be updated
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security
+        - NIST Cybersecurity Framework 2.0
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-sp-800-82r3, nist-csf-2, cisa-cpg]
+    related:
+      - technology:ics
+      - technology:erp
+      - technology:iiot
+      - "PROTECTED_BY control:it-ot-separation"
+      - "PROTECTED_BY control:engineering-change-management"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: dcs
+    name: Distributed control system (DCS)
+    category: Control systems
+    summary: A distributed control system is an integrated control platform in which many controllers, spread across a plant, are coordinated through shared operator stations and engineering tools. It is the usual choice for large continuous processes such as petrochemical, fertilizer and industrial gas production.
+    details:
+      layer: ot
+      what_it_does: Runs thousands of regulatory control loops and sequences, presents the process to operators on consoles, manages alarms and records what happened.
+      why_it_matters: Continuous chemical processes have many interacting variables. A DCS lets a small team supervise a whole unit consistently and respond quickly to disturbances.
+      role_in_manufacturing: Acts as the basic process control system for a unit or site and as the main source of process data for historians, advanced control and production reporting.
+      related_systems:
+        - Field instrumentation and final control elements such as valves
+        - Human-machine interfaces and alarm systems
+        - Process historians and advanced process control applications
+        - Safety instrumented systems, engineered as a separate layer
+      safety_considerations: The DCS is typically credited as the basic process control layer in a layers-of-protection analysis. Poorly managed alarms, overrides or logic changes can erode that layer, so these are governed by procedure.
+      defensive_practices:
+        - Restrict engineering workstation access and controller programming rights to authorised personnel
+        - Keep version-controlled, offline backups of controller configurations and graphics
+        - Apply vendor-qualified updates during planned windows after testing
+        - Limit and monitor connections between the DCS and other networks
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CCPS guidance on process control and layers of protection
+    sources: [nist-sp-800-82r3, isa-62443, ccps]
+    related:
+      - technology:ics
+      - technology:hmi
+      - technology:process-historian
+      - technology:sis
+      - "PROTECTED_BY control:secure-configuration-management"
+      - "PROTECTED_BY control:tested-software-updates"
+    last_verified: 2026-12-14
+
+  - slug: plc
+    name: Programmable logic controller (PLC)
+    category: Control systems
+    summary: A programmable logic controller is a rugged industrial computer that reads inputs from sensors and switches, runs a stored program and drives outputs such as motors and valves. PLCs are common on packaged equipment, batch units, utilities and material handling.
+    details:
+      layer: ot
+      what_it_does: Executes control logic in a fast, repeating cycle, handling sequencing, interlocks and discrete control for a machine or process section.
+      why_it_matters: PLCs are dependable, widely understood and suited to harsh environments, which makes them the workhorse of equipment-level automation across the sector.
+      role_in_manufacturing: Controls skids, packaging lines, water treatment, compressors and similar equipment, often reporting to a DCS or SCADA system for supervision.
+      related_systems:
+        - Sensors, drives and actuators wired to the controller
+        - Human-machine interface panels
+        - SCADA and DCS platforms that supervise the PLC
+        - Engineering software used to program and maintain it
+      safety_considerations: A general-purpose PLC is not a safety system unless it is specifically designed, certified and applied as one. Changes to PLC logic can alter interlocks and must follow management of change.
+      defensive_practices:
+        - Control who can connect programming tools and where from
+        - Use controller features that restrict or record program changes where available
+        - Keep known-good program backups offline and compare them periodically with running logic
+        - Place controllers in segmented network zones with only the communication they need
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Industrial Control Systems resources
+    sources: [nist-sp-800-82r3, isa-62443, cisa-ics]
+    related:
+      - technology:ics
+      - technology:scada
+      - technology:hmi
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:secure-backups"
+    last_verified: 2026-12-14
+
+  - slug: scada
+    name: Supervisory control and data acquisition (SCADA)
+    category: Control systems
+    summary: SCADA systems gather data from, and send supervisory commands to, equipment spread over a wide area. In the chemical sector they are typical for pipelines, tank farms, terminals, remote utilities and distributed industrial gas assets.
+    details:
+      layer: ot
+      what_it_does: Collects measurements from remote controllers over communication links, displays them centrally, raises alarms and lets operators issue supervisory commands.
+      why_it_matters: Many chemical operations extend beyond one fence line. SCADA gives operators visibility of dispersed assets without staffing every location.
+      role_in_manufacturing: Supervises geographically distributed storage, transfer and utility systems and connects them to central operations.
+      related_systems:
+        - Remote terminal units and PLCs at field sites
+        - Telecommunications links such as fibre, radio and cellular
+        - Central servers, historians and operator displays
+        - Maintenance and dispatch systems that use SCADA data
+      safety_considerations: Loss of communications or misleading data can leave operators without an accurate picture. Remote sites are normally designed to remain in, or move to, a safe state on their own if the supervisory link is lost.
+      defensive_practices:
+        - Protect and monitor the communication paths to remote sites
+        - Authenticate remote connections and restrict them to defined endpoints
+        - Maintain procedures for operating safely when supervisory visibility is degraded
+        - Log supervisory commands and review unusual activity
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Industrial Control Systems resources
+    sources: [nist-sp-800-82r3, isa-62443, cisa-ics]
+    related:
+      - technology:ics
+      - technology:plc
+      - technology:hmi
+      - "PROTECTED_BY control:controlled-communication"
+      - "PROTECTED_BY control:industrial-network-monitoring"
+    last_verified: 2026-12-14
+
+  - slug: hmi
+    name: Human-machine interface (HMI)
+    category: Control systems
+    summary: A human-machine interface is the screen, panel or console through which operators see the state of the process and act on it. It turns raw signals into graphics, trends and alarms that people can interpret.
+    details:
+      layer: ot
+      what_it_does: Displays live process values and equipment status, presents alarms, and accepts operator actions such as changing a setpoint or starting a sequence.
+      why_it_matters: Operators make decisions based on what the HMI shows. Clear, trustworthy displays support good decisions, and confusing or inaccurate ones contribute to error.
+      role_in_manufacturing: Provides the operator's window into DCS, PLC and SCADA systems in control rooms and at local equipment panels.
+      related_systems:
+        - Controllers that supply the data and execute operator commands
+        - Alarm management systems
+        - Process historians used for trends
+        - Operator training simulators
+      safety_considerations: Human factors matter. Display design, alarm prioritisation and operator workload all influence how well abnormal situations are recognised and handled.
+      defensive_practices:
+        - Give each operator an individual account with role-appropriate permissions where the platform supports it
+        - Harden HMI workstations and remove software and services that are not needed
+        - Restrict removable media and internet access on operator stations
+        - Train operators to report displays or behaviour that look wrong
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CCPS guidance on human factors and alarm management
+    sources: [nist-sp-800-82r3, isa-62443, ccps]
+    related:
+      - technology:dcs
+      - technology:plc
+      - technology:scada
+      - safety:alarm-management
+      - safety:human-factors
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:human-oversight"
+    last_verified: 2026-12-14
+
+  - slug: industrial-sensors
+    name: Industrial sensors
+    category: Instrumentation
+    summary: Industrial sensors detect physical or chemical conditions, such as temperature, pressure, flow, level, vibration or gas concentration, and convert them into signals that control and monitoring systems can use.
+    details:
+      layer: ot
+      what_it_does: Measures a property of the process, equipment or surrounding area and reports it continuously or when a threshold is crossed.
+      why_it_matters: Every control action, alarm and safety function depends on a measurement. If the measurement is wrong or missing, the systems and people relying on it are working blind.
+      role_in_manufacturing: Supplies the raw data for process control, quality assurance, equipment health monitoring, environmental monitoring and gas or fire detection.
+      related_systems:
+        - Transmitters and input modules that carry sensor signals to controllers
+        - Control and safety systems that act on the measurements
+        - Historians and analytics that use sensor data over time
+        - Calibration and maintenance management systems
+      safety_considerations: Sensors drift, foul and fail. Critical measurements are often duplicated or cross-checked, and sensors used in safety functions are proof-tested on a defined schedule.
+      defensive_practices:
+        - Include sensors and smart field devices in the asset inventory
+        - Control access to device configuration tools and calibration settings
+        - Cross-check critical measurements against independent indications
+        - Manage configuration changes to instruments under management of change
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - IEC 61511 for sensors used in safety instrumented functions
+        - CCPS guidance on mechanical integrity and instrument reliability
+    sources: [nist-sp-800-82r3, iec-61511, ccps]
+    related:
+      - technology:instrumentation
+      - technology:sis
+      - technology:iiot
+      - safety:mechanical-integrity
+      - "PROTECTED_BY control:asset-inventory"
+    last_verified: 2026-12-14
+
+  - slug: instrumentation
+    name: Industrial instrumentation
+    category: Instrumentation
+    summary: Industrial instrumentation is the complete measurement and actuation chain of a plant, including sensors, transmitters, analysers, control valves and the wiring or networks that connect them. It is the discipline that makes a process observable and controllable.
+    details:
+      layer: ot
+      what_it_does: Measures process conditions, transmits the signals to control systems and carries commands back to final elements such as control valves and variable-speed drives.
+      why_it_matters: Product quality, energy efficiency, emissions performance and safety all depend on accurate measurement and reliable actuation.
+      role_in_manufacturing: Connects the physical process to the control room. Instrument and control engineers specify, install, calibrate and maintain this equipment throughout the life of the plant.
+      related_systems:
+        - Sensors and online analysers
+        - Control valves, actuators and drives
+        - Fieldbus and device networks
+        - Instrument asset management and calibration systems
+      safety_considerations: Instruments must be suitable for the process fluid and the area in which they are installed, including areas where flammable atmospheres may be present. Bypasses and overrides on instruments are controlled by procedure.
+      defensive_practices:
+        - Record instrument configurations and keep backups of smart device settings
+        - Restrict use of handheld and software configuration tools to trained, authorised staff
+        - Verify instrument settings after maintenance and before return to service
+        - Treat instrument asset management servers as OT assets within segmented zones
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - IEC 61511 for safety-related instrumentation
+    sources: [nist-sp-800-82r3, isa-62443, iec-61511]
+    related:
+      - technology:industrial-sensors
+      - technology:dcs
+      - technology:sis
+      - "PROTECTED_BY control:configuration-management"
+      - "PROTECTED_BY control:approved-maintenance-procedures"
+    last_verified: 2026-12-14
+
+  - slug: process-historian
+    name: Process historian
+    category: Operations software
+    summary: A process historian is a database built to store large volumes of time-stamped process data, such as temperatures, flows and valve positions, over months and years. It is the plant's long-term memory.
+    details:
+      layer: ot
+      what_it_does: Collects values from control systems at high frequency, compresses and stores them, and serves them to engineers, analysts and other applications as trends and reports.
+      why_it_matters: Historical data supports troubleshooting, process optimisation, environmental and quality reporting, and incident investigation.
+      role_in_manufacturing: Sits between the control layer and business systems, and is often the main route by which process data reaches users outside the control room.
+      related_systems:
+        - DCS, PLC and SCADA systems that supply data
+        - Manufacturing execution and quality systems
+        - Analytics, digital twin and predictive maintenance applications
+        - Enterprise reporting tools
+      safety_considerations: Historians are normally not safety-critical, but investigations and compliance records depend on their integrity. Because they bridge OT and IT, they are a common place where network separation is either enforced or weakened.
+      defensive_practices:
+        - Place historians that serve business users in an intermediate zone between OT and IT
+        - Design data flows so that information moves out of the control network without allowing inbound control
+        - Restrict write access and administrative access to the historian
+        - Back up historian data and configuration and test restoration
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - technology:dcs
+      - technology:mes
+      - technology:predictive-maintenance
+      - "PROTECTED_BY control:it-ot-separation"
+      - "PROTECTED_BY control:controlled-communication"
+    last_verified: 2026-12-14
+
+  - slug: mes
+    name: Manufacturing execution system (MES)
+    category: Operations software
+    summary: A manufacturing execution system manages and records production as it happens, translating the business plan into work on the plant floor and reporting back what was actually made. It links planning systems to the control layer.
+    details:
+      layer: cross
+      what_it_does: Schedules and dispatches production orders, manages recipes and batch records, tracks materials and genealogy, and collects production and quality results.
+      why_it_matters: It provides traceability and consistency, which are especially important for batch, specialty and pharmaceutical chemical production where each lot must be documented.
+      role_in_manufacturing: Coordinates what to make, with which materials and procedures, and captures the record of how it was made.
+      related_systems:
+        - Enterprise resource planning for orders and inventory
+        - Batch control and DCS or PLC systems for execution
+        - Laboratory and quality management systems
+        - Process historians
+      safety_considerations: Recipe and procedure data managed in the MES can influence how a batch is run. Changes to master recipes and electronic work instructions are controlled and reviewed.
+      defensive_practices:
+        - Define and limit the interfaces between MES, ERP and control systems
+        - Apply role-based access and approval workflows to recipe and master data changes
+        - Keep audit trails of production record changes
+        - Include MES in backup, restoration testing and continuity planning
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - NIST Cybersecurity Framework 2.0
+    sources: [nist-sp-800-82r3, isa-62443, nist-csf-2]
+    related:
+      - technology:erp
+      - technology:process-historian
+      - technology:qms
+      - technology:dcs
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:business-continuity"
+    last_verified: 2026-12-14
+
+  - slug: erp
+    name: Enterprise resource planning (ERP)
+    category: Enterprise systems
+    summary: Enterprise resource planning software runs the core business processes of a company, including orders, purchasing, inventory, finance, maintenance planning and logistics, on a shared database.
+    details:
+      layer: enterprise_it
+      what_it_does: Records and coordinates commercial and administrative transactions so that sales, supply chain, finance and operations work from the same information.
+      why_it_matters: Plants make what the business system tells them is needed and ship what it authorises. If ERP is unavailable, production and distribution can stall even when the plant itself is healthy.
+      role_in_manufacturing: Provides demand, order and inventory information to production planning and receives production, quality and shipment confirmations in return.
+      related_systems:
+        - Manufacturing execution systems
+        - Supply chain, logistics and customer systems
+        - Maintenance and asset management
+        - Regulatory and product stewardship systems
+      safety_considerations: ERP does not control the process, but it holds information used for safe operations, such as material data, shipping documentation and maintenance schedules. Loss of that information can complicate safe and compliant operation.
+      defensive_practices:
+        - Protect ERP accounts with multifactor authentication and least privilege
+        - Limit and monitor integration accounts that connect ERP to plant systems
+        - Maintain tested backups and manual fallback procedures for order-to-ship processes
+        - Manage third-party and cloud provider access through supplier governance
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - ISO/IEC 27001
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-csf-2, iso-27001, cisa-cpg]
+    related:
+      - technology:mes
+      - technology:ot
+      - technology:industrial-cloud
+      - "PROTECTED_BY control:multifactor-authentication"
+      - "PROTECTED_BY control:business-continuity"
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-14
+
+  - slug: sis
+    name: Safety instrumented system (SIS)
+    category: Safety systems
+    summary: A safety instrumented system is an independent set of sensors, logic solvers and final elements designed to take a process to a safe state when defined hazardous conditions are detected. It acts when normal control and operator response have not been enough.
+    details:
+      layer: safety
+      what_it_does: Continuously monitors specific process conditions and, when a trip point is reached, automatically carries out a predefined safe action such as closing a valve or stopping a feed.
+      why_it_matters: It is one of the engineered layers of protection that stand between a process upset and a serious incident, and it is designed to a specified level of reliability.
+      role_in_manufacturing: Operates in the background, separate from the basic process control system, and is specified, tested and maintained through a defined safety lifecycle.
+      related_systems:
+        - Dedicated sensors and final elements for each safety function
+        - The basic process control system, from which it is kept independent
+        - Alarm systems and operator procedures
+        - Fire and gas detection systems
+      safety_considerations: The integrity of a safety function depends on correct design, independence, periodic proof testing and strict control of bypasses and changes. A safety system that has been altered, bypassed or left untested may not act when needed.
+      defensive_practices:
+        - Keep the SIS logically and, where practical, physically separated from control and business networks
+        - Restrict engineering access and use the controller's physical or logical program-protection features in normal operation
+        - Manage every bypass, override and logic change through authorised procedures with safety review
+        - Include cybersecurity in the safety lifecycle and in periodic assessments of the system
+        - Monitor for unexpected changes to safety system configuration
+      standards_and_resources:
+        - IEC 61511, Functional safety - safety instrumented systems for the process industry sector
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CCPS guidance on independent protection layers
+    sources: [iec-61511, nist-sp-800-82r3, isa-62443, ccps]
+    related:
+      - technology:dcs
+      - technology:industrial-sensors
+      - safety:functional-safety
+      - safety:independent-protection-layers
+      - "PROTECTED_BY control:safety-system-independence"
+      - "PROTECTED_BY control:engineering-change-management"
+      - "GUIDED_BY regulation:iec-61511"
+    last_verified: 2026-12-14
+
+  - slug: iiot
+    name: Industrial Internet of Things (IIoT)
+    category: Connected industry
+    summary: The Industrial Internet of Things refers to networked sensors, devices and gateways that collect industrial data and share it with analytics platforms, often outside the traditional control system architecture.
+    details:
+      layer: cross
+      what_it_does: Adds measurement points and connectivity, for example wireless vibration, corrosion or tank-level sensors, and sends the data to on-site or cloud applications.
+      why_it_matters: It makes it affordable to monitor equipment and conditions that were previously checked only by manual rounds, supporting reliability, energy and environmental performance.
+      role_in_manufacturing: Supplements the control system with additional monitoring data for maintenance, logistics and optimisation, usually without directly controlling the process.
+      related_systems:
+        - Edge computing gateways
+        - Industrial cloud platforms
+        - Predictive maintenance and analytics applications
+        - Existing control and historian systems
+      safety_considerations: Devices added outside the engineered control architecture can create unplanned connections. Monitoring-only devices should not be able to influence control or safety functions, and equipment must be suitable for the area in which it is installed.
+      defensive_practices:
+        - Inventory connected devices and assign an owner to each
+        - Place IIoT devices in their own network zones with defined, limited data paths
+        - Change default credentials and manage device software updates through their lifecycle
+        - Evaluate suppliers and cloud services before connecting plant data to them
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - technology:edge-computing
+      - technology:industrial-cloud
+      - technology:predictive-maintenance
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:supplier-governance"
+    last_verified: 2026-12-14
+
+  - slug: edge-computing
+    name: Edge computing
+    category: Connected industry
+    summary: Edge computing places data processing close to where data is produced, on gateways or small servers at the plant, instead of sending everything to a distant data centre.
+    details:
+      layer: cross
+      what_it_does: Collects, filters and analyses data locally, runs time-sensitive applications near the process and forwards selected results to central or cloud systems.
+      why_it_matters: Local processing reduces dependence on external connectivity, shortens response times for analytics and limits how much raw plant data leaves the site.
+      role_in_manufacturing: Hosts data collection, protocol translation, local analytics and machine learning models that support operators and maintenance teams.
+      related_systems:
+        - IIoT sensors and device networks
+        - Control systems and historians as data sources
+        - Industrial cloud platforms
+        - Industrial AI and predictive maintenance applications
+      safety_considerations: Edge devices often connect to both plant and external networks, so they can become an unintended bridge. Applications that advise operators should fail in a way that leaves existing control and safety functions unaffected.
+      defensive_practices:
+        - Treat edge gateways as boundary devices and harden them accordingly
+        - Restrict them to outbound, purpose-specific communication where possible
+        - Manage their software, certificates and remote administration centrally
+        - Monitor them for unexpected connections or configuration changes
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, isa-62443]
+    related:
+      - technology:iiot
+      - technology:industrial-cloud
+      - technology:industrial-ai
+      - "PROTECTED_BY control:controlled-communication"
+      - "PROTECTED_BY control:secure-configuration-management"
+    last_verified: 2026-12-14
+
+  - slug: industrial-cloud
+    name: Industrial cloud computing
+    category: Connected industry
+    summary: Industrial cloud computing uses remotely hosted computing and storage services for manufacturing data, analytics and business applications. It offers scalable capacity without the plant owning the underlying infrastructure.
+    details:
+      layer: enterprise_it
+      what_it_does: Stores and analyses data from many sites, hosts enterprise applications and provides shared tools for engineering, supply chain and performance monitoring.
+      why_it_matters: It enables fleet-wide comparison, advanced analytics and collaboration that would be costly to build at each site.
+      role_in_manufacturing: Typically supports monitoring, optimisation and planning functions. Real-time control and safety functions normally remain on site.
+      related_systems:
+        - Edge gateways that send plant data to the cloud
+        - Enterprise resource planning and supply chain applications
+        - Digital twins and analytics services
+        - Identity and access management services
+      safety_considerations: Operations should be able to continue safely if a cloud service or the connection to it is unavailable. Any path by which a cloud application could change plant settings needs deliberate design, authorisation and human oversight.
+      defensive_practices:
+        - Understand the division of security responsibilities between the provider and the organisation
+        - Protect cloud accounts with multifactor authentication and least privilege
+        - Review cloud configurations regularly to catch unintended exposure
+        - Classify plant data and decide what may leave the site
+        - Include cloud dependencies in continuity and recovery planning
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - ISO/IEC 27001
+        - NIST SP 800-82 Rev. 3
+    sources: [nist-csf-2, iso-27001, nist-sp-800-82r3]
+    related:
+      - technology:edge-computing
+      - technology:erp
+      - technology:digital-twins
+      - threat:misconfiguration
+      - "PROTECTED_BY control:supplier-governance"
+      - "PROTECTED_BY control:multifactor-authentication"
+    last_verified: 2026-12-14
+
+  - slug: robotics
+    name: Robotics
+    category: Connected industry
+    summary: Robotics in the chemical sector covers automated machines that handle, package, sample, inspect or move materials, reducing the need for people to perform repetitive or hazardous tasks.
+    details:
+      layer: ot
+      what_it_does: Performs physical tasks such as palletising, drum and bag handling, laboratory sample preparation, and inspection of tanks, pipe racks or confined spaces using mobile or remotely operated units.
+      why_it_matters: Robots can improve consistency and remove workers from exposure to chemicals, heights, confined spaces and heavy lifting.
+      role_in_manufacturing: Most common in packaging, warehousing, laboratories and inspection, complementing process automation in the production units.
+      related_systems:
+        - PLCs and machine safety controllers
+        - Warehouse and manufacturing execution systems
+        - Vision and sensing systems
+        - Maintenance and inspection data systems
+      safety_considerations: Robots introduce moving-machinery hazards and need guarding, safe operating zones and safe maintenance procedures. Mobile equipment used in process areas must be suitable for the atmosphere it may encounter.
+      defensive_practices:
+        - Include robot controllers and their engineering tools in the OT asset inventory
+        - Segment robot cells and restrict remote vendor access to governed sessions
+        - Control program changes through management of change
+        - Verify safety functions after software or configuration updates
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, isa-62443]
+    related:
+      - technology:plc
+      - technology:mes
+      - "PROTECTED_BY control:remote-access-governance"
+      - "PROTECTED_BY control:engineering-change-management"
+    last_verified: 2026-12-14
+
+  - slug: digital-twins
+    name: Digital twins
+    category: Analytics and AI
+    summary: A digital twin is a virtual model of a piece of equipment, a process unit or a whole plant that is kept in step with its real counterpart using operating data. It lets people study and test behaviour without touching the live process.
+    details:
+      layer: cross
+      what_it_does: Combines engineering models and live or historical data to simulate how the asset behaves, compare expected with actual performance and explore what-if scenarios.
+      why_it_matters: It supports design decisions, operator training, troubleshooting and optimisation while avoiding trial and error on operating equipment.
+      role_in_manufacturing: Used for operator training simulators, process optimisation studies, equipment health assessment and planning of changes or turnarounds.
+      related_systems:
+        - Process historians and control systems as data sources
+        - Engineering design and simulation tools
+        - Industrial AI and predictive maintenance
+        - Cloud or on-site computing platforms
+      safety_considerations: A model is only as good as its assumptions and data. Recommendations from a twin should be validated and applied through normal operating and change procedures, not written directly to the process.
+      defensive_practices:
+        - Protect detailed plant models and engineering data as sensitive information
+        - Keep the data path from plant to twin one-directional unless a write-back path has been formally engineered and approved
+        - Control access to simulation and model environments
+        - Validate models after significant plant changes
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - NIST Cybersecurity Framework 2.0
+    sources: [nist-sp-800-82r3, nist-csf-2, applied-insight-editorial]
+    related:
+      - technology:process-historian
+      - technology:industrial-ai
+      - technology:predictive-maintenance
+      - threat:information-theft
+      - "PROTECTED_BY control:controlled-communication"
+    last_verified: 2026-12-14
+
+  - slug: predictive-maintenance
+    name: Predictive maintenance
+    category: Analytics and AI
+    summary: Predictive maintenance uses equipment condition data, such as vibration, temperature and performance trends, to anticipate failures so that repairs can be planned before a breakdown occurs.
+    details:
+      layer: cross
+      what_it_does: Monitors the health of pumps, compressors, heat exchangers, valves and other equipment, detects developing problems and estimates when intervention is needed.
+      why_it_matters: Unplanned equipment failure is a leading cause of lost production and can contribute to loss-of-containment events. Earlier warning improves reliability and supports mechanical integrity.
+      role_in_manufacturing: Informs maintenance planning and turnaround scope and complements inspection and preventive maintenance programmes.
+      related_systems:
+        - Condition monitoring sensors and IIoT devices
+        - Process historians
+        - Maintenance management systems
+        - Industrial AI and analytics platforms
+      safety_considerations: Predictions supplement, and do not replace, required inspections and tests of safety-critical equipment. Decisions to defer maintenance on the basis of a model need engineering review.
+      defensive_practices:
+        - Keep monitoring systems separate from control functions
+        - Govern vendor remote monitoring connections and data sharing
+        - Check data quality so that decisions are not based on faulty or manipulated inputs
+        - Include monitoring platforms in the asset inventory and update process
+      standards_and_resources:
+        - CCPS guidance on mechanical integrity and asset integrity management
+        - NIST SP 800-82 Rev. 3
+    sources: [ccps, nist-sp-800-82r3, applied-insight-editorial]
+    related:
+      - technology:iiot
+      - technology:industrial-ai
+      - technology:process-historian
+      - safety:mechanical-integrity
+      - "PROTECTED_BY control:supplier-governance"
+    last_verified: 2026-12-14
+
+  - slug: industrial-ai
+    name: Industrial AI
+    category: Analytics and AI
+    summary: Industrial AI applies machine learning and related techniques to manufacturing data in order to detect patterns, predict outcomes and recommend actions. In chemical plants it usually advises people or supervisory systems, with engineered controls still running the process.
+    details:
+      layer: cross
+      what_it_does: Learns from historical and live data to estimate product quality, detect anomalies, forecast demand or equipment condition and suggest operating adjustments.
+      why_it_matters: It can find improvements in yield, energy use and reliability that are hard to see in complex, interacting data, and can help operators notice abnormal situations sooner.
+      role_in_manufacturing: Used for soft sensors, anomaly detection, optimisation advice, scheduling support and document or knowledge search for engineers.
+      related_systems:
+        - Process historians and laboratory data
+        - Advanced process control and optimisation layers
+        - Edge and cloud computing platforms
+        - Digital twins
+      safety_considerations: Models can be wrong, particularly outside the conditions they were trained on. Their outputs should be bounded by engineered limits, reviewed by qualified people and kept separate from safety instrumented functions.
+      defensive_practices:
+        - Keep a human in the loop for decisions that affect the process, with clear authority to reject recommendations
+        - Protect training data, models and their update pipelines from unauthorised change
+        - Monitor model performance and retire or retrain models that drift
+        - Avoid entering sensitive plant or security information into external AI services without approval
+        - Apply management of change when introducing or modifying AI that influences operations
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-82 Rev. 3
+        - CCPS guidance on human factors
+    sources: [nist-csf-2, nist-sp-800-82r3, ccps, applied-insight-editorial]
+    related:
+      - technology:digital-twins
+      - technology:predictive-maintenance
+      - technology:ai-process-optimization
+      - threat:ai-social-engineering
+      - "PROTECTED_BY control:human-oversight"
+      - "PROTECTED_BY control:engineering-change-management"
+    last_verified: 2026-12-14
+
+  - slug: qms
+    name: Quality management systems (QMS)
+    category: Operations software
+    summary: A quality management system is the set of processes, records and supporting software that ensures products consistently meet specifications and customer or regulatory requirements. It commonly includes laboratory information management.
+    details:
+      layer: enterprise_it
+      what_it_does: Manages specifications, sampling plans, test results, certificates of analysis, deviations, corrective actions and document control.
+      why_it_matters: Customers in agriculture, healthcare, electronics, water treatment and many other fields rely on chemical products meeting specification. Quality records are also the evidence used in audits and investigations.
+      role_in_manufacturing: Decides whether raw materials can be used and whether finished lots can be released, and feeds lessons from deviations back into operations.
+      related_systems:
+        - Laboratory information management systems and analytical instruments
+        - Manufacturing execution systems and batch records
+        - Enterprise resource planning for lot status and shipping
+        - Document management and training systems
+      safety_considerations: Off-specification material can behave unexpectedly in a customer's process or product. Integrity of test results and release decisions is therefore a product safety matter as well as a commercial one.
+      defensive_practices:
+        - Protect the integrity of quality data with access control and audit trails
+        - Restrict who can change specifications and release status
+        - Secure laboratory instruments and their workstations as managed assets
+        - Back up quality records and test that they can be restored
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - ISO/IEC 27001
+    sources: [nist-csf-2, iso-27001, applied-insight-editorial]
+    related:
+      - technology:mes
+      - technology:erp
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:secure-backups"
+    last_verified: 2026-12-14
+
+  - slug: ai-process-optimization
+    name: AI-assisted process optimisation
+    category: Emerging technologies
+    summary: AI-assisted process optimisation uses machine learning alongside engineering models to recommend operating conditions that improve yield, energy use or throughput. It builds on established advanced process control and real-time optimisation practice.
+    details:
+      layer: cross
+      what_it_does: Analyses plant data to identify better setpoints or operating strategies and presents them to operators or to a supervisory optimisation layer that works within engineered limits.
+      why_it_matters: Small efficiency gains in large continuous processes can translate into meaningful reductions in energy use, emissions and raw material consumption.
+      role_in_manufacturing: An advisory or supervisory layer above basic control, most often applied to energy-intensive units and to quality prediction where laboratory results arrive slowly.
+      related_systems:
+        - Distributed control systems and advanced process control
+        - Process historians
+        - Digital twins
+        - Edge and cloud computing
+      safety_considerations: Optimisers tend to push a process towards its constraints. Limits must be engineered and enforced by the control system, safety functions must remain independent, and operators need to understand and be able to override recommendations.
+      defensive_practices:
+        - Introduce optimisation applications through management of change with process safety review
+        - Enforce hard limits in the control layer instead of relying on the model
+        - Protect models and their data pipelines from unauthorised modification
+        - Keep operators informed about what the application is doing and why
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - CCPS guidance on management of change and human factors
+    sources: [nist-sp-800-82r3, ccps, applied-insight-editorial]
+    related:
+      - technology:industrial-ai
+      - technology:dcs
+      - technology:digital-twins
+      - safety:moc
+      - "PROTECTED_BY control:human-oversight"
+    last_verified: 2026-12-14
+
+  - slug: autonomous-laboratories
+    name: Autonomous and self-driving laboratories
+    category: Emerging technologies
+    summary: Autonomous laboratories combine laboratory robotics, automated analysis and AI-guided experiment planning so that cycles of designing, running and learning from experiments can proceed with limited manual handling. They are a research-stage approach to speeding up discovery of materials, catalysts and formulations.
+    details:
+      layer: cross
+      what_it_does: Plans experiments using algorithms, carries them out with automated equipment, analyses the results and uses them to choose the next experiments.
+      why_it_matters: It can shorten development time for new products and reduce the number of manual experiments and the amount of material needed.
+      role_in_manufacturing: Sits in research and development, upstream of production. Results still need conventional scale-up, hazard assessment and regulatory review before commercial use.
+      related_systems:
+        - Laboratory robotics and automated analytical instruments
+        - Laboratory information management systems
+        - Computational chemistry and materials informatics
+        - Research data platforms
+      safety_considerations: Automated systems can run unattended and may propose conditions outside previous experience. Laboratories set boundaries on permitted materials and conditions and retain human review of experimental plans and hazards.
+      defensive_practices:
+        - Protect research data and models as valuable intellectual property
+        - Restrict who can change permitted experiment ranges and material lists
+        - Segment laboratory automation networks from general office networks
+        - Maintain human approval for experiments involving hazardous materials
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - OpenAlex research metadata for current literature
+    sources: [nist-csf-2, openalex, applied-insight-editorial]
+    related:
+      - technology:robotics
+      - technology:industrial-ai
+      - technology:computational-chemistry
+      - threat:information-theft
+      - "PROTECTED_BY control:human-oversight"
+    last_verified: 2026-12-14
+
+  - slug: electrified-process-heat
+    name: Electrified process heat
+    category: Emerging technologies
+    summary: Electrified process heat replaces fuel-fired heating with electrically driven equipment such as industrial heat pumps, electric boilers and electric furnaces. Its emissions benefit depends on how the electricity is generated.
+    details:
+      layer: cross
+      what_it_does: Supplies the steam and heat that chemical processes need using electricity in place of on-site combustion of natural gas or other fuels.
+      why_it_matters: Process heat is a major share of the chemical industry's energy use, so changing how it is supplied is one of the main routes being explored to reduce direct emissions.
+      role_in_manufacturing: Heat pumps and electric boilers are applicable to lower-temperature duties today. Electrification of very high-temperature processes is at earlier stages of development and demonstration.
+      related_systems:
+        - Site utility and steam systems
+        - Electrical supply and power management systems
+        - Energy management and optimisation software
+        - Thermal energy storage
+      safety_considerations: Electrification changes a site's utility dependencies and failure modes, for example by increasing reliance on the electricity supply. These changes are assessed through process hazard analysis and management of change.
+      defensive_practices:
+        - Treat new power and energy management systems as OT assets with defined owners
+        - Assess the resilience implications of greater dependence on grid supply
+        - Segment and monitor power control systems
+        - Coordinate with the electricity supplier on continuity and recovery planning
+      standards_and_resources:
+        - U.S. Energy Information Administration data on industrial energy use
+        - NIST SP 800-82 Rev. 3
+    sources: [eia, nist-sp-800-82r3, applied-insight-editorial]
+    related:
+      - technology:low-carbon-hydrogen-ammonia
+      - sector:energy
+      - safety:moc
+      - "PROTECTED_BY control:business-continuity"
+    last_verified: 2026-12-14
+
+  - slug: low-carbon-hydrogen-ammonia
+    name: Low-carbon hydrogen and ammonia
+    category: Emerging technologies
+    summary: Low-carbon hydrogen is produced with substantially lower greenhouse gas emissions than conventional production, for example by water electrolysis using low-carbon electricity or by natural gas reforming combined with carbon capture. Ammonia made from such hydrogen is being developed as a lower-emission fertilizer input and potential energy carrier.
+    details:
+      layer: cross
+      what_it_does: Provides hydrogen, and products derived from it such as ammonia and methanol, with a smaller emissions footprint than established routes.
+      why_it_matters: Hydrogen production for ammonia and other chemicals is a significant source of industrial carbon dioxide emissions. Lower-carbon supply would affect fertilizer, refining and chemical value chains.
+      role_in_manufacturing: Hydrogen is already a core chemical feedstock. The emerging element is how it is produced and the possible expansion of ammonia into new uses. Deployment is shaped by cost, electricity supply and policy.
+      related_systems:
+        - Electrolysers and power supply systems
+        - Carbon capture equipment on conventional hydrogen plants
+        - Ammonia synthesis units and storage
+        - Industrial gas distribution infrastructure
+      safety_considerations: Hydrogen is highly flammable and ammonia is toxic. Both are long-established industrial chemicals with well-developed safety practice, which must be applied rigorously as production and handling move into new settings and organisations.
+      defensive_practices:
+        - Apply established process safety management to new production and storage facilities
+        - Include control and power systems for new units in the OT security programme from design
+        - Assess new dependencies on electricity and water supply
+        - Engage emergency planners and neighbouring communities early
+      standards_and_resources:
+        - OSHA Process Safety Management
+        - EPA Risk Management Program
+        - U.S. Energy Information Administration
+    sources: [osha-psm, epa-rmp, eia, applied-insight-editorial]
+    related:
+      - chemical:hydrogen
+      - chemical:ammonia
+      - technology:carbon-capture-utilization
+      - technology:electrified-process-heat
+      - segment:fertilizers
+      - segment:industrial-gases
+    last_verified: 2026-12-14
+
+  - slug: carbon-capture-utilization
+    name: Carbon capture and utilisation
+    category: Emerging technologies
+    summary: Carbon capture separates carbon dioxide from industrial gas streams so that it can be stored or used. Utilisation means using captured carbon dioxide as a raw material, for example in urea production or in developing routes to fuels, chemicals and building materials.
+    details:
+      layer: cross
+      what_it_does: Removes carbon dioxide from process or flue gases, then compresses it for transport and storage or supplies it to a process that consumes it.
+      why_it_matters: Some chemical processes produce concentrated carbon dioxide streams that are comparatively straightforward to capture, and the sector is both a source and a potential user of carbon dioxide.
+      role_in_manufacturing: Capture is established practice in processes such as ammonia production, where carbon dioxide is separated as part of the process. Wider application and new utilisation routes are at varying stages of maturity.
+      related_systems:
+        - Gas separation and compression equipment
+        - Carbon dioxide pipelines and storage sites
+        - Hydrogen and ammonia production units
+        - Emissions monitoring and reporting systems
+      safety_considerations: Carbon dioxide is an asphyxiant at high concentrations and is handled at high pressure. Capture units add equipment, utilities and solvents that are evaluated through process hazard analysis.
+      defensive_practices:
+        - Integrate new capture units into existing process safety and OT security programmes
+        - Protect the integrity of emissions measurement and reporting data
+        - Assess interdependencies with pipeline and storage operators
+      standards_and_resources:
+        - U.S. Energy Information Administration
+        - EPA Clean Air Act overview
+    sources: [eia, epa-caa, applied-insight-editorial]
+    related:
+      - technology:low-carbon-hydrogen-ammonia
+      - chemical:carbon-dioxide
+      - sector:energy
+      - safety:pha
+    last_verified: 2026-12-14
+
+  - slug: advanced-recycling
+    name: Advanced (chemical) recycling
+    category: Emerging technologies
+    summary: Advanced recycling, also called chemical recycling, covers processes that break plastics down into simpler chemical building blocks or purified polymer, in contrast to mechanical recycling, which melts and reforms them. Approaches include pyrolysis, gasification, depolymerisation and solvent-based purification.
+    details:
+      layer: cross
+      what_it_does: Converts plastic waste that is difficult to recycle mechanically into oils, gases, monomers or purified polymer that can re-enter chemical and plastics production.
+      why_it_matters: It is one of the options being pursued to keep more plastic material in use, alongside reduction, reuse and mechanical recycling.
+      role_in_manufacturing: Links waste management with petrochemical and polymer production. Commercial scale, economics, environmental performance and regulatory treatment vary by technology and remain subjects of active study and debate.
+      related_systems:
+        - Waste collection, sorting and pre-treatment
+        - Petrochemical crackers and polymer plants that use the outputs
+        - Product certification and traceability systems
+        - Emissions control equipment
+      safety_considerations: These are chemical process facilities handling flammable materials at elevated temperatures with variable feedstock, so process safety management and environmental controls apply as they do to other chemical plants.
+      defensive_practices:
+        - Apply process hazard analysis to feedstock variability and new process steps
+        - Bring facility control systems into the organisation's OT security programme
+        - Maintain reliable material tracking and records for recycled content claims
+      standards_and_resources:
+        - EPA resources on the Resource Conservation and Recovery Act
+        - EPA Pollution Prevention programme
+    sources: [epa-rcra, epa-p2, applied-insight-editorial]
+    related:
+      - facility:chemical-recycling-facilities
+      - segment:polymers-materials
+      - segment:petrochemicals
+      - technology:bio-based-feedstocks
+      - safety:pha
+    last_verified: 2026-12-14
+
+  - slug: bio-based-feedstocks
+    name: Bio-based feedstocks
+    category: Emerging technologies
+    summary: Bio-based feedstocks are raw materials derived from plants, agricultural residues, algae or other biological sources and used in place of fossil resources to make chemicals and materials. They are processed by fermentation, catalysis or a combination of both.
+    details:
+      layer: cross
+      what_it_does: Supplies renewable carbon for products such as ethanol, organic acids, surfactants, solvents and some polymers.
+      why_it_matters: It can diversify raw material supply and, depending on how the biomass is grown and processed, lower the life-cycle emissions of chemical products.
+      role_in_manufacturing: Well established for certain products and growing in others. It connects the chemical sector more closely to agriculture and forestry supply chains.
+      related_systems:
+        - Fermentation and bioprocessing equipment
+        - Separation and purification units
+        - Agricultural supply chains and logistics
+        - Life-cycle assessment and sustainability certification
+      safety_considerations: Bioprocessing has its own hazards, including combustible dusts, flammable solvents and biological agents, and is assessed with the same hazard analysis methods used elsewhere in the sector.
+      defensive_practices:
+        - Assess supply chain resilience to weather, harvest and transport variability
+        - Protect process know-how and strain or catalyst data
+        - Include bioprocess control systems in OT asset and change management
+      standards_and_resources:
+        - EPA Green Chemistry programme
+        - USDA statistics on agricultural production
+    sources: [epa-green-chemistry, usda-nass, applied-insight-editorial]
+    related:
+      - technology:advanced-recycling
+      - sector:food-and-agriculture
+      - threat:information-theft
+      - safety:pha
+    last_verified: 2026-12-14
+
+  - slug: modular-continuous-manufacturing
+    name: Modular and continuous manufacturing
+    category: Emerging technologies
+    summary: Modular manufacturing builds process units as standardised, factory-assembled modules that can be installed and replicated quickly. Continuous manufacturing runs material through the process without stopping, an approach now being extended from bulk chemicals to pharmaceuticals and specialties that were traditionally made in batches.
+    details:
+      layer: cross
+      what_it_does: Delivers production capacity in smaller, repeatable units and replaces some batch steps with continuously operating equipment such as flow reactors.
+      why_it_matters: It can shorten project schedules, improve consistency and, because continuous equipment holds less material at any moment, support inherently safer design.
+      role_in_manufacturing: Used for distributed or small-scale production, rapid capacity additions and pharmaceutical and fine chemical processes where tighter control of conditions is valuable.
+      related_systems:
+        - Standardised automation packages supplied with each module
+        - Online analysers and process analytical technology
+        - Manufacturing execution and quality systems
+        - Remote monitoring and support services
+      safety_considerations: Smaller inventories can reduce the consequences of an upset, but continuous operation depends heavily on reliable measurement and control. Standardised modules also mean that a design weakness can be repeated across many installations.
+      defensive_practices:
+        - Set security requirements for packaged automation in procurement
+        - Govern vendor remote access to modules
+        - Manage common configurations so that fixes reach every replicated unit
+        - Verify safety and control functions during factory and site acceptance testing
+      standards_and_resources:
+        - ISA/IEC 62443 series
+        - CCPS guidance on inherently safer design
+    sources: [isa-62443, ccps, applied-insight-editorial]
+    related:
+      - technology:plc
+      - technology:qms
+      - segment:pharmaceutical-chemicals
+      - "PROTECTED_BY control:supplier-governance"
+      - "PROTECTED_BY control:remote-access-governance"
+    last_verified: 2026-12-14
+
+  - slug: computational-chemistry
+    name: Computational chemistry and materials informatics
+    category: Emerging technologies
+    summary: Computational chemistry uses physics-based simulation to predict how molecules and materials behave, and materials informatics applies data science and machine learning to chemical and materials data. Together they help researchers narrow down candidates before working in the laboratory.
+    details:
+      layer: enterprise_it
+      what_it_does: Predicts properties such as reactivity, stability and performance, screens large numbers of candidate molecules or formulations and suggests which are worth testing.
+      why_it_matters: It can reduce the time and cost of developing catalysts, polymers, battery materials and safer or more sustainable substitutes for existing chemicals.
+      role_in_manufacturing: A research and development capability that feeds product and process design. Predictions are confirmed experimentally before scale-up.
+      related_systems:
+        - High-performance and cloud computing
+        - Chemical databases such as PubChem
+        - Laboratory information systems and autonomous laboratories
+        - Process simulation tools
+      safety_considerations: Predicted properties, including hazard-related ones, carry uncertainty and do not replace testing and formal hazard assessment. Responsible use includes screening research directions for safety, environmental and misuse concerns.
+      defensive_practices:
+        - Protect proprietary datasets, models and results as intellectual property
+        - Control access to research computing environments
+        - Review the terms and security of external computing and AI services before uploading data
+      standards_and_resources:
+        - PubChem open chemistry database
+        - EPA Green Chemistry programme
+        - NIST Cybersecurity Framework 2.0
+    sources: [pubchem, epa-green-chemistry, nist-csf-2, applied-insight-editorial]
+    related:
+      - technology:autonomous-laboratories
+      - technology:industrial-ai
+      - technology:industrial-cloud
+      - threat:information-theft
+    last_verified: 2026-12-14

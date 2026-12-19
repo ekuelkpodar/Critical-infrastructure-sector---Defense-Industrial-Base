@@ -1,0 +1,683 @@
+table: threat_categories
+items:
+  - slug: ransomware
+    name: Ransomware
+    category: Extortion and disruption
+    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so that criminals can demand payment. Many groups also steal data first and threaten to publish it.
+    details:
+      business_consequences:
+        - Loss of business systems used for orders, scheduling, shipping documents and invoicing
+        - Precautionary or forced production slowdowns when plant and business systems are interdependent
+        - Recovery costs, contractual penalties and lost sales
+        - Exposure of employee, customer or proprietary information
+        - Regulatory notifications and reputational harm
+      defensive_principles:
+        - Assume business IT could be lost and design OT to keep operating, or to shut down safely, without it
+        - Limit how far an intrusion can spread through separation and least privilege
+        - Make recovery dependable through backups that an intruder cannot reach
+        - Decide in advance who has authority to isolate networks or halt production
+      prevention:
+        - Require multifactor authentication for remote access, email and privileged accounts
+        - Remediate known exploited vulnerabilities on internet-facing systems promptly
+        - Separate IT and OT networks and restrict the connections between them
+        - Reduce exposure to malicious email and web content and train staff to report it
+        - Limit administrative privileges and protect privileged credentials
+      detection:
+        - Centralise logs and alert on unusual authentication and administrative activity
+        - Monitor for unexpected large-scale file changes or data transfers
+        - Watch the IT/OT boundary for traffic that does not match approved flows
+        - Use endpoint protection capable of flagging suspicious behaviour, where operationally suitable
+      incident_response:
+        - Activate the incident response plan and establish clear leadership early
+        - Isolate affected systems while involving operations and safety staff in any decision that touches the plant
+        - Preserve evidence and engage legal, insurance and specialist responders as planned
+        - Report to CISA or the FBI and meet any regulatory notification duties
+      recovery:
+        - Restore from offline, tested backups in a prioritised order agreed beforehand
+        - Rebuild or verify systems before reconnecting them
+        - Reset credentials that may have been exposed
+        - Restart operations under normal operating and safety procedures
+        - Review lessons learned and update plans
+      workforce_education:
+        - How to recognise and report suspicious messages and system behaviour
+        - What to do, and not do, when a ransom note or unusual lockout appears
+        - Manual and fallback procedures for critical business processes
+      guidance:
+        - CISA StopRansomware Guide
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-61 incident response recommendations
+        - NIST SP 800-82 Rev. 3 for OT considerations
+    sources: [cisa-stopransomware, cisa-cpg, nist-sp-800-61, nist-sp-800-82r3]
+    related:
+      - threat:phishing
+      - threat:credential-compromise
+      - threat:service-disruption
+      - "MITIGATED_BY control:offline-backups"
+      - "MITIGATED_BY control:it-ot-separation"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:incident-response-plans"
+      - "MITIGATED_BY control:restoration-testing"
+    last_verified: 2026-12-14
+
+  - slug: phishing
+    name: Phishing
+    category: Social engineering
+    summary: Phishing is the use of deceptive emails, text messages, phone calls or websites to trick people into revealing credentials, opening harmful files or taking an action such as changing payment details.
+    details:
+      business_consequences:
+        - Stolen usernames and passwords that open the way to further intrusion
+        - Malware introduced onto business systems
+        - Fraudulent payments or changes to supplier bank details
+        - Disclosure of sensitive commercial or personal information
+      defensive_principles:
+        - Expect that some deceptive messages will get through and that someone will eventually be fooled
+        - Make a single mistaken click insufficient to cause serious harm
+        - Encourage fast, blame-free reporting
+      prevention:
+        - Use email authentication and filtering to reduce spoofed and malicious messages
+        - Require phishing-resistant multifactor authentication where feasible, and multifactor authentication everywhere else
+        - Verify payment and bank detail changes through a separate, known channel
+        - Restrict execution of unapproved software and macros
+      detection:
+        - Provide a simple way for staff to report suspicious messages and act on reports quickly
+        - Monitor for logins from unusual locations or devices
+        - Alert on new mail-forwarding rules and similar account changes
+      incident_response:
+        - Remove the malicious message from other mailboxes
+        - Reset affected credentials and end active sessions
+        - Check for follow-on activity from the affected account
+        - Notify finance and affected partners if payment fraud is suspected
+      recovery:
+        - Restore or rebuild any affected devices
+        - Review access granted to the compromised account
+        - Share what happened with staff as a learning example
+      workforce_education:
+        - Common signs of deceptive messages, including urgency and unusual requests
+        - Checking requests for payments, credentials or sensitive data by another channel
+        - Reporting promptly even after clicking
+        - Extra care for engineers and operators with access to plant systems
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CISA StopRansomware Guide (initial access prevention)
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-cpg, cisa-stopransomware, nist-csf-2]
+    related:
+      - threat:credential-compromise
+      - threat:ai-social-engineering
+      - threat:ransomware
+      - "MITIGATED_BY control:security-training"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:incident-escalation"
+    last_verified: 2026-12-14
+
+  - slug: credential-compromise
+    name: Credential compromise
+    category: Identity
+    summary: Credential compromise occurs when someone other than the rightful user obtains working login details, such as passwords, tokens or keys, and uses them to act as that user.
+    details:
+      business_consequences:
+        - Unauthorised access that looks like legitimate activity and is hard to spot
+        - Access to email, engineering documents, remote access portals or cloud services
+        - Greater impact when the account has administrative or engineering privileges
+        - Potential stepping stone from business systems towards plant systems
+      defensive_principles:
+        - Do not rely on a password alone for anything important
+        - Give each account only the access it needs
+        - Use separate accounts and credentials for IT and OT
+        - Treat shared and default credentials as a risk to be eliminated or tightly controlled
+      prevention:
+        - Enforce multifactor authentication, prioritising remote and privileged access
+        - Change default passwords before equipment is put into service
+        - Use unique credentials per system and a secure way to store them
+        - Disable accounts promptly when people leave or change role
+        - Manage privileged credentials through dedicated controls
+      detection:
+        - Alert on repeated failed logins, logins at unusual times and impossible travel
+        - Monitor use of privileged and service accounts
+        - Review access periodically for accounts that are no longer needed
+      incident_response:
+        - Disable or reset the affected credentials and revoke sessions
+        - Determine what the account could reach and review activity logs
+        - Check whether the same credentials were used elsewhere
+      recovery:
+        - Reissue credentials through a trusted process
+        - Remove any access or settings added during the compromise
+        - Address the root cause, such as a missing second factor
+      workforce_education:
+        - Using strong, unique passwords and approved password managers
+        - Never sharing credentials or approving unexpected authentication prompts
+        - Reporting lost devices and suspected exposure immediately
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-82 Rev. 3
+    sources: [cisa-cpg, nist-csf-2, nist-sp-800-82r3]
+    related:
+      - threat:phishing
+      - threat:unauthorized-remote-access
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:periodic-access-reviews"
+    last_verified: 2026-12-14
+
+  - slug: insider-threats
+    name: Insider threats
+    category: People
+    summary: An insider threat is the potential for someone with authorised access, such as an employee, contractor or partner, to harm the organisation. The harm may be deliberate, but it more often results from mistakes or carelessness.
+    details:
+      business_consequences:
+        - Loss or disclosure of proprietary formulations, process know-how or customer data
+        - Accidental changes that disrupt systems or production
+        - Deliberate damage, fraud or theft in rare cases
+        - Erosion of trust within the workforce if handled poorly
+      defensive_principles:
+        - Combine technical controls with a supportive, fair workplace culture
+        - Limit access to what each role requires and separate critical duties
+        - Focus on behaviours and actions, with respect for privacy and legal requirements
+        - Bring together security, human resources, legal and operations
+      prevention:
+        - Apply least privilege and remove access promptly on role change or departure
+        - Require a second person for critical actions such as changes to safety-related settings
+        - Screen personnel for sensitive roles in line with law and policy
+        - Give contractors the same expectations, training and oversight as employees
+        - Provide confidential ways to raise concerns
+      detection:
+        - Log and review access to sensitive information and critical systems
+        - Watch for unusual data transfers or access outside normal duties
+        - Encourage colleagues and supervisors to report concerns through defined channels
+      incident_response:
+        - Follow a pre-agreed process involving human resources and legal counsel
+        - Preserve relevant records
+        - Adjust access proportionately while facts are established
+        - Involve law enforcement where criminal activity is suspected
+      recovery:
+        - Restore affected systems or data
+        - Review and correct the access or process gap that was exploited
+        - Communicate appropriately to maintain workforce trust
+      workforce_education:
+        - Handling of sensitive information and acceptable use of systems
+        - How honest mistakes should be reported and why reporting is valued
+        - Recognising and reporting concerning behaviour
+      guidance:
+        - CISA Chemical Sector resources
+        - NIST Cybersecurity Framework 2.0
+        - ISO/IEC 27001
+    sources: [cisa-chemical-sector, nist-csf-2, iso-27001]
+    related:
+      - threat:information-theft
+      - threat:misconfiguration
+      - guidance:insider-risk
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:periodic-access-reviews"
+      - "MITIGATED_BY control:behavioral-analytics"
+      - "MITIGATED_BY control:security-training"
+    last_verified: 2026-12-14
+
+  - slug: third-party-compromise
+    name: Third-party and supplier compromise
+    category: Supply chain
+    summary: Third-party compromise happens when an intrusion at a supplier, contractor, service provider or business partner is used to reach, or otherwise affects, the organisations that depend on it.
+    details:
+      business_consequences:
+        - Intrusion through trusted connections or shared accounts
+        - Loss of a service the business depends on, such as logistics, maintenance or managed IT
+        - Exposure of data held by the supplier
+        - Simultaneous impact on many customers of the same provider
+      defensive_principles:
+        - Know which third parties have access to systems or data and why
+        - Extend security expectations to suppliers through contracts and oversight
+        - Limit and monitor what each third party can reach
+        - Plan for the loss of important providers
+      prevention:
+        - Assess suppliers' security in proportion to the access and importance they have
+        - Include security, notification and access requirements in contracts
+        - Give vendors individual, time-limited, monitored access instead of standing connections
+        - Segment systems maintained by third parties
+      detection:
+        - Log and review third-party sessions
+        - Monitor for vendor account use outside agreed windows
+        - Track supplier security notifications and public advisories
+      incident_response:
+        - Suspend the affected supplier's access until the situation is understood
+        - Obtain facts from the supplier about scope and timing
+        - Check for related activity in the organisation's own environment
+        - Coordinate communications with the supplier and other stakeholders
+      recovery:
+        - Re-establish connections only after verification
+        - Rotate credentials and keys shared with the supplier
+        - Reassess the relationship and contract terms
+      workforce_education:
+        - Procurement and engineering awareness of supplier security requirements
+        - Verifying the identity of people claiming to be from a vendor
+        - Escorting and supervising contractors working on plant systems
+      guidance:
+        - NIST Cybersecurity Framework 2.0 (supply chain risk management)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISA/IEC 62443 series (supplier and integrator requirements)
+    sources: [nist-csf-2, cisa-cpg, isa-62443]
+    related:
+      - threat:software-supply-chain
+      - threat:unauthorized-remote-access
+      - "MITIGATED_BY control:supplier-governance"
+      - "MITIGATED_BY control:remote-access-governance"
+      - "MITIGATED_BY control:network-segmentation"
+    last_verified: 2026-12-14
+
+  - slug: unauthorized-remote-access
+    name: Unauthorized remote access
+    category: Access
+    summary: Unauthorized remote access is the use of remote connection methods, such as virtual private networks, remote desktop tools or vendor support links, by someone who is not permitted to use them or in ways that were not approved.
+    details:
+      business_consequences:
+        - Direct reach into business or plant systems from outside the site
+        - Possible viewing or alteration of operational settings
+        - Bypassing of the separation between IT and OT
+        - Difficulty proving what was or was not changed
+      defensive_principles:
+        - Treat every remote pathway as a deliberate, documented exception
+        - Route remote access to OT through a controlled intermediate point
+        - Require strong authentication and approval for each session
+        - Keep local operators aware of, and able to end, remote sessions
+      prevention:
+        - Inventory all remote access methods, including vendor tools and modems
+        - Remove or disable pathways that are not needed
+        - Require multifactor authentication and individual accounts
+        - Avoid exposing control system interfaces directly to the internet
+        - Limit remote sessions to specific systems and time windows
+      detection:
+        - Log remote sessions and review them against approvals
+        - Alert on remote connections at unusual times or from unexpected sources
+        - Periodically check for unapproved remote access software
+      incident_response:
+        - Terminate the session and disable the pathway
+        - Have operations verify the state of affected systems and settings
+        - Review logs to determine what was done
+        - Reset associated credentials
+      recovery:
+        - Compare configurations with known-good backups and restore where needed
+        - Re-enable remote access only with corrected controls
+        - Update the remote access inventory and procedures
+      workforce_education:
+        - Requesting and approving remote access through the defined process
+        - Not installing unapproved remote tools on plant workstations
+        - Operators' authority to question or stop remote activity
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CISA Industrial Control Systems resources
+    sources: [nist-sp-800-82r3, cisa-cpg, cisa-ics]
+    related:
+      - threat:credential-compromise
+      - threat:third-party-compromise
+      - threat:cyber-physical
+      - "MITIGATED_BY control:remote-access-governance"
+      - "MITIGATED_BY control:secure-remote-access-architecture"
+      - "MITIGATED_BY control:multifactor-authentication"
+    last_verified: 2026-12-14
+
+  - slug: information-theft
+    name: Information theft
+    category: Data
+    summary: Information theft is the unauthorised copying or removal of sensitive data. For chemical companies this can include formulations, process designs, research results, commercial plans and personal information.
+    details:
+      business_consequences:
+        - Loss of competitive advantage built on proprietary processes and research
+        - Legal and contractual exposure where personal or partner data is involved
+        - Use of stolen data for extortion
+        - Disclosure of information that could aid further intrusion
+      defensive_principles:
+        - Know what information is most valuable and where it is kept
+        - Restrict access to those who need it
+        - Protect sensitive engineering and security documentation with particular care
+        - Make large or unusual movements of data visible
+      prevention:
+        - Classify information and apply handling rules
+        - Apply least privilege to document stores and engineering repositories
+        - Encrypt sensitive data on portable devices and in transit
+        - Control use of removable media and personal cloud storage
+        - Set expectations for partners and joint ventures who receive sensitive data
+      detection:
+        - Monitor for unusual downloads, transfers or access patterns
+        - Log access to high-value repositories
+        - Review access rights to sensitive data regularly
+      incident_response:
+        - Establish what was taken and whose data is affected
+        - Contain the route used
+        - Meet notification duties to regulators, partners and individuals
+        - Involve legal counsel and, where appropriate, law enforcement
+      recovery:
+        - Change any credentials or secrets contained in the stolen material
+        - Reassess protections for the affected information
+        - Support affected individuals and partners
+      workforce_education:
+        - Recognising sensitive information and handling it correctly
+        - Care when sharing technical detail publicly, at conferences or online
+        - Reporting lost devices and misdirected messages
+      guidance:
+        - NIST Cybersecurity Framework 2.0
+        - ISO/IEC 27001
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-csf-2, iso-27001, cisa-cpg]
+    related:
+      - threat:insider-threats
+      - threat:ransomware
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:centralized-security-logging"
+      - "MITIGATED_BY control:behavioral-analytics"
+    last_verified: 2026-12-14
+
+  - slug: industrial-malware
+    name: Industrial malware
+    category: Operational technology
+    summary: Industrial malware is malicious software that affects industrial environments, either because it was written to interact with control or safety equipment or because ordinary malware spreads onto the computers that support plant operations.
+    details:
+      business_consequences:
+        - Loss of operator visibility or control, leading to shutdown
+        - Unplanned outages and restart costs
+        - Potential equipment damage or safety and environmental consequences in severe cases
+        - Lengthy verification before systems can be trusted again
+      defensive_principles:
+        - Keep the plant able to reach and hold a safe state independently of compromised systems
+        - Limit the routes by which software can enter the OT environment
+        - Maintain independent safety layers and human oversight
+        - Know what normal looks like so that deviations stand out
+      prevention:
+        - Separate OT from IT and the internet and control the remaining pathways
+        - Control removable media and maintenance laptops used in the plant
+        - Allow only approved software to run on OT workstations and servers
+        - Obtain software and updates from trusted sources and verify them
+        - Protect engineering workstations and controller programming access
+      detection:
+        - Use passive industrial network monitoring to identify unusual communications
+        - Detect unexpected changes to controller logic or configuration
+        - Encourage operators to report abnormal system behaviour
+        - Follow CISA advisories relevant to installed equipment
+      incident_response:
+        - Put process safety first and involve operations and safety professionals in every decision
+        - Isolate affected segments in a planned way
+        - Preserve evidence and engage the equipment vendor and specialist responders
+        - Report to CISA
+      recovery:
+        - Restore controllers and workstations from verified, offline backups
+        - Validate control and safety functions before returning to service
+        - Restart under approved operating procedures
+        - Apply lessons through management of change
+      workforce_education:
+        - Rules for removable media and transient devices in the plant
+        - Recognising and reporting abnormal control system behaviour
+        - Joint exercises for operations, engineering and security staff
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - CISA Industrial Control Systems resources
+        - ISA/IEC 62443 series
+        - MITRE ATT&CK for ICS, used as a defensive reference for detection and mitigation planning
+    sources: [nist-sp-800-82r3, cisa-ics, isa-62443, mitre-attack-ics]
+    related:
+      - threat:cyber-physical
+      - threat:software-supply-chain
+      - technology:sis
+      - "MITIGATED_BY control:application-allowlisting"
+      - "MITIGATED_BY control:industrial-anomaly-detection"
+      - "MITIGATED_BY control:safety-system-independence"
+      - "MITIGATED_BY control:it-ot-separation"
+    last_verified: 2026-12-14
+
+  - slug: software-supply-chain
+    name: Software supply chain compromise
+    category: Supply chain
+    summary: A software supply chain compromise occurs when software, an update or a component is tampered with, or contains a serious flaw, before it reaches the organisation, so that the problem arrives through a trusted channel.
+    details:
+      business_consequences:
+        - Malicious or vulnerable code running inside trusted systems
+        - Many organisations affected at once, straining vendor and responder capacity
+        - Difficult decisions about whether to keep using affected products
+        - Extended effort to confirm which systems are affected
+      defensive_principles:
+        - Know what software and components are in use
+        - Obtain software only from authentic sources and verify it
+        - Test updates before applying them to critical systems
+        - Limit what any single piece of software is allowed to do or reach
+      prevention:
+        - Maintain a software inventory, including embedded components where suppliers provide that information
+        - Set security expectations for suppliers, including vulnerability disclosure and update integrity
+        - Verify digital signatures or checksums on software and firmware
+        - Stage updates through a test environment before production, especially in OT
+        - Restrict outbound network access from servers
+      detection:
+        - Subscribe to vendor and CISA advisories for products in use
+        - Monitor trusted software for unexpected network connections or behaviour
+        - Match advisories against the software inventory quickly
+      incident_response:
+        - Identify affected versions and where they are installed
+        - Follow vendor and CISA mitigation guidance
+        - Isolate or disable affected components where operationally safe
+        - Look for signs that the weakness was used
+      recovery:
+        - Apply the verified fix through change management
+        - Rebuild systems if integrity cannot be confirmed
+        - Review supplier arrangements and update requirements
+      workforce_education:
+        - Downloading software and firmware only from approved sources
+        - Following update procedures instead of installing ad hoc
+        - Procurement awareness of software assurance questions
+      guidance:
+        - NIST Cybersecurity Framework 2.0 (supply chain risk management)
+        - ISA/IEC 62443 series (secure product development and supplier requirements)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-csf-2, isa-62443, cisa-cpg]
+    related:
+      - threat:third-party-compromise
+      - threat:industrial-malware
+      - "MITIGATED_BY control:approved-software-management"
+      - "MITIGATED_BY control:tested-software-updates"
+      - "MITIGATED_BY control:supplier-governance"
+    last_verified: 2026-12-14
+
+  - slug: misconfiguration
+    name: Misconfiguration
+    category: Hygiene
+    summary: Misconfiguration is any system setting that leaves a system less secure or less reliable than intended, such as default passwords, unnecessary open services, overly broad permissions or storage that is unintentionally public.
+    details:
+      business_consequences:
+        - Unintended exposure of systems or data to the internet
+        - Easier movement between networks that were meant to be separate
+        - Outages caused by incorrect changes
+        - Audit findings and loss of customer confidence
+      defensive_principles:
+        - Define what a secure configuration looks like for each type of system
+        - Make changes deliberately, with review, and record them
+        - Check regularly that reality still matches the intended design
+        - Remove what is not needed
+      prevention:
+        - Establish hardened baseline configurations and build systems from them
+        - Change default credentials and disable unused services and ports
+        - Review firewall rules and cloud permissions periodically
+        - Use change management with peer review, and safety review for OT
+        - Automate configuration where it reduces manual error, outside safety-critical contexts unless engineered for it
+      detection:
+        - Compare running configurations against baselines
+        - Check which of the organisation's own systems are visible from the internet
+        - Review alerts from cloud configuration assessment tools
+        - Audit rule sets on devices at the IT/OT boundary
+      incident_response:
+        - Correct the setting through the change process, or by emergency change if exposure is serious
+        - Determine how long the weakness existed and whether it was used
+        - Check for the same error on similar systems
+      recovery:
+        - Restore known-good configurations from backup
+        - Update baselines, templates and procedures to prevent recurrence
+        - Share the lesson with administrators and engineers
+      workforce_education:
+        - Secure configuration practices for administrators and control engineers
+        - The importance of following change procedures under time pressure
+        - Reporting discovered weaknesses without fear of blame
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-cpg, nist-sp-800-82r3, nist-csf-2]
+    related:
+      - threat:unauthorized-remote-access
+      - technology:industrial-cloud
+      - "MITIGATED_BY control:secure-configuration-management"
+      - "MITIGATED_BY control:configuration-management"
+      - "MITIGATED_BY control:engineering-change-management"
+    last_verified: 2026-12-14
+
+  - slug: service-disruption
+    name: Service disruption
+    category: Availability
+    summary: Service disruption is the loss or degradation of digital services that the business depends on, whether caused by deliberate overload of online services, failure at a provider, a faulty update or another outage.
+    details:
+      business_consequences:
+        - Customers and suppliers unable to place orders or exchange documents
+        - Loss of communications, cloud applications or remote monitoring
+        - Delays in logistics and shipping
+        - Knock-on effects for production planning
+      defensive_principles:
+        - Identify which digital services are essential and what depends on them
+        - Design operations to continue safely when external services are unavailable
+        - Avoid single points of failure for critical functions
+        - Practise working in degraded modes
+      prevention:
+        - Use protective services for public-facing websites and portals
+        - Build redundancy into network connections and key services
+        - Agree availability and support expectations with providers
+        - Stage updates so that a faulty one does not affect everything at once
+      detection:
+        - Monitor availability and performance of critical services
+        - Receive status notifications from providers
+        - Give users a clear route to report outages
+      incident_response:
+        - Activate continuity procedures and communicate status to staff and customers
+        - Work with the provider or network operator on mitigation
+        - Check whether the disruption is masking other malicious activity
+      recovery:
+        - Restore services in priority order
+        - Reconcile transactions handled manually during the outage
+        - Review dependencies and update continuity plans
+      workforce_education:
+        - Manual fallback procedures for ordering, shipping and communications
+        - Who to contact and how when normal channels are down
+        - Participation in continuity exercises
+      guidance:
+        - ISO 22301 business continuity management
+        - NIST Cybersecurity Framework 2.0
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [iso-22301, nist-csf-2, cisa-cpg]
+    related:
+      - threat:ransomware
+      - threat:third-party-compromise
+      - "MITIGATED_BY control:business-continuity"
+      - "MITIGATED_BY control:communications-planning"
+      - "MITIGATED_BY control:recovery-exercises"
+    last_verified: 2026-12-14
+
+  - slug: ai-social-engineering
+    name: AI-enabled social engineering
+    category: Social engineering
+    summary: AI-enabled social engineering is deception that uses generative AI to produce convincing text, cloned voices or synthetic video, making impersonation of colleagues, executives or suppliers more believable and easier to produce at scale.
+    details:
+      business_consequences:
+        - Fraudulent payments or data disclosure after a convincing impersonation
+        - Staff persuaded to reset credentials or grant access
+        - Reduced reliability of familiar warning signs such as poor writing
+        - Reputational harm from fabricated statements attributed to the company
+      defensive_principles:
+        - Rely on process, not on a person's ability to judge whether a voice or message is genuine
+        - Verify unusual or high-impact requests through a separate, pre-agreed channel
+        - Make it acceptable to pause and check, whoever appears to be asking
+      prevention:
+        - Require independent verification and dual approval for payments, bank detail changes and access requests
+        - Strengthen help desk identity checks for password and authentication resets
+        - Use phishing-resistant multifactor authentication
+        - Limit publicly available detail about staff roles and internal processes where practical
+        - Set rules for staff use of external AI tools with company information
+      detection:
+        - Treat urgency, secrecy and requests to bypass process as warning signs
+        - Provide an easy reporting route for suspicious calls and messages
+        - Monitor for impersonation of the company's domains and brands
+      incident_response:
+        - Halt any pending transaction and contact the bank immediately if money has moved
+        - Reset any credentials or access that were granted
+        - Warn staff about the specific approach used
+        - Report fraud to law enforcement
+      recovery:
+        - Review the process step that was bypassed and strengthen it
+        - Support the employee who was targeted
+        - Update awareness material with the real example
+      workforce_education:
+        - Awareness that voices, images and writing styles can be imitated
+        - Call-back and verification procedures for sensitive requests
+        - Particular attention for finance, help desk, executive support and plant engineering staff
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-cpg, nist-csf-2, applied-insight-editorial]
+    related:
+      - threat:phishing
+      - threat:credential-compromise
+      - technology:industrial-ai
+      - "MITIGATED_BY control:security-training"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:security-policies"
+    last_verified: 2026-12-14
+
+  - slug: cyber-physical
+    name: Industrial cyber-physical security concerns
+    category: Operational technology
+    summary: Cyber-physical concerns arise where a digital event could affect the physical world, for example by interfering with how a process is controlled or monitored. In the chemical sector this is why cybersecurity is treated as part of protecting people, the environment and equipment.
+    details:
+      business_consequences:
+        - Possible harm to workers, the public or the environment in severe scenarios
+        - Equipment damage and extended outages
+        - Loss of confidence in control or safety systems, requiring shutdown until verified
+        - Regulatory, legal and community consequences
+      defensive_principles:
+        - Start from process safety and ask which hazardous scenarios could be influenced digitally
+        - Maintain protection layers that do not depend on the systems most exposed to cyber risk
+        - Keep safety systems independent and tightly controlled
+        - Keep qualified people in authority over the process
+        - Make cybersecurity and process safety teams work together
+      prevention:
+        - Consider cyber causes within process hazard analysis and protection layer reviews
+        - Retain non-programmable safeguards, such as relief devices, where hazard studies call for them
+        - Separate and segment control and safety networks
+        - Govern engineering access, bypasses and changes strictly
+        - Design systems to fail to a safe state
+      detection:
+        - Monitor for unauthorised changes to control and safety system logic
+        - Use independent indications to cross-check critical measurements
+        - Empower operators to act on abnormal process behaviour regardless of cause
+      incident_response:
+        - Follow emergency and operating procedures to bring the process to a safe condition
+        - Involve process safety professionals alongside cyber responders
+        - Coordinate with authorities and emergency services as plans require
+        - Preserve evidence without delaying safety actions
+      recovery:
+        - Verify the integrity of control and safety systems before restart
+        - Use pre-startup safety review and approved restart procedures
+        - Feed findings into hazard analyses and security plans
+      workforce_education:
+        - Shared training for operators, engineers and security staff on each other's priorities
+        - Exercises that combine a cyber event with an operational response
+        - Clear authority for operators to take the process to a safe state
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - IEC 61511 (security risk assessment of safety instrumented systems)
+        - ISA/IEC 62443 series
+        - CCPS process safety guidance
+        - CISA Chemical Sector resources
+    sources: [nist-sp-800-82r3, iec-61511, isa-62443, ccps, cisa-chemical-sector]
+    related:
+      - threat:industrial-malware
+      - threat:unauthorized-remote-access
+      - technology:sis
+      - safety:independent-protection-layers
+      - safety:pha
+      - "MITIGATED_BY control:safety-system-independence"
+      - "MITIGATED_BY control:cyber-process-safety-coordination"
+      - "MITIGATED_BY control:human-oversight"
+      - "MITIGATED_BY control:safe-operational-recovery"
+    last_verified: 2026-12-14

@@ -1,0 +1,391 @@
+# Sector-level and industry-level relationships only. No companies, facilities, locations,
+# quantities or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+cross_sector:
+  - sector: commercial-facilities
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "cleaning, sanitation and water treatment products", description: "Hotels, arenas, shopping centers and offices use cleaning compounds, disinfectants and pool and cooling-water treatment products."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "building materials, coatings and refrigerants", description: "Paints, sealants, insulation, plastics and refrigerants made from chemicals go into constructing and operating commercial buildings."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "office, laboratory and retail space", description: "Chemical companies lease offices and laboratories, and consumer chemical products reach the public through retail facilities."}
+    direct_dependencies: [Commercial buildings depend on cleaning and water treatment products for daily operation, Retail outlets are a sales channel for consumer chemical products]
+    indirect_dependencies: [Construction materials derived from chemicals, Fire protection materials and extinguishing agents]
+    economic_significance: Commercial facilities are a large and steady market for formulated consumer and institutional products such as cleaners, coatings and building materials.
+    shared_infrastructure: [Local water, power and road networks, Local fire and emergency services]
+    resilience_considerations: [Demand for sanitation products can rise sharply during public health emergencies, Public venues located near industrial areas benefit from community emergency planning and notification systems]
+    cooperation_opportunities: [Joint participation in local emergency planning committees, Safe storage and use guidance for pool and cleaning chemicals, Clear hazard communication on institutional products]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, osha-hazcom, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "voice and data connectivity", description: "Chemical companies rely on wired, wireless and satellite communications to link sites, track shipments and coordinate emergency response."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "materials for cables, batteries and electronics", description: "Polymers for cable insulation, optical fiber coatings, battery materials and electronic chemicals are inputs to communications equipment."}
+    direct_dependencies: [Remote monitoring and business operations depend on telecommunications services, Emergency notification depends on working communications]
+    indirect_dependencies: [Communications networks depend on backup power, which in turn uses fuels and batteries, Equipment makers depend on specialty chemicals]
+    economic_significance: Communications services are a universal business input; the chemical sector in turn supplies specialty materials that modern network equipment requires.
+    shared_infrastructure: [Electric power, Rights of way shared by pipelines, rail and fiber]
+    resilience_considerations: [Plan how to operate and communicate safely when primary communications are lost, Keep alternate means to reach emergency responders and staff]
+    cooperation_opportunities: [Priority restoration planning with carriers, Inclusion of communications loss in exercises]
+    public_research: [cisa-sectors, nist-sp-800-82r3]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-chemical-sector, applied-insight-editorial]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "plastics, coatings, adhesives, industrial gases and process chemicals", description: "Makers of metals, machinery, electrical equipment and vehicles use chemical products as materials and in their production processes."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "process equipment, machinery and metals", description: "Chemical plants are built from pumps, compressors, vessels, valves, motors and electrical equipment made by critical manufacturing industries."}
+    direct_dependencies: [Metal production uses industrial gases, Vehicle and machinery production uses plastics, rubber, coatings and adhesives, Chemical plants need replacement equipment and spare parts]
+    indirect_dependencies: [Long lead times for specialised equipment affect how quickly chemical plants can be repaired]
+    economic_significance: The two sectors are each other's major customers. Chemical products are embedded in most manufactured goods, and chemical producers are major buyers of industrial equipment.
+    shared_infrastructure: [Freight rail and trucking, Electric power and natural gas, Industrial automation technologies and suppliers]
+    resilience_considerations: [Identify equipment with long replacement lead times and plan spares accordingly, Consider alternative sources and qualified substitutes for key materials]
+    cooperation_opportunities: [Sharing lessons on operational technology security, since both sectors use similar control systems, Supplier and customer continuity planning]
+    public_research: [cisa-sectors, nist-sp-800-82r3]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, cisa-sectors]
+
+  - sector: dams
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "water supply, hydropower, navigation and flood protection", description: "Dams, locks and levees provide process and cooling water, hydroelectric power, navigable inland waterways for barges, and flood protection for riverside industrial areas."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "construction and maintenance materials", description: "Concrete admixtures, sealants, coatings and lubricants are used to build and maintain dams and locks."}
+    direct_dependencies: [Barge transport of chemicals and fertilizers relies on locks and managed river levels, Plants on rivers rely on managed water supply and flood control]
+    indirect_dependencies: [Hydropower contributes to regional electricity supply]
+    economic_significance: Inland waterways are an important low-cost route for bulk commodities such as fertilizers and basic chemicals, so lock and dam performance affects delivered cost and timing.
+    shared_infrastructure: [Inland waterways, Regional water resources]
+    resilience_considerations: [Plan for lock closures, droughts and floods that interrupt barge movements, Include flood scenarios in site emergency plans]
+    cooperation_opportunities: [Sharing waterway condition information with shippers, Joint flood preparedness planning]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "specialty materials, coatings, composites and fuels additives", description: "Defense manufacturers use advanced polymers, composites, coatings, electronic chemicals and other specialty materials."}
+      - {direction: to_chemical, type: DEPENDS_ON_CATEGORY, exchanged: "long-term demand and research funding", description: "Defense requirements create demand and research support for some advanced materials."}
+    direct_dependencies: [Defense production depends on a reliable supply of qualified specialty chemicals and materials]
+    indirect_dependencies: [Electronics, aerospace and vehicle suppliers that serve defense customers also depend on chemical inputs]
+    economic_significance: Volumes are small compared with commercial markets, but some materials are highly specialised with few qualified sources.
+    shared_infrastructure: [Specialised transportation, Research laboratories and universities]
+    resilience_considerations: [Awareness of single-source or foreign-dependent specialty materials at the industry level, Qualification time needed before a substitute material can be used]
+    cooperation_opportunities: [Public materials research programmes, Domestic manufacturing and supply chain resilience initiatives]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "fire, hazardous materials, medical and law enforcement response", description: "Local responders support chemical facilities and transport incidents, and take part in emergency planning and exercises."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "firefighting agents, protective materials, medical supplies and hazard information", description: "The sector makes extinguishing agents, protective equipment materials and disinfectants, and gives responders hazard information and technical advice."}
+    direct_dependencies: [Facilities depend on public responders to supplement their own emergency teams, Responders depend on accurate chemical hazard information from facilities and shippers]
+    indirect_dependencies: [Community notification and evacuation capabilities]
+    economic_significance: The relationship is about protecting people and communities rather than commerce. Effective response limits the human, environmental and economic cost of incidents.
+    shared_infrastructure: [Public alerting and 911 systems, Roads and water supply for firefighting, Mutual aid networks]
+    resilience_considerations: [Pre-incident planning and familiarisation visits, Joint drills and exercises, Agreed communication procedures during incidents]
+    cooperation_opportunities: [Local emergency planning committees, Industry mutual aid organisations, Responder training supported by industry]
+    public_research: [csb, epa-epcra, fema-preparedness]
+    confidence: high
+    evidence_status: documented
+    sources: [epa-epcra, epa-rmp, csb, fema-preparedness]
+
+  - sector: energy
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "energy and industrial feedstocks", description: "Natural gas, natural gas liquids, petroleum products and electricity are both the fuel and the raw material for much of chemical manufacturing."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "process chemicals, catalysts, additives and materials", description: "Refineries, power plants, pipelines and oil and gas producers use catalysts, treatment chemicals, lubricant and fuel additives, and materials for batteries, solar panels and wind turbine blades."}
+    direct_dependencies: [Chemical plants depend on continuous electricity and natural gas supply, Petrochemical production depends on hydrocarbon feedstocks, Energy producers depend on catalysts and treatment chemicals]
+    indirect_dependencies: [Energy prices strongly influence chemical production costs and competitiveness, Energy transition technologies depend on chemical materials]
+    economic_significance: Chemical manufacturing is one of the most energy-intensive industries and uses hydrocarbons as raw material as well as fuel. Feedstock cost and availability shape where plants are built.
+    shared_infrastructure: [Pipelines, Electric transmission and distribution, Ports and marine terminals, Co-located refining and petrochemical sites]
+    resilience_considerations: [Planning for power or gas curtailment, including safe shutdown and restart, Extreme weather can affect energy supply and chemical production in the same region at the same time, Backup power for safety-critical systems]
+    cooperation_opportunities: [Coordinated restoration priorities after regional outages, Demand response and efficiency programmes, Joint development of low-carbon hydrogen and carbon capture]
+    public_research: [eia, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, eia, cisa-sectors]
+
+  - sector: financial-services
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "payments, credit, capital, insurance and risk management", description: "Banks, capital markets and insurers finance capital-intensive plants, process payments and trade finance, and insure property and liability risks."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "materials for currency, cards and equipment", description: "Specialty inks, polymers and coatings are used in banknotes, payment cards and financial hardware."}
+    direct_dependencies: [Day-to-day purchasing and sales depend on payment systems, Large projects depend on access to capital, International sales depend on trade finance]
+    indirect_dependencies: [Commodity and currency markets influence feedstock and product prices, Insurance requirements influence safety and security investment]
+    economic_significance: Chemical manufacturing is capital intensive and trades globally, so it is a significant user of financing, hedging and insurance.
+    shared_infrastructure: [Communications and information technology networks, Electronic payment systems]
+    resilience_considerations: [Contingency plans for payment system interruptions, Verification procedures to resist payment fraud and business email compromise]
+    cooperation_opportunities: [Insurer loss-prevention engineering, Sharing fraud and cyber threat awareness]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "fertilizers and agricultural chemicals", description: "Nitrogen, phosphate and potash fertilizers and crop protection products support crop yields."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "food processing inputs, packaging, sanitation products and refrigerants", description: "Food processors use sanitizers, food-grade gases such as carbon dioxide and nitrogen, packaging plastics, additives and refrigerants."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "bio-based feedstocks", description: "Crops and agricultural by-products supply feedstocks such as corn for ethanol, vegetable oils and fats for oleochemicals, and sugars for fermentation."}
+    direct_dependencies: [Crop production depends on fertilizer and crop protection supply timed to the growing season, Food processing depends on sanitation chemicals, gases and packaging, Bio-based chemical production depends on agricultural output]
+    indirect_dependencies: [Fertilizer cost and availability affect planting decisions and food prices, Natural gas prices affect nitrogen fertilizer cost]
+    economic_significance: Agriculture is one of the chemical sector's largest end markets, and fertilizer supply is closely tied to food security.
+    shared_infrastructure: [Rail, barge and truck freight, Rural storage and retail networks, Water resources]
+    resilience_considerations: [Seasonal demand makes timing of supply critical, Diversity of nutrient sources and import routes, Nutrient stewardship reduces losses to the environment]
+    cooperation_opportunities: [Nutrient stewardship programmes, Seasonal logistics planning, Safe storage and handling outreach to agricultural retailers]
+    public_research: [usda-ers, faostat, usgs-nmic]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, usda-ers, faostat, usgs-nmic]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "regulation, permitting, statistics, research and education", description: "Federal, state and local governments regulate safety and the environment, issue permits, publish the statistics used in this Atlas, fund research and educate the workforce."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "products for public facilities and services", description: "Government buildings, schools, laboratories and public works use cleaning products, water treatment chemicals, de-icing materials, paints and laboratory chemicals."}
+    direct_dependencies: [Facilities need permits and regulatory approvals to operate, Public works depend on chemical products for maintenance and treatment]
+    indirect_dependencies: [Public universities and laboratories supply trained people and research, Public data underpins industry and community decision-making]
+    economic_significance: Government shapes the conditions under which the sector operates and is also a customer for many chemical products.
+    shared_infrastructure: [Public roads, ports and waterways, Public alerting systems, Public research facilities]
+    resilience_considerations: [Continuity of permitting and inspection functions during emergencies, Clear public information during incidents]
+    cooperation_opportunities: [Public-private partnership through sector coordinating councils, Voluntary programmes and guidance, Open data for research and education]
+    public_research: [cisa-sectors, cisa-chemical-sector]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, cisa-sectors, epa-tri]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "chemical materials and pharmaceutical inputs", description: "Active pharmaceutical ingredients, excipients, solvents and reagents are the chemical inputs to medicines and diagnostics."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "medical gases, disinfectants and medical-grade plastics", description: "Hospitals use medical oxygen and other gases, disinfectants and sterilants, and plastics for devices, tubing, bags and protective equipment."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "occupational health and emergency medical care", description: "Healthcare providers deliver occupational medicine for the workforce and treat people affected by incidents; poison centers provide exposure advice."}
+    direct_dependencies: [Medicine manufacturing depends on chemical ingredients, Hospitals depend on medical gases, disinfectants and single-use plastics]
+    indirect_dependencies: [Public health depends on water disinfection products, Laboratory testing depends on reagents and solvents]
+    economic_significance: Pharmaceutical and medicine manufacturing is itself part of NAICS 325 and is among its largest industry groups by value, while healthcare is a major market for gases, plastics and disinfectants.
+    shared_infrastructure: [Temperature-controlled logistics, Laboratories, Emergency medical services]
+    resilience_considerations: [Demand surges during public health emergencies, Concentration of some ingredient production in few regions at the industry level, Hospital awareness of local chemical hazards for mass-casualty planning]
+    cooperation_opportunities: [Early communication about supply constraints for critical products, Joint emergency exercises with hospitals, Sharing of chemical hazard and treatment information]
+    public_research: [cisa-sectors, pubchem]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, cisa-sectors, census-story-2026-chem]
+
+  - sector: information-technology
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "enterprise software and digital infrastructure", description: "Hardware, operating systems, business software, cloud services and security products support business operations and connect to industrial systems."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "electronic chemicals and materials", description: "High-purity gases, solvents, photoresists, polymers and other materials are needed to make semiconductors, displays and other hardware."}
+    direct_dependencies: [Order processing, planning, logistics and engineering depend on IT systems, Semiconductor fabrication depends on high-purity chemicals and gases]
+    indirect_dependencies: [Weaknesses in widely used software or service providers can affect many companies at once, Data centers depend on cooling fluids and backup power]
+    economic_significance: Digital technology is now embedded in every part of the chemical business, and the electronics supply chain is a high-value market for specialty chemicals.
+    shared_infrastructure: [Communications networks, Cloud and data center services, Software supply chains]
+    resilience_considerations: [Separation between business IT and plant control systems, Ability to operate safely during an IT outage, Software and supplier risk management, Tested backups and recovery plans]
+    cooperation_opportunities: [Secure-by-design products and timely vulnerability disclosure from suppliers, Information sharing on cyber threats, Joint incident response planning with key providers]
+    public_research: [nist-csf-2, nist-sp-800-82r3, cisa-cpg]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, nist-sp-800-82r3, cisa-cpg]
+
+  - sector: nuclear
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "process chemicals, water treatment products and industrial gases", description: "Nuclear power plants and fuel-cycle facilities use water treatment chemicals, boron compounds, industrial gases and other process chemicals."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "electricity and radioisotopes", description: "Nuclear plants supply electricity to the grid, and radioisotopes are used in industrial measurement, inspection and research."}
+    direct_dependencies: [Nuclear plant operation depends on water chemistry control products, Industrial radiography and some instruments used in chemical plants depend on radioactive sources]
+    indirect_dependencies: [Nuclear generation contributes to regional electricity supply used by chemical plants]
+    economic_significance: A specialised, relatively small commercial relationship; both sectors share a strong emphasis on safety management systems.
+    shared_infrastructure: [Electric grid, Specialised hazardous materials transportation, Emergency planning arrangements]
+    resilience_considerations: [Shared interest in safety culture, defence in depth and learning from incidents, Coordinated regional emergency planning where facilities are near each other]
+    cooperation_opportunities: [Exchange of safety management and human factors practices, Research on low-carbon heat and hydrogen from nuclear energy]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "distribution services", description: "Rail, truck, barge, ocean and pipeline carriers move feedstocks to plants and products to customers."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "materials for vehicles and infrastructure, fluids and de-icers", description: "Plastics, synthetic rubber, coatings, adhesives, lubricant additives, battery materials, asphalt additives and de-icing chemicals are used in vehicles and transport infrastructure."}
+    direct_dependencies: [Chemical production stops if raw materials cannot arrive or products cannot leave, Vehicle and tire manufacturing depend on polymers and rubber]
+    indirect_dependencies: [Freight congestion, weather and labour disruptions affect delivery times and inventories, Fuel prices affect delivered cost]
+    economic_significance: Chemical producers are among the major shippers by rail, barge and truck, and transport cost and reliability are central to their competitiveness.
+    shared_infrastructure: [Rail network, Highways, Ports and inland waterways, Pipelines]
+    resilience_considerations: [Alternative modes and routes, Appropriate inventory buffers at both ends of the journey, Compliance with hazardous materials transportation rules, Shared emergency response planning for transport incidents]
+    cooperation_opportunities: [Shipper-carrier safety programmes, Shared visibility of shipment status, Joint planning for seasonal peaks such as fertilizer season]
+    public_research: [phmsa-hmr, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, phmsa-hmr, cisa-sectors]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water treatment products", description: "Drinking water and wastewater utilities use disinfectants, coagulants, pH adjusters, corrosion inhibitors and other treatment chemicals."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "process water supply and wastewater services", description: "Chemical plants use large volumes of water for processing, cooling and steam, and some discharge to public treatment works."}
+    direct_dependencies: [Safe drinking water depends on a continuous supply of treatment chemicals, Chemical plants depend on reliable water supply]
+    indirect_dependencies: [Treatment chemical supply depends on transportation and on the production of basic chemicals such as chlor-alkali products]
+    economic_significance: Water treatment chemicals are a modest share of chemical output but are essential to public health, which makes continuity of supply especially important.
+    shared_infrastructure: [Rivers, reservoirs and aquifers, Rail and truck delivery, Electric power]
+    resilience_considerations: [Utilities and suppliers both benefit from visibility of supply constraints, Storage and alternate supplier arrangements at the utility, Drought and flood planning at plants]
+    cooperation_opportunities: [Advance communication about shortages or delivery problems, Mutual aid among utilities, Water reuse and conservation projects]
+    public_research: [cisa-sectors, epa-cwa]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-chemical-sector, cisa-sectors]
+
+supply_chain:
+  nodes:
+    # upstream
+    - {key: natural-gas, label: Natural gas, layer: upstream, description: "Fuel for process heat and feedstock for hydrogen, ammonia and methanol; natural gas liquids such as ethane are feedstock for olefins."}
+    - {key: petroleum, label: Petroleum, layer: upstream, description: "Crude oil refined into naphtha and other streams used as feedstock for aromatics and olefins."}
+    - {key: mineral-resources, label: Mineral resources, layer: upstream, description: "Mined inputs such as phosphate rock, potash, salt, sulfur, limestone, lithium and titanium minerals."}
+    - {key: water, label: Water, layer: upstream, description: "Used for cooling, steam, washing and as a reaction medium or ingredient."}
+    - {key: electricity, label: Electricity, layer: upstream, description: "Drives motors and compressors and powers electrochemical processes and air separation."}
+    - {key: renewable-feedstocks, label: Renewable feedstocks, layer: upstream, description: "Plant- and waste-derived inputs such as corn, sugars, vegetable oils, fats and wood chemicals."}
+    - {key: industrial-raw-materials, label: Industrial raw materials, layer: upstream, description: "Other purchased inputs such as air, metals for catalysts, recycled materials and intermediates from other industries."}
+    # midstream
+    - {key: chemical-manufacturing, label: Chemical manufacturing, layer: midstream, description: "Conversion of feedstocks into basic chemicals by reaction and separation."}
+    - {key: chemical-processing, label: Chemical processing, layer: midstream, description: "Further conversion of basic chemicals into intermediates, polymers and active ingredients."}
+    - {key: industrial-gas-production, label: Industrial gas production, layer: midstream, description: "Separation of air and production of gases such as hydrogen and carbon dioxide."}
+    - {key: material-formulation, label: Material formulation, layer: midstream, description: "Blending ingredients into finished products such as paints, cleaners, adhesives, fertilizers blends and crop protection products."}
+    - {key: quality-management, label: Quality management, layer: midstream, description: "Testing and release of products against specifications before shipment."}
+    - {key: packaging, label: Packaging, layer: midstream, description: "Filling products into bulk and packaged containers with hazard labelling."}
+    # downstream
+    - {key: agriculture, label: Agriculture, layer: downstream, description: "Uses fertilizers and crop protection products."}
+    - {key: healthcare, label: Healthcare, layer: downstream, description: "Uses pharmaceutical ingredients, medical gases, disinfectants and medical plastics."}
+    - {key: energy, label: Energy, layer: downstream, description: "Uses catalysts, treatment chemicals, additives and materials for batteries and renewable energy equipment."}
+    - {key: water-treatment, label: Water treatment, layer: downstream, description: "Uses disinfectants, coagulants and other treatment chemicals."}
+    - {key: construction, label: Construction, layer: downstream, description: "Uses plastics pipe, insulation, paints, sealants, adhesives and concrete admixtures."}
+    - {key: electronics, label: Electronics, layer: downstream, description: "Uses high-purity gases and chemicals, polymers and battery materials."}
+    - {key: automotive, label: Automotive, layer: downstream, description: "Uses plastics, synthetic rubber, coatings, adhesives, fluids and battery materials."}
+    - {key: aerospace, label: Aerospace, layer: downstream, description: "Uses composites, specialty coatings, sealants and adhesives."}
+    - {key: consumer-goods, label: Consumer goods, layer: downstream, description: "Uses packaging plastics, fibers, soaps, detergents and personal care ingredients."}
+    - {key: industrial-manufacturing, label: Industrial manufacturing, layer: downstream, description: "Uses industrial gases, solvents, lubricants, coatings and process chemicals."}
+    # supporting
+    - {key: transportation, label: Transportation, layer: supporting, description: "Rail, truck, barge, ship and pipeline movement of feedstocks and products."}
+    - {key: logistics, label: Logistics, layer: supporting, description: "Storage, terminals, distribution and freight planning."}
+    - {key: financial-services, label: Financial services, layer: supporting, description: "Payments, credit, capital and insurance."}
+    - {key: digital-technology, label: Digital technology, layer: supporting, description: "Business systems, industrial control systems, communications and cybersecurity."}
+    - {key: industrial-equipment, label: Industrial equipment, layer: supporting, description: "Vessels, pumps, compressors, valves, instruments and spare parts."}
+    - {key: workforce, label: Workforce, layer: supporting, description: "Operators, engineers, technicians, scientists and contractors."}
+    - {key: research-and-development, label: Research and development, layer: supporting, description: "New products, processes and safer, more efficient chemistry."}
+    - {key: environmental-management, label: Environmental management, layer: supporting, description: "Emissions control, wastewater treatment, waste management and recycling."}
+    - {key: government-services, label: Government services, layer: supporting, description: "Regulation, permitting, public data, emergency services and public infrastructure."}
+
+  links:
+    # upstream -> midstream
+    - {from: natural-gas, to: chemical-manufacturing, exchanged: "feedstock and fuel", description: "Natural gas and natural gas liquids are the main feedstock for ammonia, methanol and ethylene production in the United States, and a major fuel for process heat.", confidence: high, evidence_status: documented, sources: [eia, cisa-chemical-sector]}
+    - {from: natural-gas, to: industrial-gas-production, exchanged: "feedstock for hydrogen", description: "Most industrial hydrogen is produced from natural gas.", confidence: high, evidence_status: widely_accepted, sources: [eia]}
+    - {from: petroleum, to: chemical-manufacturing, exchanged: "naphtha and refinery streams", description: "Refinery-derived streams supply aromatics and some olefins production.", confidence: high, evidence_status: documented, sources: [eia]}
+    - {from: mineral-resources, to: chemical-manufacturing, exchanged: "phosphate rock, potash, salt, sulfur and other minerals", description: "Mined minerals are the starting point for phosphate and potash fertilizers, chlor-alkali products, sulfuric acid and many inorganic chemicals.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: mineral-resources, to: chemical-processing, exchanged: "lithium, titanium and other specialty minerals", description: "Specialty minerals are processed into battery materials, pigments and catalysts.", confidence: medium, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: water, to: chemical-manufacturing, exchanged: "cooling, steam and process water", description: "Chemical plants use water for cooling, steam generation and as a process input.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: water, to: chemical-processing, exchanged: "process and cleaning water", description: "Batch and formulation operations use water as an ingredient and for cleaning.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: electricity, to: chemical-manufacturing, exchanged: "power for motors and electrochemical processes", description: "Electricity drives compressors and pumps and powers electrochemical processes such as chlor-alkali production.", confidence: high, evidence_status: documented, sources: [eia]}
+    - {from: electricity, to: industrial-gas-production, exchanged: "power for air separation", description: "Air separation is driven almost entirely by electricity.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: electricity, to: chemical-processing, exchanged: "power", description: "Processing, finishing and packaging equipment run on electricity.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: renewable-feedstocks, to: chemical-manufacturing, exchanged: "corn, sugars, oils and fats", description: "Agricultural feedstocks are converted into ethanol, oleochemicals and other bio-based chemicals.", confidence: high, evidence_status: documented, sources: [census-naics, usda-ers]}
+    - {from: renewable-feedstocks, to: chemical-processing, exchanged: "bio-based intermediates", description: "Fermentation and plant-derived intermediates are used in some polymers, surfactants and pharmaceutical ingredients.", confidence: medium, evidence_status: widely_accepted, sources: [epa-green-chemistry]}
+    - {from: industrial-raw-materials, to: industrial-gas-production, exchanged: "air", description: "Atmospheric air is the raw material for oxygen, nitrogen and argon.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: industrial-raw-materials, to: chemical-processing, exchanged: "catalyst metals, recycled materials and purchased intermediates", description: "Processing uses catalysts, recycled plastics and solvents, and intermediates bought from other industries.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: industrial-raw-materials, to: packaging, exchanged: "drums, bags, cylinders and containers", description: "Packaging operations consume steel, plastic and fiber containers.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # midstream -> midstream (ordered: manufacturing -> processing -> formulation -> quality -> packaging)
+    - {from: chemical-manufacturing, to: chemical-processing, exchanged: "basic chemicals and intermediates", description: "Basic chemicals are converted into intermediates, polymers and active ingredients.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: industrial-gas-production, to: chemical-processing, exchanged: "hydrogen, oxygen and nitrogen", description: "Chemical processes use hydrogen and oxygen as reactants and nitrogen for inert atmospheres.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: chemical-processing, to: material-formulation, exchanged: "polymers, active ingredients and additives", description: "Processed chemicals are blended into finished formulations.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: chemical-manufacturing, to: material-formulation, exchanged: "solvents, acids, bases and nutrients", description: "Some basic chemicals go directly into formulated products such as cleaners and fertilizer blends.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: chemical-processing, to: quality-management, exchanged: "products for testing and release", description: "Products are tested against specifications before shipment.", confidence: high, evidence_status: illustrative, sources: [applied-insight-editorial]}
+    - {from: material-formulation, to: quality-management, exchanged: "formulated products for testing and release", description: "Formulated batches are tested before release.", confidence: high, evidence_status: illustrative, sources: [applied-insight-editorial]}
+    - {from: quality-management, to: packaging, exchanged: "released product", description: "Released product is filled into bulk or packaged containers.", confidence: high, evidence_status: illustrative, sources: [applied-insight-editorial]}
+    # midstream -> downstream
+    - {from: chemical-manufacturing, to: agriculture, exchanged: "bulk fertilizers", description: "Nitrogen, phosphate and potash fertilizers are shipped in bulk to agricultural distribution.", confidence: high, evidence_status: documented, sources: [usda-ers, faostat]}
+    - {from: material-formulation, to: agriculture, exchanged: "blended fertilizers and crop protection products", description: "Formulated nutrient blends and crop protection products are applied to crops.", confidence: high, evidence_status: documented, sources: [usda-ers, census-naics]}
+    - {from: chemical-manufacturing, to: water-treatment, exchanged: "disinfectants, coagulants and pH adjusters", description: "Basic inorganic chemicals are used directly to treat drinking water and wastewater.", confidence: high, evidence_status: documented, sources: [cisa-chemical-sector]}
+    - {from: material-formulation, to: water-treatment, exchanged: "specialty treatment formulations", description: "Corrosion inhibitors, polymers and other formulated products are used in water systems.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: chemical-manufacturing, to: energy, exchanged: "process chemicals", description: "Refining, power generation and oil and gas production use acids, bases and other basic chemicals.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: chemical-processing, to: energy, exchanged: "catalysts, additives and battery materials", description: "Catalysts, fuel and lubricant additives, and materials for batteries and solar and wind equipment.", confidence: high, evidence_status: widely_accepted, sources: [cisa-chemical-sector]}
+    - {from: chemical-processing, to: healthcare, exchanged: "pharmaceutical ingredients and medical plastics", description: "Active ingredients, excipients and medical-grade polymers go into medicines and devices.", confidence: high, evidence_status: documented, sources: [cisa-chemical-sector, census-naics]}
+    - {from: industrial-gas-production, to: healthcare, exchanged: "medical gases", description: "Hospitals use medical oxygen and other gases.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: material-formulation, to: healthcare, exchanged: "disinfectants and sterilants", description: "Formulated disinfectants are used for infection prevention.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: chemical-processing, to: construction, exchanged: "plastics, insulation and resins", description: "Polymers are made into pipe, siding, insulation and flooring.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: material-formulation, to: construction, exchanged: "paints, sealants, adhesives and admixtures", description: "Formulated coatings, sealants and concrete admixtures are used on building sites.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: chemical-processing, to: electronics, exchanged: "high-purity chemicals, polymers and battery materials", description: "Semiconductor and battery manufacturing use high-purity process chemicals and engineered materials.", confidence: high, evidence_status: widely_accepted, sources: [cisa-chemical-sector]}
+    - {from: industrial-gas-production, to: electronics, exchanged: "high-purity and specialty gases", description: "Semiconductor fabrication uses large volumes of nitrogen and many specialty gases.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: chemical-processing, to: automotive, exchanged: "plastics, synthetic rubber and battery materials", description: "Polymers and elastomers are made into vehicle parts and tires; battery materials go into electric vehicles.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: material-formulation, to: automotive, exchanged: "coatings, adhesives and fluids", description: "Vehicle makers use paints, structural adhesives, coolants and other fluids.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: chemical-processing, to: aerospace, exchanged: "composites and specialty polymers", description: "Carbon fiber composites and high-performance polymers are used in aircraft structures.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: material-formulation, to: aerospace, exchanged: "specialty coatings, sealants and adhesives", description: "Aircraft use specialised coatings and sealants.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: chemical-processing, to: consumer-goods, exchanged: "packaging plastics and synthetic fibers", description: "Resins and fibers are made into packaging, textiles and household items.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: packaging, to: consumer-goods, exchanged: "packaged soaps, detergents and personal care products", description: "Consumer chemical products are packaged for retail sale.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: chemical-manufacturing, to: industrial-manufacturing, exchanged: "acids, bases, solvents and other basic chemicals", description: "Manufacturers of metals, paper, glass and other goods use basic chemicals in their processes.", confidence: high, evidence_status: widely_accepted, sources: [cisa-chemical-sector]}
+    - {from: industrial-gas-production, to: industrial-manufacturing, exchanged: "oxygen, nitrogen, argon and hydrogen", description: "Steelmaking, welding, metal fabrication, glass and food processing use industrial gases.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: packaging, to: industrial-manufacturing, exchanged: "drummed and bulk industrial chemicals", description: "Packaged and bulk chemicals are delivered to industrial customers, often through distributors.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: material-formulation, to: industrial-manufacturing, exchanged: "lubricants, coatings and process additives", description: "Formulated products are used in industrial processes and to protect equipment.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # supporting -> midstream
+    - {from: transportation, to: chemical-manufacturing, exchanged: "inbound feedstock and outbound product movement", description: "Pipelines, rail, barges and trucks deliver feedstocks and carry away products.", confidence: high, evidence_status: documented, sources: [cisa-chemical-sector, phmsa-hmr]}
+    - {from: transportation, to: packaging, exchanged: "delivery of packaged and bulk products", description: "Carriers move finished products to distributors and customers.", confidence: high, evidence_status: documented, sources: [phmsa-hmr]}
+    - {from: logistics, to: chemical-manufacturing, exchanged: "storage, terminals and freight planning", description: "Terminals and warehouses buffer production against demand and transport variability.", confidence: high, evidence_status: widely_accepted, sources: [cisa-chemical-sector]}
+    - {from: logistics, to: material-formulation, exchanged: "distribution and repackaging", description: "Distributors store, repackage and deliver formulated products.", confidence: high, evidence_status: widely_accepted, sources: [cisa-chemical-sector]}
+    - {from: financial-services, to: chemical-manufacturing, exchanged: "capital, payments and insurance", description: "Capital-intensive plants depend on financing and insurance; daily trade depends on payment systems.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: digital-technology, to: chemical-manufacturing, exchanged: "control systems and business software", description: "Industrial control systems run processes; business systems plan production and handle orders.", confidence: high, evidence_status: documented, sources: [nist-sp-800-82r3, cisa-chemical-sector]}
+    - {from: digital-technology, to: quality-management, exchanged: "laboratory and quality information systems", description: "Laboratory systems record test results and product release decisions.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: digital-technology, to: packaging, exchanged: "automation, labelling and tracking systems", description: "Packaging lines and shipment tracking rely on automation and software.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: industrial-equipment, to: chemical-manufacturing, exchanged: "process equipment and spare parts", description: "Plants need vessels, pumps, compressors, valves, instruments and replacement parts.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: industrial-equipment, to: industrial-gas-production, exchanged: "compressors and cryogenic equipment", description: "Gas production relies on large compressors and cryogenic equipment.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: workforce, to: chemical-manufacturing, exchanged: "skilled operators, engineers and technicians", description: "Safe operation depends on trained and experienced people.", confidence: high, evidence_status: documented, sources: [bls-ces, osha-psm]}
+    - {from: workforce, to: chemical-processing, exchanged: "chemists, technicians and operators", description: "Batch and specialty operations depend on product-specific knowledge.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: research-and-development, to: chemical-processing, exchanged: "new products and processes", description: "Research delivers new molecules, materials, catalysts and process improvements.", confidence: high, evidence_status: widely_accepted, sources: [epa-green-chemistry]}
+    - {from: research-and-development, to: material-formulation, exchanged: "new formulations", description: "Formulation science adapts products to customer and regulatory needs.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: environmental-management, to: chemical-manufacturing, exchanged: "emissions control, wastewater and waste services", description: "Plants need treatment and waste management capacity to operate within their permits.", confidence: high, evidence_status: documented, sources: [epa-tri, epa-rcra]}
+    - {from: environmental-management, to: chemical-processing, exchanged: "solvent recovery and waste treatment", description: "Batch operations rely on solvent recovery and waste treatment services.", confidence: high, evidence_status: widely_accepted, sources: [epa-rcra]}
+    - {from: government-services, to: chemical-manufacturing, exchanged: "permits, regulation, public data and emergency services", description: "Government sets safety and environmental requirements, issues permits and provides emergency response and public infrastructure.", confidence: high, evidence_status: documented, sources: [cisa-chemical-sector, epa-rmp, osha-psm]}
+    - {from: government-services, to: quality-management, exchanged: "product and labelling requirements", description: "Regulations set requirements for product registration, quality and hazard labelling.", confidence: high, evidence_status: documented, sources: [osha-hazcom, epa-tsca]}
+
+  strategies:
+    - slug: reserve-inventory
+      name: Reserve inventory
+      summary: Holding extra stock of raw materials or finished product so that a short interruption does not immediately stop production or deliveries.
+      details:
+        how_it_helps: Inventory buys time. It covers the gap between when a disruption starts and when supply recovers or an alternative arrives.
+        trade_offs: [Costs money and storage space, Some products have limited shelf life, Larger stored quantities of hazardous materials can increase safety and regulatory obligations]
+    - slug: supplier-diversification
+      name: Supplier diversification
+      summary: Qualifying more than one source for important inputs, ideally in different regions.
+      details:
+        how_it_helps: If one source is interrupted, purchases can shift to another. Regional diversity reduces the chance that one storm or outage affects every source at once.
+        trade_offs: [Qualifying a second source takes time and testing, Splitting volume can raise prices, Different sources may still share the same upstream dependency]
+    - slug: transport-flexibility
+      name: Transportation mode and route flexibility
+      summary: Being able to ship by more than one mode or route, such as rail and truck, or two different ports.
+      details:
+        how_it_helps: When one route or mode is blocked, shipments can continue by another, although usually at reduced volume.
+        trade_offs: [Alternative modes often cost more and carry less, Sites need loading equipment and trained staff for each mode, Hazardous materials rules apply to every mode used]
+    - slug: spare-capacity
+      name: Additional and flexible capacity
+      summary: Keeping some unused production capacity, or the ability to make a product at more than one site.
+      details:
+        how_it_helps: Spare capacity lets other units or sites make up part of the lost output while a disrupted unit recovers.
+        trade_offs: [Idle capacity is expensive, Not all products can be moved between sites, Running other units harder must stay within safe operating limits]
+    - slug: resource-substitution
+      name: Resource and product substitution
+      summary: Identifying in advance which alternative feedstocks, grades or products could be used if the usual one is unavailable.
+      details:
+        how_it_helps: A pre-qualified substitute shortens the time a customer or process is without supply. For example, a water utility may be able to switch between alternative treatment chemicals that do the same job.
+        trade_offs: [Substitutes may perform differently and need testing or regulatory approval, Equipment may need changes handled through management of change, Many chemical uses have no practical short-term substitute]
+    - slug: recovery-planning
+      name: Recovery planning and exercises
+      summary: Deciding ahead of time how operations will be restored, in what order, and practising the plan.
+      details:
+        how_it_helps: Planned and rehearsed recovery is faster and safer than improvised recovery. Restart is one of the higher-risk phases of plant operation, so careful planning protects people as well as output.
+        trade_offs: [Requires staff time and management attention, Plans go out of date unless reviewed, Exercises may reveal investment needs]
+    - slug: critical-spares
+      name: Critical spare parts
+      summary: Keeping or having guaranteed access to replacement parts for equipment that takes a long time to obtain.
+      details:
+        how_it_helps: Repair time is often set by the delivery time of one specialised component. Holding that part can turn months of downtime into days.
+        trade_offs: [Spares tie up capital, Stored parts need preservation and periodic checks, It is hard to predict which part will fail]
+    - slug: supply-chain-visibility
+      name: Supply chain visibility and communication
+      summary: Sharing timely information about inventories, shipments and constraints between suppliers, carriers and customers.
+      details:
+        how_it_helps: Early warning gives everyone more time to act, for example by reprioritising deliveries to customers with the most essential needs such as water utilities and hospitals.
+        trade_offs: [Requires trust and agreed rules on commercially sensitive information, Shared data must be protected, Information alone does not create supply]

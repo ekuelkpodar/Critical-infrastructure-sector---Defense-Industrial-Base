@@ -1,0 +1,367 @@
+table: incidents
+# Historical incidents summarized from authoritative public reporting for lessons learned.
+# Facts verified on 2026-12-14 against the cited official pages unless listed under `unknowns`.
+# No causes are stated beyond what investigators published. No procedures are described.
+sources:
+  - {slug: csb-bp-texas-city, name: "CSB news release on the final report into the March 2005 BP Texas City disaster", publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/u-s-chemical-safety-board-concludes-organizational-and-safety-deficiencies-at-all-levels-of-the-bp-corporation-caused-march-2005-texas-city-disaster-that-killed-15-injured-180/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-west-fertilizer, name: West Fertilizer Explosion and Fire - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/west-fertilizer-explosion-and-fire-/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-t2-laboratories, name: "CSB news release on the T2 Laboratories final report", publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-williams-olefins, name: Williams Olefins Plant Explosion and Fire - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/williams-olefins-plant-explosion-and-fire-/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-dupont-la-porte, name: CSB Releases Final Report into Fatal 2014 Incident at DuPont La Porte Facility, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/-csb-releases-final-report-into-fatal-2014-incident-at-dupont-la-porte-facility-final-report-cites-numerous-safety-deficiencies/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-freedom-industries, name: Freedom Industries Chemical Release - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/freedom-industries-chemical-release-/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-arkema, name: "Arkema Inc. Chemical Plant Fire - investigation", publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/arkema-inc-chemical-plant-fire-/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-biolab, name: Bio-Lab Lake Charles Chemical Fire and Release - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/bio-lab-lake-charles-chemical-fire-and-release-/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doe-colonial-pipeline, name: Colonial Pipeline Cyber Incident, publisher: U.S. Department of Energy, url: "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: merck-10k-2017, name: "Merck & Co., Inc. Form 10-K for fiscal year 2017", publisher: U.S. Securities and Exchange Commission (EDGAR), url: "https://www.sec.gov/Archives/edgar/data/310158/000031015818000005/mrk1231201710k.htm", license: Public filing, access_method: manual}
+  - {slug: eia-uri-ethane, name: "Today in Energy: February 2021 winter weather and Gulf Coast petrochemical feedstock demand", publisher: U.S. Energy Information Administration, url: "https://www.eia.gov/todayinenergy/detail.php?id=48016", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ferc-nerc-uri, name: "Final report on February 2021 freeze", publisher: Federal Energy Regulatory Commission / NERC, url: "https://ferc.gov/news-events/news/final-report-february-2021-freeze-underscores-winterization-recommendations", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: bp-texas-city-2005
+    name: BP Texas City refinery explosion (2005)
+    category: Industrial accidents
+    summary: An explosion and fire during the startup of a refinery process unit in Texas City, Texas killed 15 people and injured 180. It became a defining case for process safety culture and corporate oversight.
+    date: "2005-03-23"
+    incident_category: Industrial accident
+    investigation_status: CSB investigation complete; final report approved March 2007
+    official_url: "https://www.csb.gov/u-s-chemical-safety-board-concludes-organizational-and-safety-deficiencies-at-all-levels-of-the-bp-corporation-caused-march-2005-texas-city-disaster-that-killed-15-injured-180/"
+    details:
+      documented_facts:
+        - The incident occurred on 23 March 2005 during startup of a process unit at the refinery.
+        - The CSB reported 15 deaths and 180 injuries.
+        - Many of those killed were in temporary trailers located near the unit.
+        - The CSB board approved its final report in March 2007.
+      consequences: Loss of life, serious injuries, major facility damage and lasting changes in how industry and regulators view process safety leadership.
+      findings:
+        - The CSB concluded that organizational and safety deficiencies at all levels of the corporation contributed to the disaster.
+        - The CSB identified weaknesses in process safety culture, oversight and the use of personal-injury rates as a measure of process safety.
+        - Siting of occupied temporary buildings near hazardous process areas was a key issue.
+      unknowns: []
+      remediation: The CSB issued recommendations to the company, industry bodies and regulators; the CSB reports that nearly all have been closed. Industry guidance on facility siting and process safety indicators was developed afterwards.
+    lessons:
+      - {lesson: "Process safety performance needs its own leading and lagging indicators; low personal-injury rates do not show that major-accident risks are controlled.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Occupied buildings should be sited with regard to the hazards of nearby process units, especially during startups and shutdowns.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Boards and senior leaders should receive and act on process safety information, including audit findings and near misses.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-bp-texas-city, csb]
+    related: ["safety:safety-culture", "safety:psm", "safety:alarm-management", "safety:human-factors", "regulation:osha-psm", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: west-fertilizer-2013
+    name: West Fertilizer Company fire and explosion (2013)
+    category: Chemical safety incidents
+    summary: A fire at a fertilizer storage and distribution facility in West, Texas was followed by a detonation of stored ammonium nitrate, causing 15 fatalities, more than 260 injuries and widespread community damage.
+    date: "2013-04-17"
+    incident_category: Chemical safety incident
+    investigation_status: CSB investigation complete; final report released January 2016
+    official_url: "https://www.csb.gov/west-fertilizer-explosion-and-fire-/"
+    details:
+      documented_facts:
+        - The incident occurred on 17 April 2013 at a fertilizer storage and distribution facility.
+        - The CSB reported 15 fatalities and more than 260 injuries.
+        - Most of those killed were emergency responders.
+        - Nearby homes, schools and other buildings were damaged or destroyed.
+      consequences: Loss of life among responders and residents and extensive damage to the surrounding community.
+      findings:
+        - The CSB final report addressed hazard awareness, emergency planning and response, land use planning and regulatory oversight.
+        - The CSB found that responders lacked sufficient hazard information and training for this type of emergency.
+        - Community development close to the facility increased the consequences.
+      unknowns:
+        - The CSB did not determine a definitive cause of the initial fire.
+      remediation: The CSB issued recommendations on responder training, hazard communication and oversight. The incident prompted a federal executive order on chemical facility safety and security in 2013.
+    lessons:
+      - {lesson: "Emergency responders need advance knowledge of the hazardous materials at local facilities and training specific to those hazards.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Land use planning should account for facilities storing hazardous materials so that homes, schools and care facilities are not placed at undue risk.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Facilities should work with local emergency planning committees so that inventory information leads to practical pre-incident plans.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-west-fertilizer, csb]
+    related: ["safety:emergency-planning", "guidance:lepc-responder-coordination", "guidance:emergency-response-planning", "regulation:epcra", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: t2-laboratories-2007
+    name: T2 Laboratories runaway reaction and explosion (2007)
+    category: Chemical safety incidents
+    summary: A runaway chemical reaction at a small specialty chemical manufacturer in Jacksonville, Florida caused an explosion that killed four employees and injured 32 people.
+    date: "2007-12-19"
+    incident_category: Chemical safety incident
+    investigation_status: CSB investigation complete; final report approved September 2009
+    official_url: "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/"
+    details:
+      documented_facts:
+        - The explosion occurred on 19 December 2007 during batch production of a gasoline additive.
+        - The CSB reported four employees killed and 32 people injured, including 28 members of the public at nearby businesses.
+        - The CSB final report (No. 2008-3-I-FL) was approved in September 2009.
+      consequences: Loss of life, injuries on and off site, destruction of the facility and damage to neighbouring businesses.
+      findings:
+        - The CSB found the company did not recognize the runaway reaction hazard of the process.
+        - The CSB found the cooling system lacked design redundancy and the pressure relief system could not safely relieve a runaway reaction.
+        - The CSB highlighted gaps in reactive hazard education for chemical engineers.
+      unknowns: []
+      remediation: The CSB recommended that reactive hazard awareness be included in undergraduate chemical engineering education; the CSB later commended the professional society for its response.
+    lessons:
+      - {lesson: "Reactive chemistry hazards must be identified and studied before scale-up, using qualified expertise and testing.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Critical safeguards such as cooling should not depend on a single point of failure, and relief systems should be designed for credible worst cases by competent specialists.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Small companies benefit from external process safety review when in-house expertise is limited.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-t2-laboratories, csb]
+    related: ["safety:pha", "safety:independent-protection-layers", "safety:human-factors", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: williams-olefins-2013
+    name: Williams Olefins plant explosion and fire (2013)
+    category: Industrial accidents
+    summary: A heat exchanger ruptured at an olefins plant in Geismar, Louisiana, causing an explosion and fire that killed two workers; 167 others reported injuries.
+    date: "2013-06-13"
+    incident_category: Industrial accident
+    investigation_status: CSB investigation complete; final case study released October 2016
+    official_url: "https://www.csb.gov/williams-olefins-plant-explosion-and-fire-/"
+    details:
+      documented_facts:
+        - The incident occurred on 13 June 2013 at an olefins plant in Geismar, Louisiana.
+        - The CSB reported two workers killed and 167 others reporting injuries, most of them contractors.
+        - The equipment involved was a standby heat exchanger known as a reboiler.
+        - The CSB case study was released on 19 October 2016.
+      consequences: Fatalities, many reported injuries and an extended plant outage.
+      findings:
+        - The CSB found that process safety management program deficiencies over the preceding 12 years left the reboiler without overpressure protection.
+        - The CSB identified weaknesses in management of change, pre-startup safety review, process hazard analysis and procedures.
+      unknowns:
+        - The CSB could not conclusively determine why certain valves were operated on the day of the incident.
+      remediation: The CSB reported that the company made safety management improvements after the incident and issued recommendations to the company and industry.
+    lessons:
+      - {lesson: "Management of change and pre-startup safety reviews must be applied rigorously, including to equipment that is idle or on standby.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Process hazard analyses should confirm that every piece of equipment retains its overpressure protection in all operating configurations.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Action items from hazard reviews need tracking to verified completion.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-williams-olefins, csb]
+    related: ["safety:moc", "safety:pha", "safety:mechanical-integrity", "regulation:osha-psm", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: dupont-la-porte-2014
+    name: DuPont La Porte toxic chemical release (2014)
+    category: Chemical safety incidents
+    summary: A release of methyl mercaptan inside a manufacturing building at a plant in La Porte, Texas killed four workers.
+    date: "2014-11-15"
+    incident_category: Chemical safety incident
+    investigation_status: CSB investigation complete; final report released June 2019
+    official_url: "https://www.csb.gov/-csb-releases-final-report-into-fatal-2014-incident-at-dupont-la-porte-facility-final-report-cites-numerous-safety-deficiencies/"
+    details:
+      documented_facts:
+        - The release occurred on 15 November 2014 in an insecticide production unit.
+        - The CSB reported that four workers died, three operators and a shift supervisor.
+        - The CSB released its final report on 25 June 2019.
+      consequences: Four fatalities. The CSB report notes the company ultimately decided to close the facility.
+      findings:
+        - The CSB concluded the release resulted from flawed engineering design and a lack of adequate safeguards.
+        - The CSB cited shortcomings in process safety culture assessment, auditing, management of change, emergency response and toxic gas detection.
+        - The CSB found detector alarm settings and alarm communication practices did not adequately protect workers.
+      unknowns: []
+      remediation: The CSB issued recommendations to the company and others on emergency planning, safeguards and worker participation.
+    lessons:
+      - {lesson: "Buildings that can accumulate toxic gas need engineered safeguards, effective detection and clear, automatic warning to workers.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Emergency response plans should cover credible release scenarios and be practised so that workers are not exposed during response.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Corporate safety reputation is not a substitute for site-level verification through audits and culture assessments.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-dupont-la-porte, csb]
+    related: ["safety:alarm-management", "safety:emergency-planning", "safety:safety-culture", "safety:moc", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: freedom-industries-2014
+    name: Freedom Industries chemical release into the Elk River (2014)
+    category: Environmental incidents
+    summary: A storage tank at a chemical distribution site in Charleston, West Virginia leaked into the Elk River upstream of a drinking water intake, disrupting water supply for approximately 300,000 residents.
+    date: "2014-01-09"
+    incident_category: Environmental incident
+    investigation_status: CSB investigation complete; final report issued September 2016 and re-released with revisions in May 2017
+    official_url: "https://www.csb.gov/freedom-industries-chemical-release-/"
+    details:
+      documented_facts:
+        - The leak was discovered on 9 January 2014 at a chemical storage and distribution facility.
+        - The released material was a mixture of crude MCHM and polyglycol ethers.
+        - The CSB reported that drinking water was disrupted for approximately 300,000 residents in nine counties.
+        - The CSB's revised report estimated approximately 11,000 gallons were released.
+      consequences: A do-not-use order for tap water, business closures and public concern about health effects and risk communication.
+      findings:
+        - The CSB found the release occurred because of a lack of preventive maintenance and inspection of the storage tanks.
+        - The CSB found the site had no effective leak prevention or leak detection for the tank.
+        - The CSB noted shortcomings in communicating risk to the public and limited toxicological information about the chemical.
+      unknowns:
+        - Long-term health effects were not established by the CSB investigation.
+      remediation: West Virginia enacted aboveground storage tank legislation after the incident. The CSB issued recommendations to the water utility and others on source water protection.
+    lessons:
+      - {lesson: "Aboveground storage tanks need inspection and maintenance programs and secondary containment that actually works.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Water utilities and upstream facilities should share information on stored chemicals so source water risks can be planned for.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Clear, consistent public communication is essential when information about a chemical is limited.", kind: safety_lesson, evidence_status: verified}
+    sources: [csb-freedom-industries, csb]
+    related: ["safety:mechanical-integrity", "safety:environmental-protection", "guidance:community-notification", "regulation:clean-water-act", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: arkema-crosby-2017
+    name: Arkema Crosby organic peroxide fires after Hurricane Harvey (2017)
+    category: Natural disasters
+    summary: Flooding from Hurricane Harvey disabled power and refrigeration at a chemical plant in Crosby, Texas. Stored organic peroxides that needed to be kept cold decomposed and burned over several days.
+    date: "2017-08-31"
+    incident_category: Natural disaster
+    investigation_status: CSB investigation complete; final report released May 2018
+    official_url: "https://www.csb.gov/arkema-inc-chemical-plant-fire-/"
+    details:
+      documented_facts:
+        - Unprecedented rainfall from Hurricane Harvey flooded the site in late August 2017, and equipment failed.
+        - Fires occurred over several days beginning 31 August 2017.
+        - The CSB reported that 21 people sought medical attention after exposure to fumes.
+        - The CSB reported that more than 200 residents within 1.5 miles were evacuated and could not return home for a week.
+      consequences: Evacuation of the surrounding area, medical evaluations of responders, and destruction of product and equipment.
+      findings:
+        - The CSB found that flooding exceeded what the facility had planned for and that safeguards shared a common vulnerability to flood water.
+        - The CSB called for more robust industry guidance on preparing for extreme weather events.
+      unknowns: []
+      remediation: The CSB recommended that the company and industry groups develop guidance for assessing and mitigating flood and extreme weather risk; industry guidance on natural hazards was subsequently published.
+    lessons:
+      - {lesson: "Natural hazard assessments should consider events beyond historical experience and check whether backup safeguards share the same weakness.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Materials that depend on continuous cooling or power need layered, independent contingency arrangements.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Evacuation zones and transport routes should be managed jointly by the facility and local authorities during prolonged emergencies.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-arkema, csb]
+    related: ["guidance:natural-hazard-preparedness", "guidance:redundancy", "safety:emergency-planning", "safety:pha", "incident:biolab-lake-charles-2020", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: biolab-lake-charles-2020
+    name: Bio-Lab Lake Charles fire and release after Hurricane Laura (2020)
+    category: Natural disasters
+    summary: Hurricane Laura damaged buildings at a pool chemical plant near Lake Charles, Louisiana. Rainwater reached stored product, leading to decomposition, a fire and a release of chlorine.
+    date: "2020-08-27"
+    incident_category: Natural disaster
+    investigation_status: CSB investigation complete; final report released April 2023
+    official_url: "https://www.csb.gov/bio-lab-lake-charles-chemical-fire-and-release-/"
+    details:
+      documented_facts:
+        - Hurricane Laura made landfall as a Category 4 storm on 27 August 2020.
+        - Storm winds damaged buildings storing a chlorinating pool chemical, and rainwater contacted the product.
+        - A shelter-in-place order was issued and a portion of Interstate 10 was closed for more than 28 hours.
+        - The CSB reported no injuries from the event.
+      consequences: Community shelter-in-place, a major highway closure and destruction of a production facility.
+      findings:
+        - The CSB found the facility was inadequately prepared for hurricane winds and that buildings were not built to current wind design standards.
+        - The CSB found that a largely nonfunctional fire protection system delayed effective response by about five and a half hours.
+        - The CSB concluded that lessons on extreme weather preparation from the 2017 Arkema incident had not been applied.
+      unknowns: []
+      remediation: The CSB issued recommendations on extreme weather preparation and regulatory coverage of reactive chemicals; CSB records show at least one recommendation closed as acceptable in 2026.
+    lessons:
+      - {lesson: "Water-reactive and moisture-sensitive materials need storage that will remain weather-tight in the design storm for the site.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Emergency systems such as fire protection and backup power must be maintained and tested so they work after a storm.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Organizations should actively apply lessons from incidents at other companies, not only their own.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-biolab, csb]
+    related: ["guidance:natural-hazard-preparedness", "safety:continuous-improvement", "safety:mechanical-integrity", "incident:arkema-crosby-2017", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: bhopal-1984
+    name: Bhopal gas release (1984)
+    category: Chemical safety incidents
+    summary: A large release of toxic methyl isocyanate gas from a pesticide plant in Bhopal, India exposed the surrounding population and caused thousands of deaths. It reshaped chemical safety law and practice worldwide.
+    date: "1984-12-03"
+    incident_category: Chemical safety incident
+    investigation_status: Historical; investigated by multiple parties with differing accounts
+    official_url: "https://www.epa.gov/epcra"
+    details:
+      documented_facts:
+        - The release occurred during the night of 2 to 3 December 1984 from a pesticide manufacturing plant.
+        - The gas released was methyl isocyanate.
+        - Densely populated neighbourhoods adjoined the plant.
+        - EPA cites the disaster as a driver for the Emergency Planning and Community Right-to-Know Act of 1986.
+      consequences: Thousands of deaths and many more long-term injuries; lasting legal, environmental and public health consequences.
+      findings:
+        - Widely cited analyses describe multiple safety systems as unavailable or inadequate at the time of the release.
+        - The disaster led to new laws and industry programs on accident prevention, community right-to-know and emergency planning.
+      unknowns:
+        - Death and injury totals vary widely between official and independent sources and are not stated here.
+        - Accounts of the initiating events differ between parties and are not resolved here.
+      remediation: In the United States the event contributed to EPCRA (1986), the accidental release provisions of the Clean Air Act Amendments of 1990, OSHA's PSM standard and the creation of industry process safety organizations.
+    lessons:
+      - {lesson: "Communities and responders have a right to know about hazardous chemicals nearby and need workable emergency plans.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Reducing the quantity of highly hazardous materials held, and keeping every protective layer functional, lowers the potential scale of harm.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Land use around hazardous facilities should be managed to limit the number of people who could be affected.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [epa-epcra, csb, ccps]
+    related: ["regulation:epcra", "regulation:epa-rmp", "regulation:osha-psm", "safety:independent-protection-layers", "safety:emergency-planning", "guidance:community-notification"]
+    last_verified: 2026-12-14
+
+  - slug: notpetya-2017
+    name: NotPetya malware outbreak and pharmaceutical manufacturing disruption (2017)
+    category: Cybersecurity incidents
+    summary: Destructive malware spread globally in June 2017 and disrupted many companies. A major pharmaceutical manufacturer publicly reported disruption to its worldwide manufacturing, research and sales operations.
+    date: "2017-06-27"
+    incident_category: Cybersecurity incident
+    investigation_status: Publicly attributed by the United States and United Kingdom governments in February 2018
+    official_url: "https://www.sec.gov/Archives/edgar/data/310158/000031015818000005/mrk1231201710k.htm"
+    details:
+      documented_facts:
+        - The outbreak began on 27 June 2017 and affected organizations in many countries and sectors.
+        - A large pharmaceutical company disclosed that a network cyber-attack disrupted its worldwide operations, including manufacturing, research and sales.
+        - The company reported that some production operations took an extended period to restore.
+        - In February 2018 the White House publicly attributed the attack to the Russian military.
+      consequences: Lost production and sales at affected manufacturers, extended recovery work and wider supply effects for some products.
+      findings:
+        - Government statements described the malware as destructive rather than a conventional ransom scheme.
+        - Company disclosures showed that an IT-originated event could halt physical production through dependence on business and manufacturing systems.
+      unknowns:
+        - Company-level financial impacts vary between reports and are not stated here.
+        - Technical details of how individual companies were affected are not described here.
+      remediation: Affected companies rebuilt systems and reported investments in resilience. Governments issued guidance on patching, segmentation and backups.
+    lessons:
+      - {lesson: "Manufacturing can stop when enterprise systems it depends on are unavailable, so recovery plans must cover those dependencies.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Offline, tested backups and rehearsed rebuild procedures shorten recovery from destructive malware.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Segmentation between enterprise and plant networks limits how far an incident can spread.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [merck-10k-2017, cisa-ics, cisa-stopransomware]
+    related: ["guidance:recovery-objectives", "guidance:business-impact-analysis", "guidance:cyber-physical-integration", "regulation:nist-csf-2", "regulation:nist-sp-800-82", "org:cisa"]
+    last_verified: 2026-12-14
+
+  - slug: colonial-pipeline-2021
+    name: Colonial Pipeline ransomware incident (2021)
+    category: Cybersecurity incidents
+    summary: A ransomware attack on a fuel pipeline operator's business systems led the company to proactively shut down pipeline operations for several days, causing regional fuel shortages. It is a cross-sector lesson for chemical operators.
+    date: "2021-05-07"
+    incident_category: Cybersecurity incident
+    investigation_status: Investigated by federal authorities; part of the ransom payment was recovered by the Department of Justice in June 2021
+    official_url: "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident"
+    details:
+      documented_facts:
+        - On 7 May 2021 the company proactively shut down its pipeline system in response to a ransomware attack.
+        - Restart began on 12 May 2021 and the company announced the full system had restarted on 13 May 2021.
+        - CISA and the FBI issued a joint advisory with mitigation guidance on 11 May 2021.
+        - The Transportation Security Administration issued a pipeline security directive on 27 May 2021.
+      consequences: Several days of interrupted fuel delivery, regional shortages driven partly by panic buying, emergency government measures and new federal security requirements for pipelines.
+      findings:
+        - Public statements indicate the operational shutdown was a precautionary decision by the company.
+        - The event showed that a compromise of business systems can lead to loss of operations even when control systems are not shown to be affected.
+      unknowns:
+        - Whether operational technology was directly affected was not established in the public statements cited here.
+      remediation: Federal agencies issued mitigation guidance and mandatory pipeline security directives. This incident occurred in the energy sector and is included as a cross-sector lesson.
+    lessons:
+      - {lesson: "Decide in advance, with operations and safety staff, the conditions for isolating or shutting down operations during a cyber incident and how to restart safely.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Strong authentication for remote access and prompt removal of unused accounts are baseline protections.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Chemical supply chains depend on fuel and transport, so continuity plans should consider disruption in other sectors.", kind: safety_lesson, evidence_status: verified}
+    sources: [doe-colonial-pipeline, cisa-stopransomware]
+    related: ["guidance:business-impact-analysis", "guidance:continuity-of-operations", "guidance:crisis-communications", "guidance:cyber-physical-integration", "regulation:cisa-cpg", "org:cisa"]
+    last_verified: 2026-12-14
+
+  - slug: winter-storm-uri-2021
+    name: Winter Storm Uri and Gulf Coast petrochemical outages (2021)
+    category: Supply chain interruptions
+    summary: Extreme cold in February 2021 caused widespread power and natural gas disruptions in Texas and nearby states. Most Gulf Coast petrochemical plants went offline, tightening supply of basic chemicals and plastics for months.
+    date: "2021-02-15"
+    incident_category: Supply chain interruption
+    investigation_status: Federal review of the electric and gas system complete; FERC and NERC final report issued November 2021
+    official_url: "https://www.eia.gov/todayinenergy/detail.php?id=48016"
+    details:
+      documented_facts:
+        - Extremely cold weather struck Texas and the South Central United States in mid-February 2021.
+        - EIA reported outages at most petrochemical plants in the Gulf Coast region.
+        - EIA reported unplanned shutdowns at all petrochemical crackers and associated facilities in Texas and at some plants in Louisiana.
+        - EIA described the largest monthly decline in demand for ethane feedstock on record.
+      consequences: Reduced output of ethylene and derivative products, slow restarts and shortages felt by downstream manufacturers.
+      findings:
+        - The FERC and NERC report emphasized winterization of generating units and better coordination between the natural gas and electric systems.
+        - EIA noted that reduced cracker operation affected downstream petrochemical units.
+      unknowns:
+        - Estimates of the share of national ethylene capacity offline vary between trade sources and are not stated here.
+        - Plant-specific causes of individual outages are not addressed here.
+      remediation: Regulators adopted cold-weather reliability requirements for the electric sector. Many manufacturers reviewed freeze protection and utility dependencies.
+    lessons:
+      - {lesson: "Regional concentration of production means a single weather event can interrupt national supply of basic chemicals.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Business impact analysis should include loss of electricity, natural gas, water and industrial gases at the same time.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Cold-weather preparation and safe shutdown and restart planning reduce damage and shorten recovery.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [eia-uri-ethane, ferc-nerc-uri]
+    related: ["guidance:natural-hazard-preparedness", "guidance:supplier-diversification", "guidance:inventory-buffers", "guidance:business-impact-analysis", "guidance:restart-readiness"]
+    last_verified: 2026-12-14

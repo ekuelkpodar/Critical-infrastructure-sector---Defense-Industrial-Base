@@ -1,0 +1,760 @@
+table: guidance_topics
+# Protective principles and organizational checklists for physical security, emergency preparedness
+# and resilience. Educational only. Checklists support discussion and planning; completing one does
+# not demonstrate legal compliance. Nothing here describes how to defeat security measures.
+sources:
+  - {slug: cisa-chemlock, name: ChemLock voluntary chemical security program, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/resources-tools/programs/chemlock", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fema-nims, name: National Incident Management System, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/emergency-managers/nims", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- physical security
+  - slug: security-governance
+    name: Security governance
+    module: physical-security
+    category: Governance
+    summary: Clear ownership, policy and oversight for security, so that protecting people, chemicals and operations is managed like any other business risk.
+    details:
+      principles:
+        - A named senior leader is accountable for security
+        - Security decisions are based on a documented risk assessment
+        - Physical security, cybersecurity and process safety are coordinated
+        - Policies are reviewed on a schedule and after significant events
+      checklist:
+        - Is there a written security policy approved by leadership?
+        - Are roles and responsibilities for security documented?
+        - Is a security risk assessment reviewed at least annually?
+        - Do security, safety, operations and IT meet regularly?
+        - Are security measures funded and tracked to completion?
+      training_points:
+        - Why chemical facilities need security as well as safety
+        - Who to contact with a security concern
+        - How security policies apply to each role
+    sources: [cisa-chemlock, cisa-chemical-sector]
+    related: ["guidance:cyber-physical-integration", "guidance:security-awareness", "regulation:cfats", "org:cisa"]
+    last_verified: 2026-12-14
+
+  - slug: controlled-access
+    name: Controlled facility access
+    module: physical-security
+    category: Access
+    summary: Making sure only authorized people and vehicles enter the site and its sensitive areas, with access matched to what each person needs.
+    details:
+      principles:
+        - Define a clear perimeter and layered zones of increasing protection
+        - Grant access according to role and need
+        - Verify identity before granting entry
+        - Remove access promptly when it is no longer needed
+      checklist:
+        - Are entry points limited, identified and managed?
+        - Are sensitive areas restricted to authorized personnel?
+        - Are credentials issued, reviewed and revoked through a defined process?
+        - Are vehicle and delivery entries verified against expected arrivals?
+        - Are access records retained and periodically reviewed?
+      training_points:
+        - Wearing and protecting identification credentials
+        - Not allowing others to follow through controlled doors
+        - Reporting lost credentials immediately
+    sources: [cisa-chemlock]
+    related: ["guidance:visitor-management", "guidance:protective-monitoring", "guidance:contractor-management"]
+    last_verified: 2026-12-14
+
+  - slug: visitor-management
+    name: Visitor management
+    module: physical-security
+    category: Access
+    summary: A consistent process for welcoming, identifying, briefing and accompanying visitors so they stay safe and remain in appropriate areas.
+    details:
+      principles:
+        - Visitors are expected, identified and recorded
+        - Visitors receive a safety and security briefing
+        - Visitors are escorted where hazards or sensitive areas exist
+        - Visitor access ends when the visit ends
+      checklist:
+        - Are visits scheduled and approved by a host in advance?
+        - Is identity checked and a visible visitor badge issued?
+        - Is a site safety briefing given and acknowledged?
+        - Is the host responsible for the visitor throughout?
+        - Are badges collected and departures recorded?
+      training_points:
+        - Host responsibilities
+        - Politely challenging unescorted visitors
+        - Emergency instructions for visitors
+    sources: [cisa-chemlock]
+    related: ["guidance:controlled-access", "guidance:contractor-management"]
+    last_verified: 2026-12-14
+
+  - slug: personnel-security
+    name: Personnel security
+    module: physical-security
+    category: People
+    summary: Lawful, fair and proportionate practices for confirming that people given access to sensitive areas, materials or systems are suitable for that trust.
+    details:
+      principles:
+        - Screening is proportionate to the role and consistent with employment and privacy law
+        - Trust is confirmed at hiring and maintained through supervision and support
+        - Access changes when roles change
+        - Departures are handled respectfully and completely
+      checklist:
+        - Are background checks defined by role and applied consistently?
+        - Are identity and work eligibility verified?
+        - Is access reviewed when people change jobs?
+        - Is there an exit process to recover credentials and disable accounts?
+        - Are personnel records protected as confidential?
+      training_points:
+        - Why screening exists and how personal data is protected
+        - Supervisor responsibilities
+        - Employee assistance and support resources
+    sources: [cisa-chemlock, cisa-chemical-sector]
+    related: ["guidance:insider-risk", "guidance:contractor-management", "regulation:cfats"]
+    last_verified: 2026-12-14
+
+  - slug: insider-risk
+    name: Insider risk management
+    module: physical-security
+    category: People
+    summary: Reducing the chance that someone with legitimate access causes harm, whether by mistake, under pressure or on purpose, while treating the workforce with respect.
+    details:
+      principles:
+        - Most insider incidents are unintentional and are addressed by good design and training
+        - Separation of duties limits what any one person can do alone
+        - Concerns are handled through a fair, confidential and multidisciplinary process
+        - A supportive workplace is itself a protective measure
+      checklist:
+        - Do critical tasks require more than one person or an approval step?
+        - Is there a confidential way to raise concerns?
+        - Do human resources, security, legal and management coordinate on concerns?
+        - Are access rights and privileged accounts reviewed periodically?
+        - Are privacy and civil liberties considered in program design?
+      training_points:
+        - Recognizing when a colleague may need help
+        - How and where to raise a concern
+        - Protecting your own credentials and access
+    sources: [cisa-chemlock, cisa-chemical-sector]
+    related: ["guidance:personnel-security", "guidance:inventory-accountability", "guidance:security-awareness"]
+    last_verified: 2026-12-14
+
+  - slug: contractor-management
+    name: Contractor management
+    module: physical-security
+    category: People
+    summary: Applying the same safety and security expectations to contractors, vendors and delivery personnel as to employees.
+    details:
+      principles:
+        - Security and safety requirements are written into contracts
+        - Contractors are vetted, oriented and supervised in proportion to their access
+        - Contractor access is time-limited and task-specific
+        - Performance is monitored and discussed
+      checklist:
+        - Do contracts state security and safety obligations?
+        - Do contractors complete site orientation before starting work?
+        - Is contractor access limited to required areas and times?
+        - Is there a named site contact for each contractor crew?
+        - Is access removed when the work ends?
+      training_points:
+        - Site rules and emergency procedures for contractors
+        - Permit-to-work and restricted areas
+        - Reporting hazards and security concerns
+    sources: [cisa-chemlock, osha-psm]
+    related: ["guidance:controlled-access", "guidance:visitor-management", "guidance:personnel-security", "safety:psm"]
+    last_verified: 2026-12-14
+
+  - slug: inventory-accountability
+    name: Inventory accountability
+    module: physical-security
+    category: Materials
+    summary: Knowing what chemicals are on hand, where they are and who is responsible for them, so that losses or discrepancies are noticed quickly.
+    details:
+      principles:
+        - Materials are tracked from receipt to use, shipment or disposal
+        - Discrepancies are investigated promptly
+        - Sales and shipments go only to verified, legitimate customers
+        - Inventory details are shared only with those who need them
+      checklist:
+        - Are inventory records reconciled against physical stock on a schedule?
+        - Are receiving and shipping documents checked and retained?
+        - Is there a procedure for investigating and reporting shortages?
+        - Are customers and carriers verified before release of sensitive products?
+        - Is inventory information protected from unnecessary disclosure?
+      training_points:
+        - Accurate recordkeeping
+        - Recognizing unusual orders or pickup requests
+        - Who to notify about a discrepancy
+    sources: [cisa-chemlock, phmsa-hmr]
+    related: ["guidance:insider-risk", "guidance:suspicious-activity-reporting", "regulation:hazmat-transportation", "regulation:cfats"]
+    last_verified: 2026-12-14
+
+  - slug: protective-monitoring
+    name: Protective monitoring
+    module: physical-security
+    category: Monitoring
+    summary: Using lighting, observation, alarms and patrols so that unusual activity is noticed and assessed in time to respond.
+    details:
+      principles:
+        - Monitoring coverage reflects the risk assessment
+        - Every alert has someone responsible for assessing it
+        - Systems are maintained and tested like other critical equipment
+        - Monitoring respects privacy law and workplace agreements
+      checklist:
+        - Are critical areas and entry points adequately lit and observed?
+        - Is there a defined response for each type of alarm?
+        - Are monitoring systems tested and repaired on a schedule?
+        - Are recordings and logs retained and access-controlled?
+        - Is monitoring coordinated with process and cybersecurity alarms?
+      training_points:
+        - Responding to and escalating alarms
+        - Reporting equipment faults
+        - Privacy expectations for monitoring data
+    sources: [cisa-chemlock]
+    related: ["guidance:controlled-access", "guidance:cyber-physical-integration", "safety:alarm-management"]
+    last_verified: 2026-12-14
+
+  - slug: security-awareness
+    name: Security awareness
+    module: physical-security
+    category: People
+    summary: Helping everyone on site understand why security matters, what their part is and how to speak up.
+    details:
+      principles:
+        - Security is everyone's responsibility, not only the security team's
+        - Training is practical, role-relevant and repeated
+        - Reporting is encouraged and never punished when made in good faith
+        - Awareness covers both physical and cyber topics
+      checklist:
+        - Do new employees and contractors receive security orientation?
+        - Is refresher training provided at least annually?
+        - Are reporting channels posted and easy to use?
+        - Are lessons from incidents and exercises shared with staff?
+        - Is participation in training recorded?
+      training_points:
+        - Recognizing and reporting unusual activity
+        - Protecting credentials, keys and sensitive information
+        - Phishing and social engineering awareness
+    sources: [cisa-chemlock, cisa-chemical-sector]
+    related: ["guidance:suspicious-activity-reporting", "guidance:insider-risk", "guidance:security-governance"]
+    last_verified: 2026-12-14
+
+  - slug: suspicious-activity-reporting
+    name: Reporting suspicious activity
+    module: physical-security
+    category: Monitoring
+    summary: Simple, well-known ways for staff to report something that seems wrong, and a reliable process for assessing and passing on those reports.
+    details:
+      principles:
+        - Reports describe observed behaviour, not personal characteristics
+        - Reporting is easy, fast and available at all hours
+        - Every report is acknowledged, assessed and recorded
+        - Appropriate reports are shared with law enforcement
+      checklist:
+        - Is there a single, well-publicized internal reporting route?
+        - Do staff know what details are useful to note?
+        - Is someone assigned to assess reports and decide on escalation?
+        - Are law enforcement contacts current?
+        - Is feedback given to people who report?
+      training_points:
+        - What kinds of behaviour are worth reporting
+        - Staying safe and not confronting individuals
+        - Calling emergency services first when there is immediate danger
+    sources: [cisa-chemlock, cisa-chemical-sector]
+    related: ["guidance:security-awareness", "guidance:law-enforcement-coordination", "guidance:inventory-accountability"]
+    last_verified: 2026-12-14
+
+  - slug: security-emergency-preparedness
+    name: Emergency preparedness for security events
+    module: physical-security
+    category: Preparedness
+    summary: Extending the site's emergency plans to cover security-related events so that people know how to stay safe and how operations will be protected.
+    details:
+      principles:
+        - Security scenarios are part of the overall emergency plan, not a separate document
+        - Life safety comes first
+        - Operations staff know how to place processes in a safe state
+        - Plans are exercised with outside responders
+      checklist:
+        - Does the emergency plan include security-related scenarios?
+        - Are lockdown, evacuation and shelter procedures defined and practised?
+        - Can processes be made safe quickly if an area must be cleared?
+        - Are emergency contact lists current and available offline?
+        - Are after-action improvements tracked?
+      training_points:
+        - Alarm signals and what each means
+        - Evacuation routes and assembly points
+        - Roles during a security emergency
+    sources: [cisa-chemlock, fema-preparedness]
+    related: ["guidance:emergency-response-planning", "guidance:drills-and-exercises", "guidance:law-enforcement-coordination", "safety:emergency-planning"]
+    last_verified: 2026-12-14
+
+  - slug: law-enforcement-coordination
+    name: Coordination with law enforcement
+    module: physical-security
+    category: Preparedness
+    summary: Building working relationships with local, state and federal agencies before they are needed, so that reporting and response are quick and well informed.
+    details:
+      principles:
+        - Relationships are established in advance and kept current
+        - Responders understand site hazards well enough to stay safe
+        - Information sharing follows agreed, lawful channels
+        - Government security advisers and voluntary programs are used where helpful
+      checklist:
+        - Are local police, fire and emergency management contacts identified?
+        - Have responders been offered a site familiarization visit?
+        - Is it clear who on site is authorized to speak with agencies?
+        - Are relevant government advisories received and reviewed?
+        - Are joint exercises held periodically?
+      training_points:
+        - When and how to contact law enforcement
+        - Preserving evidence after an incident
+        - Site hazards responders need to know about
+    sources: [cisa-chemlock, cisa-chemical-sector]
+    related: ["guidance:suspicious-activity-reporting", "guidance:lepc-responder-coordination", "org:cisa"]
+    last_verified: 2026-12-14
+
+  - slug: cyber-physical-integration
+    name: Cyber-physical security integration
+    module: physical-security
+    category: Governance
+    summary: Treating physical security, cybersecurity and process safety as one connected problem, because digital systems control physical equipment and physical access can affect digital systems.
+    details:
+      principles:
+        - Physical access to control rooms, network equipment and safety systems is protected
+        - Security systems such as badge readers and cameras are themselves secured as networked devices
+        - Cyber incident plans consider physical and safety consequences
+        - Changes to control and safety systems are reviewed by qualified operations and safety personnel
+      checklist:
+        - Are rooms and cabinets housing control and network equipment locked and access-logged?
+        - Are physical security systems inventoried and maintained like other networked assets?
+        - Do physical security, cybersecurity and process safety teams share risk assessments?
+        - Do incident response plans include both cyber and physical scenarios?
+        - Are joint exercises conducted?
+      training_points:
+        - How digital and physical risks interact
+        - Not connecting unapproved devices to plant systems
+        - Reporting both cyber and physical anomalies through one route
+    sources: [cisa-chemlock, nist-sp-800-82r3, cisa-cpg]
+    related: ["guidance:security-governance", "guidance:protective-monitoring", "regulation:nist-sp-800-82", "safety:functional-safety", "incident:colonial-pipeline-2021"]
+    last_verified: 2026-12-14
+
+  - slug: business-continuity-security
+    name: Business continuity after a security event
+    module: physical-security
+    category: Preparedness
+    summary: Planning how essential operations and obligations will continue or be restored after a security incident.
+    details:
+      principles:
+        - Security incidents are included in business continuity scenarios
+        - Critical functions and their dependencies are known
+        - Safe shutdown and safe restart take priority over speed
+        - Customers, suppliers and regulators are kept informed
+      checklist:
+        - Are security scenarios included in the business impact analysis?
+        - Are alternate arrangements identified for critical functions?
+        - Are essential records and contacts available if the site is inaccessible?
+        - Is there a communications plan for employees and partners?
+        - Is the continuity plan exercised and updated?
+      training_points:
+        - Individual roles during disruption
+        - How to receive official updates
+        - Returning to work safely
+    sources: [iso-22301, cisa-chemlock]
+    related: ["guidance:continuity-of-operations", "guidance:business-impact-analysis", "guidance:recovery-objectives", "regulation:iso-22301"]
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- emergency preparedness
+  - slug: emergency-response-planning
+    name: Emergency response planning
+    module: emergency-preparedness
+    category: Planning
+    summary: Writing down in advance who does what in an emergency, based on the hazards actually present, and keeping that plan current and practised.
+    details:
+      principles:
+        - Plans are built from credible scenarios identified in hazard analyses
+        - Life safety comes first, then stabilizing the incident, then protecting the environment and property
+        - The plan states clearly whether site personnel respond or evacuate and rely on public responders
+        - Plans are short enough to use under stress
+      checklist:
+        - Does the plan cover releases, fires, medical emergencies, natural hazards and loss of utilities?
+        - Are alarm, evacuation and shelter-in-place procedures defined?
+        - Are roles, alternates and contact details current?
+        - Is response equipment inspected and ready?
+        - Is the plan reviewed after changes, drills and incidents?
+      training_points:
+        - Alarm recognition and immediate actions
+        - Evacuation routes, assembly points and headcounts
+        - Limits of what untrained personnel should attempt
+    sources: [osha-psm, epa-rmp, fema-preparedness]
+    related: ["safety:emergency-planning", "guidance:drills-and-exercises", "guidance:incident-command", "regulation:epa-rmp", "incident:west-fertilizer-2013"]
+    last_verified: 2026-12-14
+
+  - slug: lepc-responder-coordination
+    name: Coordination with local emergency planners and responders
+    module: emergency-preparedness
+    category: Coordination
+    summary: Working with local emergency planning committees, fire departments and emergency managers so they know the hazards and are ready to help.
+    details:
+      principles:
+        - Responders should never learn about a site's hazards for the first time during an emergency
+        - Required chemical inventory reports are a starting point for conversation, not the end of it
+        - Capabilities and limits on both sides are understood in advance
+        - Coordination is renewed regularly as people and inventories change
+      checklist:
+        - Is the facility in regular contact with its local emergency planning committee?
+        - Have responders been briefed on site hazards and layout at an appropriate level?
+        - Is it agreed who will respond to which scenarios?
+        - Are emergency contact details exchanged and tested?
+        - Are responders invited to drills?
+      training_points:
+        - The role of local emergency planning committees
+        - What information responders need on arrival
+        - Meeting and guiding responders at the gate
+    sources: [epa-epcra, epa-rmp, csb]
+    related: ["regulation:epcra", "guidance:mutual-aid", "guidance:law-enforcement-coordination", "incident:west-fertilizer-2013", "safety:emergency-planning"]
+    last_verified: 2026-12-14
+
+  - slug: community-notification
+    name: Community notification
+    module: emergency-preparedness
+    category: Communication
+    summary: Telling neighbours quickly and clearly what is happening and what to do, using methods agreed with local authorities.
+    details:
+      principles:
+        - Public warning is normally issued by or with local authorities
+        - Messages say what happened, what to do and where to get updates
+        - Messages are timely, consistent and honest about what is not yet known
+        - Communication continues until the all-clear and beyond
+      checklist:
+        - Is it agreed with local officials who issues public warnings and how?
+        - Are template messages prepared for likely scenarios?
+        - Are nearby schools, care facilities and businesses identified?
+        - Are notification systems tested?
+        - Is there a plan for follow-up information and questions?
+      training_points:
+        - The difference between evacuation and shelter-in-place
+        - Who is authorized to speak for the site
+        - Directing public enquiries to official channels
+    sources: [epa-epcra, fema-preparedness, csb]
+    related: ["regulation:epcra", "guidance:crisis-communications", "incident:freedom-industries-2014", "incident:bhopal-1984"]
+    last_verified: 2026-12-14
+
+  - slug: drills-and-exercises
+    name: Drills and exercises
+    module: emergency-preparedness
+    category: Practice
+    summary: Practising emergency plans through discussion-based and hands-on exercises to build skill and reveal gaps before a real event.
+    details:
+      principles:
+        - Exercises test plans and systems, not individuals
+        - Scenarios are realistic and vary over time
+        - Every exercise ends with an honest review
+        - Findings lead to tracked improvements
+      checklist:
+        - Is there an annual exercise schedule covering different scenarios and shifts?
+        - Do exercises include outside responders periodically?
+        - Are both tabletop and functional exercises used?
+        - Is an after-action review written for each exercise?
+        - Are corrective actions assigned and closed?
+      training_points:
+        - Purpose of drills and how to participate
+        - Giving candid feedback afterwards
+        - Changes made as a result of past exercises
+    sources: [fema-preparedness, epa-rmp]
+    related: ["guidance:emergency-response-planning", "guidance:incident-command", "safety:emergency-planning", "safety:continuous-improvement"]
+    last_verified: 2026-12-14
+
+  - slug: incident-command
+    name: Incident command basics
+    module: emergency-preparedness
+    category: Coordination
+    summary: A standard way of organizing an emergency response so that everyone knows who is in charge and how different organizations work together.
+    details:
+      principles:
+        - One clear chain of command with defined roles
+        - Common terminology shared by all responding organizations
+        - Manageable span of control that scales with the incident
+        - Unified command when several agencies have responsibility
+      checklist:
+        - Are site emergency roles aligned with the incident command structure used by local responders?
+        - Have key staff completed basic incident command training?
+        - Is a command post location and alternate identified?
+        - Is there a process for briefing arriving responders?
+        - Are incident logs and decisions recorded?
+      training_points:
+        - Core incident command roles
+        - How facility staff fit into unified command
+        - Handing over information to the incident commander
+    sources: [fema-nims, fema-preparedness]
+    related: ["guidance:emergency-response-planning", "guidance:mutual-aid", "guidance:lepc-responder-coordination"]
+    last_verified: 2026-12-14
+
+  - slug: mutual-aid
+    name: Mutual aid
+    module: emergency-preparedness
+    category: Coordination
+    summary: Agreements between neighbouring facilities and agencies to share people, equipment and expertise during emergencies that exceed one organization's resources.
+    details:
+      principles:
+        - Agreements are written and agreed before an emergency
+        - Shared resources are compatible and people are trained together
+        - Requests and command arrangements are clearly defined
+        - Agreements are reviewed and exercised
+      checklist:
+        - Does the site belong to an industrial mutual aid group or have agreements with neighbours?
+        - Are the resources each party can provide listed?
+        - Are activation procedures and contacts documented?
+        - Have liability, cost and safety responsibilities been addressed?
+        - Are joint drills conducted?
+      training_points:
+        - What mutual aid is and when it is requested
+        - Working safely at an unfamiliar site
+        - Communication and command during mutual aid
+    sources: [fema-nims, fema-preparedness]
+    related: ["guidance:incident-command", "guidance:lepc-responder-coordination", "guidance:drills-and-exercises"]
+    last_verified: 2026-12-14
+
+  - slug: continuity-of-operations
+    name: Continuity of operations
+    module: emergency-preparedness
+    category: Planning
+    summary: Keeping essential functions going, or restoring them in a planned order, when an emergency disrupts people, facilities, systems or suppliers.
+    details:
+      principles:
+        - Essential functions are identified and prioritized in advance
+        - Each essential function has alternate people, places and methods
+        - Vital records and systems are protected and recoverable
+        - Leadership succession and delegations are defined
+      checklist:
+        - Is there a list of essential functions with owners?
+        - Are alternates designated for key roles?
+        - Can critical records and systems be accessed from another location?
+        - Are dependencies on utilities, transport and suppliers documented?
+        - Is the continuity plan tested?
+      training_points:
+        - Which functions are essential and why
+        - Personal preparedness and family plans
+        - How staff will be contacted during disruption
+    sources: [fema-preparedness, iso-22301]
+    related: ["guidance:business-impact-analysis", "guidance:recovery-objectives", "guidance:business-continuity-security", "regulation:iso-22301", "incident:colonial-pipeline-2021"]
+    last_verified: 2026-12-14
+
+  - slug: restart-readiness
+    name: Recovery and restart readiness
+    module: emergency-preparedness
+    category: Recovery
+    summary: Returning to operation deliberately after an emergency or shutdown, confirming that equipment, people and safeguards are ready before hazardous materials are reintroduced.
+    details:
+      principles:
+        - Startup is a higher-risk period that deserves extra care
+        - Equipment condition is verified, not assumed, after an abnormal event
+        - Safety systems are confirmed in service before restart
+        - Restart is authorized by qualified people and is not driven by schedule alone
+      checklist:
+        - Is damage assessment completed and documented before restart?
+        - Is a pre-startup safety review performed?
+        - Are safety instrumented systems, alarms and relief devices confirmed operational?
+        - Are staffing levels and fatigue considered?
+        - Are utilities and suppliers confirmed stable?
+      training_points:
+        - Why startups are hazardous
+        - Stop-work authority during restart
+        - Reporting anything unexpected immediately
+    sources: [osha-psm, ccps, csb]
+    related: ["safety:moc", "safety:mechanical-integrity", "safety:human-factors", "incident:bp-texas-city-2005", "incident:winter-storm-uri-2021"]
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- resilience
+  - slug: business-impact-analysis
+    name: Business impact analysis
+    module: resilience
+    category: Analysis
+    summary: Working out which activities matter most, what they depend on and how quickly their loss would become serious.
+    details:
+      principles:
+        - Start from products and services that customers and the public rely on
+        - Trace each to the people, equipment, systems, utilities and suppliers it needs
+        - Estimate how impact grows with the length of disruption
+        - Use the results to set recovery priorities and investments
+      checklist:
+        - Are critical products and processes identified?
+        - Are dependencies on utilities, raw materials, logistics and IT and OT systems mapped?
+        - Are single points of failure identified?
+        - Are tolerable downtime estimates agreed with management?
+        - Is the analysis refreshed when the business changes?
+      training_points:
+        - What the analysis is for
+        - How each team's work supports critical products
+        - Reporting new dependencies
+    sources: [iso-22301, applied-insight-editorial]
+    related: ["guidance:recovery-objectives", "guidance:continuity-of-operations", "regulation:iso-22301", "incident:winter-storm-uri-2021", "incident:notpetya-2017"]
+    last_verified: 2026-12-14
+
+  - slug: supplier-diversification
+    name: Supplier diversification
+    module: resilience
+    category: Supply chain
+    summary: Reducing dependence on any single supplier, region or route for critical inputs so that one disruption does not stop production.
+    details:
+      principles:
+        - Know which inputs have only one qualified source
+        - Diversify across suppliers and geographies where practical
+        - Qualify alternates before they are needed
+        - Weigh the cost of diversification against the cost of disruption
+      checklist:
+        - Is there a list of critical inputs with their sources?
+        - Are sole-source and single-region dependencies flagged?
+        - Are alternate suppliers qualified for critical inputs?
+        - Are suppliers asked about their own continuity plans?
+        - Are supply risks reviewed regularly?
+      training_points:
+        - Why the lowest-cost source is not always the lowest-risk source
+        - Escalating early signs of supplier trouble
+        - Quality and safety checks for alternate materials
+    sources: [iso-22301, applied-insight-editorial]
+    related: ["guidance:inventory-buffers", "guidance:redundancy", "guidance:business-impact-analysis", "incident:winter-storm-uri-2021"]
+    last_verified: 2026-12-14
+
+  - slug: inventory-buffers
+    name: Inventory buffers
+    module: resilience
+    category: Supply chain
+    summary: Holding sensible reserves of critical materials and products to ride through short disruptions, balanced against cost and the safety implications of storing more.
+    details:
+      principles:
+        - Buffers are sized to the time needed to recover or switch supply
+        - More hazardous inventory means more risk, so safety limits are respected
+        - Buffer levels are a management decision that is reviewed, not left to drift
+        - Customers' and suppliers' buffers are part of the picture
+      checklist:
+        - Are target reserve levels set for critical inputs and products?
+        - Do targets reflect realistic resupply times?
+        - Are storage safety, permit and security limits considered?
+        - Is stock rotated and condition checked?
+        - Are buffer levels reviewed after disruptions?
+      training_points:
+        - How reserve levels are set
+        - Storage and handling requirements for held stock
+        - Reporting when stock falls below target
+    sources: [applied-insight-editorial, iso-22301]
+    related: ["guidance:supplier-diversification", "guidance:inventory-accountability", "guidance:recovery-objectives"]
+    last_verified: 2026-12-14
+
+  - slug: redundancy
+    name: Redundancy
+    module: resilience
+    category: Design
+    summary: Providing backup capacity for the things operations cannot do without, and making sure the backup does not fail for the same reason as the primary.
+    details:
+      principles:
+        - Apply redundancy where the business impact analysis shows the greatest need
+        - Backups should be independent of the primary in location, power and control
+        - Redundant systems are tested under realistic conditions
+        - Simplicity is preferred where it achieves the same reliability
+      checklist:
+        - Are critical utilities, equipment and systems identified for backup?
+        - Could one flood, fire, freeze or outage disable both primary and backup?
+        - Are backup systems tested on a schedule?
+        - Is fuel or other support for backups assured for a realistic duration?
+        - Are redundant control and safety systems kept independent?
+      training_points:
+        - Which systems have backups and how they are activated
+        - Reporting failed tests
+        - Never disabling a backup without authorization
+    sources: [ccps, csb, applied-insight-editorial]
+    related: ["safety:independent-protection-layers", "guidance:natural-hazard-preparedness", "incident:arkema-crosby-2017", "incident:t2-laboratories-2007"]
+    last_verified: 2026-12-14
+
+  - slug: workforce-resilience
+    name: Workforce resilience
+    module: resilience
+    category: People
+    summary: Making sure enough trained, rested people are available to operate safely during and after a disruption.
+    details:
+      principles:
+        - Safe staffing levels are defined and respected
+        - Critical skills are held by more than one person
+        - Fatigue is managed during extended events
+        - Employees' own safety and family needs are supported
+      checklist:
+        - Are minimum safe staffing levels defined for each operating mode?
+        - Is there cross-training for critical roles?
+        - Is there a plan for staffing during severe weather, illness outbreaks or transport disruption?
+        - Are fatigue limits applied during emergencies and restarts?
+        - Is critical knowledge documented as experienced staff retire?
+      training_points:
+        - Cross-training opportunities
+        - Fatigue awareness
+        - Personal and family emergency preparedness
+    sources: [ccps, fema-preparedness, applied-insight-editorial]
+    related: ["safety:human-factors", "guidance:continuity-of-operations", "guidance:restart-readiness"]
+    last_verified: 2026-12-14
+
+  - slug: natural-hazard-preparedness
+    name: Natural hazard preparedness
+    module: resilience
+    category: Design
+    summary: Assessing and preparing for floods, hurricanes, extreme cold and heat, earthquakes, wildfire and other natural events that can damage facilities or cut off utilities and transport.
+    details:
+      principles:
+        - Consider events more severe than the site has experienced
+        - Identify safeguards that share a vulnerability to the same hazard
+        - Decide in advance the triggers for safe shutdown
+        - Plan for extended loss of power, access and outside help
+      checklist:
+        - Has a site-specific natural hazard assessment been done and kept current?
+        - Are buildings, storage and critical equipment suited to design wind, flood and temperature conditions?
+        - Are weather-sensitive and water-reactive materials identified and protected?
+        - Are shutdown triggers and ride-out staffing decisions defined?
+        - Are emergency power and fire protection systems tested before each season?
+      training_points:
+        - Seasonal preparation steps
+        - Shutdown and securing procedures
+        - Returning safely after a storm
+    sources: [csb, ccps, fema-preparedness]
+    related: ["incident:arkema-crosby-2017", "incident:biolab-lake-charles-2020", "incident:winter-storm-uri-2021", "guidance:redundancy", "guidance:restart-readiness"]
+    last_verified: 2026-12-14
+
+  - slug: crisis-communications
+    name: Crisis communications
+    module: resilience
+    category: Communication
+    summary: Communicating promptly, accurately and consistently with employees, neighbours, customers, regulators and the media during a disruption.
+    details:
+      principles:
+        - Share verified facts early and say what is not yet known
+        - Speak with one voice through designated spokespersons
+        - Put safety instructions first
+        - Keep communicating until the situation is resolved
+      checklist:
+        - Is there a crisis communications plan with roles and approvals?
+        - Are contact lists for employees, authorities, customers and media current?
+        - Are holding statements prepared for likely scenarios?
+        - Are backup communication methods available if normal systems are down?
+        - Is communication included in exercises?
+      training_points:
+        - Who may speak for the organization
+        - Referring enquiries correctly
+        - Care with social media during incidents
+    sources: [fema-preparedness, applied-insight-editorial]
+    related: ["guidance:community-notification", "guidance:continuity-of-operations", "incident:freedom-industries-2014", "incident:colonial-pipeline-2021"]
+    last_verified: 2026-12-14
+
+  - slug: recovery-objectives
+    name: Recovery objectives (RTO and RPO)
+    module: resilience
+    category: Analysis
+    summary: Agreed targets for how quickly each critical function must be restored (recovery time objective) and how much data loss is tolerable (recovery point objective).
+    details:
+      principles:
+        - Objectives come from the business impact analysis, not from guesswork
+        - Targets must be achievable with the resources actually in place
+        - For industrial systems, safe restoration matters more than fast restoration
+        - Objectives are proven by testing
+      checklist:
+        - Are recovery time and recovery point objectives set for critical systems and processes?
+        - Do backup frequency and restoration capability match the objectives?
+        - Are offline or otherwise protected backups kept for critical IT and OT systems?
+        - Has restoration been tested end to end?
+        - Are objectives reviewed after tests and incidents?
+      training_points:
+        - What the two objectives mean
+        - Each team's role in recovery
+        - Why restoration tests matter
+    sources: [iso-22301, nist-csf-2, cisa-stopransomware]
+    related: ["guidance:business-impact-analysis", "guidance:continuity-of-operations", "regulation:iso-22301", "regulation:nist-csf-2", "incident:notpetya-2017"]
+    last_verified: 2026-12-14

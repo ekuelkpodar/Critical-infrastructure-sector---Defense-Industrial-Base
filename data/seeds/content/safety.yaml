@@ -1,0 +1,385 @@
+table: safety_controls
+# Process safety education topics. Educational only: this content does not replace a qualified
+# chemical engineer, process safety professional, emergency responder or compliance specialist.
+items:
+  - slug: psm
+    name: Process Safety Management
+    category: Management systems
+    summary: A structured management system for preventing fires, explosions and toxic releases from processes that handle hazardous chemicals. It focuses on rare but severe events rather than everyday workplace injuries.
+    details:
+      what_it_is: A set of connected practices covering what is known about a process, how its hazards are analysed, how it is operated and maintained, how changes are controlled and how the organization learns. In the United States, OSHA's PSM standard defines fourteen elements for covered processes.
+      why_it_matters: Major accidents usually result from several weaknesses lining up over time. A management system keeps safeguards working together and makes responsibilities visible.
+      key_elements:
+        - Process safety information and process hazard analysis
+        - Operating procedures, training and contractor management
+        - Management of change and pre-startup safety review
+        - Mechanical integrity and hot work control
+        - Incident investigation, emergency planning and compliance audits
+        - Employee participation
+      common_pitfalls:
+        - Treating the system as paperwork for compliance instead of a way of running the plant
+        - Measuring success only by personal-injury rates
+        - Letting recommendations from analyses and audits go unresolved
+        - Applying the system only to covered processes while similar hazards exist elsewhere
+      related_requirements:
+        - OSHA 29 CFR 1910.119
+        - EPA Risk Management Program (40 CFR Part 68)
+        - CCPS risk based process safety guidance
+    sources: [osha-psm, epa-rmp, ccps]
+    related: ["GUIDED_BY regulation:osha-psm", "GUIDED_BY regulation:epa-rmp", "safety:pha", "safety:moc", "safety:mechanical-integrity", "safety:safety-culture", "incident:bp-texas-city-2005"]
+    last_verified: 2026-12-14
+
+  - slug: pha
+    name: Process hazard analysis
+    category: Hazard analysis
+    summary: A systematic team review that asks what could go wrong in a process, how bad it could be, what protects against it and whether that protection is enough.
+    details:
+      what_it_is: An organized study carried out by a multidisciplinary team using a recognized method such as what-if, checklist, HAZOP or failure modes and effects analysis. It records hazards, causes, consequences, existing safeguards and recommendations.
+      why_it_matters: It is the main way an organization discovers hazards before an incident does, and it sets priorities for engineering and procedural safeguards.
+      key_elements:
+        - Accurate, up-to-date process safety information
+        - A team with operations, engineering and maintenance experience and a trained leader
+        - Consideration of human factors, facility siting and previous incidents
+        - Documented recommendations with owners and due dates
+        - Periodic revalidation
+      common_pitfalls:
+        - Working from outdated drawings or data
+        - Crediting safeguards that are not independent or not maintained
+        - Overlooking startup, shutdown, standby and abnormal modes
+        - Closing recommendations on paper without verifying the work
+      related_requirements:
+        - OSHA PSM process hazard analysis element
+        - EPA Risk Management Program prevention program requirements
+    sources: [osha-psm, epa-rmp, ccps]
+    related: ["BELONGS_TO safety:psm", "safety:hazop", "safety:independent-protection-layers", "incident:williams-olefins-2013", "incident:t2-laboratories-2007"]
+    last_verified: 2026-12-14
+
+  - slug: hazop
+    name: Hazard and operability study (HAZOP)
+    category: Hazard analysis
+    summary: A structured brainstorming method in which a team examines a process section by section, using guide words to imagine deviations from the intended design and their consequences.
+    details:
+      what_it_is: A widely used process hazard analysis technique. The team divides the process into sections and applies guide words such as no, more, less and reverse to parameters such as flow, pressure, temperature and level, then records causes, consequences, safeguards and actions.
+      why_it_matters: The systematic structure helps teams find hazards and operability problems that informal reviews miss, especially interactions between pieces of equipment.
+      key_elements:
+        - Clear definition of design intent for each section
+        - An experienced, independent facilitator and a dedicated scribe
+        - Participation from operations, process engineering, instrumentation and maintenance
+        - Consistent recording of deviations, safeguards and recommendations
+        - Follow-up and closure tracking
+      common_pitfalls:
+        - Rushing sessions or holding them without the right people
+        - Treating the study as a design review rather than a hazard search
+        - Assuming operators will always respond correctly to alarms
+        - Not revisiting the study when the process changes
+      related_requirements:
+        - Recognized as an acceptable PHA method under OSHA PSM
+        - IEC 61882 application guide for HAZOP studies
+    sources: [osha-psm, ccps]
+    related: ["CLASSIFIED_AS safety:pha", "safety:alarm-management", "safety:human-factors", "safety:moc"]
+    last_verified: 2026-12-14
+
+  - slug: moc
+    name: Management of change
+    category: Management systems
+    summary: A formal review and approval step before changing equipment, chemicals, technology, procedures or organization, so that new hazards are caught before the change goes live.
+    details:
+      what_it_is: A procedure that requires the technical basis, safety and health effects, needed procedure and training updates, timing and authorization for any change that is not a like-for-like replacement.
+      why_it_matters: Many serious incidents trace back to a change whose effects were not understood, including temporary changes, changes to idle equipment and organizational changes.
+      key_elements:
+        - A clear definition of what counts as a change
+        - Hazard review proportionate to the change
+        - Updates to drawings, procedures and training before startup
+        - Pre-startup safety review
+        - Time limits and review for temporary changes
+        - Inclusion of control system, software and cybersecurity changes
+      common_pitfalls:
+        - Bypassing the process for urgent or small changes
+        - Forgetting that software, setpoint and network changes are changes
+        - Leaving temporary changes in place indefinitely
+        - Not informing affected shifts and contractors
+      related_requirements:
+        - OSHA PSM management of change and pre-startup safety review elements
+        - EPA Risk Management Program
+        - IEC 61511 modification requirements for safety instrumented systems
+    sources: [osha-psm, epa-rmp, iec-61511]
+    related: ["BELONGS_TO safety:psm", "safety:pha", "safety:functional-safety", "incident:williams-olefins-2013", "incident:dupont-la-porte-2014", "regulation:iec-61511"]
+    last_verified: 2026-12-14
+
+  - slug: mechanical-integrity
+    name: Mechanical integrity
+    category: Engineering safeguards
+    summary: The program of inspection, testing and maintenance that keeps vessels, piping, relief devices, controls and other critical equipment fit to contain and control hazardous materials.
+    details:
+      what_it_is: A lifecycle program covering design and fabrication quality, written maintenance procedures, trained personnel, scheduled inspection and testing, and correction of deficiencies before further use.
+      why_it_matters: Loss of containment from corrosion, fatigue or failed safety devices is a leading contributor to chemical incidents. Equipment degrades quietly unless someone is looking.
+      key_elements:
+        - An inventory of covered equipment with criticality ranking
+        - Inspection and test frequencies based on codes, standards and experience
+        - Qualified inspectors and maintenance personnel
+        - Deficiency management with clear criteria for continued operation
+        - Quality assurance for spare parts and repairs
+      common_pitfalls:
+        - Deferring inspections because of production pressure
+        - Overlooking tanks, small piping and idle equipment
+        - Keeping records that do not show the actual condition found
+        - Failing to test emergency and fire protection systems
+      related_requirements:
+        - OSHA PSM mechanical integrity element
+        - Recognized and generally accepted good engineering practices
+    sources: [osha-psm, ccps, csb]
+    related: ["BELONGS_TO safety:psm", "safety:independent-protection-layers", "incident:freedom-industries-2014", "incident:biolab-lake-charles-2020"]
+    last_verified: 2026-12-14
+
+  - slug: safety-culture
+    name: Safety culture
+    category: People and culture
+    summary: The shared values and everyday behaviours that determine how seriously an organization treats major-accident risk, especially when safety competes with cost or schedule.
+    details:
+      what_it_is: How leaders and workers actually think and act about process safety. It shows in whether bad news travels upward, whether procedures are followed when no one is watching and whether resources match stated priorities.
+      why_it_matters: Investigations of major accidents repeatedly find that technical failures were enabled by cultural ones, such as tolerance of known problems or reluctance to raise concerns.
+      key_elements:
+        - Visible leadership commitment and accountability
+        - Open reporting of near misses without fear of blame
+        - A questioning attitude and respect for expertise
+        - Process safety indicators reviewed by senior management
+        - Worker participation in decisions that affect safety
+      common_pitfalls:
+        - Equating a low injury rate with low process risk
+        - Normalizing deviations that have not yet caused harm
+        - Cutting maintenance or training without assessing the risk
+        - Assessing culture by slogans instead of evidence
+      related_requirements:
+        - Employee participation under OSHA PSM
+        - ISO 45001 leadership and worker participation clauses
+    sources: [ccps, csb, osha-psm]
+    related: ["safety:human-factors", "safety:continuous-improvement", "incident:bp-texas-city-2005", "incident:dupont-la-porte-2014", "regulation:iso-45001"]
+    last_verified: 2026-12-14
+
+  - slug: human-factors
+    name: Human factors
+    category: People and culture
+    summary: Designing equipment, procedures, workload and working conditions around what people can reliably do, so that errors are less likely and easier to catch.
+    details:
+      what_it_is: The study of how people interact with systems. In process plants it covers control room and interface design, procedure quality, staffing, fatigue, training, communication and shift handover.
+      why_it_matters: People are both a vital safeguard and a source of error. Blaming individuals rarely prevents recurrence; changing the conditions that made the error likely does.
+      key_elements:
+        - Clear, accurate and usable procedures
+        - Interfaces that make abnormal conditions obvious
+        - Fatigue risk management and adequate staffing
+        - Structured shift handover and communication
+        - Competency-based training including abnormal situations
+      common_pitfalls:
+        - Relying on operator vigilance as the only safeguard
+        - Procedures that do not match how work is really done
+        - Excessive overtime during startups and turnarounds
+        - Ignoring human factors in hazard analyses
+      related_requirements:
+        - OSHA PSM requires PHAs to address human factors
+        - OSHA Hazard Communication training requirements
+    sources: [osha-psm, ccps, osha-hazcom]
+    related: ["safety:alarm-management", "safety:safety-culture", "safety:pha", "incident:bp-texas-city-2005", "regulation:osha-hazcom"]
+    last_verified: 2026-12-14
+
+  - slug: alarm-management
+    name: Alarm management
+    category: Engineering safeguards
+    summary: Making sure control system alarms are few enough, meaningful enough and clear enough that operators can respond correctly in time.
+    details:
+      what_it_is: A lifecycle approach to designing, prioritizing, documenting, monitoring and improving alarms. Each alarm should indicate an abnormal condition that requires a defined operator action.
+      why_it_matters: Operators flooded with alarms can miss the one that matters. Poorly set or poorly communicated alarms have featured in serious incidents.
+      key_elements:
+        - An alarm philosophy document
+        - Rationalization so each alarm has a cause, consequence and response
+        - Prioritization that reflects urgency and severity
+        - Monitoring of alarm rates, standing alarms and nuisance alarms
+        - Control of alarm setpoint changes and suppression
+      common_pitfalls:
+        - Adding alarms after every incident without removing any
+        - Setting alarm limits where there is no time left to act
+        - Disabling nuisance alarms informally
+        - Counting an alarm as a safeguard without checking the operator can respond
+      related_requirements:
+        - ISA-18.2 and IEC 62682 alarm management standards
+        - Human factors considerations in OSHA PSM
+    sources: [ccps, csb]
+    related: ["safety:human-factors", "safety:independent-protection-layers", "safety:moc", "incident:dupont-la-porte-2014"]
+    last_verified: 2026-12-14
+
+  - slug: independent-protection-layers
+    name: Independent protection layers
+    category: Engineering safeguards
+    summary: Separate safeguards, each able to stop a hazardous scenario on its own, arranged so that one failure does not defeat them all.
+    details:
+      what_it_is: The layers of defence around a process, typically inherently safer design, basic process control, alarms with operator response, safety instrumented systems, relief devices, physical containment and emergency response. To count as independent, a layer must be effective, independent of the initiating cause and other layers, and auditable.
+      why_it_matters: No safeguard is perfect. Stacking independent layers reduces the chance that a single fault leads to harm. Layer of protection analysis uses this idea to judge whether risk is adequately reduced.
+      key_elements:
+        - Identification of scenarios and initiating causes
+        - Checking each safeguard for independence and reliability
+        - Avoiding shared components, utilities or locations
+        - Testing and maintaining every credited layer
+        - Preferring prevention over mitigation
+      common_pitfalls:
+        - Counting two safeguards that rely on the same sensor, power supply or person
+        - Ignoring common causes such as flooding, freezing or loss of utilities
+        - Crediting layers that are bypassed or out of service
+        - Allowing cyber or network changes to couple control and safety systems
+      related_requirements:
+        - IEC 61511 for safety instrumented layers
+        - CCPS layer of protection analysis guidance
+    sources: [ccps, iec-61511]
+    related: ["safety:functional-safety", "safety:pha", "safety:alarm-management", "incident:arkema-crosby-2017", "incident:t2-laboratories-2007", "regulation:iec-61511"]
+    last_verified: 2026-12-14
+
+  - slug: functional-safety
+    name: Functional safety
+    category: Engineering safeguards
+    summary: The discipline of making sure automatic safety functions, such as an emergency shutdown, work when demanded. It covers their specification, design, testing and upkeep.
+    details:
+      what_it_is: Engineering and management of safety instrumented systems, which use sensors, logic solvers and final elements to bring a process to a safe state. Each safety function has a required reliability expressed as a safety integrity level.
+      why_it_matters: Safety instrumented systems are often the last automatic barrier before a relief device or a release. They sit idle most of the time, so hidden failures must be found by testing.
+      key_elements:
+        - A safety requirements specification for each function
+        - Design and verification against the target integrity level
+        - Separation from the basic process control system
+        - Periodic proof testing and bypass control
+        - Change management and competent personnel throughout the lifecycle
+        - Cybersecurity assessment of the safety system
+      common_pitfalls:
+        - Bypasses left in place after maintenance
+        - Proof tests that do not exercise the whole function
+        - Connecting safety systems to other networks without assessing the risk
+        - Treating the integrity level as a one-time calculation
+      related_requirements:
+        - IEC 61511 (ANSI/ISA 61511 in the United States)
+        - NIST SP 800-82 guidance on protecting safety systems
+    sources: [iec-61511, nist-sp-800-82r3, ccps]
+    related: ["GUIDED_BY regulation:iec-61511", "safety:independent-protection-layers", "safety:moc", "regulation:nist-sp-800-82", "regulation:isa-iec-62443"]
+    last_verified: 2026-12-14
+
+  - slug: emergency-planning
+    name: Emergency planning and response
+    category: Management systems
+    summary: Preparing people, equipment and outside partners in advance so that if a release, fire or explosion happens, harm is limited.
+    details:
+      what_it_is: A written, practised plan covering alarm and notification, evacuation or shelter-in-place, roles, response capabilities, coordination with public responders and communication with neighbours.
+      why_it_matters: Prevention can fail. The quality of the first minutes and hours of response strongly affects outcomes for workers, responders and the community.
+      key_elements:
+        - Credible scenarios drawn from hazard analyses
+        - Clear decision on whether site staff respond or evacuate
+        - Hazard information shared with local responders before an incident
+        - Regular drills and exercises with outside agencies
+        - Maintenance of alarms, detection and fire protection systems
+      common_pitfalls:
+        - Plans that exist on paper but are not exercised
+        - Responders unaware of the specific hazards on site
+        - Emergency systems that are impaired when needed
+        - No plan for natural hazards or prolonged loss of utilities
+      related_requirements:
+        - OSHA PSM emergency planning and response element
+        - EPA Risk Management Program emergency response provisions
+        - EPCRA emergency planning and notification
+    sources: [osha-psm, epa-rmp, epa-epcra, fema-preparedness]
+    related: ["guidance:emergency-response-planning", "guidance:lepc-responder-coordination", "guidance:drills-and-exercises", "incident:west-fertilizer-2013", "incident:dupont-la-porte-2014", "regulation:epcra"]
+    last_verified: 2026-12-14
+
+  - slug: environmental-protection
+    name: Environmental protection
+    category: Management systems
+    summary: Preventing and controlling releases to air, water and land in normal operation and during upsets, and managing waste responsibly.
+    details:
+      what_it_is: The practices and controls that keep emissions, discharges and wastes within permitted and responsible limits. It includes containment, treatment, monitoring, pollution prevention and spill response.
+      why_it_matters: Loss of containment harms ecosystems and communities as well as workers. Many process safety safeguards also protect the environment, and environmental incidents can disrupt public services such as drinking water.
+      key_elements:
+        - Knowledge of applicable permits and limits
+        - Secondary containment and leak detection
+        - Source reduction and pollution prevention ahead of treatment and disposal
+        - Monitoring, recordkeeping and reporting
+        - Spill and release response planning
+      common_pitfalls:
+        - Treating storage tanks and loading areas as low risk
+        - Viewing environmental and process safety programs as separate
+        - Interpreting reported release quantities as measures of harm or violation
+        - Neglecting stormwater and firewater runoff pathways
+      related_requirements:
+        - Clean Air Act and Clean Water Act permits
+        - RCRA waste management
+        - EPCRA release reporting and Toxics Release Inventory
+        - ISO 14001
+    sources: [epa-caa, epa-cwa, epa-rcra, epa-tri, epa-p2]
+    related: ["regulation:clean-air-act", "regulation:clean-water-act", "regulation:rcra", "regulation:iso-14001", "incident:freedom-industries-2014"]
+    last_verified: 2026-12-14
+
+  - slug: incident-investigation
+    name: Incident investigation
+    category: Learning
+    summary: Promptly and thoroughly examining incidents and near misses to understand what happened and why, and to act so it does not happen again.
+    details:
+      what_it_is: A disciplined process for securing evidence, assembling a competent team, establishing the sequence of events, identifying causes and contributing factors, and issuing recommendations that are tracked to completion.
+      why_it_matters: Each incident and near miss is information about weaknesses in the system. Organizations that investigate well find problems while they are still small.
+      key_elements:
+        - Starting quickly and preserving evidence
+        - Including people who know the process and an independent perspective
+        - Separating verified facts from assumptions
+        - Looking for system causes beyond individual error
+        - Sharing findings with those who can use them
+      common_pitfalls:
+        - Stopping at human error as the cause
+        - Investigating only events that caused injury
+        - Speculating before facts are established
+        - Recommendations that are vague or never implemented
+      related_requirements:
+        - OSHA PSM incident investigation element
+        - EPA Risk Management Program incident investigation
+    sources: [osha-psm, epa-rmp, csb]
+    related: ["BELONGS_TO safety:psm", "safety:root-cause-analysis", "safety:continuous-improvement", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: root-cause-analysis
+    name: Root cause analysis
+    category: Learning
+    summary: A set of methods for tracing an incident back from what failed to the underlying management system weaknesses that allowed it.
+    details:
+      what_it_is: Structured techniques such as timelines, causal factor charting, logic trees and barrier analysis that help investigators move from immediate causes to underlying causes that the organization can fix.
+      why_it_matters: Fixing only the immediate cause leaves the same weakness free to cause a different incident. Root causes usually lie in design, procedures, training, maintenance or decision-making.
+      key_elements:
+        - Building the analysis on verified evidence
+        - Identifying every failed or missing barrier
+        - Asking why each causal factor existed
+        - Checking whether the same weakness exists elsewhere
+        - Linking each recommendation to a cause
+      common_pitfalls:
+        - Selecting a single root cause when several contributed
+        - Using a method mechanically without technical understanding
+        - Letting conclusions be shaped by convenience or liability concerns
+        - Presenting hypotheses as findings
+      related_requirements:
+        - Supports incident investigation under OSHA PSM and EPA RMP
+    sources: [ccps, csb]
+    related: ["safety:incident-investigation", "safety:continuous-improvement", "safety:human-factors"]
+    last_verified: 2026-12-14
+
+  - slug: continuous-improvement
+    name: Continuous improvement
+    category: Learning
+    summary: Using audits, metrics, management review and lessons from inside and outside the organization to keep getting better at controlling major hazards.
+    details:
+      what_it_is: The plan, do, check, act cycle applied to process safety. It includes leading and lagging indicators, periodic audits, management review, and deliberate learning from incidents at other companies.
+      why_it_matters: Processes, people and risks change. A system that is not actively maintained and improved drifts toward failure.
+      key_elements:
+        - Leading and lagging process safety indicators
+        - Independent audits with tracked corrective actions
+        - Regular management review with decisions and resources
+        - Learning from external incidents and published investigations
+        - Benchmarking and sharing through industry groups
+      common_pitfalls:
+        - Collecting metrics that no one acts on
+        - Audits that check documents but not field reality
+        - Assuming that incidents elsewhere could not happen here
+        - Losing organizational memory when experienced staff leave
+      related_requirements:
+        - OSHA PSM compliance audits
+        - ISO 14001 and ISO 45001 improvement clauses
+    sources: [ccps, csb, osha-psm]
+    related: ["safety:safety-culture", "safety:incident-investigation", "incident:biolab-lake-charles-2020", "regulation:iso-45001", "regulation:iso-14001"]
+    last_verified: 2026-12-14

@@ -1,0 +1,568 @@
+table: regulatory_documents
+# Status information verified against official pages and secondary reporting on 2026-12-14.
+# Plain-language summaries only. Nothing here is legal advice; applicability depends on the facts
+# of each operation and must be confirmed against the official text and with qualified counsel.
+sources:
+  - {slug: fr-rmp-2026-proposal, name: "Accidental Release Prevention Requirements: Risk Management Programs Under the Clean Air Act; Common Sense Approach to Chemical Accident Prevention (proposed rule, 24 Feb 2026)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2026/02/24/2026-03633/accidental-release-prevention-requirements-risk-management-programs-under-the-clean-air-act-common", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-rmp-sccap-rule, name: Risk Management Program Safer Communities by Chemical Accident Prevention Final Rule, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/rmp/risk-management-program-safer-communities-chemical-accident-prevention-final-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-hazcom-2026-extension, name: "Hazard Communication Standard; extension of compliance dates (15 Jan 2026)", publisher: Federal Register / Occupational Safety and Health Administration, url: "https://www.federalregister.gov/documents/2026/01/15/2026-00653/hazard-communication-standard", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-cfats-lapse, name: "Resilience in a Time of Uncertainty: National Chemical Security During the CFATS Lapse", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/news/resilience-time-uncertainty-national-chemical-security-during-cfats-lapse", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: iso-14001-2026-news, name: "ISO 14001:2026 published", publisher: ISO, url: "https://www.iso.org/news/2026/04/iso-14001-2026-published", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: ecfr, name: Electronic Code of Federal Regulations, publisher: U.S. Government Publishing Office / Office of the Federal Register, url: "https://www.ecfr.gov/", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: epa-rmp
+    name: EPA Risk Management Program (40 CFR Part 68)
+    category: Environmental law
+    summary: Requires facilities holding more than a threshold quantity of listed toxic or flammable substances in a process to assess hazards, run an accident prevention program, plan for emergencies and submit a Risk Management Plan to EPA.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1996-06-20"
+    revision_date: "2024-03-11"
+    effective_date: "2024-05-10"
+    legal_status: "In force. The 2024 Safer Communities by Chemical Accident Prevention amendments remain the operative text. On 24 February 2026 EPA published a proposed rule (Common Sense Approach to Chemical Accident Prevention) that would rescind or scale back several 2024 provisions; no final rule was found as of 2026-12-14."
+    official_url: "https://www.epa.gov/rmp"
+    versions:
+      - {label: Original rule, date: "1996-06-20", change_summary: "Established 40 CFR Part 68 under Clean Air Act section 112(r)(7)."}
+      - {label: 2017 amendments, date: "2017-01-13", change_summary: "Added provisions on third-party audits, safer technology analysis, incident investigation and information availability; implementation was delayed."}
+      - {label: 2019 reconsideration rule, date: "2019-12-19", change_summary: "Rescinded or modified most of the 2017 prevention and public-information additions."}
+      - {label: 2024 Safer Communities by Chemical Accident Prevention rule, date: "2024-03-11", change_summary: "Restored and expanded several prevention, emergency response, employee participation and information-availability provisions; effective 10 May 2024 with phased compliance dates."}
+      - {label: 2026 proposed rule (not final), date: "2026-02-24", change_summary: "Proposed rescinding or scaling back 2024 provisions such as safer technologies and alternatives analysis, third-party audits and some public-information requirements. Proposal only; outcome not known."}
+    details:
+      scope: Stationary sources with more than a threshold quantity of a regulated substance in a process. Processes fall into three program levels with increasing prevention requirements.
+      applicability: Depends on the substances present, quantities and process configuration. Because amendments are pending, check EPA's RMP page and the current eCFR text before relying on any specific provision. This summary is educational and not a compliance determination.
+      relevant_controls:
+        - Hazard assessment and offsite consequence analysis
+        - Process hazard analysis and management of change
+        - Mechanical integrity and operating procedures
+        - Emergency response coordination with local responders
+        - Incident investigation and compliance audits
+    sources: [epa-rmp, epa-rmp-sccap-rule, fr-rmp-2026-proposal]
+    related: ["BELONGS_TO regulation:clean-air-act", "regulation:osha-psm", "safety:pha", "safety:moc", "safety:emergency-planning", "org:epa"]
+    last_verified: 2026-12-14
+
+  - slug: clean-air-act
+    name: Clean Air Act
+    category: Environmental law
+    summary: The main federal law controlling air pollution. For chemical facilities it drives emission standards for hazardous air pollutants, operating permits and, through section 112(r), accidental release prevention.
+    issuing_authority: U.S. Congress (administered by EPA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1970"
+    revision_date: "1990"
+    effective_date: null
+    legal_status: In force. Implemented through EPA regulations and state programs that change over time.
+    official_url: "https://www.epa.gov/clean-air-act-overview"
+    versions:
+      - {label: Clean Air Act of 1970, date: "1970", change_summary: "Established the modern federal framework for air quality standards and emission controls."}
+      - {label: 1977 amendments, date: "1977", change_summary: "Added provisions including prevention of significant deterioration and nonattainment area requirements."}
+      - {label: 1990 amendments, date: "1990", change_summary: "Expanded hazardous air pollutant controls, created the Title V operating permit program and added section 112(r) on accidental releases, which also established the Chemical Safety Board."}
+    details:
+      scope: Air emissions from stationary and mobile sources, including hazardous air pollutants, permitting and accidental release prevention.
+      applicability: Which standards apply depends on the source category, emission levels and location. State and local agencies often implement and add to federal requirements.
+      relevant_controls:
+        - Emission inventories and monitoring
+        - Operating permits and recordkeeping
+        - Leak detection and repair programs
+        - Accident prevention under the Risk Management Program
+    sources: [epa-caa, epa-rmp]
+    related: ["regulation:epa-rmp", "safety:environmental-protection", "org:epa", "org:csb"]
+    last_verified: 2026-12-14
+
+  - slug: clean-water-act
+    name: Clean Water Act
+    category: Environmental law
+    summary: Regulates discharges of pollutants into waters of the United States, mainly through permits that limit what a facility may discharge.
+    issuing_authority: U.S. Congress (administered by EPA and authorized states)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1972"
+    revision_date: "1987"
+    effective_date: null
+    legal_status: In force. The reach of some provisions has been shaped by court decisions and agency rules; check current EPA guidance.
+    official_url: "https://www.epa.gov/laws-regulations/summary-clean-water-act"
+    versions:
+      - {label: Federal Water Pollution Control Act Amendments of 1972, date: "1972", change_summary: "Created the permit-based structure now known as the Clean Water Act."}
+      - {label: 1977 amendments, date: "1977", change_summary: "Adopted the Clean Water Act name and strengthened controls on toxic pollutants."}
+      - {label: Water Quality Act of 1987, date: "1987", change_summary: "Added stormwater and nonpoint source provisions."}
+    details:
+      scope: Point-source discharges, industrial stormwater, pretreatment for discharges to public treatment works, and oil and hazardous substance spill prevention and response.
+      applicability: Depends on whether and where a facility discharges and on state program requirements. Industry-specific effluent guidelines exist for several chemical manufacturing categories.
+      relevant_controls:
+        - Discharge permits and monitoring
+        - Stormwater pollution prevention planning
+        - Spill prevention, containment and response planning
+        - Pretreatment before discharge to public sewers
+    sources: [epa-cwa]
+    related: ["safety:environmental-protection", "org:epa"]
+    last_verified: 2026-12-14
+
+  - slug: tsca
+    name: Toxic Substances Control Act (TSCA)
+    category: Environmental law
+    summary: Gives EPA authority to require reporting, testing and restrictions for chemical substances, and to review new chemicals before they enter commerce.
+    issuing_authority: U.S. Congress (administered by EPA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1976-10-11"
+    revision_date: "2016-06-22"
+    effective_date: null
+    legal_status: In force as amended by the Frank R. Lautenberg Chemical Safety for the 21st Century Act (2016). Individual risk evaluations and risk management rules are issued and revised on an ongoing basis.
+    official_url: "https://www.epa.gov/laws-regulations/summary-toxic-substances-control-act"
+    versions:
+      - {label: TSCA enacted, date: "1976-10-11", change_summary: "Established EPA authority over chemical substances and the TSCA Inventory."}
+      - {label: Lautenberg Chemical Safety Act, date: "2016-06-22", change_summary: "Required risk-based evaluation of existing chemicals with deadlines, strengthened new-chemical review and changed confidentiality rules."}
+    details:
+      scope: Manufacture (including import), processing, distribution, use and disposal of chemical substances. Excludes categories regulated elsewhere such as pesticides, food, drugs and cosmetics.
+      applicability: Applies mainly to manufacturers, importers and processors. Chemical Data Reporting is a TSCA reporting requirement. Obligations depend on the substance and activity.
+      relevant_controls:
+        - Chemical inventory and regulatory status tracking
+        - Periodic reporting such as Chemical Data Reporting
+        - Recordkeeping for significant adverse reactions and health and safety studies
+        - Supplier and import certification processes
+    sources: [epa-tsca, epa-cdr]
+    related: ["org:epa", "regulation:osha-hazcom"]
+    last_verified: 2026-12-14
+
+  - slug: epcra
+    name: Emergency Planning and Community Right-to-Know Act (EPCRA)
+    category: Environmental law
+    summary: Requires facilities to share information about hazardous chemicals with state and local planners and the public, to report certain releases, and supports community emergency planning.
+    issuing_authority: U.S. Congress (administered by EPA with state and local bodies)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1986-10-17"
+    revision_date: null
+    effective_date: null
+    legal_status: In force. Reporting lists and thresholds are updated by EPA rule from time to time.
+    official_url: "https://www.epa.gov/epcra"
+    versions:
+      - {label: EPCRA enacted, date: "1986-10-17", change_summary: "Enacted as Title III of the Superfund Amendments and Reauthorization Act, following the 1984 Bhopal disaster and a 1985 release in West Virginia."}
+    details:
+      scope: Emergency planning (sections 301 to 303), emergency release notification (304), hazardous chemical inventory reporting (311 and 312) and the Toxics Release Inventory (313).
+      applicability: Depends on chemicals present, quantities, and for TRI on industry sector, employee count and activity thresholds. State emergency response commissions and local emergency planning committees have their own procedures.
+      relevant_controls:
+        - Hazardous chemical inventory reporting to state and local agencies
+        - Emergency release notification procedures
+        - Coordination with local emergency planning committees
+        - Annual Toxics Release Inventory reporting where applicable
+    sources: [epa-epcra, epa-tri]
+    related: ["safety:emergency-planning", "guidance:lepc-responder-coordination", "guidance:community-notification", "incident:bhopal-1984", "org:epa"]
+    last_verified: 2026-12-14
+
+  - slug: rcra
+    name: Resource Conservation and Recovery Act (RCRA)
+    category: Environmental law
+    summary: Sets the federal framework for managing hazardous waste from generation to final disposal, and for non-hazardous solid waste.
+    issuing_authority: U.S. Congress (administered by EPA and authorized states)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1976-10-21"
+    revision_date: "1984"
+    effective_date: null
+    legal_status: In force. Most states are authorized to run the hazardous waste program and may be more stringent than federal rules.
+    official_url: "https://www.epa.gov/rcra"
+    versions:
+      - {label: RCRA enacted, date: "1976-10-21", change_summary: "Established cradle-to-grave management of hazardous waste."}
+      - {label: Hazardous and Solid Waste Amendments, date: "1984", change_summary: "Added land disposal restrictions, corrective action and requirements for smaller generators."}
+    details:
+      scope: Identification, generation, transport, treatment, storage and disposal of hazardous waste, plus corrective action for releases at permitted facilities.
+      applicability: Depends on whether a material is a regulated waste, the quantity generated each month and how it is managed. State rules often differ from the federal baseline.
+      relevant_controls:
+        - Waste characterization and labelling
+        - Accumulation time and storage area management
+        - Manifesting and tracking of shipments
+        - Personnel training and contingency planning
+    sources: [epa-rcra]
+    related: ["safety:environmental-protection", "org:epa"]
+    last_verified: 2026-12-14
+
+  - slug: osha-psm
+    name: OSHA Process Safety Management of Highly Hazardous Chemicals (29 CFR 1910.119)
+    category: Workplace safety
+    summary: Requires employers with processes involving listed highly hazardous chemicals above threshold quantities to run a management system of fourteen elements aimed at preventing catastrophic releases.
+    issuing_authority: Occupational Safety and Health Administration
+    jurisdiction: United States (federal; state-plan states enforce equivalent or stricter rules)
+    doc_type: regulation
+    publication_date: "1992-02-24"
+    revision_date: null
+    effective_date: "1992-05-26"
+    legal_status: In force. OSHA has explored modernizing the standard through a long-running rulemaking, but no final revision was found as of 2026-12-14.
+    official_url: "https://www.osha.gov/process-safety-management"
+    versions:
+      - {label: Final rule, date: "1992-02-24", change_summary: "Standard issued following the Clean Air Act Amendments of 1990; effective 26 May 1992."}
+    details:
+      scope: Processes containing listed chemicals at or above threshold quantities, and many processes with large quantities of flammable liquids or gases, with specified exemptions.
+      applicability: Coverage depends on chemicals, quantities and exemptions. Many facilities are covered by both PSM and EPA's Risk Management Program, which overlap but are not identical.
+      relevant_controls:
+        - Process safety information and process hazard analysis
+        - Operating procedures and training
+        - Management of change and pre-startup safety review
+        - Mechanical integrity
+        - Incident investigation, emergency planning and compliance audits
+    sources: [osha-psm]
+    related: ["safety:psm", "safety:pha", "safety:moc", "safety:mechanical-integrity", "regulation:epa-rmp", "org:osha"]
+    last_verified: 2026-12-14
+
+  - slug: osha-hazcom
+    name: OSHA Hazard Communication Standard (29 CFR 1910.1200)
+    category: Workplace safety
+    summary: Requires chemical hazards to be classified and communicated to workers through labels, safety data sheets and training.
+    issuing_authority: Occupational Safety and Health Administration
+    jurisdiction: United States (federal; state-plan states enforce equivalent or stricter rules)
+    doc_type: regulation
+    publication_date: "1983"
+    revision_date: "2024-05-20"
+    effective_date: "2024-07-19"
+    legal_status: "In force. The 2024 update took effect 19 July 2024 with phased compliance dates; a final rule published 15 January 2026 extended each compliance date by four months (the first, for evaluating substances, moved from 19 January 2026 to 19 May 2026). During the transition, compliance with the 2012 version, the 2024 version or both is permitted."
+    official_url: "https://www.osha.gov/hazcom"
+    versions:
+      - {label: Original standard, date: "1983", change_summary: "Introduced hazard communication requirements, initially for manufacturing."}
+      - {label: 2012 revision, date: "2012-03-26", change_summary: "Aligned the standard with the Globally Harmonized System, introducing standard label elements and the 16-section safety data sheet."}
+      - {label: 2024 update, date: "2024-05-20", change_summary: "Updated classification, labelling and safety data sheet provisions, primarily to align with Revision 7 of the Globally Harmonized System; effective 19 July 2024."}
+      - {label: 2026 compliance date extension, date: "2026-01-15", change_summary: "Extended the compliance dates of the 2024 update by four months."}
+    details:
+      scope: Chemical manufacturers, importers, distributors and employers with hazardous chemicals in the workplace.
+      applicability: Applies broadly wherever workers may be exposed to hazardous chemicals. Confirm the exact transition dates in paragraph (j) of the standard.
+      relevant_controls:
+        - Hazard classification of chemicals produced or imported
+        - Container labelling
+        - Safety data sheet management and access
+        - Written hazard communication program and worker training
+    sources: [osha-hazcom, fr-hazcom-2026-extension]
+    related: ["safety:human-factors", "regulation:tsca", "org:osha"]
+    last_verified: 2026-12-14
+
+  - slug: hazmat-transportation
+    name: Hazardous Materials Regulations (49 CFR Parts 171-180)
+    category: Transportation
+    summary: Federal rules for classifying, packaging, marking, documenting and safely moving hazardous materials by road, rail, air and water.
+    issuing_authority: U.S. Department of Transportation, Pipeline and Hazardous Materials Safety Administration
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: In force. Amended frequently, including periodic harmonization with international transport rules; consult the current eCFR text.
+    official_url: "https://www.phmsa.dot.gov/hazmat"
+    versions:
+      - {label: Hazardous Materials Transportation Act, date: "1975", change_summary: "Provided the federal statutory basis for the regulations, later recodified as federal hazardous materials transportation law."}
+    details:
+      scope: Anyone who offers hazardous materials for transportation or transports them in commerce, and those who make or maintain packaging represented as qualified for such use.
+      applicability: Requirements vary with hazard class, quantity, packaging and mode. Separate rules apply to pipelines.
+      relevant_controls:
+        - Classification and shipping descriptions
+        - Authorized packaging, marking, labelling and placarding
+        - Shipping papers and emergency response information
+        - Hazmat employee training and security plans where required
+    sources: [phmsa-hmr, ecfr]
+    related: ["guidance:inventory-accountability", "regulation:osha-hazcom"]
+    last_verified: 2026-12-14
+
+  - slug: state-requirements
+    name: State environmental and safety requirements
+    category: State programs
+    summary: States implement many federal programs and often add their own rules for chemical accident prevention, worker safety, waste, air and water. Requirements differ from state to state.
+    issuing_authority: State environmental, occupational safety and emergency management agencies
+    jurisdiction: U.S. states and territories
+    doc_type: program
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Varies by state. This entry is a signpost, not an inventory; the status of any individual state rule has not been verified here.
+    official_url: "https://www.osha.gov/stateplans"
+    versions: []
+    details:
+      scope: State-run occupational safety plans, authorized hazardous waste, air and water permitting programs, state accidental release prevention programs and state emergency response commissions.
+      applicability: Determined by the state and sometimes the locality where an operation is located. Some states operate their own accident prevention or process safety programs that go beyond the federal baseline.
+      relevant_controls:
+        - Identify the state agencies with authority over each federal program
+        - Track state-specific reporting portals and deadlines
+        - Maintain relationships with the state emergency response commission and local planners
+        - Review state rules whenever operations or chemicals change
+    sources: [epa-epcra, osha-psm]
+    related: ["regulation:epa-rmp", "regulation:osha-psm", "regulation:rcra", "regulation:epcra"]
+    last_verified: 2026-12-14
+
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework 2.0
+    category: Cybersecurity
+    summary: A voluntary framework that organizes cybersecurity outcomes into six functions (Govern, Identify, Protect, Detect, Respond, Recover) so organizations of any size can understand and improve their cyber risk management.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2024-02-26"
+    revision_date: null
+    effective_date: null
+    legal_status: Current version (2.0). Voluntary guidance, not a regulation; some contracts and regulators reference it.
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Version 1.0, date: "2014-02-12", change_summary: "First release, focused on critical infrastructure, with five functions."}
+      - {label: Version 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management and self-assessment material."}
+      - {label: Version 2.0, date: "2024-02-26", change_summary: "Broadened scope to all organizations, added the Govern function and expanded supply chain guidance."}
+    details:
+      scope: Organization-wide cybersecurity risk management for information technology and operational technology.
+      applicability: Any organization may adopt it. It describes outcomes, not specific technical settings, and does not by itself demonstrate compliance with any law. The Atlas maturity assessment is an educational tool and not a NIST certification.
+      relevant_controls:
+        - Governance, roles and risk strategy
+        - Asset and risk identification
+        - Access control, training and data protection
+        - Continuous monitoring and detection
+        - Incident response and recovery planning
+    sources: [nist-csf-2]
+    related: ["regulation:nist-sp-800-82", "regulation:cisa-cpg", "regulation:iso-27001", "org:nist"]
+    last_verified: 2026-12-14
+
+  - slug: nist-sp-800-82
+    name: "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
+    category: Cybersecurity
+    summary: Guidance on securing operational technology such as distributed control systems, programmable logic controllers and supervisory control systems while respecting their safety, reliability and performance needs.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary guidance)
+    doc_type: guidance
+    publication_date: "2023-09-28"
+    revision_date: null
+    effective_date: null
+    legal_status: "Revision 3 is the current final publication. NIST has released an initial public draft of Revision 4 (comment period closing 30 November 2026); Revision 3 remains final until a new revision is published."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    versions:
+      - {label: Original publication, date: "2011", change_summary: "Guide to Industrial Control Systems (ICS) Security."}
+      - {label: Revision 2, date: "2015", change_summary: "Updated threats, practices and an ICS overlay of security controls."}
+      - {label: Revision 3, date: "2023-09-28", change_summary: "Expanded scope from industrial control systems to operational technology and aligned with current NIST control and framework publications."}
+      - {label: Revision 4 initial public draft, date: "2026", change_summary: "Draft released for public comment; not final."}
+    details:
+      scope: OT system topologies, common threats and vulnerabilities at a conceptual level, risk management, security architecture and tailored security controls.
+      applicability: Voluntary guidance for owners, operators, integrators and vendors of OT. Changes to OT must be evaluated for safety and operational effects by qualified personnel before implementation.
+      relevant_controls:
+        - Network segmentation between enterprise and OT environments
+        - Controlled remote access
+        - OT asset inventory and configuration management
+        - Monitoring suited to OT protocols
+        - Recovery planning that accounts for safe restart
+    sources: [nist-sp-800-82r3]
+    related: ["regulation:nist-csf-2", "regulation:isa-iec-62443", "regulation:iec-61511", "safety:functional-safety", "org:nist"]
+    last_verified: 2026-12-14
+
+  - slug: cisa-cpg
+    name: CISA Cross-Sector Cybersecurity Performance Goals
+    category: Cybersecurity
+    summary: A prioritized, voluntary set of baseline cybersecurity practices for critical infrastructure owners and operators, covering both IT and OT and written with smaller organizations in mind.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency
+    jurisdiction: United States (voluntary)
+    doc_type: guidance
+    publication_date: "2022"
+    revision_date: "2025"
+    effective_date: null
+    legal_status: Version 2.0, released in December 2025, is the current version according to CISA announcements and news coverage. Voluntary; not a regulation.
+    official_url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"
+    versions:
+      - {label: Initial release, date: "2022", change_summary: "First set of cross-sector goals published in October 2022."}
+      - {label: Version 1.0.1, date: "2023", change_summary: "March 2023 update reorganized the goals around the NIST Cybersecurity Framework functions."}
+      - {label: Version 2.0, date: "2025", change_summary: "December 2025 update aligned with NIST CSF 2.0 and added emphasis on governance and leadership accountability."}
+    details:
+      scope: A baseline subset of practices with broad risk-reduction value across critical infrastructure sectors.
+      applicability: Voluntary. Intended as a starting point and a way to prioritize investment, not as a complete security program.
+      relevant_controls:
+        - Account security including multifactor authentication
+        - Asset inventory and vulnerability management
+        - Network segmentation and limiting OT exposure
+        - Logging, incident reporting and response planning
+        - Backups and recovery
+    sources: [cisa-cpg]
+    related: ["regulation:nist-csf-2", "regulation:nist-sp-800-82", "org:cisa"]
+    last_verified: 2026-12-14
+
+  - slug: isa-iec-62443
+    name: ISA/IEC 62443 series
+    category: Cybersecurity
+    summary: A family of international standards for securing industrial automation and control systems, with requirements for asset owners, system integrators and product suppliers.
+    issuing_authority: International Society of Automation and International Electrotechnical Commission
+    jurisdiction: International (voluntary consensus standard)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Active multi-part series. Individual parts are published and revised on separate schedules; the current edition of each part was not individually verified here.
+    official_url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+    versions: []
+    details:
+      scope: Organized in groups covering general concepts, policies and procedures, system-level requirements and component-level requirements. Introduces concepts such as zones, conduits and security levels.
+      applicability: Voluntary unless referenced by contract or regulation. The standards are copyrighted and must be obtained from ISA or IEC; this entry summarizes only.
+      relevant_controls:
+        - Security program for industrial automation
+        - Risk assessment and partitioning into zones and conduits
+        - Supplier and integrator security requirements
+        - Secure product development practices
+    sources: [isa-62443]
+    related: ["regulation:nist-sp-800-82", "regulation:iec-61511", "regulation:iso-27001"]
+    last_verified: 2026-12-14
+
+  - slug: iso-27001
+    name: ISO/IEC 27001 Information security management systems
+    category: Management system standard
+    summary: An international standard for establishing, operating and continually improving an information security management system based on risk assessment.
+    issuing_authority: ISO and IEC
+    jurisdiction: International (voluntary; certifiable)
+    doc_type: voluntary_standard
+    publication_date: "2022"
+    revision_date: "2024"
+    effective_date: null
+    legal_status: "Current edition is ISO/IEC 27001:2022, with Amendment 1:2024 (climate action changes)."
+    official_url: "https://www.iso.org/standard/27001"
+    versions:
+      - {label: First edition, date: "2005", change_summary: "Published as ISO/IEC 27001:2005."}
+      - {label: Second edition, date: "2013", change_summary: "Restructured to the common management system format."}
+      - {label: Third edition, date: "2022", change_summary: "Updated requirements and a reorganized set of reference controls."}
+      - {label: Amendment 1, date: "2024", change_summary: "Climate action changes applied across ISO management system standards."}
+    details:
+      scope: Requirements for an information security management system, including leadership, risk assessment and treatment, performance evaluation and improvement.
+      applicability: Voluntary. Certification is issued by accredited bodies and does not by itself show compliance with any law or cover OT-specific safety concerns. Copyrighted; summarized only.
+      relevant_controls:
+        - Information security policy and risk treatment
+        - Access control and supplier security
+        - Incident management
+        - Internal audit and management review
+    sources: [iso-27001]
+    related: ["regulation:nist-csf-2", "regulation:isa-iec-62443", "regulation:iso-22301"]
+    last_verified: 2026-12-14
+
+  - slug: iso-22301
+    name: ISO 22301 Business continuity management systems
+    category: Management system standard
+    summary: An international standard for planning, operating and improving a management system that helps an organization keep delivering during disruption and recover afterwards.
+    issuing_authority: ISO
+    jurisdiction: International (voluntary; certifiable)
+    doc_type: voluntary_standard
+    publication_date: "2019"
+    revision_date: "2024"
+    effective_date: null
+    legal_status: "Current edition is ISO 22301:2019, with Amendment 1:2024 (climate action changes)."
+    official_url: "https://www.iso.org/standard/75106.html"
+    versions:
+      - {label: First edition, date: "2012", change_summary: "Published as ISO 22301:2012."}
+      - {label: Second edition, date: "2019", change_summary: "Simplified structure and clarified requirements."}
+      - {label: Amendment 1, date: "2024", change_summary: "Climate action changes."}
+    details:
+      scope: Business impact analysis, risk assessment, continuity strategies, plans, exercising and continual improvement.
+      applicability: Voluntary. Useful as a structure for continuity planning in chemical operations, alongside safety and emergency response requirements. Copyrighted; summarized only.
+      relevant_controls:
+        - Business impact analysis
+        - Continuity strategies and documented plans
+        - Exercises and testing
+        - Review and improvement after disruption
+    sources: [iso-22301]
+    related: ["guidance:business-impact-analysis", "guidance:recovery-objectives", "guidance:continuity-of-operations", "regulation:iso-27001"]
+    last_verified: 2026-12-14
+
+  - slug: iso-14001
+    name: ISO 14001 Environmental management systems
+    category: Management system standard
+    summary: An international standard for a management system that helps organizations manage environmental responsibilities, meet obligations and improve environmental performance.
+    issuing_authority: ISO
+    jurisdiction: International (voluntary; certifiable)
+    doc_type: voluntary_standard
+    publication_date: "2026"
+    revision_date: null
+    effective_date: null
+    legal_status: "Current edition is ISO 14001:2026 (fourth edition, published April 2026), replacing ISO 14001:2015 and its 2024 amendment. Certification bodies report a transition period for certificates issued to the 2015 edition."
+    official_url: "https://www.iso.org/standard/14001"
+    versions:
+      - {label: First edition, date: "1996", change_summary: "Published as ISO 14001:1996."}
+      - {label: Second edition, date: "2004", change_summary: "Clarified requirements and improved compatibility with quality management."}
+      - {label: Third edition, date: "2015", change_summary: "Adopted the common management system structure and added life-cycle perspective."}
+      - {label: Fourth edition, date: "2026", change_summary: "Published April 2026 with clarified risk and opportunity requirements, stronger life-cycle focus and new change-management requirements, as described by ISO."}
+    details:
+      scope: Environmental policy, aspects and impacts, compliance obligations, objectives, operational control, emergency preparedness and performance evaluation.
+      applicability: Voluntary. Certification does not replace environmental permits or legal compliance. Copyrighted; summarized only.
+      relevant_controls:
+        - Environmental aspects register
+        - Compliance obligation tracking
+        - Operational controls and emergency preparedness
+        - Monitoring, audit and management review
+    sources: [iso-14001, iso-14001-2026-news]
+    related: ["safety:environmental-protection", "safety:continuous-improvement", "regulation:iso-45001"]
+    last_verified: 2026-12-14
+
+  - slug: iso-45001
+    name: ISO 45001 Occupational health and safety management systems
+    category: Management system standard
+    summary: An international standard for a management system to prevent work-related injury and ill health and provide safe, healthy workplaces.
+    issuing_authority: ISO
+    jurisdiction: International (voluntary; certifiable)
+    doc_type: voluntary_standard
+    publication_date: "2018"
+    revision_date: "2024"
+    effective_date: null
+    legal_status: "Current edition is ISO 45001:2018, with Amendment 1:2024 (climate action changes). A revision is in progress: certification bodies report that a draft international standard was released in 2026 with publication of a new edition expected in 2027 (not confirmed by ISO here)."
+    official_url: "https://www.iso.org/standard/63787.html"
+    versions:
+      - {label: First edition, date: "2018", change_summary: "Published as ISO 45001:2018, succeeding OHSAS 18001."}
+      - {label: Amendment 1, date: "2024", change_summary: "Climate action changes."}
+    details:
+      scope: Leadership and worker participation, hazard identification, risk assessment, operational control, emergency preparedness and performance evaluation for occupational health and safety.
+      applicability: Voluntary. Addresses occupational safety management broadly and does not replace process safety requirements such as OSHA PSM. Copyrighted; summarized only.
+      relevant_controls:
+        - Worker consultation and participation
+        - Hazard identification and risk assessment
+        - Contractor and change management
+        - Incident investigation and corrective action
+    sources: [iso-45001]
+    related: ["safety:safety-culture", "safety:incident-investigation", "regulation:osha-psm", "regulation:iso-14001"]
+    last_verified: 2026-12-14
+
+  - slug: iec-61511
+    name: IEC 61511 Functional safety - Safety instrumented systems for the process industry sector
+    category: Functional safety
+    summary: An international standard covering the full life cycle of safety instrumented systems in process plants, from hazard and risk assessment through design, operation, testing and modification.
+    issuing_authority: International Electrotechnical Commission
+    jurisdiction: International (voluntary consensus standard; adopted nationally, in the United States as ANSI/ISA 61511)
+    doc_type: voluntary_standard
+    publication_date: "2016"
+    revision_date: "2017"
+    effective_date: null
+    legal_status: "Current edition of Part 1 is Edition 2 (2016) with Amendment 1 (2017). No third edition was found as of 2026-12-14."
+    official_url: "https://webstore.iec.ch/en/publication/24241"
+    versions:
+      - {label: Edition 1, date: "2003", change_summary: "First publication of the three-part standard."}
+      - {label: Edition 2, date: "2016", change_summary: "Revised requirements, including for safety requirements specification and security risk assessment of the safety instrumented system."}
+      - {label: Amendment 1 to Part 1, date: "2017", change_summary: "Corrections and clarifications."}
+    details:
+      scope: Specification, design, installation, operation and maintenance of safety instrumented systems, including determination and verification of safety integrity levels.
+      applicability: Voluntary, but widely treated as recognized good engineering practice for safety instrumented systems. Work under the standard must be done by competent persons. Copyrighted; summarized only.
+      relevant_controls:
+        - Safety life-cycle management
+        - Independence of safety functions from basic process control
+        - Proof testing and bypass management
+        - Management of change for safety system modifications
+    sources: [iec-61511]
+    related: ["safety:functional-safety", "safety:independent-protection-layers", "regulation:isa-iec-62443", "regulation:nist-sp-800-82"]
+    last_verified: 2026-12-14
+
+  - slug: cfats
+    name: Chemical Facility Anti-Terrorism Standards (CFATS, 6 CFR Part 27)
+    category: Security program
+    summary: A federal program that identified high-risk chemical facilities and required them to meet risk-based security performance standards. Its statutory authority has lapsed and it is not currently enforced.
+    issuing_authority: U.S. Department of Homeland Security, Cybersecurity and Infrastructure Security Agency
+    jurisdiction: United States (federal)
+    doc_type: program
+    publication_date: "2007-04-09"
+    revision_date: null
+    effective_date: null
+    legal_status: "NOT CURRENTLY ENFORCEABLE. Congress allowed the statutory authority to expire on 28 July 2023. CISA states it cannot enforce the regulations, require reporting of chemicals of interest, conduct inspections or require facilities to implement security plans while the authority is lapsed. No reauthorization was found as of 2026-12-14 (reporting from November 2026 describes the program as still lapsed). The regulatory text remains in the Code of Federal Regulations."
+    official_url: "https://www.cisa.gov/resources-tools/programs/chemical-facility-anti-terrorism-standards-cfats"
+    versions:
+      - {label: Original authorization, date: "2006", change_summary: "Congress directed DHS to issue risk-based security regulations for high-risk chemical facilities."}
+      - {label: Interim final rule, date: "2007-04-09", change_summary: "Established 6 CFR Part 27; the list of chemicals of interest followed later in 2007."}
+      - {label: Protecting and Securing Chemical Facilities from Terrorist Attacks Act, date: "2014-12-18", change_summary: "Provided multi-year statutory authorization, later extended several times."}
+      - {label: Statutory authority lapsed, date: "2023-07-28", change_summary: "Authority expired without reauthorization; enforcement and compliance activities stopped."}
+    details:
+      scope: While authorized, covered facilities holding chemicals of interest at or above screening thresholds that DHS determined to be high risk; such facilities developed security plans addressing risk-based performance standards.
+      applicability: Do not treat CFATS as an active compliance obligation. CISA offers ChemLock, a voluntary chemical security program, which CISA describes as complementary and not a replacement. If Congress reauthorizes the program, obligations could resume; check the CISA page for current status.
+      relevant_controls:
+        - Voluntary chemical security assessments and planning
+        - Access control and personnel security practices
+        - Inventory accountability for sensitive chemicals
+        - Cyber-physical security integration
+    sources: [cisa-cfats, cisa-cfats-lapse]
+    related: ["guidance:security-governance", "guidance:inventory-accountability", "guidance:personnel-security", "org:cisa"]
+    last_verified: 2026-12-14

@@ -1,0 +1,2095 @@
+table: security_controls
+items:
+  # ---------------------------------------------------------------- Governance
+  - slug: security-policies
+    name: Security policies
+    category: Governance
+    summary: Written, approved policies that state how the organisation protects its information, business systems and industrial systems, and what is expected of everyone who uses them.
+    details:
+      csf_function: Govern
+      objective: Give the whole organisation a clear, consistent and enforceable statement of cybersecurity expectations that covers both IT and OT.
+      threats_addressed: [misconfiguration, insider-threats, ai-social-engineering, phishing]
+      description: A policy set typically covers acceptable use, access control, remote access, change management, removable media, supplier access, incident reporting and the handling of sensitive information. Policies for plant systems recognise that safety and availability come first and reference the site's process safety and engineering procedures.
+      implementation_considerations:
+        - Keep policies short and readable, with detailed procedures and standards beneath them
+        - Write OT-specific requirements with operations, engineering and process safety staff
+        - Define an exception process with risk acceptance by a named owner
+        - Review policies on a set schedule and after significant incidents or changes
+      roles:
+        - Executive sponsor
+        - Chief information security officer or equivalent
+        - Site and operations management
+        - Human resources and legal
+      evidence:
+        - Approved, dated policy documents with named owners
+        - Records of staff acknowledgement
+        - Exception register
+      verification:
+        - Check that policies have been reviewed within their stated interval
+        - Sample whether practices on site match the written policy
+        - Confirm that OT is explicitly in scope
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern)
+        - ISO/IEC 27001
+        - ISA/IEC 62443 series (security programme requirements)
+      limitations: A policy changes nothing by itself. It needs procedures, training, resources and follow-up to have effect.
+      ot_safety_note: Policy requirements that affect OT must be evaluated for safety and operational consequences and approved by qualified personnel before they are applied to plant systems.
+    sources: [nist-csf-2, iso-27001, isa-62443]
+    related:
+      - control:executive-accountability
+      - control:security-training
+      - control:cyber-risk-management
+      - threat:misconfiguration
+      - threat:insider-threats
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-14
+
+  - slug: executive-accountability
+    name: Executive accountability
+    category: Governance
+    summary: A named senior leader is responsible for cybersecurity, including the security of industrial systems, and the leadership team regularly reviews cyber risk alongside safety and business risk.
+    details:
+      csf_function: Govern
+      objective: Ensure cybersecurity has authority, resources and visibility at the level where business and safety decisions are made.
+      threats_addressed: [ransomware, cyber-physical, third-party-compromise]
+      description: Leadership assigns a single accountable executive, defines who is responsible for OT security at each site, sets risk appetite, approves the programme and budget, and receives regular reporting. Responsibilities between corporate IT, site engineering and operations are written down so that nothing falls between them.
+      implementation_considerations:
+        - Name a role responsible for OT cybersecurity, not only IT security
+        - Report cyber risk to leadership in business and safety terms
+        - Align cyber objectives with existing safety and risk governance
+        - Include cybersecurity in capital project approval
+      roles:
+        - Chief executive and board or equivalent governing body
+        - Accountable executive for cybersecurity
+        - Site managers
+        - OT security lead
+      evidence:
+        - Documented roles and responsibilities
+        - Leadership meeting records showing cyber risk review
+        - Approved programme plan and budget
+      verification:
+        - Confirm the accountable roles are filled and known to staff
+        - Review the frequency and content of leadership reporting
+        - Check that decisions and actions from reviews are tracked to completion
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISO/IEC 27001 (leadership)
+      limitations: Accountability on paper needs to be matched by competence, time and budget, particularly at smaller sites.
+      ot_safety_note: Leadership decisions that change how OT is secured or operated must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, cisa-cpg, iso-27001]
+    related:
+      - control:security-policies
+      - control:cyber-risk-management
+      - control:incident-response-ownership
+      - threat:ransomware
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: cyber-risk-management
+    name: Cybersecurity risk management
+    category: Governance
+    summary: A repeatable process for identifying, assessing, prioritising and treating cyber risks, integrated with the organisation's enterprise and process safety risk management.
+    details:
+      csf_function: Govern
+      objective: Direct limited resources to the risks that matter most to people, the environment, operations and the business.
+      threats_addressed: [cyber-physical, ransomware, industrial-malware, third-party-compromise]
+      description: The organisation identifies its critical assets and processes, considers how they could be affected by cyber events, evaluates likelihood and consequence, and decides whether to reduce, transfer, avoid or accept each risk. For plant systems, consequence assessment draws on existing process hazard analyses so that cyber risk is expressed in the same terms as other operational risks.
+      implementation_considerations:
+        - Use consequence categories already used for safety and business risk
+        - Involve process safety engineers when assessing OT scenarios
+        - Keep a risk register with owners and review dates
+        - Reassess after significant changes, incidents or new threat information
+      roles:
+        - Risk owner for each business unit or site
+        - Cybersecurity team
+        - Process safety and engineering
+        - Enterprise risk management
+      evidence:
+        - Documented risk assessment method
+        - Current risk register with treatment plans
+        - Records of risk acceptance decisions
+      verification:
+        - Confirm assessments cover OT as well as IT
+        - Check that high risks have funded treatment plans
+        - Review whether assessments were updated after major changes
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern, Identify)
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series (risk assessment for system design)
+        - IEC 61511 (security risk assessment for safety instrumented systems)
+      limitations: Risk estimates are uncertain, particularly for rare, high-consequence events. They inform judgment and do not replace it.
+      ot_safety_note: Risk treatments that change OT systems must be evaluated for safety and operational consequences and approved by qualified personnel through management of change.
+    sources: [nist-csf-2, nist-sp-800-82r3, isa-62443, iec-61511]
+    related:
+      - control:executive-accountability
+      - control:asset-inventory
+      - control:cyber-process-safety-coordination
+      - safety:pha
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-14
+
+  - slug: supplier-governance
+    name: Supplier governance
+    category: Governance
+    summary: Security requirements and oversight applied to vendors, integrators, contractors and service providers whose products, services or access could affect the organisation's systems.
+    details:
+      csf_function: Govern
+      objective: Reduce the chance that a supplier's weakness, product flaw or access becomes the organisation's incident.
+      threats_addressed: [third-party-compromise, software-supply-chain, unauthorized-remote-access]
+      description: The organisation identifies suppliers that are critical or have system access, sets proportionate security expectations in procurement and contracts, and checks that they are met. For automation suppliers this includes secure remote support, vulnerability notification, update integrity and security features in the products delivered.
+      implementation_considerations:
+        - Tier suppliers by criticality and level of access
+        - Include incident notification, access and security clauses in contracts
+        - Specify security requirements for new control systems and packaged equipment at purchase
+        - Review supplier performance and access periodically
+        - Plan for replacing or operating without a critical supplier
+      roles:
+        - Procurement
+        - Cybersecurity team
+        - Engineering and maintenance
+        - Legal
+      evidence:
+        - Supplier inventory with criticality ratings
+        - Contract clauses and security questionnaires or attestations
+        - Records of supplier reviews
+      verification:
+        - Sample contracts for required security clauses
+        - Confirm that suppliers with system access are known and approved
+        - Check that supplier notifications are received and acted on
+      standards:
+        - NIST Cybersecurity Framework 2.0 (cybersecurity supply chain risk management)
+        - ISA/IEC 62443 series (requirements for suppliers and service providers)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Visibility into a supplier's real practices is limited, and smaller buyers may have little leverage. Technical limits on supplier access remain essential.
+      ot_safety_note: Supplier work on OT systems must be evaluated for safety and operational consequences and approved by qualified site personnel before it is carried out.
+    sources: [nist-csf-2, isa-62443, cisa-cpg]
+    related:
+      - control:remote-access-governance
+      - control:approved-software-management
+      - control:tested-software-updates
+      - threat:third-party-compromise
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-14
+
+  - slug: regulatory-awareness
+    name: Regulatory awareness
+    category: Governance
+    summary: A maintained understanding of the laws, regulations, contractual obligations and voluntary standards that apply to the organisation's cybersecurity, safety and incident reporting.
+    details:
+      csf_function: Govern
+      objective: Ensure the organisation knows and tracks its obligations, including how they change, and can show how it meets them.
+      threats_addressed: [misconfiguration, service-disruption]
+      description: The organisation keeps a register of applicable requirements, such as incident reporting duties, data protection law, customer security clauses and safety regulations with cyber implications, and assigns an owner to each. It monitors for changes, for example in the status of federal chemical security programmes, and distinguishes binding requirements from voluntary guidance.
+      implementation_considerations:
+        - Record the current legal status and effective dates of each requirement
+        - Include state, federal and international obligations relevant to each site
+        - Link requirements to the controls that address them
+        - Seek qualified legal advice on applicability
+      roles:
+        - Legal and compliance
+        - Cybersecurity team
+        - Environmental, health and safety
+        - Site management
+      evidence:
+        - Requirements register with owners and review dates
+        - Records of regulatory change monitoring
+        - Mapping of requirements to controls
+      verification:
+        - Check that the register has been reviewed recently
+        - Confirm incident reporting timelines are reflected in response plans
+        - Test awareness of obligations among responsible managers
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern)
+        - ISO/IEC 27001
+      limitations: Tracking requirements shows what is expected, not whether the organisation is secure. Completing a checklist does not establish legal compliance.
+      ot_safety_note: Where meeting a requirement involves changes to OT, those changes must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, iso-27001, cisa-chemical-sector]
+    related:
+      - control:security-policies
+      - control:incident-response-plans
+      - regulation:cfats
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-14
+
+  - slug: security-training
+    name: Security training
+    category: Governance
+    summary: Regular, role-appropriate cybersecurity education for everyone, with additional OT-specific training for operators, engineers, maintenance staff and contractors who work on plant systems.
+    details:
+      csf_function: Protect
+      objective: Enable people to recognise, avoid and report cyber risks relevant to their work.
+      threats_addressed: [phishing, ai-social-engineering, credential-compromise, insider-threats]
+      description: General awareness covers deceptive messages, password and device care, information handling and reporting. OT training covers removable media and laptop rules in the plant, recognising abnormal system behaviour, remote access procedures and why security changes need safety review. Training is refreshed periodically and when threats or systems change.
+      implementation_considerations:
+        - Tailor content to roles such as finance, help desk, control room and engineering
+        - Use realistic chemical-sector examples
+        - Include contractors and new starters before they receive access
+        - Reward reporting and avoid punishing honest mistakes
+      roles:
+        - Cybersecurity team
+        - Human resources and training
+        - Site supervisors
+        - Contractor coordinators
+      evidence:
+        - Training curriculum by role
+        - Completion records
+        - Trends in reported suspicious messages
+      verification:
+        - Check completion rates, including contractors
+        - Interview staff on how to report a concern
+        - Review whether OT-specific content exists and is current
+      standards:
+        - NIST Cybersecurity Framework 2.0 (awareness and training)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+      limitations: Training reduces but does not eliminate human error. Technical safeguards must assume some deception will succeed.
+      ot_safety_note: Training should reinforce that changes to OT systems are evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, cisa-cpg, nist-sp-800-82r3]
+    related:
+      - control:security-policies
+      - control:incident-escalation
+      - threat:phishing
+      - threat:ai-social-engineering
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: incident-response-ownership
+    name: Incident response ownership
+    category: Governance
+    summary: Named individuals and teams own cyber incident response, with defined decision authority that includes who may isolate networks or stop production.
+    details:
+      csf_function: Govern
+      objective: Remove uncertainty about who leads, who decides and who must be informed when an incident occurs.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical]
+      description: The organisation appoints an incident response lead and deputies, defines the roles of IT, OT, operations, safety, legal and communications, and records decision rights in advance. For plant-affecting events, authority over the process stays with operations and safety leadership, supported by the cyber team.
+      implementation_considerations:
+        - Maintain current contact lists that are available offline
+        - Arrange cover for nights, weekends and holidays
+        - Pre-arrange external support such as specialist responders and legal counsel
+        - Align cyber response roles with the site emergency response organisation
+      roles:
+        - Incident response lead
+        - Site operations and safety managers
+        - IT and OT technical leads
+        - Legal and communications
+      evidence:
+        - Documented role assignments and decision authorities
+        - Current on-call and contact lists
+        - Retainers or agreements with external responders
+      verification:
+        - Test that contacts can be reached out of hours
+        - Confirm role holders know their responsibilities
+        - Check alignment with the emergency response plan
+      standards:
+        - NIST SP 800-61 incident response recommendations
+        - NIST Cybersecurity Framework 2.0 (Govern, Respond)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Ownership needs to be exercised to be effective. Role holders change and plans go stale without regular drills.
+      ot_safety_note: Response decisions that affect OT must be evaluated for safety and operational consequences and approved by qualified operations and safety personnel.
+    sources: [nist-sp-800-61, nist-csf-2, cisa-cpg]
+    related:
+      - control:incident-response-plans
+      - control:executive-accountability
+      - control:coordination-with-safety-and-authorities
+      - threat:ransomware
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------- Asset management
+  - slug: asset-inventory
+    name: Authorized internal asset inventories
+    category: Asset management
+    summary: A maintained, internal record of the hardware, software and network connections the organisation operates, covering both IT and OT, kept confidential and available to those who need it.
+    details:
+      csf_function: Identify
+      objective: Know what exists so that it can be protected, maintained, monitored and recovered.
+      threats_addressed: [misconfiguration, industrial-malware, software-supply-chain, unauthorized-remote-access]
+      description: The inventory lists controllers, workstations, servers, network devices, field devices with network connectivity, software and firmware versions, locations, owners and criticality. In OT it is built from engineering records, physical walk-downs and passive network observation. The inventory is internal, access-controlled information.
+      implementation_considerations:
+        - Start with the most critical processes and expand
+        - Prefer passive discovery and vendor-approved methods in OT
+        - Record network connections and remote access paths, not only devices
+        - Update the inventory as part of management of change
+        - Restrict access to the inventory because it is sensitive
+      roles:
+        - Asset owners in operations and IT
+        - Control systems engineering
+        - Cybersecurity team
+      evidence:
+        - Current inventory with owners, versions and criticality
+        - Process for adding and retiring assets
+        - Records of periodic reconciliation
+      verification:
+        - Compare a sample of installed equipment with the inventory
+        - Check that inventory updates follow completed changes
+        - Confirm access to the inventory is limited
+      standards:
+        - NIST Cybersecurity Framework 2.0 (asset management)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+      limitations: Inventories go out of date quickly without a maintenance process, and some legacy or embedded devices are hard to identify automatically.
+      ot_safety_note: Discovery methods used on OT networks must be evaluated for safety and operational consequences and approved by qualified personnel, because active scanning can disturb some control equipment.
+    sources: [nist-csf-2, cisa-cpg, nist-sp-800-82r3, isa-62443]
+    related:
+      - control:asset-ownership
+      - control:configuration-management
+      - control:risk-based-patch-management
+      - threat:misconfiguration
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: asset-ownership
+    name: Asset ownership
+    category: Asset management
+    summary: Every system and significant asset has a named owner who is accountable for its security, maintenance and lifecycle decisions.
+    details:
+      csf_function: Identify
+      objective: Make sure someone is responsible for each asset so that security tasks are not left undone.
+      threats_addressed: [misconfiguration, unauthorized-remote-access, insider-threats]
+      description: Owners approve who has access, accept residual risk, ensure updates and backups happen and decide when equipment is replaced. In plants, ownership is often split between operations, which owns the process, engineering, which owns the control system, and IT, which may own networks and servers, so the division is written down.
+      implementation_considerations:
+        - Assign ownership to roles, not just individuals, and name a deputy
+        - Clarify IT and OT responsibilities for shared infrastructure
+        - Include ownership in the asset inventory
+        - Hand over ownership formally when people or organisations change
+      roles:
+        - Unit and site managers
+        - Control systems engineering lead
+        - IT service owners
+      evidence:
+        - Owner recorded for each asset or system
+        - Responsibility matrix for shared systems
+        - Records of owner approvals for access and changes
+      verification:
+        - Check that listed owners are current employees in the stated role
+        - Ask owners to describe their responsibilities
+        - Look for assets with no owner
+      standards:
+        - NIST Cybersecurity Framework 2.0 (roles and asset management)
+        - ISO/IEC 27001
+      limitations: Naming an owner does not guarantee they have the time, skill or budget to act.
+      ot_safety_note: Owners of OT assets must ensure changes are evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, iso-27001]
+    related:
+      - control:asset-inventory
+      - control:technology-lifecycle-management
+      - control:periodic-access-reviews
+      - "GUIDED_BY regulation:iso-27001"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: technology-lifecycle-management
+    name: Technology lifecycle management
+    category: Asset management
+    summary: Planning for the whole life of systems, from secure procurement and commissioning through support, obsolescence and secure disposal.
+    details:
+      csf_function: Identify
+      objective: Avoid running critical systems that can no longer be supported or secured, and manage the risk where replacement is not yet possible.
+      threats_addressed: [industrial-malware, software-supply-chain, misconfiguration]
+      description: The organisation tracks vendor support dates, plans upgrades and migrations, budgets for them and applies compensating controls to equipment that must remain in service beyond vendor support. Security requirements are included when new systems are specified, and data and credentials are removed when equipment is retired.
+      implementation_considerations:
+        - Record end-of-support dates in the asset inventory
+        - Align control system upgrades with planned turnarounds
+        - Isolate and closely monitor unsupported systems
+        - Sanitise or destroy storage media at disposal
+      roles:
+        - Asset owners
+        - Engineering and capital planning
+        - Procurement
+        - Cybersecurity team
+      evidence:
+        - Lifecycle and obsolescence plan
+        - List of unsupported systems with compensating controls
+        - Disposal records
+      verification:
+        - Check that unsupported systems are identified and risk-accepted
+        - Review whether upgrade plans are funded
+        - Sample disposal records for data sanitisation
+      standards:
+        - NIST Cybersecurity Framework 2.0 (asset lifecycle)
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+      limitations: Industrial equipment often outlives vendor support by many years, so legacy risk can be reduced but rarely removed.
+      ot_safety_note: Upgrades and migrations of OT systems must be evaluated for safety and operational consequences and approved by qualified personnel through management of change.
+    sources: [nist-csf-2, nist-sp-800-82r3, isa-62443]
+    related:
+      - control:asset-inventory
+      - control:supplier-governance
+      - control:risk-based-patch-management
+      - control:network-segmentation
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: configuration-management
+    name: Configuration management
+    category: Asset management
+    summary: Recording the approved configuration of each system, controlling changes to it and keeping the records needed to rebuild or verify it.
+    details:
+      csf_function: Identify
+      objective: Know how systems are supposed to be set up so that unauthorised or mistaken changes can be detected and systems can be restored accurately.
+      threats_addressed: [misconfiguration, industrial-malware, insider-threats]
+      description: Configuration records include controller programs, device parameters, network device settings, software versions and system drawings. Changes are requested, reviewed, approved and documented, and the records are updated afterwards. Stored configurations are compared periodically with what is actually running.
+      implementation_considerations:
+        - Keep version-controlled copies of control logic and device settings
+        - Tie configuration updates to the management of change process
+        - Protect configuration repositories from unauthorised alteration
+        - Use comparison tools where vendors provide them
+      roles:
+        - Control systems engineers
+        - Network and system administrators
+        - Asset owners
+      evidence:
+        - Configuration baselines for critical systems
+        - Change records linked to updated configurations
+        - Results of periodic comparison checks
+      verification:
+        - Compare a running configuration with its stored baseline
+        - Trace a recent change from request to updated record
+        - Check who can modify the configuration repository
+      standards:
+        - NIST Cybersecurity Framework 2.0 (configuration management)
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+      limitations: Records are only useful if kept current. Some devices offer limited means of exporting or comparing configurations.
+      ot_safety_note: Configuration changes to OT systems must be evaluated for safety and operational consequences and approved by qualified personnel through management of change.
+    sources: [nist-csf-2, nist-sp-800-82r3, isa-62443]
+    related:
+      - control:secure-configuration-management
+      - control:engineering-change-management
+      - control:secure-backups
+      - threat:misconfiguration
+      - safety:moc
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: approved-software-management
+    name: Approved software management
+    category: Asset management
+    summary: A defined list of software permitted on each class of system, with a process for approving additions and removing anything unauthorised.
+    details:
+      csf_function: Identify
+      objective: Reduce risk from unvetted, unnecessary or tampered software, especially on plant workstations and servers.
+      threats_addressed: [software-supply-chain, industrial-malware, misconfiguration]
+      description: The organisation records which applications, versions and tools are approved for business devices, engineering workstations, operator stations and servers. Software is obtained from authentic sources and checked before installation. Unapproved software is investigated and removed.
+      implementation_considerations:
+        - Keep the approved list short for OT systems
+        - Verify vendor signatures or checksums before installing
+        - Maintain a controlled library of approved installation media
+        - Review the list when systems or vendors change
+      roles:
+        - Asset owners
+        - Control systems engineering
+        - IT administration
+        - Cybersecurity team
+      evidence:
+        - Approved software list per system class
+        - Software approval records
+        - Results of software inventory checks
+      verification:
+        - Compare installed software on sample systems with the approved list
+        - Check how installation files are obtained and stored
+        - Confirm unapproved findings are followed up
+      standards:
+        - NIST Cybersecurity Framework 2.0 (asset management, platform security)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+      limitations: A list does not prevent installation unless it is enforced, for example through restricted privileges or application allowlisting.
+      ot_safety_note: Installing or removing software on OT systems must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, cisa-cpg, nist-sp-800-82r3]
+    related:
+      - control:application-allowlisting
+      - control:tested-software-updates
+      - control:asset-inventory
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  # ----------------------------------------------- Identity and access security
+  - slug: multifactor-authentication
+    name: Multifactor authentication
+    category: Identity and access security
+    summary: Requiring a second proof of identity in addition to a password, such as a hardware key or authenticator app, before granting access.
+    details:
+      csf_function: Protect
+      objective: Prevent a stolen or guessed password from being enough to gain access.
+      threats_addressed: [credential-compromise, phishing, unauthorized-remote-access, ransomware, ai-social-engineering]
+      description: Multifactor authentication is applied first to remote access, email, cloud services and privileged accounts, and then more widely. Phishing-resistant methods are preferred where feasible. For OT, it is typically enforced at the point of entry into the industrial network, such as the remote access gateway or jump host.
+      implementation_considerations:
+        - Prioritise remote access into OT and all administrator accounts
+        - Prefer phishing-resistant methods over codes sent by text message
+        - Plan how operators retain access during emergencies or outages of the authentication service
+        - Protect and monitor the enrolment and reset process
+      roles:
+        - Identity and access management team
+        - OT security lead
+        - Help desk
+      evidence:
+        - Authentication policy and configuration
+        - Coverage report for accounts and access paths
+        - Documented exceptions
+      verification:
+        - Test that remote and privileged access cannot be completed with a password alone
+        - Review exceptions and their justification
+        - Check how resets are verified
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0 (identity management and access control)
+        - NIST SP 800-82 Rev. 3
+      limitations: Some methods can be bypassed through deception or session theft, and many control devices cannot support it directly, so it is applied at access boundaries.
+      ot_safety_note: Introducing authentication changes on OT systems must be evaluated for safety and operational consequences, including operator access during emergencies, and approved by qualified personnel.
+    sources: [cisa-cpg, nist-csf-2, nist-sp-800-82r3]
+    related:
+      - control:remote-access-governance
+      - control:privileged-access-management
+      - control:secure-remote-access-architecture
+      - threat:credential-compromise
+      - threat:phishing
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: least-privilege
+    name: Least privilege
+    category: Identity and access security
+    summary: Giving each person, account and system only the access needed for its role, and no more.
+    details:
+      csf_function: Protect
+      objective: Limit the damage that a mistake, a compromised account or a malicious insider can cause.
+      threats_addressed: [insider-threats, credential-compromise, information-theft, ransomware]
+      description: Access rights are defined by role, such as operator, shift supervisor, control engineer or maintenance technician, and administrative rights are kept separate from everyday accounts. In control systems, this means using the platform's role-based permissions so that, for example, only authorised engineers can modify logic.
+      implementation_considerations:
+        - Define standard roles and the access each needs
+        - Remove local administrator rights from routine accounts
+        - Separate duties for critical actions
+        - Limit service and integration accounts to specific functions
+      roles:
+        - Asset owners
+        - Identity and access management team
+        - Control systems engineering
+      evidence:
+        - Role definitions and access matrices
+        - Account and permission listings
+        - Approval records for elevated access
+      verification:
+        - Sample user permissions against role definitions
+        - Check that operators cannot alter control logic unless authorised
+        - Review service account privileges
+      standards:
+        - NIST Cybersecurity Framework 2.0 (access control)
+        - ISA/IEC 62443 series
+        - ISO/IEC 27001
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Older control systems may offer only coarse permission levels or shared accounts, requiring procedural and physical controls to compensate.
+      ot_safety_note: Changes to permissions on OT systems must be evaluated for safety and operational consequences, so that operators keep the access they need to run the process safely, and approved by qualified personnel.
+    sources: [nist-csf-2, isa-62443, iso-27001, cisa-cpg]
+    related:
+      - control:privileged-access-management
+      - control:periodic-access-reviews
+      - control:account-lifecycle-management
+      - threat:insider-threats
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-14
+
+  - slug: privileged-access-management
+    name: Privileged access management
+    category: Identity and access security
+    summary: Special protection, control and monitoring of accounts with powerful rights, such as domain administrators, control system engineers and service accounts.
+    details:
+      csf_function: Protect
+      objective: Keep the most powerful credentials out of unauthorised hands and make their use visible.
+      threats_addressed: [credential-compromise, ransomware, insider-threats, industrial-malware]
+      description: Privileged accounts are kept to a minimum, are separate from ordinary user accounts, use strong authentication and are used only from secured workstations. Their credentials are stored securely and their use is logged. IT and OT use separate privileged accounts so that compromise of one environment does not hand over the other.
+      implementation_considerations:
+        - Inventory all privileged and service accounts
+        - Use separate administrative credentials for IT and OT
+        - Grant elevated rights only for the time needed where tools allow
+        - Record privileged sessions on critical systems
+        - Secure emergency access accounts and review their use
+      roles:
+        - Identity and access management team
+        - System and control system administrators
+        - Cybersecurity team
+      evidence:
+        - Privileged account inventory
+        - Credential storage and rotation records
+        - Privileged session logs
+      verification:
+        - Confirm administrators use separate accounts for privileged work
+        - Check for shared or default administrator passwords
+        - Review a sample of privileged session records
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+        - ISA/IEC 62443 series
+      limitations: Specialist tooling may not integrate with legacy control systems. Shared vendor default accounts on older equipment may be impossible to remove.
+      ot_safety_note: Changes to privileged access on OT systems must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [cisa-cpg, nist-csf-2, isa-62443]
+    related:
+      - control:least-privilege
+      - control:multifactor-authentication
+      - control:centralized-security-logging
+      - threat:credential-compromise
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: account-lifecycle-management
+    name: Secure account lifecycle management
+    category: Identity and access security
+    summary: Controlled creation, change and removal of user accounts so that access always reflects a person's current role and employment.
+    details:
+      csf_function: Protect
+      objective: Prevent unused, orphaned or over-entitled accounts from accumulating.
+      threats_addressed: [credential-compromise, insider-threats, third-party-compromise]
+      description: Accounts are created only with approval, modified when people change role and disabled promptly when they leave. The process covers employees, contractors and vendors and includes control system accounts, which are often managed separately from corporate directories. Default accounts and passwords are changed or disabled before systems go live.
+      implementation_considerations:
+        - Link account changes to human resources and contractor management processes
+        - Include OT and application accounts that are not in the corporate directory
+        - Set expiry dates on contractor and vendor accounts
+        - Change default credentials during commissioning
+      roles:
+        - Human resources
+        - Line managers
+        - Identity and access management team
+        - Control systems engineering
+      evidence:
+        - Joiner, mover and leaver procedure
+        - Account request and approval records
+        - Reports of disabled accounts matched to departures
+      verification:
+        - Compare a list of recent leavers with active accounts
+        - Check for accounts not used for a long period
+        - Look for default credentials on sample systems
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+        - ISO/IEC 27001
+      limitations: Shared operator accounts on some control systems limit individual accountability and need compensating measures such as shift logs and physical access control.
+      ot_safety_note: Account changes on OT systems must be evaluated for safety and operational consequences and approved by qualified personnel, so that operating shifts are never left without required access.
+    sources: [cisa-cpg, nist-csf-2, iso-27001]
+    related:
+      - control:periodic-access-reviews
+      - control:least-privilege
+      - threat:credential-compromise
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-14
+
+  - slug: remote-access-governance
+    name: Remote access governance
+    category: Identity and access security
+    summary: Rules and approvals that determine who may connect remotely, to what, when and how, with particular rigour for access to industrial systems.
+    details:
+      csf_function: Protect
+      objective: Ensure every remote connection is authorised, necessary, limited and accountable.
+      threats_addressed: [unauthorized-remote-access, third-party-compromise, credential-compromise, cyber-physical]
+      description: The organisation maintains an inventory of all remote access methods, approves users individually, limits sessions to defined systems and time windows, and records them. Vendor remote support for control systems is requested and approved per session, and site operations are informed and can terminate it.
+      implementation_considerations:
+        - Identify and remove unapproved remote access tools and modems
+        - Require individual named accounts for vendors
+        - Enable vendor access only when needed and disable it afterwards
+        - Define which activities may never be done remotely
+        - Notify the control room when remote sessions into OT start and end
+      roles:
+        - Asset owners
+        - OT security lead
+        - Site operations
+        - Vendor managers
+      evidence:
+        - Remote access policy and inventory of pathways
+        - Access approvals and session logs
+        - Records of periodic review of remote users
+      verification:
+        - Reconcile active remote accounts with approvals
+        - Review recent vendor sessions against work orders
+        - Search for unapproved remote access software
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISA/IEC 62443 series
+      limitations: Governance depends on the technical architecture to enforce it, and on staff following the process under time pressure.
+      ot_safety_note: Remote activity on OT systems must be evaluated for safety and operational consequences and approved by qualified site personnel before each session.
+    sources: [nist-sp-800-82r3, cisa-cpg, isa-62443]
+    related:
+      - control:secure-remote-access-architecture
+      - control:multifactor-authentication
+      - control:supplier-governance
+      - threat:unauthorized-remote-access
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: periodic-access-reviews
+    name: Periodic access reviews
+    category: Identity and access security
+    summary: Scheduled checks in which owners confirm that each account and its permissions are still needed and appropriate.
+    details:
+      csf_function: Protect
+      objective: Catch access that has outlived its purpose or grown beyond what a role requires.
+      threats_addressed: [insider-threats, credential-compromise, third-party-compromise]
+      description: At defined intervals, system owners review lists of users, privileged accounts, service accounts and third-party access, and remove or correct anything that cannot be justified. Reviews are more frequent for privileged and remote access.
+      implementation_considerations:
+        - Give reviewers clear, readable access reports
+        - Review privileged, remote and vendor access more often than standard access
+        - Include control system and application accounts
+        - Track removals to completion
+      roles:
+        - Asset and system owners
+        - Line managers
+        - Identity and access management team
+      evidence:
+        - Review schedule
+        - Signed-off review records
+        - Evidence that identified changes were made
+      verification:
+        - Confirm reviews happened on schedule
+        - Check that flagged accounts were actually removed
+        - Sample for accounts belonging to people who have left
+      standards:
+        - NIST Cybersecurity Framework 2.0
+        - ISO/IEC 27001
+        - ISA/IEC 62443 series
+      limitations: Reviews can become a rubber-stamp exercise if reviewers lack time or understanding of what the permissions mean.
+      ot_safety_note: Access removals on OT systems must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, iso-27001, isa-62443]
+    related:
+      - control:account-lifecycle-management
+      - control:least-privilege
+      - control:asset-ownership
+      - threat:insider-threats
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-14
+
+  # ----------------------------------------------------------- Network security
+  - slug: it-ot-separation
+    name: IT and OT separation
+    category: Network security
+    summary: Keeping business networks and industrial control networks apart, with a controlled boundary between them, so that problems in one do not readily spread to the other.
+    details:
+      csf_function: Protect
+      objective: Protect plant operations from threats that commonly begin in business IT or on the internet.
+      threats_addressed: [ransomware, industrial-malware, unauthorized-remote-access, cyber-physical]
+      description: The control network is separated from the business network by firewalls and an intermediate zone that hosts shared services such as historians and remote access gateways. Direct connections between business systems and controllers are avoided, and OT does not depend on business IT services, such as corporate directory or email, to keep running.
+      implementation_considerations:
+        - Document every connection that crosses the boundary and its purpose
+        - Use an intermediate zone so that IT and OT systems do not communicate directly
+        - Give OT its own authentication, time and management services where practical
+        - Prepare and rehearse a procedure for disconnecting OT from IT in an emergency
+        - Remove undocumented or temporary connections
+      roles:
+        - OT network and control systems engineers
+        - IT network team
+        - Site operations
+        - Cybersecurity team
+      evidence:
+        - Network architecture diagrams
+        - Boundary firewall rule sets with justification
+        - Tested isolation procedure
+      verification:
+        - Review firewall rules for direct IT-to-controller traffic
+        - Confirm OT can operate when the business network is unavailable
+        - Look for dual-homed devices that bypass the boundary
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series (zones and conduits)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Business processes need plant data, so complete isolation is rarely practical. Each remaining connection needs to be designed and maintained with care.
+      ot_safety_note: Changes to OT network boundaries must be evaluated for safety and operational consequences and approved by qualified personnel through management of change.
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - control:network-segmentation
+      - control:controlled-communication
+      - control:secure-remote-access-architecture
+      - threat:ransomware
+      - threat:industrial-malware
+      - technology:ot
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: network-segmentation
+    name: Network segmentation
+    category: Network security
+    summary: Dividing networks into zones based on function and criticality, and restricting traffic between zones, so that an intrusion or fault is contained.
+    details:
+      csf_function: Protect
+      objective: Limit how far a problem can spread and protect the most critical systems behind additional barriers.
+      threats_addressed: [ransomware, industrial-malware, third-party-compromise, insider-threats]
+      description: Within OT, systems are grouped into zones, for example by process unit, by control versus safety function, or by vendor package, with defined pathways between them. Within IT, user devices, servers and management systems are likewise separated.
+      implementation_considerations:
+        - Group assets with similar function and security needs
+        - Place safety systems and vendor-maintained packages in their own zones
+        - Start with coarse segmentation and refine over time
+        - Document the zone model and keep it current
+      roles:
+        - OT network and control systems engineers
+        - IT network team
+        - Cybersecurity team
+      evidence:
+        - Zone and conduit documentation
+        - Network device configurations
+        - Results of segmentation testing
+      verification:
+        - Check that traffic between zones is limited to documented flows
+        - Confirm safety systems are in a separate zone
+        - Review changes to segmentation rules
+      standards:
+        - ISA/IEC 62443 series (zones and conduits)
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Retrofitting segmentation into flat, legacy control networks can require outages and investment, and overly complex designs are hard to maintain.
+      ot_safety_note: Segmentation changes in OT must be evaluated for safety and operational consequences, including effects on control communications, and approved by qualified personnel.
+    sources: [isa-62443, nist-sp-800-82r3, cisa-cpg]
+    related:
+      - control:it-ot-separation
+      - control:controlled-communication
+      - control:safety-system-independence
+      - threat:ransomware
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: controlled-communication
+    name: Controlled communication
+    category: Network security
+    summary: Permitting only the specific network communications that are needed between systems and zones, and blocking everything else by default.
+    details:
+      csf_function: Protect
+      objective: Ensure that systems can talk only to what they need to, using only the protocols they need.
+      threats_addressed: [industrial-malware, unauthorized-remote-access, misconfiguration, information-theft]
+      description: Firewall and network device rules are written to allow named sources, destinations and services, with a default of denying anything not listed. Outbound traffic from OT is restricted as carefully as inbound. Where data only needs to leave the control network, one-way transfer designs can be used.
+      implementation_considerations:
+        - Document the business or operational reason for every rule
+        - Remove broad or temporary rules
+        - Block direct internet access from control networks
+        - Review rule sets on a schedule and after changes
+      roles:
+        - OT and IT network engineers
+        - Asset owners
+        - Cybersecurity team
+      evidence:
+        - Rule sets with owner and justification for each rule
+        - Records of rule reviews
+        - Data flow diagrams
+      verification:
+        - Sample rules for unnecessary breadth
+        - Confirm a default-deny rule is in place at zone boundaries
+        - Test that control systems cannot reach the internet
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Some industrial protocols and vendor applications are difficult to restrict precisely, and rule sets tend to grow unless actively maintained.
+      ot_safety_note: Changes to OT communication rules must be evaluated for safety and operational consequences and approved by qualified personnel, since blocking a needed flow can disrupt control.
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - control:network-segmentation
+      - control:it-ot-separation
+      - control:industrial-network-monitoring
+      - threat:industrial-malware
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: secure-remote-access-architecture
+    name: Secure remote access architecture
+    category: Network security
+    summary: A deliberately designed, single route for remote connections into industrial systems that enforces authentication, limits reach and records activity.
+    details:
+      csf_function: Protect
+      objective: Provide necessary remote support without creating uncontrolled paths into the plant.
+      threats_addressed: [unauthorized-remote-access, third-party-compromise, credential-compromise, cyber-physical]
+      description: Remote users connect first to a hardened access point in the intermediate zone between IT and OT, authenticate with multiple factors and reach only the specific systems approved for the session. Sessions are logged and can be observed and terminated by site staff. Direct remote connections to controllers and vendor-installed backdoor links are eliminated.
+      implementation_considerations:
+        - Consolidate remote access onto one managed solution
+        - Terminate sessions in an intermediate zone, not directly in the control network
+        - Restrict file transfer and scan files that are brought in
+        - Provide a quick way for operations to disconnect remote access
+      roles:
+        - OT network and control systems engineers
+        - Cybersecurity team
+        - Site operations
+      evidence:
+        - Remote access architecture diagram
+        - Gateway configuration and authentication settings
+        - Session logs or recordings
+      verification:
+        - Confirm no control system interfaces are directly reachable from the internet
+        - Test that remote users reach only approved systems
+        - Check that sessions are logged and can be terminated locally
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: A well-designed gateway still depends on sound governance of who is allowed through it and on the security of the remote user's own device.
+      ot_safety_note: Remote access design changes for OT must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - control:remote-access-governance
+      - control:multifactor-authentication
+      - control:it-ot-separation
+      - threat:unauthorized-remote-access
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-14
+
+  - slug: industrial-network-monitoring
+    name: Industrial network monitoring
+    category: Network security
+    summary: Observing traffic on industrial networks, usually passively, to understand what is communicating and to notice unexpected devices or connections.
+    details:
+      csf_function: Detect
+      objective: Provide visibility of OT network activity without disturbing control equipment.
+      threats_addressed: [industrial-malware, unauthorized-remote-access, misconfiguration, cyber-physical]
+      description: Sensors receive copies of network traffic and interpret industrial protocols to build a picture of assets and normal communications. They highlight new devices, new connections and operations such as controller program changes for review by people who understand the process.
+      implementation_considerations:
+        - Use passive collection methods approved by the control system vendor
+        - Place sensors at zone boundaries and around critical controllers first
+        - Establish what normal looks like before relying on alerts
+        - Decide who reviews alerts and how they reach operations
+      roles:
+        - OT security lead
+        - Control systems engineers
+        - Security operations staff
+      evidence:
+        - Sensor coverage map
+        - Baseline of expected communications
+        - Alert handling records
+      verification:
+        - Confirm coverage of the most critical network segments
+        - Check that alerts are reviewed and closed
+        - Verify that monitoring is passive and approved
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - NIST Cybersecurity Framework 2.0 (continuous monitoring)
+        - ISA/IEC 62443 series
+      limitations: Monitoring shows only the traffic it can see, requires skilled interpretation and does not by itself stop anything.
+      ot_safety_note: Installing monitoring on OT networks must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-sp-800-82r3, nist-csf-2, isa-62443]
+    related:
+      - control:industrial-anomaly-detection
+      - control:centralized-security-logging
+      - control:asset-inventory
+      - threat:industrial-malware
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------- System protection
+  - slug: secure-configuration-management
+    name: Secure configuration management
+    category: System protection
+    summary: Building and maintaining systems to a hardened baseline, with unnecessary features removed and security settings applied.
+    details:
+      csf_function: Protect
+      objective: Reduce the number of weaknesses available on each system.
+      threats_addressed: [misconfiguration, industrial-malware, credential-compromise, unauthorized-remote-access]
+      description: Hardened baselines define which services, ports, accounts and features are enabled on each type of system. Default passwords are changed, unused functions are disabled and security features offered by control system vendors are switched on. Systems are checked against the baseline over time.
+      implementation_considerations:
+        - Use vendor hardening guides for control system components
+        - Disable unused ports, services and removable media where practical
+        - Change all default credentials
+        - Apply baselines during commissioning and after rebuilds
+      roles:
+        - System administrators
+        - Control systems engineers
+        - Cybersecurity team
+      evidence:
+        - Hardening baselines per system type
+        - Build and commissioning checklists
+        - Compliance check results
+      verification:
+        - Compare sample systems with the baseline
+        - Test for default credentials
+        - Check that deviations are documented and approved
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+      limitations: Some control applications require settings that would be considered weak elsewhere, and hardening can break functionality if not tested.
+      ot_safety_note: Hardening changes on OT systems must be evaluated for safety and operational consequences, tested where possible, and approved by qualified personnel.
+    sources: [cisa-cpg, nist-sp-800-82r3, isa-62443]
+    related:
+      - control:configuration-management
+      - control:application-allowlisting
+      - control:engineering-change-management
+      - threat:misconfiguration
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-14
+
+  - slug: risk-based-patch-management
+    name: Risk-based patch management
+    category: System protection
+    summary: Deciding which software and firmware vulnerabilities to fix, how quickly and by what means, according to the risk they pose and the operational constraints of each system.
+    details:
+      csf_function: Protect
+      objective: Reduce exposure to known vulnerabilities without creating unacceptable operational or safety risk.
+      threats_addressed: [ransomware, industrial-malware, software-supply-chain, unauthorized-remote-access]
+      description: The organisation tracks vulnerability advisories for its assets, prioritises those known to be exploited and those on exposed or critical systems, and schedules fixes. In OT, patches are applied when the vendor has qualified them and a suitable window exists. Where patching must wait, compensating measures such as tighter segmentation are applied and recorded.
+      implementation_considerations:
+        - Match advisories to the asset inventory
+        - Prioritise internet-facing and boundary systems
+        - Align OT patching with planned outages and vendor guidance
+        - Document compensating controls and risk acceptance for deferred patches
+      roles:
+        - Asset owners
+        - System administrators and control systems engineers
+        - Cybersecurity team
+        - Operations planning
+      evidence:
+        - Patch and vulnerability management procedure
+        - Vulnerability status reports
+        - Register of deferred patches with compensating controls
+      verification:
+        - Check patch status of boundary and internet-facing systems
+        - Review how a recent critical advisory was handled
+        - Confirm deferred items have owners and review dates
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series (patch management guidance)
+      limitations: Many control devices cannot be patched outside shutdowns, and some never receive fixes, so patching alone cannot manage OT vulnerability risk.
+      ot_safety_note: Patching OT systems must be evaluated for safety and operational consequences, tested, and approved by qualified personnel through management of change.
+    sources: [cisa-cpg, nist-sp-800-82r3, isa-62443]
+    related:
+      - control:tested-software-updates
+      - control:asset-inventory
+      - control:technology-lifecycle-management
+      - threat:ransomware
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: tested-software-updates
+    name: Tested software updates
+    category: System protection
+    summary: Verifying and testing updates before they are applied to production systems, and having a way to roll back if something goes wrong.
+    details:
+      csf_function: Protect
+      objective: Prevent updates from causing outages or introducing tampered software.
+      threats_addressed: [software-supply-chain, service-disruption, industrial-malware]
+      description: Updates are obtained from authentic sources, verified, and tried in a test or offline environment or on less critical systems first. Roll-out is staged, backups are taken beforehand and a rollback plan is prepared. For control systems, only vendor-approved updates are used.
+      implementation_considerations:
+        - Verify digital signatures or checksums
+        - Maintain a test environment or simulator for control system changes where feasible
+        - Stage deployment so that redundant systems are not updated together
+        - Take and verify a backup before updating
+      roles:
+        - Control systems engineers
+        - System administrators
+        - Asset owners
+      evidence:
+        - Update procedure with testing and rollback steps
+        - Test records
+        - Change records for deployed updates
+      verification:
+        - Trace a recent update through verification, testing and approval
+        - Confirm a rollback plan existed
+        - Check where update files are sourced and stored
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - NIST Cybersecurity Framework 2.0
+      limitations: Test environments rarely reproduce the full plant, so some risk remains at deployment.
+      ot_safety_note: Updates to OT systems must be evaluated for safety and operational consequences and approved by qualified personnel through management of change before installation.
+    sources: [nist-sp-800-82r3, isa-62443, nist-csf-2]
+    related:
+      - control:risk-based-patch-management
+      - control:approved-software-management
+      - control:engineering-change-management
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: endpoint-protection
+    name: Endpoint protection where operationally suitable
+    category: System protection
+    summary: Software on workstations and servers that prevents, detects or records malicious activity, applied to plant systems only where the vendor supports it and it does not interfere with operation.
+    details:
+      csf_function: Protect
+      objective: Stop or flag malicious software on computers while respecting the performance and stability needs of control systems.
+      threats_addressed: [ransomware, industrial-malware, phishing]
+      description: Business devices run modern endpoint protection with central management. On OT workstations and servers, protection is selected from options the control system vendor has qualified, configured to avoid disruptive actions such as automatic quarantine of control software, and updated through a controlled process.
+      implementation_considerations:
+        - Follow control system vendor compatibility guidance
+        - Configure exclusions and response actions to avoid disrupting control applications
+        - Distribute updates to OT from an internal, controlled source
+        - Consider allowlisting as an alternative on fixed-function systems
+      roles:
+        - Control systems engineers
+        - IT security administrators
+        - Asset owners
+      evidence:
+        - Coverage report by system
+        - Vendor compatibility documentation
+        - Update and alert records
+      verification:
+        - Check that protection is installed, running and current where specified
+        - Confirm OT configurations follow vendor guidance
+        - Review how alerts from OT endpoints are handled
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Not all OT systems can run endpoint software, and it cannot protect embedded controllers. Detection is never complete.
+      ot_safety_note: Installing or reconfiguring endpoint protection on OT systems must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - control:application-allowlisting
+      - control:secure-configuration-management
+      - threat:ransomware
+      - threat:industrial-malware
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: application-allowlisting
+    name: Application allowlisting
+    category: System protection
+    summary: Configuring computers so that only specifically approved programs can run, blocking everything else by default.
+    details:
+      csf_function: Protect
+      objective: Prevent unauthorised or malicious software from executing, particularly on systems whose function rarely changes.
+      threats_addressed: [industrial-malware, ransomware, software-supply-chain]
+      description: Allowlisting suits operator stations, engineering workstations and servers in control environments because their software changes infrequently. The approved list is built from a known-good state and updated only through change control.
+      implementation_considerations:
+        - Start in monitoring mode to identify legitimate software before enforcing
+        - Use tools supported by the control system vendor
+        - Define how the list is updated during patches and upgrades
+        - Protect the allowlisting configuration itself from change
+      roles:
+        - Control systems engineers
+        - Cybersecurity team
+        - Asset owners
+      evidence:
+        - Allowlisting policy and coverage list
+        - Blocked execution logs
+        - Change records for list updates
+      verification:
+        - Confirm enforcement mode is active on in-scope systems
+        - Review blocked events for follow-up
+        - Check that list changes went through approval
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+      limitations: It requires upkeep during updates, does not address misuse of approved programs, and is not available for most embedded devices.
+      ot_safety_note: Enabling allowlisting on OT systems must be evaluated for safety and operational consequences, since blocking a legitimate component can disrupt control, and approved by qualified personnel.
+    sources: [nist-sp-800-82r3, isa-62443]
+    related:
+      - control:approved-software-management
+      - control:endpoint-protection
+      - control:secure-configuration-management
+      - threat:industrial-malware
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: secure-backups
+    name: Secure backups
+    category: System protection
+    summary: Regular, protected copies of data, system images and control system configurations, kept so they can be relied on for recovery.
+    details:
+      csf_function: Protect
+      objective: Ensure that systems and information can be restored after loss, corruption or malicious encryption.
+      threats_addressed: [ransomware, industrial-malware, misconfiguration, service-disruption]
+      description: Backups cover business data and servers and, for OT, controller programs, device configurations, HMI and historian configurations, licences and installation media. Backup systems use separate credentials, copies are protected from alteration and at least one copy is kept offline.
+      implementation_considerations:
+        - Define what to back up and how often based on recovery needs
+        - Back up control system configurations after every approved change
+        - Use credentials for backup systems that are separate from normal administration
+        - Store copies in more than one location
+      roles:
+        - Asset owners
+        - System administrators and control systems engineers
+        - Business continuity lead
+      evidence:
+        - Backup schedule and scope
+        - Backup success reports
+        - List of OT configuration backups with dates
+      verification:
+        - Check that critical systems appear in the backup scope
+        - Confirm the date of the latest controller program backup
+        - Review who can delete or alter backups
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-82 Rev. 3
+      limitations: Backups that have never been restored may not work, and backups reachable from the network can be destroyed along with the originals.
+      ot_safety_note: Backup methods used on OT systems must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [cisa-cpg, nist-csf-2, nist-sp-800-82r3]
+    related:
+      - control:offline-backups
+      - control:restoration-testing
+      - control:configuration-management
+      - threat:ransomware
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  # ------------------------------------------------- Monitoring and detection
+  - slug: centralized-security-logging
+    name: Centralized security logging
+    category: Monitoring and detection
+    summary: Collecting security-relevant logs from many systems into a protected central store where they can be searched, correlated and retained.
+    details:
+      csf_function: Detect
+      objective: Make it possible to detect suspicious activity and to reconstruct events afterwards.
+      threats_addressed: [credential-compromise, ransomware, information-theft, unauthorized-remote-access]
+      description: Logs from authentication systems, remote access gateways, firewalls, servers, endpoints and cloud services are forwarded to a central platform. From OT, priority sources are boundary devices, remote access systems, engineering workstations and control system servers. Clocks are synchronised and logs are protected from tampering.
+      implementation_considerations:
+        - Decide which events matter before collecting everything
+        - Send OT logs outward through the intermediate zone without opening inbound paths
+        - Synchronise time across systems
+        - Set retention to support investigations
+      roles:
+        - Security operations staff
+        - System and network administrators
+        - Control systems engineers
+      evidence:
+        - Log source inventory
+        - Retention settings
+        - Examples of log-based alerts
+      verification:
+        - Confirm key sources are sending logs
+        - Check retention against policy
+        - Test that a known event can be found in the logs
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0 (continuous monitoring)
+        - NIST SP 800-82 Rev. 3
+      limitations: Logs are only useful if someone reviews them, and many controllers and field devices produce little security logging.
+      ot_safety_note: Enabling or forwarding logs on OT systems must be evaluated for safety and operational consequences, including load on devices and networks, and approved by qualified personnel.
+    sources: [cisa-cpg, nist-csf-2, nist-sp-800-82r3]
+    related:
+      - control:security-operations
+      - control:defensive-monitoring
+      - control:behavioral-analytics
+      - threat:credential-compromise
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: industrial-anomaly-detection
+    name: Industrial anomaly detection
+    category: Monitoring and detection
+    summary: Identifying activity in industrial networks and control systems that departs from an established pattern of normal behaviour.
+    details:
+      csf_function: Detect
+      objective: Notice unusual events in OT, such as new devices, unexpected commands or logic changes, early enough to investigate.
+      threats_addressed: [industrial-malware, cyber-physical, unauthorized-remote-access, insider-threats]
+      description: Because control networks are comparatively stable, deviations from the usual set of devices, connections and operations stand out. Detection tools learn or are configured with the expected pattern and raise alerts for review by staff who can judge them against what is happening in the plant.
+      implementation_considerations:
+        - Build baselines during normal operation and update them after approved changes
+        - Link alerts to maintenance and change schedules to reduce false alarms
+        - Give control engineers a role in reviewing alerts
+        - Prioritise alerts involving controller programming and safety systems
+      roles:
+        - OT security lead
+        - Control systems engineers
+        - Security operations staff
+      evidence:
+        - Documented baseline
+        - Alert triage procedure
+        - Investigation records
+      verification:
+        - Check that an approved logic change generated an expected alert
+        - Review how quickly alerts are triaged
+        - Confirm baselines are updated after changes
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - NIST Cybersecurity Framework 2.0 (adverse event analysis)
+        - ISA/IEC 62443 series
+      limitations: Anomalies are not always malicious, and malicious activity is not always anomalous. Skilled interpretation is required.
+      ot_safety_note: Deploying detection tools in OT must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-sp-800-82r3, nist-csf-2, isa-62443]
+    related:
+      - control:industrial-network-monitoring
+      - control:incident-escalation
+      - control:configuration-management
+      - threat:industrial-malware
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: security-operations
+    name: Security operations
+    category: Monitoring and detection
+    summary: The people, processes and tools, in-house or outsourced, that watch for security events, investigate them and start the response.
+    details:
+      csf_function: Detect
+      objective: Ensure that alerts and reports are reviewed by someone with the skill and authority to act on them in good time.
+      threats_addressed: [ransomware, credential-compromise, industrial-malware, information-theft]
+      description: A security operations function receives alerts and staff reports, triages them, investigates and escalates. Where the function is centralised or outsourced, it needs working relationships with each site, knowledge of plant context and agreed limits on what actions it may take in OT.
+      implementation_considerations:
+        - Define hours of coverage and out-of-hours arrangements
+        - Provide analysts with basic understanding of plant operations and OT assets
+        - Agree which response actions require site approval
+        - Use written procedures for common alert types
+      roles:
+        - Security operations manager and analysts
+        - OT security lead
+        - Site contacts for operations and engineering
+      evidence:
+        - Operating procedures and coverage schedule
+        - Alert and case records
+        - Service agreement if outsourced
+      verification:
+        - Review response times for a sample of alerts
+        - Confirm analysts know how to reach site contacts
+        - Check that OT response limits are documented
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Detect, Respond)
+        - NIST SP 800-61 incident response recommendations
+        - ISO/IEC 27001
+      limitations: Continuous coverage is costly, and analysts without OT knowledge may misjudge plant-related alerts.
+      ot_safety_note: Any containment or response action in OT must be evaluated for safety and operational consequences and approved by qualified site personnel.
+    sources: [nist-csf-2, nist-sp-800-61, iso-27001]
+    related:
+      - control:centralized-security-logging
+      - control:incident-escalation
+      - control:incident-classification
+      - threat:ransomware
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: defensive-monitoring
+    name: Defensive monitoring
+    category: Monitoring and detection
+    summary: Ongoing observation of the organisation's own systems, exposure and relevant threat information in order to spot weaknesses and intrusions early.
+    details:
+      csf_function: Detect
+      objective: Maintain awareness of the organisation's security condition and of threats relevant to it.
+      threats_addressed: [misconfiguration, unauthorized-remote-access, software-supply-chain, phishing]
+      description: Activities include reviewing which of the organisation's own systems are visible from the internet, tracking CISA advisories and sector information-sharing reports, monitoring for impersonation of the organisation's domains and checking that security controls are still working as intended.
+      implementation_considerations:
+        - Subscribe to CISA alerts and relevant vendor advisories
+        - Participate in sector information-sharing groups
+        - Check the organisation's own internet-facing footprint regularly
+        - Feed findings into risk and patch management
+      roles:
+        - Cybersecurity team
+        - OT security lead
+        - IT operations
+      evidence:
+        - Advisory tracking log
+        - External exposure review results
+        - Records of information-sharing participation
+      verification:
+        - Confirm recent advisories were assessed against the asset inventory
+        - Review the latest external exposure check and follow-up
+        - Check that monitoring limits itself to the organisation's own authorised assets
+      standards:
+        - NIST Cybersecurity Framework 2.0 (continuous monitoring)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CISA Industrial Control Systems resources
+      limitations: Threat information can be overwhelming without a process to filter it for relevance.
+      ot_safety_note: Monitoring activities that touch OT systems must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, cisa-cpg, cisa-ics]
+    related:
+      - control:security-operations
+      - control:risk-based-patch-management
+      - control:centralized-security-logging
+      - threat:misconfiguration
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: incident-escalation
+    name: Incident escalation
+    category: Monitoring and detection
+    summary: Clear routes and thresholds for passing a suspected security event from the person who notices it to those who must decide and act.
+    details:
+      csf_function: Respond
+      objective: Get the right people involved quickly, including operations and safety when plant systems may be affected.
+      threats_addressed: [ransomware, industrial-malware, phishing, cyber-physical]
+      description: Staff know how to report something suspicious, and those receiving reports know when and to whom to escalate. Operators who see abnormal control system behaviour escalate through the shift supervisor to both operations management and the cyber response team. Escalation criteria link to the incident classification scheme.
+      implementation_considerations:
+        - Provide a single, well-publicised reporting route available at all hours
+        - Define escalation triggers and time limits
+        - Include the control room in escalation paths in both directions
+        - Keep contact details current and available offline
+      roles:
+        - All staff as reporters
+        - Help desk and security operations
+        - Shift supervisors
+        - Incident response lead
+      evidence:
+        - Escalation procedure and contact list
+        - Records of reports and escalations
+        - Awareness material
+      verification:
+        - Ask operators and office staff how they would report a concern
+        - Trace a past event from first report to escalation
+        - Test out-of-hours contact
+      standards:
+        - NIST SP 800-61 incident response recommendations
+        - NIST Cybersecurity Framework 2.0 (Respond)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: People hesitate to escalate if they fear blame or are unsure whether something is serious enough.
+      ot_safety_note: Escalations involving OT must bring in qualified operations and safety personnel so that any action is evaluated for safety and operational consequences before it is taken.
+    sources: [nist-sp-800-61, nist-csf-2, cisa-cpg]
+    related:
+      - control:incident-classification
+      - control:incident-response-plans
+      - control:security-training
+      - threat:phishing
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: behavioral-analytics
+    name: Behavioral analytics
+    category: Monitoring and detection
+    summary: Analysing patterns of user and system activity to highlight behaviour that differs from what is normal for that user, role or device.
+    details:
+      csf_function: Detect
+      objective: Detect misuse of legitimate accounts and access that rule-based alerts would miss.
+      threats_addressed: [credential-compromise, insider-threats, information-theft]
+      description: Analytics compare current activity, such as login times and locations, data volumes accessed and systems reached, with historical patterns and with peers in the same role. Unusual combinations are flagged for human review.
+      implementation_considerations:
+        - Apply first to privileged accounts and access to sensitive data
+        - Involve legal, human resources and worker representatives on privacy and proportionality
+        - Tune to reduce false alarms from shift work and turnaround activity
+        - Require human review before any action affecting an individual
+      roles:
+        - Security operations staff
+        - Human resources and legal
+        - Data protection officer where applicable
+      evidence:
+        - Documented scope and privacy assessment
+        - Alert review records
+        - Tuning history
+      verification:
+        - Confirm the monitoring scope is documented and approved
+        - Review how alerts are investigated and closed
+        - Check that privacy safeguards are followed
+      standards:
+        - NIST Cybersecurity Framework 2.0 (adverse event analysis)
+        - ISO/IEC 27001
+      limitations: It depends on good quality logs, produces false positives and raises privacy considerations that must be managed lawfully and transparently.
+      ot_safety_note: Where analytics draw on OT systems, data collection must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-csf-2, iso-27001]
+    related:
+      - control:centralized-security-logging
+      - control:privileged-access-management
+      - control:security-operations
+      - threat:insider-threats
+      - threat:credential-compromise
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  # ------------------------------------------- Incident response and recovery
+  - slug: incident-response-plans
+    name: Documented incident response plans
+    category: Incident response and recovery
+    summary: A written, maintained plan describing how the organisation prepares for, detects, contains, eradicates and recovers from cyber incidents, including those affecting industrial systems.
+    details:
+      csf_function: Respond
+      objective: Enable a fast, coordinated and safe response instead of improvisation under pressure.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical, information-theft, service-disruption]
+      description: The plan sets out roles, decision authorities, classification, escalation, communications, evidence handling, external contacts and reporting obligations. It contains OT-specific guidance, such as when and how to isolate the plant network and how to operate or shut down safely with degraded systems, and it links to the site emergency response plan.
+      implementation_considerations:
+        - Write scenario-specific guidance for the most likely events, such as ransomware in business IT
+        - Develop OT sections with operations and process safety staff
+        - Keep printed or offline copies
+        - Include regulator, CISA and law enforcement contact details and reporting triggers
+        - Review after exercises and real events
+      roles:
+        - Incident response lead
+        - IT and OT technical teams
+        - Operations and safety management
+        - Legal and communications
+      evidence:
+        - Approved, current plan
+        - Scenario guidance or playbooks
+        - Review and revision history
+      verification:
+        - Check the plan's last review date and contact accuracy
+        - Confirm OT scenarios are covered
+        - Verify the plan is accessible if IT systems are down
+      standards:
+        - NIST SP 800-61 incident response recommendations
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+        - NIST Cybersecurity Framework 2.0 (Respond)
+      limitations: A plan that is not exercised will not be followed. Real incidents rarely match the scenarios exactly.
+      ot_safety_note: Response actions in OT must be evaluated for safety and operational consequences and approved by qualified operations and safety personnel; bringing the process to a safe state takes priority.
+    sources: [nist-sp-800-61, cisa-cpg, nist-sp-800-82r3, nist-csf-2]
+    related:
+      - control:incident-response-ownership
+      - control:incident-classification
+      - control:communications-planning
+      - control:recovery-exercises
+      - threat:ransomware
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: incident-classification
+    name: Incident classification
+    category: Incident response and recovery
+    summary: A simple scheme for rating the type and severity of an incident so that the response and escalation match its seriousness.
+    details:
+      csf_function: Respond
+      objective: Support consistent, proportionate decisions about who is involved and how urgently.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical, information-theft]
+      description: Severity levels are defined by impact on safety, the environment, production, data and reputation. Any event with potential to affect control or safety systems is rated high by default until shown otherwise. Each level has defined notification and response expectations.
+      implementation_considerations:
+        - Use consequence categories consistent with the site's safety and emergency classifications
+        - Keep the scheme short enough to use under pressure
+        - Allow classification to be revised as facts emerge
+        - Link levels to external reporting triggers
+      roles:
+        - Incident response lead
+        - Security operations staff
+        - Operations and safety management
+      evidence:
+        - Classification matrix
+        - Incident records showing assigned severity
+        - Mapping of levels to notifications
+      verification:
+        - Review past incidents for consistent classification
+        - Confirm responders can apply the scheme
+        - Check alignment with emergency response levels
+      standards:
+        - NIST SP 800-61 incident response recommendations
+        - NIST Cybersecurity Framework 2.0 (incident analysis)
+      limitations: Early information is often incomplete, so initial classifications may be wrong and should be revisited.
+      ot_safety_note: Classification of events involving OT must include input from qualified operations and safety personnel on potential safety and operational consequences.
+    sources: [nist-sp-800-61, nist-csf-2]
+    related:
+      - control:incident-escalation
+      - control:incident-response-plans
+      - control:coordination-with-safety-and-authorities
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: communications-planning
+    name: Communications planning
+    category: Incident response and recovery
+    summary: Preparing in advance how the organisation will communicate with staff, customers, suppliers, regulators, neighbours and the media during an incident, including when normal channels are unavailable.
+    details:
+      csf_function: Respond
+      objective: Provide timely, accurate and consistent information and meet notification duties.
+      threats_addressed: [ransomware, service-disruption, information-theft, cyber-physical]
+      description: The plan identifies audiences, spokespeople, approval steps and prepared holding statements. It lists mandatory notifications and their deadlines and provides alternative communication methods in case email or telephony is affected. For events with possible off-site effects, it aligns with the site's emergency communication arrangements.
+      implementation_considerations:
+        - Establish an out-of-band channel for the response team
+        - Prepare template messages for likely scenarios
+        - Keep stakeholder and regulator contact lists offline
+        - Coordinate messages with legal counsel
+      roles:
+        - Communications lead
+        - Legal
+        - Incident response lead
+        - Site management
+      evidence:
+        - Communications plan and templates
+        - Contact lists
+        - Notification requirement summary
+      verification:
+        - Test the out-of-band channel
+        - Check that notification deadlines are documented
+        - Review communications from a past incident or exercise
+      standards:
+        - NIST SP 800-61 incident response recommendations
+        - NIST Cybersecurity Framework 2.0 (incident response reporting and communication)
+        - ISO 22301
+      limitations: Facts change quickly during an incident, and early statements may need correction.
+      ot_safety_note: Communications about events affecting OT should be coordinated with qualified operations and safety personnel so that safety-related information is accurate.
+    sources: [nist-sp-800-61, nist-csf-2, iso-22301]
+    related:
+      - control:incident-response-plans
+      - control:coordination-with-safety-and-authorities
+      - control:business-continuity
+      - threat:service-disruption
+      - "GUIDED_BY regulation:iso-22301"
+    last_verified: 2026-12-14
+
+  - slug: business-continuity
+    name: Business continuity
+    category: Incident response and recovery
+    summary: Planning how essential business and production activities will continue, or be resumed in priority order, when systems, suppliers or facilities are disrupted.
+    details:
+      csf_function: Recover
+      objective: Keep delivering critical products and services at an acceptable level during and after a disruption.
+      threats_addressed: [ransomware, service-disruption, third-party-compromise]
+      description: The organisation identifies its critical activities and the systems, people and suppliers they depend on, sets recovery time objectives and prepares workarounds. Examples include manual procedures for order processing and shipping documentation and criteria for continuing or curtailing production when business systems are unavailable.
+      implementation_considerations:
+        - Carry out a business impact analysis that includes IT and OT dependencies
+        - Document manual fallback procedures for order-to-ship processes
+        - Identify products critical to customers such as water utilities and healthcare
+        - Align recovery priorities with backup and restoration capabilities
+      roles:
+        - Business continuity lead
+        - Business unit and site managers
+        - Supply chain and customer service
+        - IT and OT teams
+      evidence:
+        - Business impact analysis
+        - Continuity plans with recovery objectives
+        - Manual procedure documents
+      verification:
+        - Check that plans cover loss of key IT systems
+        - Confirm recovery objectives are achievable with current backups
+        - Review results of continuity exercises
+      standards:
+        - ISO 22301
+        - NIST Cybersecurity Framework 2.0 (Recover)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Manual workarounds can sustain only limited volumes for a limited time, and staff may be unfamiliar with them.
+      ot_safety_note: Continuity measures that change how the plant is operated must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [iso-22301, nist-csf-2, cisa-cpg]
+    related:
+      - control:recovery-exercises
+      - control:restoration-testing
+      - control:communications-planning
+      - threat:service-disruption
+      - threat:ransomware
+      - "GUIDED_BY regulation:iso-22301"
+    last_verified: 2026-12-14
+
+  - slug: offline-backups
+    name: Offline backups
+    category: Incident response and recovery
+    summary: Backup copies that are disconnected from the network, or otherwise cannot be altered or deleted from it, so that they survive an intrusion.
+    details:
+      csf_function: Recover
+      objective: Guarantee that a clean copy exists even if an intruder gains administrative control of the network.
+      threats_addressed: [ransomware, industrial-malware, insider-threats]
+      description: At least one current copy of critical data, system images and control system configurations is kept offline or in storage that cannot be modified once written. For OT, this includes controller programs, safety system configurations, HMI projects and the installation media and licences needed to rebuild systems.
+      implementation_considerations:
+        - Define which systems require an offline copy and how current it must be
+        - Store offline media securely and separately from the systems they protect
+        - Refresh copies after approved changes to control systems
+        - Protect backups containing sensitive data
+      roles:
+        - System administrators and control systems engineers
+        - Asset owners
+        - Business continuity lead
+      evidence:
+        - Offline backup inventory with dates
+        - Storage location and access records
+        - Procedure for refreshing copies
+      verification:
+        - Inspect the offline copy for a critical system and check its date
+        - Confirm the copy is not reachable from the network
+        - Check that installation media and licences are included
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CISA StopRansomware Guide
+        - NIST SP 800-82 Rev. 3
+      limitations: Offline copies are only as current as the last refresh, and manual handling introduces its own errors.
+      ot_safety_note: Backup activities on OT systems must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [cisa-cpg, cisa-stopransomware, nist-sp-800-82r3]
+    related:
+      - control:secure-backups
+      - control:restoration-testing
+      - control:safe-operational-recovery
+      - threat:ransomware
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: restoration-testing
+    name: Restoration testing
+    category: Incident response and recovery
+    summary: Regularly proving that systems and data can actually be restored from backup within the time the business needs.
+    details:
+      csf_function: Recover
+      objective: Replace the assumption that backups work with evidence.
+      threats_addressed: [ransomware, industrial-malware, service-disruption]
+      description: Tests restore sample files, whole servers and, for OT, controller and workstation configurations, onto spare or test equipment. They measure how long recovery takes and reveal missing items such as licences, passwords or installation media.
+      implementation_considerations:
+        - Test a range of system types on a schedule
+        - Use spare hardware, simulators or planned outages for OT tests
+        - Measure restoration time against recovery objectives
+        - Record and fix gaps found
+      roles:
+        - System administrators and control systems engineers
+        - Asset owners
+        - Business continuity lead
+      evidence:
+        - Restoration test schedule
+        - Test reports with timings and issues
+        - Corrective action records
+      verification:
+        - Review the most recent test for a critical system
+        - Check whether OT restorations have been tested
+        - Confirm issues found were resolved
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0 (Recover)
+        - ISO 22301
+      limitations: Tests on spare equipment may not reveal every difficulty of restoring a live plant system.
+      ot_safety_note: Restoration tests involving OT equipment must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [cisa-cpg, nist-csf-2, iso-22301]
+    related:
+      - control:secure-backups
+      - control:offline-backups
+      - control:recovery-exercises
+      - threat:ransomware
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:iso-22301"
+    last_verified: 2026-12-14
+
+  - slug: recovery-exercises
+    name: Recovery exercises
+    category: Incident response and recovery
+    summary: Practising incident response and recovery through discussion-based and hands-on exercises that bring together IT, OT, operations, safety and leadership.
+    details:
+      csf_function: Recover
+      objective: Build familiarity with plans and find weaknesses before a real event does.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical, service-disruption]
+      description: Exercises range from tabletop discussions of a fictional scenario to functional drills of specific steps, such as isolating the plant network or restoring a server. Scenarios are generic and fictional. Each exercise ends with a review, and actions are tracked.
+      implementation_considerations:
+        - Hold exercises at least annually and vary the scenario
+        - Include operations and process safety staff, not only IT
+        - Involve senior leaders in decision-making exercises
+        - Record lessons and assign actions with owners
+      roles:
+        - Incident response lead
+        - Operations, engineering and safety teams
+        - Senior leadership
+        - Business continuity lead
+      evidence:
+        - Exercise schedule and scenarios
+        - Attendance records
+        - After-action reports and action tracking
+      verification:
+        - Confirm an exercise was held in the past year with OT participation
+        - Check that actions from the last exercise were completed
+        - Review whether plans were updated
+      standards:
+        - NIST SP 800-61 incident response recommendations
+        - ISO 22301
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Exercises simplify reality and cannot reproduce the stress and uncertainty of an actual incident.
+      ot_safety_note: Hands-on exercises that touch OT systems must be evaluated for safety and operational consequences and approved by qualified personnel; discussion-based formats are preferred for live plant scenarios.
+    sources: [nist-sp-800-61, iso-22301, cisa-cpg]
+    related:
+      - control:incident-response-plans
+      - control:business-continuity
+      - control:restoration-testing
+      - guidance:drills-and-exercises
+      - "GUIDED_BY regulation:iso-22301"
+    last_verified: 2026-12-14
+
+  - slug: coordination-with-safety-and-authorities
+    name: Coordination with safety professionals and authorities
+    category: Incident response and recovery
+    summary: Established working relationships and procedures for involving process safety staff, emergency responders, regulators, CISA and law enforcement in cyber incidents that could affect operations.
+    details:
+      csf_function: Respond
+      objective: Ensure cyber response is joined up with safety and emergency management and with the external bodies that can help or must be informed.
+      threats_addressed: [cyber-physical, industrial-malware, ransomware]
+      description: Internally, the cyber response team and the site emergency organisation know each other's plans and when to activate them together. Externally, the organisation knows how to reach CISA, the FBI, relevant regulators and local emergency planners, and understands what must be reported and when.
+      implementation_considerations:
+        - Cross-reference the cyber incident response plan and the emergency response plan
+        - Build relationships with CISA regional staff and local responders before an incident
+        - Document reporting obligations and voluntary reporting options
+        - Include safety professionals in incident decision-making
+      roles:
+        - Incident response lead
+        - Environmental, health and safety manager
+        - Emergency response coordinator
+        - Legal and regulatory affairs
+      evidence:
+        - Cross-referenced plans
+        - External contact list
+        - Records of joint meetings or exercises
+      verification:
+        - Confirm both plans reference each other
+        - Check external contacts are current
+        - Review participation of safety staff in recent exercises
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - NIST SP 800-61 incident response recommendations
+        - CISA Chemical Sector resources
+      limitations: External agencies have their own priorities and constraints, and reporting channels and obligations change over time.
+      ot_safety_note: All response decisions affecting OT must be evaluated for safety and operational consequences and approved by qualified safety and operations personnel.
+    sources: [nist-sp-800-82r3, nist-sp-800-61, cisa-chemical-sector]
+    related:
+      - control:cyber-process-safety-coordination
+      - control:incident-response-ownership
+      - control:communications-planning
+      - guidance:law-enforcement-coordination
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  # ------------------------------------------- Industrial safety integration
+  - slug: engineering-change-management
+    name: Engineering change management
+    category: Industrial safety integration
+    summary: Applying the plant's management of change process to control system, network and security changes, so that each is reviewed for safety and operational impact before it is made.
+    details:
+      csf_function: Protect
+      objective: Prevent well-intended technical or security changes from introducing new hazards or outages.
+      threats_addressed: [misconfiguration, cyber-physical, insider-threats, industrial-malware]
+      description: Changes to control logic, setpoints with safety significance, alarm settings, network architecture, firewall rules affecting control traffic, software versions and security tools on plant systems are requested, risk-assessed, approved by qualified people, tested, documented and communicated. Emergency changes follow an expedited but still documented route.
+      implementation_considerations:
+        - Define which cyber and network changes fall under management of change
+        - Add cybersecurity questions to the change review checklist
+        - Require updates to drawings, backups and the asset inventory before closing a change
+        - Review temporary changes and remove them on schedule
+      roles:
+        - Process safety engineer
+        - Control systems engineer
+        - Operations manager
+        - OT security lead
+      evidence:
+        - Management of change procedure covering OT and cyber changes
+        - Completed change records with risk review
+        - Updated documentation and backups
+      verification:
+        - Trace a recent control system or firewall change through the process
+        - Check for changes made without a record
+        - Confirm temporary changes were closed out
+      standards:
+        - OSHA Process Safety Management (management of change)
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - IEC 61511
+      limitations: Processes that are too slow or burdensome encourage workarounds, so the level of review should be proportionate to the risk.
+      ot_safety_note: This control is the mechanism by which OT changes are evaluated for safety and operational consequences and approved by qualified personnel before implementation.
+    sources: [osha-psm, nist-sp-800-82r3, isa-62443, iec-61511]
+    related:
+      - control:configuration-management
+      - control:tested-software-updates
+      - control:cyber-process-safety-coordination
+      - safety:moc
+      - threat:misconfiguration
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:iec-61511"
+    last_verified: 2026-12-14
+
+  - slug: safety-system-independence
+    name: Safety system independence
+    category: Industrial safety integration
+    summary: Keeping safety instrumented systems separate from basic process control and from business networks, so that a failure or compromise of one does not disable the other.
+    details:
+      csf_function: Protect
+      objective: Preserve the ability of safety systems to act regardless of what happens to control or business systems.
+      threats_addressed: [cyber-physical, industrial-malware, unauthorized-remote-access]
+      description: Safety systems use their own sensors, logic solvers and final elements as determined by the safety design, sit in their own network zone, and have tightly restricted engineering access. Connections to the control system are limited to what is necessary and designed so that the safety function cannot be altered through them. Program-protection features are used in normal operation and bypasses are controlled by procedure.
+      implementation_considerations:
+        - Place safety systems in a dedicated zone with minimal, documented connections
+        - Use separate engineering workstations and credentials for safety systems
+        - Keep controller program-protection engaged except during authorised work
+        - Monitor and alarm on safety system configuration changes and bypasses
+        - Include cyber considerations in periodic functional safety assessments
+      roles:
+        - Functional safety engineer
+        - Control systems engineer
+        - Process safety manager
+        - OT security lead
+      evidence:
+        - Architecture drawings showing separation
+        - Bypass and override logs
+        - Safety system access and change records
+      verification:
+        - Confirm safety systems cannot be programmed from the business network
+        - Review bypass authorisations for completeness
+        - Check the state of program-protection features during normal operation
+      standards:
+        - IEC 61511
+        - ISA/IEC 62443 series
+        - NIST SP 800-82 Rev. 3
+        - CCPS guidance on independent protection layers
+      limitations: Integrated control and safety platforms share some components by design, which makes disciplined configuration and access control especially important.
+      ot_safety_note: Any change to safety systems or their connections must be evaluated for safety and operational consequences and approved by qualified functional safety personnel through management of change.
+    sources: [iec-61511, isa-62443, nist-sp-800-82r3, ccps]
+    related:
+      - control:network-segmentation
+      - control:engineering-change-management
+      - control:human-oversight
+      - technology:sis
+      - safety:independent-protection-layers
+      - safety:functional-safety
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:iec-61511"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-14
+
+  - slug: human-oversight
+    name: Human oversight
+    category: Industrial safety integration
+    summary: Keeping qualified people informed about, and in authority over, automated systems, with the ability to intervene and take the process to a safe state.
+    details:
+      csf_function: Protect
+      objective: Ensure that automation, remote access and AI support human judgment instead of displacing it where safety is concerned.
+      threats_addressed: [cyber-physical, industrial-malware, unauthorized-remote-access, ai-social-engineering]
+      description: Operators are trained to recognise when displayed information or system behaviour does not make sense, have independent indications to check against, and have clear authority to stop or shut down. Remote sessions and automated or AI-driven recommendations that could affect the process are visible to, and can be halted by, on-site staff.
+      implementation_considerations:
+        - Provide independent or local indications for critical parameters
+        - State operators' stop-work and shutdown authority explicitly
+        - Require human approval before AI or optimisation outputs change the process
+        - Staff control rooms so that operators can respond to abnormal situations
+      roles:
+        - Control room operators and shift supervisors
+        - Operations manager
+        - Process safety manager
+      evidence:
+        - Operating procedures stating intervention authority
+        - Operator training and competency records
+        - Design documents showing approval steps for automated advice
+      verification:
+        - Ask operators about their authority to shut down
+        - Check that critical parameters have independent indication
+        - Review how remote and automated actions are made visible in the control room
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - CCPS guidance on human factors
+        - OSHA Process Safety Management (training and operating procedures)
+      limitations: People can be overloaded, misled by faulty data or become complacent about automation, so human oversight is one layer and not a guarantee.
+      ot_safety_note: Changes that alter how operators supervise the process must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-sp-800-82r3, ccps, osha-psm]
+    related:
+      - control:safety-system-independence
+      - control:safe-operational-recovery
+      - technology:hmi
+      - technology:industrial-ai
+      - safety:human-factors
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: approved-maintenance-procedures
+    name: Approved maintenance procedures
+    category: Industrial safety integration
+    summary: Carrying out maintenance on control and safety systems only under authorised procedures and permits, using controlled tools, laptops and media.
+    details:
+      csf_function: Protect
+      objective: Prevent maintenance activity from introducing malware, unauthorised changes or unsafe conditions.
+      threats_addressed: [industrial-malware, third-party-compromise, misconfiguration, insider-threats]
+      description: Maintenance on plant systems is planned through the work management and permit system. Laptops and removable media used for it are company-controlled, scanned and dedicated to OT where practical. Contractors are supervised, their tools are checked, and the system is verified before being returned to service.
+      implementation_considerations:
+        - Provide dedicated, managed maintenance laptops for OT work
+        - Scan removable media at a designated station before use in the plant
+        - Supervise vendor and contractor work on control systems
+        - Include post-maintenance verification of configuration and function
+      roles:
+        - Maintenance supervisors
+        - Control systems and instrument technicians
+        - Contractor coordinators
+        - OT security lead
+      evidence:
+        - Work orders and permits for control system work
+        - Register of approved maintenance devices and media
+        - Post-maintenance verification records
+      verification:
+        - Observe how a contractor's device is checked before connection
+        - Sample work orders for verification steps
+        - Inspect the register of approved laptops and media
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - OSHA Process Safety Management (mechanical integrity, contractors)
+      limitations: Urgent breakdowns create pressure to skip steps, and scanning cannot detect every malicious file.
+      ot_safety_note: Maintenance on OT and safety systems must be evaluated for safety and operational consequences and approved by qualified personnel under the site's permit and change procedures.
+    sources: [nist-sp-800-82r3, isa-62443, osha-psm]
+    related:
+      - control:engineering-change-management
+      - control:supplier-governance
+      - control:approved-software-management
+      - safety:mechanical-integrity
+      - threat:industrial-malware
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: safe-operational-recovery
+    name: Safe operational recovery
+    category: Industrial safety integration
+    summary: Returning plant systems and production to service after a cyber incident through verified, staged steps under normal start-up and safety procedures.
+    details:
+      csf_function: Recover
+      objective: Make sure that restarting is as safe as normal operation and that systems are trustworthy before the process relies on them.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical]
+      description: Before restart, control and safety system configurations are restored from, or compared with, known-good offline copies, safety functions are tested as required, and a pre-startup review confirms readiness. Start-up follows approved operating procedures, with additional monitoring, and business connections are re-established gradually.
+      implementation_considerations:
+        - Define criteria for declaring OT systems trustworthy
+        - Verify safety system integrity before control system restart
+        - Use the site's pre-startup safety review process
+        - Reconnect IT and OT in stages with heightened monitoring
+        - Document decisions and who approved them
+      roles:
+        - Operations manager
+        - Process safety manager
+        - Control systems engineers
+        - Incident response lead
+      evidence:
+        - OT recovery procedure
+        - Verification and test records
+        - Pre-startup review sign-off
+      verification:
+        - Review whether recovery procedures reference safety system checks
+        - Confirm known-good configuration copies exist for comparison
+        - Examine records from an exercise or past recovery
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - IEC 61511
+        - OSHA Process Safety Management (pre-startup safety review)
+        - NIST Cybersecurity Framework 2.0 (Recover)
+      limitations: Commercial pressure to restart quickly can conflict with thorough verification, and proving that a system is clean can be difficult.
+      ot_safety_note: Recovery and restart of OT systems must be evaluated for safety and operational consequences and approved by qualified operations and safety personnel.
+    sources: [nist-sp-800-82r3, iec-61511, osha-psm, nist-csf-2]
+    related:
+      - control:offline-backups
+      - control:restoration-testing
+      - control:human-oversight
+      - control:cyber-process-safety-coordination
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:iec-61511"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-14
+
+  - slug: cyber-process-safety-coordination
+    name: Coordination between cybersecurity and process safety teams
+    category: Industrial safety integration
+    summary: Structured, ongoing collaboration between cybersecurity staff and process safety professionals so that each discipline's analyses and decisions take the other's into account.
+    details:
+      csf_function: Govern
+      objective: Treat cyber risk to industrial systems as a contributor to process safety risk and manage both together.
+      threats_addressed: [cyber-physical, industrial-malware, misconfiguration]
+      description: Process safety engineers share which scenarios and safeguards matter most, and cybersecurity staff assess whether those safeguards could be affected digitally. Cyber considerations are included in hazard analysis revalidations and safety system assessments, and safety staff take part in cyber risk assessments, incident planning and exercises.
+      implementation_considerations:
+        - Hold regular joint reviews between the two teams
+        - Consider cyber causes during process hazard analysis and protection layer reviews
+        - Give cybersecurity staff basic process safety training and vice versa
+        - Share incident and near-miss learning across both disciplines
+      roles:
+        - Process safety manager
+        - OT security lead
+        - Control systems and functional safety engineers
+        - Operations manager
+      evidence:
+        - Joint meeting records
+        - Hazard analysis records showing cyber considerations
+        - Cross-training records
+      verification:
+        - Confirm safety staff participated in the last cyber risk assessment
+        - Check whether recent hazard reviews considered cyber causes
+        - Interview both teams about how they work together
+      standards:
+        - IEC 61511 (security risk assessment)
+        - ISA/IEC 62443 series
+        - NIST SP 800-82 Rev. 3
+        - CCPS process safety guidance
+      limitations: The two disciplines use different vocabulary and methods, and joint working takes sustained management support.
+      ot_safety_note: Joint review exists to ensure OT cybersecurity changes are evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [iec-61511, isa-62443, nist-sp-800-82r3, ccps]
+    related:
+      - control:cyber-risk-management
+      - control:engineering-change-management
+      - control:safety-system-independence
+      - control:coordination-with-safety-and-authorities
+      - safety:pha
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:iec-61511"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-14

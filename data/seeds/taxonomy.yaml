@@ -1,0 +1,352 @@
+# NAICS 2022 hierarchy for subsector 325, Chemical Manufacturing.
+# Codes and titles checked on 2026-12-14 against the official "2-6 digit 2022 Codes" file
+# published at https://www.census.gov/naics/ . Descriptions and examples are editorial summaries,
+# not the official NAICS definitions.
+system: NAICS2022
+source: census-naics
+last_verified: 2026-12-14
+industries:
+  - code: "325"
+    title: Chemical Manufacturing
+    level: 3
+    parent: null
+    description: Establishments that transform organic and inorganic raw materials by chemical processes and formulate the resulting products. It is the main statistical classification used to measure the chemical sector, but the critical infrastructure sector also includes storage, distribution, transportation and other activities classified elsewhere.
+    examples: [Basic chemicals, Resins and synthetic fibers, Fertilizers and crop protection products, Pharmaceuticals, Paints and adhesives, Soaps and cleaning compounds, Specialty preparations]
+
+  # ---- 3251 -------------------------------------------------------------------------------
+  - code: "3251"
+    title: Basic Chemical Manufacturing
+    level: 4
+    parent: "325"
+    description: Establishments that make chemicals using basic processes such as thermal cracking and distillation. Their products are usually sold to other manufacturers as building blocks rather than to consumers.
+    examples: [Petrochemical manufacturing, Industrial gas manufacturing, Synthetic dye and pigment manufacturing, Other basic inorganic chemical manufacturing, Other basic organic chemical manufacturing]
+  - code: "32511"
+    title: Petrochemical Manufacturing
+    level: 5
+    parent: "3251"
+    description: Establishments that make acyclic (aliphatic) hydrocarbons such as ethylene and propylene, and cyclic aromatic hydrocarbons such as benzene, from refined petroleum or liquid hydrocarbons.
+    examples: [Ethylene, Propylene, Butadiene, Benzene, Toluene, Xylenes]
+  - code: "325110"
+    title: Petrochemical Manufacturing
+    level: 6
+    parent: "32511"
+    description: Establishments that make acyclic (aliphatic) hydrocarbons such as ethylene and propylene, and cyclic aromatic hydrocarbons such as benzene, from refined petroleum or liquid hydrocarbons.
+    examples: [Ethylene, Propylene, Butadiene, Benzene, Toluene, Xylenes]
+  - code: "32512"
+    title: Industrial Gas Manufacturing
+    level: 5
+    parent: "3251"
+    description: Establishments that make industrial organic and inorganic gases in compressed, liquid or solid form.
+    examples: [Oxygen, Nitrogen, Argon, Hydrogen, Carbon dioxide, Helium]
+  - code: "325120"
+    title: Industrial Gas Manufacturing
+    level: 6
+    parent: "32512"
+    description: Establishments that make industrial organic and inorganic gases in compressed, liquid or solid form.
+    examples: [Oxygen, Nitrogen, Argon, Hydrogen, Carbon dioxide, Helium]
+  - code: "32513"
+    title: Synthetic Dye and Pigment Manufacturing
+    level: 5
+    parent: "3251"
+    description: Establishments that make synthetic organic and inorganic dyes and pigments used to colour paints, plastics, inks, textiles and other products.
+    examples: [Titanium dioxide pigment, Iron oxide pigments, Organic dyes, Color pigments, Lakes and toners]
+  - code: "325130"
+    title: Synthetic Dye and Pigment Manufacturing
+    level: 6
+    parent: "32513"
+    description: Establishments that make synthetic organic and inorganic dyes and pigments used to colour paints, plastics, inks, textiles and other products.
+    examples: [Titanium dioxide pigment, Iron oxide pigments, Organic dyes, Color pigments, Lakes and toners]
+  - code: "32518"
+    title: Other Basic Inorganic Chemical Manufacturing
+    level: 5
+    parent: "3251"
+    description: Establishments that make basic inorganic chemicals other than industrial gases and synthetic dyes and pigments.
+    examples: [Chlorine, Sodium hydroxide (caustic soda), Sulfuric acid, Hydrochloric acid, Carbon black, Hydrogen peroxide]
+  - code: "325180"
+    title: Other Basic Inorganic Chemical Manufacturing
+    level: 6
+    parent: "32518"
+    description: Establishments that make basic inorganic chemicals other than industrial gases and synthetic dyes and pigments.
+    examples: [Chlorine, Sodium hydroxide (caustic soda), Sulfuric acid, Hydrochloric acid, Carbon black, Hydrogen peroxide]
+  - code: "32519"
+    title: Other Basic Organic Chemical Manufacturing
+    level: 5
+    parent: "3251"
+    description: Establishments that make basic organic chemicals other than petrochemicals, industrial gases and synthetic dyes and pigments.
+    examples: [Ethyl alcohol, Cyclic intermediates, Gum and wood chemicals, Solvents, Organic acids, Plasticizers]
+  - code: "325193"
+    title: Ethyl Alcohol Manufacturing
+    level: 6
+    parent: "32519"
+    description: Establishments that make non-potable ethyl alcohol (ethanol), including fuel ethanol and industrial ethanol.
+    examples: [Fuel ethanol, Industrial ethanol, Denatured alcohol]
+  - code: "325194"
+    title: Cyclic Crude, Intermediate, and Gum and Wood Chemical Manufacturing
+    level: 6
+    parent: "32519"
+    description: Establishments that distil coal tars, make cyclic crudes and cyclic intermediates, or make gum and wood chemicals.
+    examples: [Cyclic intermediates, Coal tar distillates, Rosin, Turpentine, Tall oil]
+  - code: "325199"
+    title: All Other Basic Organic Chemical Manufacturing
+    level: 6
+    parent: "32519"
+    description: Establishments that make basic organic chemicals not classified elsewhere, including many solvents, organic acids and synthetic intermediates.
+    examples: [Methanol, Acetic acid, Acetone, Ethylene glycol, Formaldehyde, Plasticizers, Synthetic sweeteners]
+
+  # ---- 3252 -------------------------------------------------------------------------------
+  - code: "3252"
+    title: Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing
+    level: 4
+    parent: "325"
+    description: Establishments that make synthetic resins, plastics materials, synthetic rubber, and artificial and synthetic fibers and filaments. Their output is the raw material for plastics, rubber and textile products made in other industries.
+    examples: [Plastics materials, Synthetic resins, Synthetic rubber, Artificial fibers, Synthetic fibers]
+  - code: "32521"
+    title: Resin and Synthetic Rubber Manufacturing
+    level: 5
+    parent: "3252"
+    description: Establishments that make resins, plastics materials and synthetic rubber from basic organic chemicals.
+    examples: [Polyethylene, Polypropylene, Polyvinyl chloride, Polystyrene, Styrene-butadiene rubber]
+  - code: "325211"
+    title: Plastics Material and Resin Manufacturing
+    level: 6
+    parent: "32521"
+    description: Establishments that make resins, plastics materials and non-vulcanizable thermoplastic elastomers, and that mix and blend resins on a custom basis.
+    examples: [Polyethylene, Polypropylene, Polyvinyl chloride, Polystyrene, Polyethylene terephthalate, Epoxy resins, Nylon resins]
+  - code: "325212"
+    title: Synthetic Rubber Manufacturing
+    level: 6
+    parent: "32521"
+    description: Establishments that make synthetic rubber.
+    examples: [Styrene-butadiene rubber, Polybutadiene rubber, Nitrile rubber, Butyl rubber, Silicone rubber]
+  - code: "32522"
+    title: Artificial and Synthetic Fibers and Filaments Manufacturing
+    level: 5
+    parent: "3252"
+    description: Establishments that make cellulosic (artificial) and non-cellulosic (synthetic) fibers and filaments in the form of monofilament, filament yarn, staple or tow.
+    examples: [Polyester fiber, Nylon fiber, Acrylic fiber, Polyolefin fiber, Rayon, Acetate fiber]
+  - code: "325220"
+    title: Artificial and Synthetic Fibers and Filaments Manufacturing
+    level: 6
+    parent: "32522"
+    description: Establishments that make cellulosic (artificial) and non-cellulosic (synthetic) fibers and filaments in the form of monofilament, filament yarn, staple or tow.
+    examples: [Polyester fiber, Nylon fiber, Acrylic fiber, Polyolefin fiber, Rayon, Acetate fiber]
+
+  # ---- 3253 -------------------------------------------------------------------------------
+  - code: "3253"
+    title: Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing
+    level: 4
+    parent: "325"
+    description: Establishments that make fertilizers, compost, pesticides and other agricultural chemicals that support crop production.
+    examples: [Nitrogenous fertilizers, Phosphatic fertilizers, Fertilizer blending, Agricultural chemicals, Crop protection products]
+  - code: "32531"
+    title: Fertilizer and Compost Manufacturing
+    level: 5
+    parent: "3253"
+    description: Establishments that make nitrogenous or phosphatic fertilizer materials, mix purchased fertilizer materials, or make compost. The 2022 NAICS revision retitled this industry and split former code 325314 into fertilizer mixing (325314) and compost manufacturing (325315).
+    examples: [Ammonia, Urea, Ammonium nitrate, Phosphoric acid, Ammonium phosphates, Mixed (NPK) fertilizers, Compost]
+  - code: "325311"
+    title: Nitrogenous Fertilizer Manufacturing
+    level: 6
+    parent: "32531"
+    description: Establishments that make nitrogenous fertilizer materials, and those that mix them with other ingredients into fertilizers at the same location.
+    examples: [Anhydrous ammonia, Urea, Ammonium nitrate, Ammonium sulfate, Nitric acid, Urea-ammonium nitrate solutions]
+  - code: "325312"
+    title: Phosphatic Fertilizer Manufacturing
+    level: 6
+    parent: "32531"
+    description: Establishments that make phosphatic fertilizer materials, and those that mix them with other ingredients into fertilizers at the same location.
+    examples: [Phosphoric acid, Diammonium phosphate, Monoammonium phosphate, Superphosphates]
+  - code: "325314"
+    title: Fertilizer (Mixing Only) Manufacturing
+    level: 6
+    parent: "32531"
+    description: Establishments that mix fertilizer ingredients made elsewhere into finished fertilizers. In the 2022 NAICS revision, compost manufacturing was moved out of this code into new code 325315.
+    examples: [Blended NPK fertilizers, Custom fertilizer blends, Potting soil mixtures]
+  - code: "325315"
+    title: Compost Manufacturing
+    level: 6
+    parent: "32531"
+    description: Establishments that make compost through the controlled decomposition of organic material. This code was created in the 2022 NAICS revision.
+    examples: [Compost, Organic soil amendments]
+  - code: "32532"
+    title: Pesticide and Other Agricultural Chemical Manufacturing
+    level: 5
+    parent: "3253"
+    description: Establishments that formulate and prepare agricultural and household pest control chemicals, other than fertilizers.
+    examples: [Herbicides, Insecticides, Fungicides, Plant growth regulators, Household pest control products]
+  - code: "325320"
+    title: Pesticide and Other Agricultural Chemical Manufacturing
+    level: 6
+    parent: "32532"
+    description: Establishments that formulate and prepare agricultural and household pest control chemicals, other than fertilizers.
+    examples: [Herbicides, Insecticides, Fungicides, Plant growth regulators, Household pest control products]
+
+  # ---- 3254 -------------------------------------------------------------------------------
+  - code: "3254"
+    title: Pharmaceutical and Medicine Manufacturing
+    level: 4
+    parent: "325"
+    description: Establishments that make medicinal and botanical chemicals, pharmaceutical preparations, in-vitro diagnostic substances and biological products.
+    examples: [Medicinal chemicals, Pharmaceutical preparations, Biological products, Diagnostic substances]
+  - code: "32541"
+    title: Pharmaceutical and Medicine Manufacturing
+    level: 5
+    parent: "3254"
+    description: Establishments that make medicinal and botanical chemicals, pharmaceutical preparations, in-vitro diagnostic substances and biological products.
+    examples: [Medicinal chemicals, Pharmaceutical preparations, Biological products, Diagnostic substances]
+  - code: "325411"
+    title: Medicinal and Botanical Manufacturing
+    level: 6
+    parent: "32541"
+    description: Establishments that make uncompounded medicinal chemicals and their derivatives (often called bulk or active pharmaceutical ingredients), or that grade, grind and mill uncompounded botanicals.
+    examples: [Active pharmaceutical ingredients, Bulk antibiotics, Bulk vitamins, Botanical extracts]
+  - code: "325412"
+    title: Pharmaceutical Preparation Manufacturing
+    level: 6
+    parent: "32541"
+    description: Establishments that make finished-dose pharmaceutical preparations such as tablets, capsules, ointments, solutions and suspensions.
+    examples: [Tablets and capsules, Injectable solutions, Ointments, Over-the-counter medicines]
+  - code: "325413"
+    title: In-Vitro Diagnostic Substance Manufacturing
+    level: 6
+    parent: "32541"
+    description: Establishments that make in-vitro (outside the body) diagnostic substances such as chemical, biological or radioactive substances used in laboratory tests.
+    examples: [Diagnostic reagents, Blood glucose test materials, Pregnancy test materials]
+  - code: "325414"
+    title: Biological Product (except Diagnostic) Manufacturing
+    level: 6
+    parent: "32541"
+    description: Establishments that make vaccines, toxoids, blood fractions and culture media of plant or animal origin, other than diagnostic substances.
+    examples: [Vaccines, Blood plasma derivatives, Antitoxins, Culture media]
+
+  # ---- 3255 -------------------------------------------------------------------------------
+  - code: "3255"
+    title: Paint, Coating, and Adhesive Manufacturing
+    level: 4
+    parent: "325"
+    description: Establishments that mix pigments, solvents and binders into paints and coatings, or that make adhesives, glues and caulking compounds.
+    examples: [Paints, Industrial coatings, Sealants, Adhesives, Protective surface materials]
+  - code: "32551"
+    title: Paint and Coating Manufacturing
+    level: 5
+    parent: "3255"
+    description: Establishments that mix pigments, solvents and binders into paints and other coatings, and that make allied products such as putties, paint removers and thinners.
+    examples: [Architectural paints, Industrial coatings, Stains and varnishes, Powder coatings, Paint thinners]
+  - code: "325510"
+    title: Paint and Coating Manufacturing
+    level: 6
+    parent: "32551"
+    description: Establishments that mix pigments, solvents and binders into paints and other coatings, and that make allied products such as putties, paint removers and thinners.
+    examples: [Architectural paints, Industrial coatings, Stains and varnishes, Powder coatings, Paint thinners]
+  - code: "32552"
+    title: Adhesive Manufacturing
+    level: 5
+    parent: "3255"
+    description: Establishments that make adhesives, glues and caulking compounds.
+    examples: [Adhesives, Glues, Sealants, Caulking compounds]
+  - code: "325520"
+    title: Adhesive Manufacturing
+    level: 6
+    parent: "32552"
+    description: Establishments that make adhesives, glues and caulking compounds.
+    examples: [Adhesives, Glues, Sealants, Caulking compounds]
+
+  # ---- 3256 -------------------------------------------------------------------------------
+  - code: "3256"
+    title: Soap, Cleaning Compound, and Toilet Preparation Manufacturing
+    level: 4
+    parent: "325"
+    description: Establishments that make soaps, detergents, polishes, sanitation goods, surface active agents and personal care products.
+    examples: [Soaps, Detergents, Cleaning compounds, Personal care products, Sanitation products]
+  - code: "32561"
+    title: Soap and Cleaning Compound Manufacturing
+    level: 5
+    parent: "3256"
+    description: Establishments that make and package soaps and detergents, polishes and sanitation goods, and surface active agents.
+    examples: [Soaps, Laundry detergents, Household cleaners, Disinfectants, Surfactants]
+  - code: "325611"
+    title: Soap and Other Detergent Manufacturing
+    level: 6
+    parent: "32561"
+    description: Establishments that make and package soaps and other detergents, such as laundry and dishwashing detergents and toothpastes.
+    examples: [Bar and liquid soaps, Laundry detergents, Dishwashing detergents, Toothpaste]
+  - code: "325612"
+    title: Polish and Other Sanitation Good Manufacturing
+    level: 6
+    parent: "32561"
+    description: Establishments that make and package polishes and specialty cleaning preparations.
+    examples: [Household cleaners, Disinfectants, Polishes and waxes, Drain cleaners, Air fresheners]
+  - code: "325613"
+    title: Surface Active Agent Manufacturing
+    level: 6
+    parent: "32561"
+    description: Establishments that make bulk surface active agents (surfactants) used as wetting agents, emulsifiers and penetrants, and textile and leather finishing agents.
+    examples: [Surfactants, Emulsifiers, Wetting agents, Textile finishing agents]
+  - code: "32562"
+    title: Toilet Preparation Manufacturing
+    level: 5
+    parent: "3256"
+    description: Establishments that prepare, blend, compound and package toilet preparations.
+    examples: [Shampoos, Cosmetics, Perfumes, Sunscreens, Shaving preparations]
+  - code: "325620"
+    title: Toilet Preparation Manufacturing
+    level: 6
+    parent: "32562"
+    description: Establishments that prepare, blend, compound and package toilet preparations.
+    examples: [Shampoos, Cosmetics, Perfumes, Sunscreens, Shaving preparations]
+
+  # ---- 3259 -------------------------------------------------------------------------------
+  - code: "3259"
+    title: Other Chemical Product and Preparation Manufacturing
+    level: 4
+    parent: "325"
+    description: Establishments that make chemical products not classified in the other industry groups, including printing inks, explosives, custom-compounded resins, photographic chemicals and a wide range of specialty preparations.
+    examples: [Specialty chemical preparations, Water treatment products, Electronic chemicals, Catalysts, Industrial additives, Photographic chemicals, Other industrial formulations]
+  - code: "32591"
+    title: Printing Ink Manufacturing
+    level: 5
+    parent: "3259"
+    description: Establishments that make printing and inkjet inks and inkjet cartridges.
+    examples: [Lithographic inks, Flexographic inks, Inkjet inks]
+  - code: "325910"
+    title: Printing Ink Manufacturing
+    level: 6
+    parent: "32591"
+    description: Establishments that make printing and inkjet inks and inkjet cartridges.
+    examples: [Lithographic inks, Flexographic inks, Inkjet inks]
+  - code: "32592"
+    title: Explosives Manufacturing
+    level: 5
+    parent: "3259"
+    description: Establishments that make commercial explosives and related products, used mainly in mining, quarrying and construction. This entry is listed for statistical completeness; the Atlas provides no technical information about these products.
+    examples: [Commercial blasting products for mining and construction]
+  - code: "325920"
+    title: Explosives Manufacturing
+    level: 6
+    parent: "32592"
+    description: Establishments that make commercial explosives and related products, used mainly in mining, quarrying and construction. This entry is listed for statistical completeness; the Atlas provides no technical information about these products.
+    examples: [Commercial blasting products for mining and construction]
+  - code: "32599"
+    title: All Other Chemical Product and Preparation Manufacturing
+    level: 5
+    parent: "3259"
+    description: Establishments that make chemical products not classified elsewhere, including custom-compounded resins, photographic materials and miscellaneous chemical preparations.
+    examples: [Custom-compounded resins, Photographic chemicals, Water treatment products, Industrial additives]
+  - code: "325991"
+    title: Custom Compounding of Purchased Resins
+    level: 6
+    parent: "32599"
+    description: Establishments that custom mix and blend plastics resins made elsewhere, or reformulate plastics resins from recycled plastics products.
+    examples: [Compounded plastics resins, Color concentrates, Recycled resin compounds]
+  - code: "325992"
+    title: Photographic Film, Paper, Plate, Chemical, and Copy Toner Manufacturing
+    level: 6
+    parent: "32599"
+    description: Establishments that make sensitized film, paper, cloth and plates, toners and toner cartridges, and photographic chemicals.
+    examples: [Photographic chemicals, Sensitized film and paper, Printing plates, Copy toner]
+  - code: "325998"
+    title: All Other Miscellaneous Chemical Product and Preparation Manufacturing
+    level: 6
+    parent: "32599"
+    description: Establishments that make miscellaneous chemical products and preparations not classified elsewhere. Many specialty formulations are counted here.
+    examples: [Water treatment preparations, Electronic chemicals, Industrial additives, Antifreeze preparations, Industrial salt, Activated carbon, Distilled water]
