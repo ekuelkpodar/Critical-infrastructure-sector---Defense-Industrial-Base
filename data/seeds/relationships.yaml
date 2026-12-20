@@ -1,0 +1,384 @@
+# Sector-level and industry-level relationships for the Defense Industrial Base (Sector 06) only.
+# No companies, facilities, locations, quantities or operational dependency chains. Link widths in
+# diagrams are NOT quantitative.
+# direction: to_sector   = the other sector supplies the Defense Industrial Base;
+#            from_sector = the Defense Industrial Base supplies the other sector.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "energetics precursors, resins, solvents, coatings and specialty chemicals", description: "Munitions, composites, electronics and surface treatments all depend on chemical inputs, including precursors for explosives and propellants and resins for composite structures."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "demand for specialty products and shared process safety know-how", description: "Defense manufacturing is a specialised customer for high-purity and specialty chemicals, and energetics producers share process safety practices with chemical manufacturers."}
+    direct_dependencies: [Energetic materials depend on chemical precursors, Composite structures depend on resin systems, Electronics manufacturing depends on high-purity chemicals and gases]
+    indirect_dependencies: [Coatings and sealants used in aircraft and ship maintenance, Lubricants and hydraulic fluids for weapon systems]
+    economic_significance: Defense demand is a small share of chemical output, but some specialty chemicals and energetics precursors have few producers, making them critical to munitions production.
+    shared_infrastructure: [Hazardous materials transportation, Process safety management practices, Industrial control systems]
+    resilience_considerations: [Single sources and foreign dependence for some precursors, Long qualification times for alternative chemicals in munitions]
+    cooperation_opportunities: [Joint supply chain illumination for energetics precursors, Sharing process safety and OT security lessons]
+    public_research: [crs, gao]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, crs, applied-insight-editorial]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "office space, conference venues and leased facilities", description: "Defense contractors operate from commercial office parks and use commercial venues for meetings, trade shows and training."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "security technology and screening equipment", description: "Detection, surveillance and screening technologies first developed for defense are used to protect public venues."}
+    direct_dependencies: [Contractor offices and engineering centers in commercial buildings]
+    indirect_dependencies: [Commercial security technologies derived from defense research]
+    economic_significance: Many services and engineering contractors work entirely from leased commercial space, so their physical security depends on shared building management.
+    shared_infrastructure: ["Local power, water and communications", Building access control systems]
+    resilience_considerations: [Shared buildings complicate access control for controlled information, Emergency plans must cover multi-tenant facilities]
+    cooperation_opportunities: [Coordinated building security and visitor management, Joint emergency exercises]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "network connectivity, satellite services and spectrum", description: "Contractors rely on commercial telecommunications and satellite services for operations, engineering collaboration and supply chain coordination."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "communications technology and satellites", description: "Defense research and production contribute radio, satellite and networking technologies, and defense satellite manufacturers also build commercial spacecraft."}
+    direct_dependencies: [Engineering collaboration and supplier portals depend on internet connectivity, Tactical and satellite communications share technology with commercial networks]
+    indirect_dependencies: [Positioning and timing signals used to synchronize networks]
+    economic_significance: The two sectors share suppliers, spectrum and technology; commercial communications providers are increasingly part of defense architectures.
+    shared_infrastructure: [Spectrum, Undersea and terrestrial fiber, Satellite ground stations]
+    resilience_considerations: [Plan for loss of primary connectivity, Secure configuration of carrier-provided equipment]
+    cooperation_opportunities: [Priority restoration planning, Joint spectrum and supply chain security work]
+    public_research: [cisa-sectors, crs]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-dib-sector, applied-insight-editorial]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "primary metals, machinery, engines, electrical equipment and vehicles", description: "Defense production depends on steel, aluminum and specialty metal mills, machine tools, engines, electrical equipment and the commercial vehicle and aerospace supply base."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "demand, technology and manufacturing innovation", description: "Defense programs fund manufacturing technology such as additive manufacturing and advanced materials that later spread to commercial manufacturers."}
+    direct_dependencies: [Specialty metals and castings and forgings, Machine tools and industrial equipment, Commercial aerospace and truck components]
+    indirect_dependencies: [Shared skilled trades workforce, Shared industrial automation suppliers]
+    economic_significance: The Defense Industrial Base and Critical Manufacturing overlap heavily; many suppliers serve both, and commercial demand shapes defense capacity.
+    shared_infrastructure: [Freight rail and trucking, Electric power, Industrial control system vendors]
+    resilience_considerations: [Long lead times for large castings and forgings, Commercial demand swings change capacity available to defense]
+    cooperation_opportunities: [Shared OT security practices, Joint workforce development]
+    public_research: [cisa-sectors, gao, crs]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, cisa-dib-sector, crs]
+
+  - sector: dams
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "hydropower, water supply and inland navigation", description: "Hydropower contributes to regional electricity, and locks and dams keep rivers navigable for barges carrying bulk materials and oversized components."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "engineering and construction support", description: "Military engineering organizations and defense contractors contribute to the design, construction and maintenance of dams and navigation structures."}
+    direct_dependencies: [Inland waterway movement of bulk materials and large components]
+    indirect_dependencies: [Regional electricity supply that includes hydropower]
+    economic_significance: The relationship is mainly indirect, through power and freight movement.
+    shared_infrastructure: [Inland waterways, Regional water resources]
+    resilience_considerations: [Lock outages or low water can delay shipments of large items]
+    cooperation_opportunities: [Inclusion of waterway disruption in logistics planning]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "fire, emergency medical and law enforcement response", description: "Defense plants, including those handling energetics, depend on local and on-site emergency services."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "protective equipment, communications and surplus equipment", description: "Body armor, radios, night vision and other technologies developed for defense are used by first responders."}
+    direct_dependencies: [Local emergency response to industrial incidents, Mutual aid agreements around large plants]
+    indirect_dependencies: [Public safety communications interoperability]
+    economic_significance: Emergency responders are a market for defense-derived products, and plants depend on capable local response.
+    shared_infrastructure: [Public safety communications, Local hospitals]
+    resilience_considerations: [Responders need hazard information for energetics and hazardous materials sites, Pre-incident planning with local agencies]
+    cooperation_opportunities: [Joint exercises and drills, Mutual aid planning]
+    public_research: [cisa-sectors, fema-preparedness]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, fema-preparedness, applied-insight-editorial]
+
+  - sector: energy
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electricity, natural gas and fuels", description: "Factories, shipyards, foundries and depots depend on reliable electric power and fuels; energy-intensive processes such as melting and forging are especially sensitive."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "energy technology and materials demand", description: "Defense research contributes to battery, microgrid and power electronics technology used in the energy sector."}
+    direct_dependencies: [Electricity for manufacturing and test facilities, Fuels for testing and logistics]
+    indirect_dependencies: [Critical minerals shared with battery and grid technologies]
+    economic_significance: Power reliability and price affect energy-intensive defense production such as metal melting, forging and fabrication.
+    shared_infrastructure: [Electric grid, Fuel pipelines and terminals]
+    resilience_considerations: [Backup power and microgrids for critical production, Competition with energy sector for critical minerals]
+    cooperation_opportunities: [Grid resilience planning, Shared OT security practices]
+    public_research: [cisa-sectors]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: financial-services
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "credit, capital, payments and insurance", description: "Suppliers depend on bank credit and investment capital to fund work in progress, facility investment and new technologies, and on payment systems to get paid."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "contract cash flows and investment opportunities", description: "Defense contracts provide revenue that supports lending and investment in suppliers."}
+    direct_dependencies: [Working capital for small suppliers, Venture and private capital for new entrants]
+    indirect_dependencies: [Positioning and timing signals for financial transactions]
+    economic_significance: Financial strain on small sub-tier suppliers is a recurring industrial base risk, so access to capital matters to supply chain resilience.
+    shared_infrastructure: [Payment systems, Communications networks]
+    resilience_considerations: [Delayed payments and contract uncertainty strain small suppliers, Foreign investment review applies to some transactions]
+    cooperation_opportunities: [Financing programs for small suppliers, Information on prompt payment practices]
+    public_research: [gao, crs]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, gao, applied-insight-editorial]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "operational rations, cotton and cellulose feedstocks", description: "Food producers supply rations for military forces, and agricultural products such as cotton linters supply cellulose used in some propellants."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "technology spin-offs such as satellite navigation", description: "Satellite positioning and remote sensing developed for defense support precision agriculture."}
+    direct_dependencies: [Rations and food supply for deployed forces, Cellulose feedstock for nitrocellulose]
+    indirect_dependencies: [Satellite positioning used by farm equipment]
+    economic_significance: The link is narrow but specific, notably the agricultural origin of some propellant feedstocks.
+    shared_infrastructure: [Rail and truck freight]
+    resilience_considerations: [Feedstock supply for propellants can be affected by agricultural markets]
+    cooperation_opportunities: [Supply chain illumination for cellulose feedstocks]
+    public_research: [crs]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "contracts, regulation, government-owned facilities and test ranges", description: "Government is the main customer, regulator and owner of the organic industrial base, including arsenals, depots, ammunition plants, shipyards and ranges."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "weapon systems, services and engineering support", description: "The Defense Industrial Base delivers systems, parts and services to the Department of Defense and other agencies."}
+    direct_dependencies: [Contracts and funding, Government-furnished equipment and facilities, Security clearances]
+    indirect_dependencies: [Budget timing and continuing resolutions affect supplier planning]
+    economic_significance: Government is both the defining customer and a producer through the organic industrial base, so its acquisition decisions shape the entire sector.
+    shared_infrastructure: ["Government-owned, contractor-operated plants", Test ranges]
+    resilience_considerations: [Budget and contract uncertainty, Capacity of government-owned plants and depots]
+    cooperation_opportunities: [Industry days and market research, Public-private partnerships at depots]
+    public_research: [gao, crs, usaspending]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-dib-sector, usaspending, gao]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "occupational health services and medical care for the workforce", description: "Contractors rely on occupational health programs, including medical surveillance for workers exposed to hazards such as beryllium."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "medical countermeasures research and health IT services", description: "Defense research and contractors contribute to trauma care, medical countermeasures and health information systems."}
+    direct_dependencies: [Medical surveillance for hazardous exposures, Workforce health during pandemics]
+    indirect_dependencies: [Defense health research that benefits civilian medicine]
+    economic_significance: Several defense services firms also work in health IT, and public health emergencies affect workforce availability.
+    shared_infrastructure: [Hospitals and emergency medical services]
+    resilience_considerations: [Pandemic workforce planning, Medical response capability near hazardous operations]
+    cooperation_opportunities: [Pandemic planning, Occupational health programs]
+    public_research: [osha-beryllium]
+    confidence: low
+    evidence_status: illustrative
+    sources: [cisa-sectors, osha-beryllium, applied-insight-editorial]
+
+  - sector: information-technology
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "software, cloud services, managed services and semiconductors", description: "Contractors depend on commercial software, cloud and managed service providers to run their businesses and protect CUI, and on the commercial semiconductor industry."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "secure technology requirements and research", description: "Defense cybersecurity requirements and research influence secure products and services offered by IT companies."}
+    direct_dependencies: [Cloud services handling CUI must meet FedRAMP Moderate equivalency, Managed service providers often hold privileged access, Microelectronics from commercial fabs]
+    indirect_dependencies: [Software supply chains including open-source components]
+    economic_significance: IT providers are deeply embedded in DIB operations; their security affects every contractor that uses them.
+    shared_infrastructure: [Cloud platforms, Identity providers, Software supply chains]
+    resilience_considerations: [Managed service provider compromise can affect many contractors at once, Concentration in a few cloud providers]
+    cooperation_opportunities: [Shared threat information, Secure-by-design products]
+    public_research: [cisa-sectors, cisa-kaseya, cisa-solarwinds]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, dod-cio-cmmc, fedramp, cisa-kaseya]
+
+  - sector: nuclear
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "nuclear materials and naval reactor technology base", description: "Naval nuclear propulsion and strategic systems depend on a nuclear industrial base shared in part with civil nuclear energy."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "nuclear-qualified components and workforce", description: "Nuclear-grade manufacturing and trained naval nuclear personnel contribute to the wider nuclear workforce."}
+    direct_dependencies: [Naval nuclear propulsion components, Nuclear-qualified suppliers and quality programs]
+    indirect_dependencies: [Shared specialty forgings and nuclear-qualified welding skills]
+    economic_significance: A small number of nuclear-qualified suppliers serve both naval and civil programs.
+    shared_infrastructure: [Specialised forging and component suppliers]
+    resilience_considerations: [Very limited qualified sources, Long qualification times]
+    cooperation_opportunities: [Workforce pipelines, Supplier development]
+    public_research: [crs]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, crs, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "freight, air cargo, maritime and pipeline transportation", description: "Materials, parts and finished systems move by truck, rail, air, sea and inland waterway; oversized and hazardous items need specialised carriers."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "aircraft, ships and navigation technology", description: "Aerospace and shipbuilding suppliers serve civil transportation, and satellite navigation supports all transport modes."}
+    direct_dependencies: [Movement of hazardous materials including explosives, Oversized load transport for large assemblies, Air and ocean shipping for imported materials]
+    indirect_dependencies: [Shared aerospace supply base with commercial aviation]
+    economic_significance: Military and commercial transportation equipment share suppliers, and logistics availability affects delivery schedules.
+    shared_infrastructure: ["Ports, rail lines and highways", Airports]
+    resilience_considerations: [Carrier capacity for explosives and hazardous materials, Port and route disruptions]
+    cooperation_opportunities: [Hazardous materials transport planning, Multimodal contingency planning]
+    public_research: [cisa-sectors]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "process water, cooling water and wastewater treatment", description: "Shipyards, fabs, energetics plants and finishing operations use water for processing and cooling and discharge wastewater under permits."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "remediation technology and engineering services", description: "Defense environmental restoration programs and contractors develop remediation approaches for contaminated sites and groundwater."}
+    direct_dependencies: [Ultra-pure water for microelectronics, "Wastewater treatment for plating, energetics and finishing"]
+    indirect_dependencies: [Legacy contamination at some defense sites]
+    economic_significance: Water availability and treatment capacity can constrain where fabs and plants can operate.
+    shared_infrastructure: [Municipal water and wastewater systems]
+    resilience_considerations: [Water supply interruptions halt water-intensive processes, Permit compliance]
+    cooperation_opportunities: [Water reuse, Joint emergency planning]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+supply_chain:
+  nodes:
+    # upstream
+    - {key: mined-minerals, label: Mined minerals and ores, layer: upstream, description: "Ores and concentrates such as rare earths, titanium minerals, tungsten, cobalt, antimony and bauxite."}
+    - {key: chemical-feedstocks, label: Chemical feedstocks, layer: upstream, description: "Precursors, resins, solvents and gases from the chemical sector, including inputs for energetic materials."}
+    - {key: recycled-scrap, label: Recycled scrap and revert, layer: upstream, description: "Metal scrap, superalloy revert and recovered materials returned to melting and refining."}
+    - {key: energy-utilities, label: Energy and utilities, layer: upstream, description: "Electricity, natural gas and water for energy-intensive melting, forging and fabrication."}
+    - {key: national-defense-stockpile, label: National Defense Stockpile, layer: upstream, description: "Government-held reserves of strategic and critical materials managed by DLA Strategic Materials."}
+    # midstream
+    - {key: processed-materials, label: Processed materials, layer: midstream, description: "Refined metals, specialty alloys, magnets, carbon fiber and other engineered materials."}
+    - {key: energetics-production, label: Energetics production, layer: midstream, description: "Explosives, propellants and pyrotechnics produced for munitions and rocket motors."}
+    - {key: microelectronics-fabrication, label: Microelectronics fabrication, layer: midstream, description: "Wafer fabrication, packaging and test of integrated circuits and devices."}
+    - {key: castings-forgings, label: Castings and forgings, layer: midstream, description: "Near-net-shape metal parts for engines, ships, vehicles and munitions."}
+    - {key: parts-components, label: Parts and components, layer: midstream, description: "Machined parts, circuit boards, valves, bearings, fasteners and composite parts."}
+    - {key: subsystems, label: Subsystems, layer: midstream, description: "Engines, radars, propulsion, landing gear, mission computers and other major subsystems."}
+    - {key: software-development, label: Software development, layer: midstream, description: "Embedded, mission and support software developed by primes, suppliers and software firms."}
+    - {key: prime-integration, label: Prime integration and assembly, layer: midstream, description: "Final assembly and systems integration of complete platforms and weapons."}
+    - {key: test-evaluation, label: Test and evaluation, layer: midstream, description: "Ground, flight and sea testing that verifies performance and safety before acceptance."}
+    - {key: delivery-acceptance, label: Delivery and acceptance, layer: midstream, description: "Government inspection, acceptance and delivery of systems to users."}
+    - {key: sustainment, label: Sustainment and depot maintenance, layer: midstream, description: "Spare parts, repair, overhaul, upgrades and modernization over the service life."}
+    # downstream
+    - {key: military-services, label: Military services, layer: downstream, description: "Army, Navy, Marine Corps, Air Force, Space Force and Coast Guard users of defense systems."}
+    - {key: allies-partners, label: Allies and partners, layer: downstream, description: "Foreign governments acquiring U.S. defense articles through government-to-government or direct commercial sales."}
+    - {key: civil-space-government, label: Civil space and other government users, layer: downstream, description: "Civil agencies using launch, satellites, aircraft and other systems from the same industrial base."}
+    - {key: commercial-markets, label: Commercial markets, layer: downstream, description: "Commercial aviation, space, shipping and electronics markets served by dual-use suppliers."}
+    - {key: demilitarization, label: Demilitarization and disposal, layer: downstream, description: "End-of-life disposal, recycling and demilitarization of systems and munitions."}
+    # supporting
+    - {key: logistics-transport, label: Logistics and transportation, layer: supporting, description: "Freight, hazardous materials transport, warehousing and distribution."}
+    - {key: workforce, label: Skilled workforce, layer: supporting, description: "Engineers, machinists, welders, technicians, scientists and cleared personnel."}
+    - {key: finance-capital, label: Finance and capital, layer: supporting, description: "Contract financing, credit, private investment and insurance."}
+    - {key: cybersecurity, label: Cybersecurity and CUI protection, layer: supporting, description: "Safeguarding of controlled unclassified information and systems across the supply chain."}
+    - {key: standards-quality, label: Standards and quality systems, layer: supporting, description: "Quality management, counterfeit prevention and technical standards."}
+    - {key: research-development, label: Research and development, layer: supporting, description: "Government laboratories, FFRDCs, UARCs, universities and company research."}
+    - {key: acquisition-policy, label: Acquisition and regulation, layer: supporting, description: "Contracts, funding, export controls, domestic sourcing rules and security requirements."}
+    - {key: industrial-equipment, label: Industrial equipment and tooling, layer: supporting, description: "Machine tools, furnaces, presses, test equipment and factory automation."}
+    - {key: allied-suppliers, label: Allied and foreign suppliers, layer: supporting, description: "Suppliers in partner nations that provide materials, components and co-production."}
+
+  links:
+    # upstream -> midstream
+    - {from: mined-minerals, to: processed-materials, exchanged: "ores and concentrates", description: "Ores are refined, separated and alloyed into metals, magnets and other processed materials.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: chemical-feedstocks, to: energetics-production, exchanged: "energetics precursors", description: "Energetic materials are made from chemical precursors, some with few domestic sources.", confidence: high, evidence_status: documented, sources: [crs, gao]}
+    - {from: chemical-feedstocks, to: processed-materials, exchanged: "resins, precursor fibers and process chemicals", description: "Carbon fiber, composite resins and metal processing rely on chemical inputs.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: chemical-feedstocks, to: microelectronics-fabrication, exchanged: "high-purity gases and chemicals", description: "Semiconductor fabrication uses specialty gases, acids and photoresists.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: recycled-scrap, to: processed-materials, exchanged: "scrap and revert alloys", description: "Superalloy revert, titanium scrap and steel scrap are remelted into new material.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: energy-utilities, to: processed-materials, exchanged: "electricity and fuel", description: "Smelting, melting and alloy production are energy-intensive.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: energy-utilities, to: castings-forgings, exchanged: "electricity and natural gas", description: "Furnaces and presses require large and reliable energy supply.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: energy-utilities, to: microelectronics-fabrication, exchanged: "power and ultra-pure water", description: "Fabs need uninterrupted power and large amounts of purified water.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: national-defense-stockpile, to: processed-materials, exchanged: "strategic and critical materials", description: "The stockpile holds materials that can be released to support defense needs during shortages.", confidence: high, evidence_status: documented, sources: [dla-strategic-materials]}
+    # midstream -> midstream
+    - {from: processed-materials, to: castings-forgings, exchanged: "specialty alloys and steel", description: "Superalloys, titanium and specialty steel are cast and forged into parts.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: processed-materials, to: parts-components, exchanged: "bar, plate, magnets and composites", description: "Mill products, magnets and composite materials are made into parts.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: processed-materials, to: microelectronics-fabrication, exchanged: "gallium, germanium and high-purity silicon", description: "Compound semiconductors and optics depend on refined by-product metals.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: castings-forgings, to: parts-components, exchanged: "rough castings and forgings", description: "Castings and forgings are machined and finished into parts.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: castings-forgings, to: subsystems, exchanged: "turbine blades, disks and large structural forgings", description: "Engine and propulsion subsystems depend on qualified castings and forgings.", confidence: high, evidence_status: documented, sources: [crs]}
+    - {from: microelectronics-fabrication, to: parts-components, exchanged: "chips and devices", description: "Packaged devices are assembled onto circuit boards and modules.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: energetics-production, to: parts-components, exchanged: "explosive fills, propellant and initiators", description: "Energetics are loaded into warheads, fuzes, propellant charges and rocket motors.", confidence: high, evidence_status: documented, sources: [crs, gao]}
+    - {from: energetics-production, to: subsystems, exchanged: "rocket motor propellant", description: "Solid rocket motors are a major subsystem of missiles.", confidence: high, evidence_status: documented, sources: [crs]}
+    - {from: parts-components, to: subsystems, exchanged: "parts, boards and assemblies", description: "Components are integrated into engines, radars, radios and other subsystems.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: parts-components, to: prime-integration, exchanged: "structures, harnesses and build-to-print parts", description: "Some parts go directly to final assembly.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: subsystems, to: prime-integration, exchanged: "major subsystems", description: "Primes integrate subsystems into complete platforms.", confidence: high, evidence_status: widely_accepted, sources: [cisa-dib-sector]}
+    - {from: software-development, to: subsystems, exchanged: "embedded software and firmware", description: "Subsystems depend on embedded software and firmware.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: software-development, to: prime-integration, exchanged: "mission and system software", description: "Mission software is integrated and certified at the platform level.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: prime-integration, to: test-evaluation, exchanged: "systems for test", description: "Integrated systems undergo developmental and production testing.", confidence: high, evidence_status: widely_accepted, sources: [dau]}
+    - {from: test-evaluation, to: delivery-acceptance, exchanged: "test results and verified systems", description: "Successful tests support government acceptance.", confidence: high, evidence_status: widely_accepted, sources: [dau]}
+    - {from: test-evaluation, to: prime-integration, exchanged: "corrective actions", description: "Test findings feed design and production fixes.", confidence: medium, evidence_status: illustrative, sources: [applied-insight-editorial]}
+    - {from: delivery-acceptance, to: sustainment, exchanged: "fielded systems entering sustainment", description: "Delivered systems are supported for decades through maintenance and upgrades.", confidence: high, evidence_status: widely_accepted, sources: [gao]}
+    - {from: parts-components, to: sustainment, exchanged: "spare parts", description: "Suppliers provide spare and repair parts throughout the service life.", confidence: high, evidence_status: widely_accepted, sources: [dla]}
+    - {from: subsystems, to: sustainment, exchanged: "repairable subsystems and upgrades", description: "Subsystem makers support overhaul and modernization.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # midstream -> downstream
+    - {from: delivery-acceptance, to: military-services, exchanged: "new weapon systems", description: "Accepted systems are delivered to military units.", confidence: high, evidence_status: widely_accepted, sources: [cisa-dib-sector]}
+    - {from: delivery-acceptance, to: allies-partners, exchanged: "defense articles via foreign military and direct commercial sales", description: "Allies and partners acquire U.S. systems under export controls.", confidence: high, evidence_status: documented, sources: [ddtc]}
+    - {from: delivery-acceptance, to: civil-space-government, exchanged: "launch services, satellites and aircraft", description: "Civil agencies buy from the same aerospace and space base.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: sustainment, to: military-services, exchanged: "ready equipment", description: "Maintenance and upgrades keep fleets available.", confidence: high, evidence_status: widely_accepted, sources: [gao]}
+    - {from: sustainment, to: allies-partners, exchanged: "support and spare parts", description: "Partner fleets also need spares and support.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: subsystems, to: commercial-markets, exchanged: "dual-use engines, avionics and components", description: "Many subsystem suppliers also serve commercial aviation and space.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: microelectronics-fabrication, to: commercial-markets, exchanged: "commercial chips", description: "Fabs serve far larger commercial markets than defense.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: military-services, to: demilitarization, exchanged: "retired systems and expired munitions", description: "Retired equipment and munitions are demilitarized, recycled or disposed of.", confidence: high, evidence_status: widely_accepted, sources: [dla]}
+    - {from: demilitarization, to: recycled-scrap, exchanged: "recovered metals", description: "Demilitarization recovers metals that can re-enter the supply chain.", confidence: medium, evidence_status: illustrative, sources: [applied-insight-editorial]}
+    # supporting -> midstream
+    - {from: logistics-transport, to: processed-materials, exchanged: "inbound material freight", description: "Imported and domestic materials move by sea, rail and truck.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: logistics-transport, to: prime-integration, exchanged: "component and oversized load delivery", description: "Large assemblies need specialised transport to assembly sites.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: logistics-transport, to: sustainment, exchanged: "spare parts distribution", description: "Distribution depots and carriers move parts to users.", confidence: high, evidence_status: documented, sources: [dla]}
+    - {from: workforce, to: castings-forgings, exchanged: "skilled trades", description: "Melt, forge and inspection skills take years to develop.", confidence: high, evidence_status: widely_accepted, sources: [gao]}
+    - {from: workforce, to: prime-integration, exchanged: "assemblers, engineers and cleared staff", description: "Integration depends on skilled and often cleared personnel.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: workforce, to: sustainment, exchanged: "maintainers and technicians", description: "Depots depend on experienced maintainers.", confidence: high, evidence_status: widely_accepted, sources: [gao]}
+    - {from: finance-capital, to: parts-components, exchanged: "working capital and investment", description: "Small suppliers need credit to fund inventory and equipment.", confidence: medium, evidence_status: widely_accepted, sources: [gao]}
+    - {from: finance-capital, to: research-development, exchanged: "venture and private investment", description: "Private capital funds new defense technology companies.", confidence: medium, evidence_status: widely_accepted, sources: [diu]}
+    - {from: cybersecurity, to: parts-components, exchanged: "CUI safeguarding and CMMC compliance", description: "Suppliers handling CUI must implement required security controls.", confidence: high, evidence_status: documented, sources: [dod-cio-cmmc, cmmc-program-rule]}
+    - {from: cybersecurity, to: prime-integration, exchanged: "protection of technical data and flowdown", description: "Primes protect CUI and flow requirements to suppliers.", confidence: high, evidence_status: documented, sources: [acquisition-gov, dod-cio-cmmc]}
+    - {from: cybersecurity, to: software-development, exchanged: "secure development practices", description: "Secure software development reduces supply chain risk.", confidence: high, evidence_status: documented, sources: [nist-ssdf]}
+    - {from: standards-quality, to: parts-components, exchanged: "quality systems and counterfeit prevention", description: "Quality management and counterfeit avoidance standards govern parts supply.", confidence: high, evidence_status: documented, sources: [sae-as9100, sae-as5553]}
+    - {from: standards-quality, to: microelectronics-fabrication, exchanged: "trust and traceability requirements", description: "Trusted supply and traceability rules apply to defense microelectronics.", confidence: medium, evidence_status: widely_accepted, sources: [sae-as5553]}
+    - {from: research-development, to: subsystems, exchanged: "new technologies", description: "Research matures technologies that enter new subsystems.", confidence: high, evidence_status: widely_accepted, sources: [dod-cto]}
+    - {from: research-development, to: energetics-production, exchanged: "new energetic materials and processes", description: "Research centers develop safer and more capable energetics.", confidence: medium, evidence_status: widely_accepted, sources: [crs]}
+    - {from: acquisition-policy, to: prime-integration, exchanged: "contracts, funding and requirements", description: "Government contracts define what is built and how it is protected.", confidence: high, evidence_status: documented, sources: [acquisition-gov]}
+    - {from: acquisition-policy, to: processed-materials, exchanged: "domestic sourcing rules and DPA investment", description: "Specialty metals rules and Defense Production Act investments shape materials supply.", confidence: high, evidence_status: documented, sources: [acquisition-gov, dod-industrial-base-policy]}
+    - {from: industrial-equipment, to: parts-components, exchanged: "machine tools and inspection equipment", description: "Part production relies on machine tools, many imported.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: industrial-equipment, to: castings-forgings, exchanged: "furnaces and presses", description: "Large presses and furnaces are long-lead capital equipment.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: allied-suppliers, to: parts-components, exchanged: "components and co-production", description: "Partner-nation suppliers provide parts on international programs.", confidence: medium, evidence_status: widely_accepted, sources: [crs]}
+    - {from: allied-suppliers, to: energetics-production, exchanged: "energetic materials and precursors", description: "Some energetic materials and precursors are sourced from allies.", confidence: medium, evidence_status: widely_accepted, sources: [crs]}
+
+  strategies:
+    - slug: dual-sourcing
+      name: Second sources and dual sourcing
+      summary: Qualifying more than one supplier for critical materials, parts and subsystems.
+      details:
+        how_it_helps: A second qualified source allows production to continue if one supplier fails, and can add capacity when demand rises.
+        trade_offs: [Qualification takes time and money, Low volumes may not sustain two suppliers, Each source must meet the same quality and security requirements]
+    - slug: strategic-stockpiling
+      name: Strategic stockpiling and buffer inventory
+      summary: Holding reserves of critical materials, long-lead parts and finished munitions.
+      details:
+        how_it_helps: Reserves cover the gap between a disruption and recovery or new production, as the National Defense Stockpile does for strategic materials.
+        trade_offs: [Inventory ties up funding, Materials and munitions can degrade, Needs must be forecast in advance]
+    - slug: supply-chain-mapping
+      name: Supply chain illumination
+      summary: Mapping suppliers below the first tier to find hidden single points of failure and foreign dependencies.
+      details:
+        how_it_helps: Visibility lets program offices and primes act before a sub-tier failure stops production.
+        trade_offs: [Suppliers may be reluctant to share data, Maps go out of date, Collected supplier data must itself be protected]
+    - slug: warm-lines-surge
+      name: Warm production lines and surge capacity
+      summary: Keeping production lines active at low rates and planning for rapid increases in output.
+      details:
+        how_it_helps: Warm lines preserve skills, tooling and suppliers so output can rise faster than restarting a cold line.
+        trade_offs: [Low-rate production costs more per unit, Surge plans depend on sub-tier suppliers also surging, Requires stable funding signals]
+    - slug: multi-year-procurement
+      name: Stable demand signals and multi-year contracting
+      summary: Giving suppliers predictable, longer-term demand through multi-year and advance procurement.
+      details:
+        how_it_helps: Predictable demand encourages suppliers to invest in capacity, workforce and long-lead materials.
+        trade_offs: [Reduces budget flexibility, Requires congressional authority for some contracts, Locks in designs]
+    - slug: allied-production
+      name: Allied and partner co-production
+      summary: Working with trusted partner nations to share production, materials and capacity.
+      details:
+        how_it_helps: Allied sources add capacity and redundancy and strengthen interoperability.
+        trade_offs: [Export control and technology security requirements, Domestic sourcing rules, Coordination complexity]
+    - slug: cyber-hardening-suppliers
+      name: Cybersecurity uplift for suppliers
+      summary: Helping small and mid-sized suppliers protect CUI and recover from cyber incidents.
+      details:
+        how_it_helps: A ransomware attack on one small supplier can halt deliveries; better security and backups reduce that risk across the base.
+        trade_offs: [Compliance costs fall heavily on small firms, Requires sustained effort rather than one-time projects, Shared services must themselves be secured]
+    - slug: workforce-pipelines
+      name: Workforce development pipelines
+      summary: Training and retaining welders, machinists, engineers and other critical skills.
+      details:
+        how_it_helps: Skilled people are often the true constraint on capacity, and training takes years.
+        trade_offs: [Long lead times before trainees are productive, Competition with commercial industries, Clearance processing delays for some roles]

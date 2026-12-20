@@ -1,0 +1,186 @@
+# Tiers and categories of the Defense Industrial Base ecosystem. The DIB is defined by who it serves,
+# not by an industry code, so each category maps only loosely to NAICS. A crosswalk entry means
+# "businesses doing this activity are often classified here"; every listed NAICS industry also serves
+# non-defense customers, so its statistics must never be read as a defense-only total.
+# Crosswalk codes and titles are those in ../taxonomy.yaml (checked against the official 2022 NAICS file).
+table: industry_categories
+items:
+  - slug: prime-contractors
+    name: Prime contractors
+    category: Industrial tiers
+    summary: Companies that hold contracts directly with the government to deliver complete weapon systems or major services, and that manage large supplier networks beneath them.
+    details:
+      role: Primes integrate subsystems from many suppliers into complete platforms, take responsibility for performance and delivery, and flow down contract requirements - including cybersecurity, export control and quality clauses - to their subcontractors.
+      examples: ["Aircraft, ship and vehicle integrators", Missile and space system integrators, Large systems integration and services firms]
+      relationship_to_naics: A prime is identified by its contract role, not its industry. Primes are classified by their main activity, most often aircraft, guided missile, shipbuilding or armored vehicle manufacturing, or engineering services.
+    crosswalk:
+      - {system: NAICS2022, code: "336411", title: Aircraft Manufacturing, note: Includes commercial aircraft makers.}
+      - {system: NAICS2022, code: "336414", title: Guided Missile and Space Vehicle Manufacturing, note: Includes commercial and civil space.}
+      - {system: NAICS2022, code: "336611", title: Ship Building and Repairing, note: Includes commercial shipbuilding and repair.}
+      - {system: NAICS2022, code: "336992", title: "Military Armored Vehicle, Tank, and Tank Component Manufacturing", note: Defense-specific industry.}
+    sources: [cisa-dib-sector, dau, census-naics, applied-insight-editorial]
+    related: ["category:subsystem-suppliers", "control:supplier-flowdown", "facility:final-assembly-plant", "org:lockheed-martin", "org:rtx", "org:general-dynamics", "org:boeing", "org:northrop-grumman", "org:huntington-ingalls"]
+    last_verified: 2026-12-19
+
+  - slug: subsystem-suppliers
+    name: Subsystem suppliers
+    category: Industrial tiers
+    summary: Companies that design and build major subsystems such as engines, radars, landing gear, propulsion plants and mission computers for primes.
+    details:
+      role: Subsystem suppliers, often called tier 1 suppliers, own significant engineering and intellectual property. Their performance and capacity often determine a platform's schedule.
+      examples: [Engine makers, Radar and sensor makers, Landing gear and actuation suppliers, Solid rocket motor producers, Communications and avionics suppliers]
+      relationship_to_naics: Commonly classified in aircraft engine and parts, propulsion unit, search and navigation instrument, or communications equipment manufacturing.
+    crosswalk:
+      - {system: NAICS2022, code: "336412", title: Aircraft Engine and Engine Parts Manufacturing, note: Serves commercial and military engines.}
+      - {system: NAICS2022, code: "336415", title: Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing, note: Rocket motors and engines.}
+      - {system: NAICS2022, code: "334511", title: "Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing", note: Radar, sonar and guidance.}
+      - {system: NAICS2022, code: "334220", title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing, note: Radios and data links.}
+    sources: [cisa-dib-sector, census-naics, applied-insight-editorial]
+    related: ["category:prime-contractors", "category:component-suppliers", "capability:aircraft-engines", "capability:radar-sensors", "org:rtx", "org:l3harris", "org:bae-systems-inc"]
+    last_verified: 2026-12-19
+
+  - slug: component-suppliers
+    name: Component suppliers
+    category: Industrial tiers
+    summary: Firms that make parts and assemblies - castings, forgings, machined parts, circuit boards, valves, bearings and connectors - to a buyer's specification.
+    details:
+      role: Component suppliers convert materials into the parts that subsystems and platforms are built from. Many are mid-sized firms that also serve commercial markets.
+      examples: [Casting and forging houses, Precision machine shops, Printed circuit board assemblers, "Valve, pump and bearing makers", Composite part fabricators]
+      relationship_to_naics: Spread across fabricated metal products, electronic components and aircraft parts manufacturing.
+    crosswalk:
+      - {system: NAICS2022, code: "336413", title: Other Aircraft Parts and Auxiliary Equipment Manufacturing, note: Aerostructures and aircraft parts.}
+      - {system: NAICS2022, code: "3344", title: Semiconductor and Other Electronic Component Manufacturing, note: Electronic components and boards.}
+      - {system: NAICS2022, code: "332", title: Fabricated Metal Product Manufacturing, note: Machined, forged and fabricated parts; mostly commercial.}
+    sources: [census-naics, nist-mep, applied-insight-editorial]
+    related: ["category:subsystem-suppliers", "category:sub-tier-suppliers", "facility:precision-machine-shop", "facility:foundry-forge", "facility:electronics-assembly", "threat:counterfeit-parts"]
+    last_verified: 2026-12-19
+
+  - slug: sub-tier-suppliers
+    name: Sub-tier suppliers
+    category: Industrial tiers
+    summary: The many small firms deep in the supply chain that provide specialised processes, raw parts and services, often without knowing which end program they support.
+    details:
+      role: Sub-tier suppliers perform heat treating, plating, coating, testing, small-part machining and distribution. They are numerous and often small, which makes the base hard to see and vulnerable to financial and cyber shocks.
+      examples: [Heat treaters and platers, Specialty coating shops, Small machine shops, Fastener makers, Electronic parts distributors]
+      relationship_to_naics: Classified across many manufacturing and wholesale industries; most of their output is commercial.
+    crosswalk:
+      - {system: NAICS2022, code: "332", title: Fabricated Metal Product Manufacturing, note: Includes coating, heat treating and machining.}
+      - {system: NAICS2022, code: "3329", title: Other Fabricated Metal Product Manufacturing, note: Valves, bearings and fittings.}
+    sources: [gao, nist-mep, applied-insight-editorial]
+    related: ["category:component-suppliers", "guidance:supply-chain-illumination", "guidance:financial-resilience-small-suppliers", "control:supplier-flowdown", "org:nist-mep-centers", "guidance:cmmc-level-1"]
+    last_verified: 2026-12-19
+
+  - slug: organic-industrial-base
+    name: Organic industrial base
+    category: Government-owned base
+    summary: Government-owned arsenals, depots, ammunition plants and naval shipyards that manufacture, maintain and overhaul military equipment.
+    details:
+      role: The organic industrial base provides capabilities that private industry cannot or will not sustain, such as certain ammunition and energetics production, and heavy maintenance of aircraft, ships, vehicles and missiles. Some sites are government-owned and government-operated; others are government-owned and contractor-operated.
+      examples: [Army arsenals and ammunition plants, Army and Marine Corps depots, Navy public shipyards and fleet readiness centers, Air Force air logistics complexes]
+      relationship_to_naics: Government establishments are mostly excluded from County Business Patterns, so the organic base is largely invisible in standard industry statistics even though its work falls in industries such as ammunition manufacturing and ship repair.
+    crosswalk:
+      - {system: NAICS2022, code: "332993", title: Ammunition (except Small Arms) Manufacturing, note: Contractor-operated plants may be counted; government-operated sites usually are not.}
+      - {system: NAICS2022, code: "336611", title: Ship Building and Repairing, note: Public naval shipyards are excluded from CBP.}
+    sources: [gao, crs, cisa-dib-sector, applied-insight-editorial]
+    related: ["facility:ammunition-plant", "facility:maintenance-depot", "facility:shipyard", "segment:munitions-energetics", "segment:shipbuilding", "category:logistics-sustainment"]
+    last_verified: 2026-12-19
+
+  - slug: materials-processors
+    name: Materials producers and processors
+    category: Industrial tiers
+    summary: Mines, refiners, mills and chemical producers that turn raw resources into the metals, alloys, magnets, composites and energetic materials the base relies on.
+    details:
+      role: Materials processors sit at the bottom of the supply chain. Concentration of processing in few countries is one of the most widely reported industrial base risks.
+      examples: [Specialty steel and titanium mills, Superalloy melters, Rare earth separation and magnet makers, Carbon fiber producers, Energetics precursor producers]
+      relationship_to_naics: Primary metals, mining and chemical manufacturing industries, which are outside this Atlas's core taxonomy. The Atlas links to them through the materials pages and the Chemical and Critical Manufacturing sector relationships.
+    crosswalk:
+      - {system: NAICS2022, code: "332", title: Fabricated Metal Product Manufacturing, note: Downstream forming of processed metals; primary metal production is classified elsewhere.}
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["material:rare-earth-elements", "material:titanium", "material:specialty-steel", "material:energetic-materials", "sector:chemical", "sector:critical-manufacturing", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: defense-services
+    name: Defense services
+    category: Services
+    summary: Firms that provide engineering, technical assistance, program support, training and professional services to defense organizations.
+    details:
+      role: Services firms support program offices and operational units, often working on government networks or with large volumes of controlled unclassified information.
+      examples: [Systems engineering and technical assistance, Program management support, Training and simulation, Logistics analysis]
+      relationship_to_naics: Mostly classified in professional, scientific and technical services, particularly engineering services.
+    crosswalk:
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Common classification for defense engineering support.}
+      - {system: NAICS2022, code: "541", title: "Professional, Scientific, and Technical Services", note: Parent sector of most services work.}
+    sources: [usaspending, census-naics, applied-insight-editorial]
+    related: ["segment:sustainment-services", "category:software-it-providers", "guidance:cui-basics", "regulation:dfars-252-204-7012", "org:leidos"]
+    last_verified: 2026-12-19
+
+  - slug: research-institutions
+    name: Research institutions, FFRDCs and UARCs
+    category: Research and innovation
+    summary: Government laboratories, federally funded research and development centers, university affiliated research centers and universities that perform defense research.
+    details:
+      role: These institutions conduct basic and applied research, provide independent technical advice to government and help mature technologies for transition to industry.
+      examples: [Federally funded research and development centers, University affiliated research centers, Service and defense laboratories, University research groups]
+      relationship_to_naics: Nonprofit and private research organizations are classified in scientific research and development services; government laboratories are generally outside business statistics.
+    crosswalk:
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: Includes commercial research.}
+      - {system: NAICS2022, code: "5417", title: Scientific Research and Development Services, note: Parent industry group.}
+    sources: [dod-cto, darpa, openalex, applied-insight-editorial]
+    related: ["org:mitre", "org:rand", "org:aerospace-corporation", "org:mit-lincoln-laboratory", "org:jhu-apl", "org:darpa", "facility:research-laboratory", "threat:foreign-influence-elicitation"]
+    last_verified: 2026-12-19
+
+  - slug: software-it-providers
+    name: Software and IT providers
+    category: Services
+    summary: Companies that develop mission and enterprise software, operate IT and cloud services and provide cybersecurity services to defense customers and contractors.
+    details:
+      role: Software increasingly determines system capability. IT and managed service providers also hold privileged access to many contractors' networks, which makes their security important to the whole base.
+      examples: [Mission software developers, Cloud service providers, Managed service and security providers, Enterprise IT integrators]
+      relationship_to_naics: Mostly classified in computer systems design and related services, within professional, scientific and technical services.
+    crosswalk:
+      - {system: NAICS2022, code: "541", title: "Professional, Scientific, and Technical Services", note: Includes computer systems design and related services.}
+    sources: [dod-cio-cmmc, fedramp, applied-insight-editorial]
+    related: ["capability:command-control-software", "guidance:external-service-providers", "threat:managed-service-provider-compromise", "control:external-service-provider-oversight", "regulation:fedramp-equivalency", "sector:information-technology"]
+    last_verified: 2026-12-19
+
+  - slug: innovative-small-businesses
+    name: Innovative small businesses and new entrants
+    category: Research and innovation
+    summary: Start-ups and small firms bringing commercial technology and new approaches to defense, often through prototype agreements and small business research programs.
+    details:
+      role: New entrants broaden the supplier base and bring commercial innovation, but face hurdles in contracting, security clearances, compliance and the transition from prototype to production.
+      examples: [Venture-backed defense technology firms, SBIR and STTR awardees, Commercial firms adapting dual-use products]
+      relationship_to_naics: Classified by their main activity, often research and development services or electronics manufacturing.
+    crosswalk:
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: Common for research-stage firms.}
+    sources: [sbir, diu, applied-insight-editorial]
+    related: ["org:diu", "org:sba", "guidance:dual-use-commercial-base", "guidance:financial-resilience-small-suppliers", "capability:uncrewed-systems"]
+    last_verified: 2026-12-19
+
+  - slug: logistics-sustainment
+    name: Logistics and sustainment
+    category: Services
+    summary: The organizations that store, distribute, maintain and supply spare parts for military equipment throughout its service life.
+    details:
+      role: Logistics and sustainment keep fielded systems available. They include government supply agencies, depots, contractor logistics support and commercial carriers.
+      examples: [Spare parts supply and distribution, Contractor logistics support, "Maintenance, repair and overhaul", Transportation and storage]
+      relationship_to_naics: Spread across engineering services, repair and maintenance, wholesale trade and transportation industries, many outside this Atlas's core taxonomy.
+    crosswalk:
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Logistics engineering and support analysis.}
+    sources: [dla, gao, applied-insight-editorial]
+    related: ["org:dla", "facility:distribution-depot", "facility:maintenance-depot", "category:organic-industrial-base", "sector:transportation-systems", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: test-evaluation
+    name: Test and evaluation
+    category: Research and innovation
+    summary: Ranges, laboratories and organizations that test systems to verify performance, safety and suitability before and after fielding.
+    details:
+      role: Test and evaluation provides evidence for acquisition decisions. Test infrastructure is costly and shared across programs, so its capacity can limit development speed.
+      examples: [Open-air ranges, Wind tunnels and propulsion test facilities, Environmental and electromagnetic test laboratories, Software and cyber test environments]
+      relationship_to_naics: Commercial test laboratories are classified in architectural, engineering and related services; government ranges are outside business statistics.
+    crosswalk:
+      - {system: NAICS2022, code: "5413", title: "Architectural, Engineering, and Related Services", note: Includes testing laboratories.}
+    sources: [dod-cto, gao, applied-insight-editorial]
+    related: ["facility:test-range", "facility:research-laboratory", "capability:hypersonic-systems", "safety:range-safety", "technology:test-instrumentation"]
+    last_verified: 2026-12-19

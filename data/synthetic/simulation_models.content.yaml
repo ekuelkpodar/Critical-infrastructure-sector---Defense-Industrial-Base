@@ -1,0 +1,90 @@
+table: simulation_models
+items:
+  - slug: supply-disruption
+    name: Sole-source component interruption (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional sub-tier supplier that is the main source of a critical component loses part of its output for an uncertain time. Compare how reserve inventory, a qualified second source, surge capacity and rehearsed recovery plans change how much downstream demand is still met.
+    details:
+      method: "Monte Carlo simulation over a daily inventory balance. Each run draws the interruption start, the share of the primary source's output lost and its duration from probability distributions, together with daily demand from the fictional integrator, then tracks component inventory, deliveries and unmet demand."
+      scenario: "A fictional component (for example a machined housing or a circuit card) is supplied mainly by one fictional sub-tier firm. An unspecified event - equipment failure, a cyber incident, a quality hold - interrupts part of that firm's production. No real supplier, program, component or event is represented."
+      levers:
+        - "Reserve inventory held by the buyer, in days of average demand"
+        - "Share of supply already coming from a qualified, unaffected second source"
+        - "Surge capacity the second source can add while the primary is impaired (mobilizes after three days)"
+        - "Recovery planning maturity, which shortens the interruption by up to 40% when fully rehearsed"
+        - "Normal capacity margin above average demand, which lets the reserve be rebuilt"
+      assumptions:
+        - One fictional component and one aggregate downstream customer; daily demand varies randomly around a constant mean of 100 abstract units.
+        - Interruption durations are lognormally distributed; output ramps back linearly over a period equal to a quarter of the interruption.
+        - The interruption affects only the primary source; the second source is unaffected.
+        - Production first meets demand and then rebuilds the reserve up to its target.
+        - "Synthetic and illustrative: no prices, no real suppliers, programs or quantities - all quantities are abstract units."
+      outputs: [Service level (share of demand met), "Inventory, supply and unmet demand trajectories with 5th-95th percentile band", Days with a shortage, Probability of any shortage, Total unmet demand, Drawn interruption length]
+      limitations: "Illustrative only. Real defense supply chains involve qualification time, contracts, priorities and allocations under the Defense Production Act, substitution and logistics that are not modelled. Results describe a fictional system, not any real program or supplier."
+    sources: [applied-insight-synthetic]
+    related: ["RELATED_TO guidance:sole-source-mitigation", "RELATED_TO guidance:inventory-stockpile-strategy", "RELATED_TO category:sub-tier-suppliers", "RELATED_TO course:supply-chain-resilience"]
+    last_verified: 2026-12-19
+  - slug: inventory-dynamics
+    name: Munitions demand surge and the bullwhip effect (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of a fictional munitions supply line shows how a sudden step up in demand, combined with production and delivery delays, makes orders overshoot and inventory swing - and how ordering policy that accounts for orders already in the pipeline damps the swings.
+    details:
+      method: "System dynamics: two stocks - on-hand inventory and the supply line of orders placed but not yet delivered - integrated with a fixed quarter-day time step. Orders follow an anchor-and-adjust rule: a smoothed demand forecast plus corrections for the inventory gap and, optionally, the supply-line gap."
+      scenario: "A fictional depot draws a fictional round type from a fictional producer. On a chosen day, demand rises (or falls) by a set percentage and stays at the new level. Orders take a fixed delay to be produced and delivered. No real munition, program, stockpile or production rate is represented."
+      levers:
+        - "Attention paid to orders already placed (supply-line weight) - the main damper of the bullwhip effect"
+        - "Time taken to correct an inventory gap"
+        - "Desired inventory cover, in days of demand"
+        - "Delivery (production and shipping) delay"
+      assumptions:
+        - Deterministic; a single step change in demand from a base of 100 abstract units per day.
+        - Orders arrive after a fixed average delivery delay.
+        - The demand forecast is exponentially smoothed over a set number of days.
+        - The planner corrects a fraction of the inventory gap each day and may or may not account for the supply line.
+        - "Synthetic and illustrative: quantities are abstract units, not real munitions quantities."
+      outputs: [Inventory over time, Orders placed versus demand, Order amplification (peak order change divided by demand change), Peak-to-trough inventory swing, Unmet demand]
+      limitations: "A teaching model of the bullwhip effect, not a forecast. Real munitions production involves long-lead materials, energetics capacity, qualification, safety limits and multi-year contracts that are not modelled."
+    sources: [applied-insight-synthetic]
+    related: ["RELATED_TO guidance:surge-capacity", "RELATED_TO segment:munitions-energetics", "RELATED_TO course:supply-chain-resilience"]
+    last_verified: 2026-12-19
+  - slug: network-redundancy
+    name: Multi-tier supplier network redundancy (network science)
+    category: Network science
+    summary: A randomly generated fictional four-tier supplier network - raw material suppliers, component makers, subsystem integrators and prime integrators - in which links are interrupted at random. Compare a baseline network with one that has added second sources and see how many primes keep at least one supply path.
+    details:
+      method: "Graph analysis with random link failures (percolation). For each failure level, a share of links is removed at random and reachability from any first-tier supplier to each final node is evaluated across many trials. The baseline and redundant networks share the same random backbone; the redundant one adds extra links."
+      scenario: "A fictional, multi-tier industrial network: raw material suppliers feed component makers, which feed subsystem integrators, which feed prime integrators. Added redundancy represents qualifying additional sources at each tier. The network is generated from the random seed and resembles no real supply chain."
+      levers:
+        - "Added redundancy - the probability of an extra (second-source) link per node"
+      assumptions:
+        - Each node has at least one upstream source; added links are drawn at random from the tier above.
+        - Failures are random and independent. The model never ranks, searches for or optimises which links or suppliers to remove.
+        - A final node is served if any path from any first-tier supplier remains.
+        - "Synthetic: node counts are adjustable, and node names are generic labels."
+      outputs: [Share of final nodes still served versus share of links interrupted, Comparison of baseline and added-redundancy networks, "Improvement at 30% link interruption (percentage points)", Network diagram]
+      limitations: "Connectivity only; capacities, lead times, qualification and flows are not modelled. Not a map of any real program's suppliers."
+    sources: [applied-insight-synthetic]
+    related: ["RELATED_TO guidance:supply-chain-illumination", "RELATED_TO guidance:sole-source-mitigation", "RELATED_TO category:prime-contractors", "RELATED_TO category:component-suppliers", "RELATED_TO course:knowledge-graph-literacy"]
+    last_verified: 2026-12-19
+  - slug: recovery-queue
+    name: Depot repair backlog recovery (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: After an outage, a fictional depot repair line works through a backlog of items awaiting repair. Explore how the number of repair crews, workforce availability after the outage and temporary surge crews affect how quickly the backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): repair work orders arrive at random, wait for one of a limited number of crews, and are processed; an outage halts all processing for a set period. Results are averaged over many replications."
+      scenario: "A fictional maintenance depot repairs fictional components. An unspecified outage - a utility failure, an IT or OT incident, severe weather - stops work for some days. Afterwards the line restarts, possibly with fewer available staff and possibly with extra crews brought in. No real depot, system or workload is represented."
+      levers:
+        - "Extra crews added during recovery"
+        - "Workforce availability after the outage"
+        - "Number of crews in normal operation"
+      assumptions:
+        - Exponential inter-arrival and repair times.
+        - Workforce availability scales the number of crews after the outage.
+        - First-in, first-out processing; every work order needs one crew.
+        - The backlog counts as cleared when it returns to its normal pre-outage level.
+        - "Synthetic and illustrative: work orders are abstract units."
+      outputs: [Backlog over time with percentile band, Average and 95th percentile waiting time, Peak backlog, Days to clear the backlog after the outage, Share of replications that clear within the horizon, Normal crew utilisation]
+      limitations: "A queueing illustration; it does not represent any real depot schedule, priorities, parts availability or repair capability."
+    sources: [applied-insight-synthetic]
+    related: ["RELATED_TO facility:maintenance-depot", "RELATED_TO guidance:continuity-of-operations", "RELATED_TO segment:sustainment-services", "RELATED_TO guidance:workforce-resilience"]
+    last_verified: 2026-12-19

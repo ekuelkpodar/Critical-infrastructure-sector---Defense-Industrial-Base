@@ -1,0 +1,594 @@
+# Publicly documented organizations in and around the Defense Industrial Base. Profiles contain only
+# name, official website, headquarters country, organization type and broad, publicly described mission
+# areas or business lines. No financial figures, employee counts, rankings, contract values, facility
+# locations, and no commentary on any organization's security or safety posture. `parent` is set only
+# where the relationship is certain and the parent is also listed here.
+table: organizations
+sources:
+  - slug: organization-public-websites
+    name: Organizations' own public websites
+    publisher: Respective organizations
+    url: null
+    license: Facts summarised; no content reproduced
+    access_method: manual
+    notes: Name, website, headquarters country and broad business lines or mission areas as publicly described by each organization. No financial figures are stored; those are to be ingested from SEC EDGAR or other official sources with provenance.
+items:
+  # ---- Federal government ---------------------------------------------------------------------
+  - slug: ousd-as
+    name: Office of the Under Secretary of Defense for Acquisition and Sustainment
+    category: Government
+    summary: The Department of Defense office responsible for acquisition, sustainment, the industrial base, logistics and related policy.
+    website: https://www.acq.osd.mil
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Defense acquisition policy, Sustainment and logistics, Industrial base oversight]
+      research_areas: [Acquisition policy and workforce, Industrial base policy, Logistics and materiel readiness, Contracting policy]
+      educational_resources: ["https://www.acq.osd.mil"]
+    sources: [dod-industrial-base-policy, organization-public-websites]
+    related: ["org:industrial-base-policy", "org:dcma", "org:dla", "org:dau", "sector:government-services-and-facilities"]
+    last_verified: 2026-12-19
+
+  - slug: industrial-base-policy
+    name: Office of the Assistant Secretary of Defense for Industrial Base Policy
+    category: Government
+    summary: The DoD office that assesses and strengthens the defense industrial base, including Defense Production Act investments and industrial base analysis.
+    website: https://www.businessdefense.gov
+    hq_country: United States
+    org_type: Federal agency
+    parent: ousd-as
+    details:
+      industry_categories: [Industrial base analysis and assessment, Industrial base investment]
+      research_areas: [Supply chain resilience, Critical materials, Defense Production Act Title III investments, Small business programs, Foreign investment review support]
+      educational_resources: ["https://www.businessdefense.gov"]
+    sources: [dod-industrial-base-policy]
+    related: ["org:ousd-as", "regulation:defense-production-act", "guidance:supply-chain-illumination", "material:rare-earth-elements", "sector:government-services-and-facilities"]
+    last_verified: 2026-12-19
+
+  - slug: dod-cio
+    name: DoD Chief Information Officer
+    category: Government
+    summary: The principal adviser to the Secretary of Defense on information technology and cybersecurity, and the owner of the CMMC program.
+    website: https://dodcio.defense.gov
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Cybersecurity policy, Information technology policy]
+      research_areas: [CMMC program management, DIB cybersecurity program, Zero trust, Enterprise IT and cloud]
+      educational_resources: ["https://dodcio.defense.gov/CMMC/"]
+    sources: [dod-cio-cmmc]
+    related: ["guidance:cmmc-overview", "regulation:cmmc-program-rule", "org:cyber-ab", "org:dc3", "org:dcma"]
+    last_verified: 2026-12-19
+
+  - slug: dcsa
+    name: Defense Counterintelligence and Security Agency
+    category: Government
+    summary: The DoD agency that conducts most federal background investigations, oversees cleared industry under the National Industrial Security Program and provides counterintelligence support to industry.
+    website: https://www.dcsa.mil
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Personnel security, Industrial security, Counterintelligence]
+      research_areas: [Background investigations and vetting, National Industrial Security Program oversight, Counterintelligence and insider threat support, CUI program support, Security training through its Center for Development of Security Excellence]
+      educational_resources: ["https://www.dcsa.mil"]
+    sources: [dcsa]
+    related: ["regulation:nispom", "guidance:facility-security-clearance", "guidance:personnel-security", "threat:insider-threat", "control:personnel-screening"]
+    last_verified: 2026-12-19
+
+  - slug: dcma
+    name: Defense Contract Management Agency
+    category: Government
+    summary: The DoD agency that oversees contractor performance, quality and contract compliance, and whose assessment center conducts government cybersecurity assessments of contractors.
+    website: https://www.dcma.mil
+    hq_country: United States
+    org_type: Federal agency
+    parent: ousd-as
+    details:
+      industry_categories: [Contract administration, Quality assurance, Industrial analysis]
+      research_areas: [Contract administration services, Quality assurance, Cybersecurity assessments of contractors, Industrial base analysis]
+      educational_resources: ["https://www.dcma.mil"]
+    sources: [dcma]
+    related: ["org:ousd-as", "guidance:cmmc-level-3", "control:security-assessment", "regulation:dfars-252-204-7019-7020", "category:prime-contractors"]
+    last_verified: 2026-12-19
+
+  - slug: dla
+    name: Defense Logistics Agency
+    category: Government
+    summary: The DoD combat support agency that manages the global supply chain for the military services, and administers the National Defense Stockpile through DLA Strategic Materials.
+    website: https://www.dla.mil
+    hq_country: United States
+    org_type: Federal agency
+    parent: ousd-as
+    details:
+      industry_categories: [Logistics and supply, Strategic materials]
+      research_areas: [Spare parts and consumables supply, Fuel and energy support, Distribution, Disposition, National Defense Stockpile]
+      educational_resources: ["https://www.dla.mil/Strategic-Materials/"]
+    sources: [dla, dla-strategic-materials]
+    related: ["org:ousd-as", "category:logistics-sustainment", "facility:distribution-depot", "guidance:inventory-stockpile-strategy", "material:rare-earth-elements"]
+    last_verified: 2026-12-19
+
+  - slug: darpa
+    name: Defense Advanced Research Projects Agency
+    category: Government
+    summary: The DoD research agency that funds high-risk, high-reward research to create breakthrough technologies for national security.
+    website: https://www.darpa.mil
+    hq_country: United States
+    org_type: Federal agency
+    parent: ousd-re
+    details:
+      industry_categories: [Advanced research funding]
+      research_areas: [Microelectronics, Biological technologies, Information innovation, Strategic technologies, Tactical technologies, Defense sciences]
+      educational_resources: ["https://www.darpa.mil"]
+    sources: [darpa]
+    related: ["org:ousd-re", "category:research-institutions", "facility:research-laboratory", "technology:quantum-science"]
+    last_verified: 2026-12-19
+
+  - slug: diu
+    name: Defense Innovation Unit
+    category: Government
+    summary: A DoD organization that accelerates adoption of commercial technology by the military, mainly through prototype agreements with commercial and non-traditional companies.
+    website: https://www.diu.mil
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Commercial technology adoption]
+      research_areas: [Autonomy, Artificial intelligence, Space, Energy, Human systems, Cyber and telecommunications]
+      educational_resources: ["https://www.diu.mil"]
+    sources: [diu]
+    related: ["category:innovative-small-businesses", "capability:uncrewed-systems", "guidance:dual-use-commercial-base", "technology:trusted-ai-autonomy"]
+    last_verified: 2026-12-19
+
+  - slug: ousd-re
+    name: Office of the Under Secretary of Defense for Research and Engineering
+    category: Government
+    summary: The DoD office responsible for research and engineering strategy, which publishes the critical technology areas and oversees science and technology programs.
+    website: https://www.cto.mil
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Science and technology policy, Research and engineering]
+      research_areas: [Critical technology areas, Science and technology strategy, Prototyping and experimentation, Research security]
+      educational_resources: ["https://www.cto.mil"]
+    sources: [dod-cto]
+    related: ["org:darpa", "technology:hypersonics", "technology:microelectronics-tech", "technology:biotechnology", "category:research-institutions"]
+    last_verified: 2026-12-19
+
+  - slug: dc3
+    name: DoD Cyber Crime Center
+    category: Government
+    summary: A DoD center that provides digital forensics, cyber training and the DIB Collaborative Information Sharing Environment, and receives mandatory cyber incident reports from defense contractors.
+    website: https://www.dc3.mil
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Cyber threat information sharing, Digital forensics]
+      research_areas: [DIB cybersecurity information sharing, Cyber incident report analysis, Digital and multimedia forensics, Vulnerability disclosure, Cyber training]
+      educational_resources: ["https://www.dc3.mil"]
+    sources: [dc3, dibnet]
+    related: ["control:dfars-incident-reporting", "regulation:dfars-252-204-7012", "course:incident-reporting", "org:dod-cio"]
+    last_verified: 2026-12-19
+
+  - slug: nsa-ccc
+    name: NSA Cybersecurity Collaboration Center
+    category: Government
+    summary: The National Security Agency's center for partnering with industry on cybersecurity, which offers no-cost cybersecurity services to qualifying defense contractors.
+    website: https://www.nsa.gov/About/Cybersecurity-Collaboration-Center/
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Cybersecurity partnership]
+      research_areas: [Threat intelligence sharing with industry, DIB cybersecurity services such as protective DNS, Cybersecurity advisories and guidance]
+      educational_resources: ["https://www.nsa.gov/About/Cybersecurity-Collaboration-Center/"]
+    sources: [nsa-ccc]
+    related: ["threat:state-sponsored-espionage", "org:dc3", "org:cisa", "control:boundary-protection"]
+    last_verified: 2026-12-19
+
+  - slug: cisa
+    name: Cybersecurity and Infrastructure Security Agency
+    category: Government
+    summary: The federal agency that leads national efforts to understand and reduce risk to cyber and physical infrastructure across all sixteen critical infrastructure sectors. DoD, not CISA, is the Sector Risk Management Agency for the Defense Industrial Base.
+    website: https://www.cisa.gov
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Critical infrastructure security and resilience, Cybersecurity guidance]
+      research_areas: [Cross-sector cybersecurity performance goals, Cybersecurity advisories, Ransomware guidance, Critical infrastructure partnerships]
+      educational_resources: ["https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/defense-industrial-base-sector", "https://www.cisa.gov/stopransomware"]
+    sources: [cisa-sectors, cisa-dib-sector, cisa-cpg]
+    related: ["sector:defense-industrial-base", "threat:ransomware", "regulation:nist-csf-2", "incident:moveit-mass-exploitation"]
+    last_verified: 2026-12-19
+
+  - slug: nist
+    name: National Institute of Standards and Technology
+    category: Government
+    summary: The Department of Commerce agency that develops measurement science and standards, including the cybersecurity publications on which DIB requirements are based.
+    website: https://www.nist.gov
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Standards and measurement, Cybersecurity standards]
+      research_areas: [SP 800-171 and SP 800-172 for CUI protection, Cybersecurity Framework, Supply chain risk management guidance, Manufacturing extension]
+      educational_resources: ["https://csrc.nist.gov/pubs/sp/800/171/r3/final", "https://www.nist.gov/cyberframework"]
+    sources: [nist-sp-800-171r3, nist-csf-2, nist-mep]
+    related: ["regulation:nist-sp-800-171r2", "regulation:nist-sp-800-171r3", "regulation:nist-csf-2", "regulation:nist-sp-800-161", "org:nist-mep-centers"]
+    last_verified: 2026-12-19
+
+  - slug: ddtc
+    name: Directorate of Defense Trade Controls
+    category: Government
+    summary: The Department of State office that administers the International Traffic in Arms Regulations, which control the export of defense articles, services and technical data.
+    website: https://www.pmddtc.state.gov
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Export controls]
+      research_areas: [ITAR registration and licensing, United States Munitions List, Compliance and enforcement]
+      educational_resources: ["https://www.pmddtc.state.gov"]
+    sources: [ddtc]
+    related: ["regulation:itar", "course:export-controls-basics", "incident:insider-export-violation-lessons"]
+    last_verified: 2026-12-19
+
+  - slug: bis
+    name: Bureau of Industry and Security
+    category: Government
+    summary: The Department of Commerce bureau that administers the Export Administration Regulations for dual-use and certain military items, and conducts industrial base assessments.
+    website: https://www.bis.gov
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Export controls, Industrial base assessment]
+      research_areas: [Export Administration Regulations, Commerce Control List, Entity List, Defense industrial base surveys and assessments]
+      educational_resources: ["https://www.bis.gov"]
+    sources: [bis]
+    related: ["regulation:ear", "course:export-controls-basics", "org:ddtc"]
+    last_verified: 2026-12-19
+
+  - slug: cfius
+    name: Committee on Foreign Investment in the United States
+    category: Government
+    summary: An interagency committee chaired by the Secretary of the Treasury that reviews certain foreign investments in U.S. businesses for national security risk, including defense suppliers.
+    website: https://home.treasury.gov/policy-issues/international/the-committee-on-foreign-investment-in-the-united-states-cfius
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Foreign investment review]
+      research_areas: [Covered transaction reviews, Critical technology and infrastructure businesses, Mitigation agreements]
+      educational_resources: ["https://home.treasury.gov/policy-issues/international/the-committee-on-foreign-investment-in-the-united-states-cfius"]
+    sources: [cfius]
+    related: ["regulation:cfius-firrma", "guidance:allied-industrial-cooperation"]
+    last_verified: 2026-12-19
+
+  - slug: gao
+    name: U.S. Government Accountability Office
+    category: Government
+    summary: The independent, nonpartisan agency that audits and evaluates federal programs for Congress, and publishes many reports on defense acquisition and the industrial base.
+    website: https://www.gao.gov
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Audit and evaluation]
+      research_areas: [Weapon system acquisition assessments, Industrial base and supply chain reviews, Defense cybersecurity oversight, Depot maintenance and sustainment]
+      educational_resources: ["https://www.gao.gov"]
+    sources: [gao]
+    related: ["course:defense-acquisition-basics", "category:organic-industrial-base", "segment:shipbuilding"]
+    last_verified: 2026-12-19
+
+  - slug: sba
+    name: U.S. Small Business Administration
+    category: Government
+    summary: The federal agency that supports small businesses and coordinates the government-wide SBIR and STTR research programs.
+    website: https://www.sba.gov
+    hq_country: United States
+    org_type: Federal agency
+    details:
+      industry_categories: [Small business support, Small business research funding]
+      research_areas: [SBIR and STTR program coordination, Small business contracting programs, Access to capital]
+      educational_resources: ["https://www.sbir.gov"]
+    sources: [sbir]
+    related: ["category:innovative-small-businesses", "guidance:financial-resilience-small-suppliers"]
+    last_verified: 2026-12-19
+
+  - slug: dau
+    name: Defense Acquisition University
+    category: Government
+    summary: The DoD corporate university that trains the defense acquisition workforce and publishes acquisition reference material for government and industry.
+    website: https://www.dau.edu
+    hq_country: United States
+    org_type: Federal agency
+    parent: ousd-as
+    details:
+      industry_categories: [Acquisition workforce education]
+      research_areas: ["Acquisition, contracting and program management training", Acquisition reference guides and glossary]
+      educational_resources: ["https://www.dau.edu"]
+    sources: [dau]
+    related: ["org:ousd-as", "course:defense-acquisition-basics", "course:reading-procurement-data"]
+    last_verified: 2026-12-19
+
+  # ---- Ecosystem bodies -------------------------------------------------------------------------
+  - slug: cyber-ab
+    name: The Cyber AB
+    category: Ecosystem body
+    summary: The nonprofit accreditation body for the CMMC ecosystem, which authorizes and accredits CMMC third-party assessment organizations under DoD oversight.
+    website: https://cyberab.org
+    hq_country: United States
+    org_type: Accreditation body
+    details:
+      industry_categories: [CMMC accreditation]
+      research_areas: [Accreditation of certified third-party assessment organizations, Ecosystem marketplace, Code of professional conduct]
+      educational_resources: ["https://cyberab.org"]
+    sources: [cyber-ab, cmmc-program-rule]
+    related: ["guidance:cmmc-ecosystem-roles", "guidance:cmmc-assessment-process", "org:dod-cio"]
+    last_verified: 2026-12-19
+
+  - slug: ndia
+    name: National Defense Industrial Association
+    category: Ecosystem body
+    summary: A nonprofit association of defense industry companies and individuals that convenes government and industry and publishes industrial base analysis.
+    website: https://www.ndia.org
+    hq_country: United States
+    org_type: Industry association
+    details:
+      industry_categories: [Industry association]
+      research_areas: [Industrial base health reporting, Policy engagement, Conferences and divisions by technology area]
+      educational_resources: ["https://www.ndia.org"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "category:sub-tier-suppliers", "org:aia"]
+    last_verified: 2026-12-19
+
+  - slug: aia
+    name: Aerospace Industries Association
+    category: Ecosystem body
+    summary: A trade association representing U.S. aerospace and defense manufacturers and suppliers.
+    website: https://www.aia-aerospace.org
+    hq_country: United States
+    org_type: Industry association
+    details:
+      industry_categories: [Industry association]
+      research_areas: [Aerospace and defense policy, Industry standards activities, Workforce initiatives]
+      educational_resources: ["https://www.aia-aerospace.org"]
+    sources: [organization-public-websites]
+    related: ["segment:aerospace", "org:ndia"]
+    last_verified: 2026-12-19
+
+  - slug: nist-mep-centers
+    name: NIST Manufacturing Extension Partnership centers
+    category: Ecosystem body
+    summary: A national network of centers, one or more in every state and Puerto Rico, that help small and medium-sized manufacturers, including with cybersecurity and supply chain needs.
+    website: https://www.nist.gov/mep
+    hq_country: United States
+    org_type: Federal agency
+    parent: nist
+    details:
+      industry_categories: [Manufacturing extension services]
+      research_areas: [Small manufacturer cybersecurity assistance, Supply chain optimization, Workforce and technology adoption]
+      educational_resources: ["https://www.nist.gov/mep"]
+    sources: [nist-mep]
+    related: ["org:nist", "category:sub-tier-suppliers", "facility:precision-machine-shop", "guidance:financial-resilience-small-suppliers"]
+    last_verified: 2026-12-19
+
+  # ---- Research centers ---------------------------------------------------------------------------
+  - slug: mitre
+    name: The MITRE Corporation
+    category: Research
+    summary: A not-for-profit organization that operates several federally funded research and development centers and maintains public cybersecurity knowledge bases such as ATT&CK.
+    website: https://www.mitre.org
+    hq_country: United States
+    org_type: FFRDC or UARC
+    details:
+      industry_categories: [Federally funded research and development centers]
+      research_areas: [Systems engineering, Cybersecurity knowledge bases, Acquisition support, Aviation and homeland security research]
+      educational_resources: ["https://attack.mitre.org"]
+    sources: [mitre-attack, organization-public-websites]
+    related: ["category:research-institutions", "threat:state-sponsored-espionage"]
+    last_verified: 2026-12-19
+
+  - slug: rand
+    name: RAND Corporation
+    category: Research
+    summary: A nonprofit research organization that operates federally funded research and development centers and publishes public policy research, including on defense acquisition and the industrial base.
+    website: https://www.rand.org
+    hq_country: United States
+    org_type: FFRDC or UARC
+    details:
+      industry_categories: [Policy research, Federally funded research and development centers]
+      research_areas: [Defense acquisition and industrial base policy, Logistics and readiness, Workforce research]
+      educational_resources: ["https://www.rand.org"]
+    sources: [organization-public-websites]
+    related: ["category:research-institutions", "course:industrial-base-economics"]
+    last_verified: 2026-12-19
+
+  - slug: aerospace-corporation
+    name: The Aerospace Corporation
+    category: Research
+    summary: A nonprofit corporation that operates a federally funded research and development center supporting national security space programs.
+    website: https://aerospace.org
+    hq_country: United States
+    org_type: FFRDC or UARC
+    details:
+      industry_categories: [Federally funded research and development centers]
+      research_areas: [Space systems engineering, Launch mission assurance, Space architecture analysis]
+      educational_resources: ["https://aerospace.org"]
+    sources: [organization-public-websites]
+    related: ["capability:satellites", "capability:space-launch", "category:research-institutions", "technology:space-technology"]
+    last_verified: 2026-12-19
+
+  - slug: mit-lincoln-laboratory
+    name: MIT Lincoln Laboratory
+    category: Research
+    summary: A federally funded research and development center operated by the Massachusetts Institute of Technology that develops advanced technology for national security.
+    website: https://www.ll.mit.edu
+    hq_country: United States
+    org_type: FFRDC or UARC
+    details:
+      industry_categories: [Federally funded research and development centers]
+      research_areas: [Air and missile defense technology, Space systems, Communications, Cyber security and information sciences, Advanced electronics]
+      educational_resources: ["https://www.ll.mit.edu"]
+    sources: [organization-public-websites]
+    related: ["category:research-institutions", "capability:radar-sensors", "facility:research-laboratory"]
+    last_verified: 2026-12-19
+
+  - slug: jhu-apl
+    name: Johns Hopkins University Applied Physics Laboratory
+    category: Research
+    summary: A not-for-profit university affiliated research center within Johns Hopkins University that conducts research and engineering for national security and space.
+    website: https://www.jhuapl.edu
+    hq_country: United States
+    org_type: FFRDC or UARC
+    details:
+      industry_categories: [University affiliated research centers]
+      research_areas: [Air and missile defense, Undersea warfare, Space exploration, Hypersonics, Cyber operations]
+      educational_resources: ["https://www.jhuapl.edu"]
+    sources: [organization-public-websites]
+    related: ["category:research-institutions", "capability:missile-defense", "capability:hypersonic-systems"]
+    last_verified: 2026-12-19
+
+  # ---- Public companies (public information only) --------------------------------------------------
+  - slug: lockheed-martin
+    name: Lockheed Martin Corporation
+    category: Public company
+    summary: A publicly traded aerospace and defense company. It describes its business in aeronautics, missiles and fire control, rotary and mission systems, and space.
+    website: https://www.lockheedmartin.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Aerospace, Missiles, Space]
+      product_families: [Combat aircraft, Missiles and fire control systems, Rotorcraft and mission systems, Space systems]
+      educational_resources: ["https://www.lockheedmartin.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "capability:combat-aircraft", "capability:tactical-missiles", "capability:rotorcraft", "capability:satellites", "segment:aerospace"]
+    last_verified: 2026-12-19
+
+  - slug: rtx
+    name: RTX Corporation
+    category: Public company
+    summary: A publicly traded aerospace and defense company whose businesses include Collins Aerospace, Pratt & Whitney and Raytheon.
+    website: https://www.rtx.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Subsystem supplier, Aerospace, Missiles and sensors]
+      product_families: [Aircraft engines, Avionics and aerospace systems, Missiles and air defense systems, Radars and sensors]
+      educational_resources: ["https://www.rtx.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "category:subsystem-suppliers", "capability:aircraft-engines", "capability:missile-defense", "capability:radar-sensors"]
+    last_verified: 2026-12-19
+
+  - slug: general-dynamics
+    name: General Dynamics Corporation
+    category: Public company
+    summary: A publicly traded aerospace and defense company with business lines in business aviation, marine systems, combat systems and technologies.
+    website: https://www.gd.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Shipbuilding, Ground systems, Information technology]
+      product_families: [Submarines and surface ships, Armored combat vehicles, Munitions, Business jets, Information technology and mission systems]
+      educational_resources: ["https://www.gd.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "capability:submarines", "capability:armored-combat-vehicles", "segment:shipbuilding", "segment:ground-systems"]
+    last_verified: 2026-12-19
+
+  - slug: boeing
+    name: The Boeing Company
+    category: Public company
+    summary: A publicly traded aerospace company with commercial airplanes, defense, space and security, and global services businesses.
+    website: https://www.boeing.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Aerospace, Space]
+      product_families: [Commercial airplanes, Military aircraft and rotorcraft, Space systems, Services and support]
+      educational_resources: ["https://www.boeing.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "capability:mobility-tanker-aircraft", "capability:combat-aircraft", "capability:rotorcraft", "guidance:dual-use-commercial-base"]
+    last_verified: 2026-12-19
+
+  - slug: northrop-grumman
+    name: Northrop Grumman Corporation
+    category: Public company
+    summary: A publicly traded aerospace and defense company with businesses in aeronautics, defense, mission and space systems.
+    website: https://www.northropgrumman.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Aerospace, Space, Missiles and propulsion]
+      product_families: [Military aircraft, Space systems, Solid rocket motors, Sensors and mission systems, Strategic systems]
+      educational_resources: ["https://www.northropgrumman.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "capability:combat-aircraft", "capability:strategic-deterrent-systems", "capability:satellites", "capability:energetics-propellants"]
+    last_verified: 2026-12-19
+
+  - slug: huntington-ingalls
+    name: HII (Huntington Ingalls Industries)
+    category: Public company
+    summary: A publicly traded shipbuilder and defense services company that builds naval ships, including aircraft carriers, submarines and surface and amphibious ships.
+    website: https://hii.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Shipbuilding, Defense services]
+      product_families: [Aircraft carriers, Submarines, Surface combatants, Amphibious ships, Mission technologies and services]
+      educational_resources: ["https://hii.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "segment:shipbuilding", "capability:surface-combatants", "capability:submarines", "capability:amphibious-auxiliary-ships"]
+    last_verified: 2026-12-19
+
+  - slug: l3harris
+    name: L3Harris Technologies, Inc.
+    category: Public company
+    summary: A publicly traded defense technology company with businesses in communications, space and airborne systems, sensors and missile propulsion.
+    website: https://www.l3harris.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Subsystem supplier, Communications, Space]
+      product_families: [Tactical communications, Space and airborne systems, Electronic warfare, Rocket propulsion]
+      educational_resources: ["https://www.l3harris.com"]
+    sources: [organization-public-websites]
+    related: ["category:subsystem-suppliers", "capability:tactical-communications", "capability:electronic-warfare", "capability:space-launch"]
+    last_verified: 2026-12-19
+
+  - slug: leidos
+    name: Leidos Holdings, Inc.
+    category: Public company
+    summary: A publicly traded science and technology company that provides IT, engineering, health and defense systems services to government and commercial customers.
+    website: https://www.leidos.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Defense services, Software and IT, Systems integration]
+      product_families: [IT modernization and cybersecurity services, Mission software and systems integration, Engineering services, Health IT]
+      educational_resources: ["https://www.leidos.com"]
+    sources: [organization-public-websites]
+    related: ["category:defense-services", "category:software-it-providers", "capability:command-control-software", "segment:sustainment-services"]
+    last_verified: 2026-12-19
+
+  - slug: bae-systems-inc
+    name: BAE Systems, Inc.
+    category: Public company
+    summary: The U.S. subsidiary of BAE Systems plc, a publicly traded company headquartered in the United Kingdom. It works in electronic systems, platforms and services, and space and mission systems.
+    website: https://www.baesystems.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Subsystem supplier, Ground systems, Electronics]
+      product_families: [Armored combat vehicles, Electronic warfare and electronic systems, Ship repair and modernization, Space and mission systems]
+      educational_resources: ["https://www.baesystems.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "capability:armored-combat-vehicles", "capability:electronic-warfare", "guidance:allied-industrial-cooperation", "regulation:nispom"]
+    last_verified: 2026-12-19
+
+  - slug: textron
+    name: Textron Inc.
+    category: Public company
+    summary: A publicly traded multi-industry company whose businesses include Textron Aviation, Bell, Textron Systems and industrial products.
+    website: https://www.textron.com
+    hq_country: United States
+    org_type: Public company
+    details:
+      industry_categories: [Prime contractor, Aerospace, Uncrewed systems]
+      product_families: [Rotorcraft and tiltrotors, Business and general aviation aircraft, Uncrewed and weapon systems, Industrial products]
+      educational_resources: ["https://www.textron.com"]
+    sources: [organization-public-websites]
+    related: ["category:prime-contractors", "capability:rotorcraft", "capability:uncrewed-systems", "guidance:dual-use-commercial-base"]
+    last_verified: 2026-12-19

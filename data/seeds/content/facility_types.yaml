@@ -1,0 +1,264 @@
+# Educational profiles of generic facility TYPES in the Defense Industrial Base. Nothing here describes a
+# real site. No names, locations, layouts, inventories, system details, production rates or security
+# postures are included by design. Safety and security content is conceptual and defensive only.
+table: facility_types
+items:
+  - slug: final-assembly-plant
+    name: Final assembly and integration plant
+    category: Manufacturing
+    summary: A plant where a prime contractor joins major sections and subsystems into a complete aircraft, vehicle or missile and tests it before delivery.
+    details:
+      purpose: Integrate structures, engines, electronics and software from many suppliers into a finished system and verify that it works.
+      economic_role: Final assembly is the visible end of a supply chain that can include thousands of suppliers. Delays anywhere in that chain show up here.
+      product_categories: [Aircraft and rotorcraft, Armored vehicles, Missiles and munitions all-up rounds, Spacecraft]
+      resource_requirements: [Large assembly bays and tooling, Reliable power and compressed air, Inbound logistics for large components, Skilled assemblers and inspectors, Secure areas for controlled information]
+      workforce_roles: [Assembly mechanics and technicians, Quality inspectors, Manufacturing and systems engineers, Test technicians, Supply chain planners, Security and IT staff]
+      manufacturing_functions: [Receiving and inspection, Structural joining, Systems installation, Wiring and integration, Functional testing, Final acceptance and delivery]
+      environmental_considerations: Plants manage coatings, sealants, solvents and hazardous wastes, and track energy use in large climate-controlled buildings.
+      safety_practices: [Foreign object debris prevention programs, Fall protection for work at height, Hazardous energy control, Hazardous materials handling for coatings and sealants]
+      cybersecurity_requirements: [Protect CUI in engineering and production systems, Segment factory operational technology from business networks, Control removable media, Flow down cybersecurity requirements to suppliers]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, as9100, nispom, counterfeit-parts-dfars]
+      sustainability_opportunities: [Energy-efficient lighting and climate control, Low-emission coatings, Digital work instructions to reduce rework]
+    sources: [dcma, dod-cio-cmmc, sae-as9100, applied-insight-editorial]
+    related: ["category:prime-contractors", "safety:foreign-object-debris", "safety:hazardous-energy-control", "technology:mes", "REGULATED_BY regulation:dfars-252-204-7012", "REGULATED_BY regulation:itar", "GUIDED_BY regulation:as9100"]
+    last_verified: 2026-12-19
+
+  - slug: shipyard
+    name: Shipyard
+    category: Manufacturing
+    summary: A waterfront facility that builds, repairs and modernizes ships and submarines, combining heavy fabrication with complex outfitting.
+    details:
+      purpose: Fabricate hull modules, outfit them with machinery, piping, electrical and combat systems, join them, launch the ship and test it at sea, or repair and modernize ships already in service.
+      economic_role: Shipyards are among the largest industrial employers in their regions and anchor networks of local and national suppliers.
+      product_categories: [Surface combatants, Submarines, Amphibious and auxiliary ships, Repair and modernization]
+      resource_requirements: [Dry docks and building ways, Heavy cranes and steel fabrication shops, Large skilled trades workforce, Steel plate and marine equipment supply, Utilities including shore power]
+      workforce_roles: [Welders and shipfitters, Pipefitters and electricians, Naval architects and engineers, Test and trials staff, Planners and supply chain staff]
+      manufacturing_functions: [Steel cutting and module fabrication, Outfitting, Module erection and joining, Systems installation and testing, Launch and sea trials, Repair and overhaul]
+      environmental_considerations: Shipyards manage stormwater, coatings, abrasive blasting residues and hazardous wastes on the waterfront under environmental permits.
+      safety_practices: [Shipyard employment safety standards, Hot work permits and fire watch, Confined space entry procedures, Fall protection, Hazardous energy control]
+      cybersecurity_requirements: [Protect ship design data and CUI, Segment shipyard operational technology, Control contractor and supplier access, Monitor networks for intrusion]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, nispom, itar, specialty-metals]
+      sustainability_opportunities: [Shore power and electrified equipment, Low-emission coatings, Waste minimization in blasting and painting]
+    sources: [osha-shipyard, crs, applied-insight-editorial]
+    related: ["segment:shipbuilding", "capability:surface-combatants", "capability:submarines", "safety:shipyard-safety", "safety:hot-work-safety", "category:organic-industrial-base", "sector:transportation-systems"]
+    last_verified: 2026-12-19
+
+  - slug: ammunition-plant
+    name: Ammunition plant
+    category: Munitions
+    summary: A facility that produces metal parts for ammunition or loads, assembles and packs finished rounds. Many are government-owned and contractor-operated.
+    details:
+      purpose: Produce ammunition components and combine them with energetic materials into finished, packaged rounds.
+      economic_role: Ammunition plants determine how quickly stocks can be replenished, which makes their capacity and surge ability a national security concern.
+      product_categories: [Artillery and mortar ammunition, Small arms ammunition, Fuzes and components, Packaging]
+      resource_requirements: [Explosives-safe buildings separated by required distances, Trained explosives workers, Energetic materials and metal parts supply, Utilities and environmental controls]
+      workforce_roles: [Explosives operators, Process and safety engineers, Quality assurance specialists, Maintenance technicians, Environmental and safety staff]
+      manufacturing_functions: [Metal parts forming, Loading of energetic materials, Assembly, Packing, Inspection and lot acceptance, Storage and shipping]
+      environmental_considerations: Plants manage energetic wastes, wastewater and legacy contamination, and many have long-term environmental restoration programs.
+      safety_practices: [Explosives safety standards and site planning, Quantity-distance principles, Ignition source control, Process hazard analysis, Personnel and material limits]
+      cybersecurity_requirements: [Segment production control systems, Secure remote access for vendors, Protect production planning data, Maintain manual and safe-state procedures]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, defense-production-act]
+      sustainability_opportunities: [Modernized and automated processes, Energy-efficient equipment, Reduction of hazardous waste streams]
+    sources: [ddesb, atf-explosives, gao, applied-insight-editorial]
+    related: ["segment:munitions-energetics", "capability:artillery-ammunition", "capability:small-arms-ammunition", "safety:explosives-safety-fundamentals", "safety:quantity-distance-principles", "category:organic-industrial-base", "control:ot-security-program"]
+    last_verified: 2026-12-19
+
+  - slug: energetics-plant
+    name: Energetics plant
+    category: Munitions
+    summary: A facility that produces explosives, propellants or pyrotechnics for munitions and rocket motors. This Atlas describes such plants only at the level of purpose and safety principles.
+    details:
+      purpose: Produce energetic materials to specification for munitions and propulsion customers.
+      economic_role: Energetics plants supply every downstream munition, and many materials have only one domestic source.
+      product_categories: [High explosives, Propellants, Pyrotechnics, Solid rocket motor propellant]
+      resource_requirements: [Separated explosives-safe buildings, Chemical precursors, Specialised trained staff, Utilities and waste treatment]
+      workforce_roles: [Chemical operators, Chemical and safety engineers, Laboratory analysts, Environmental specialists]
+      manufacturing_functions: [Receipt of precursors, Processing, Quality testing, Packaging and storage]
+      environmental_considerations: Plants manage air and water permits and energetic waste treatment, and some carry legacy contamination obligations.
+      safety_practices: [Process safety management for explosives, Management of change, Quantity-distance principles, Ignition source control, Incident investigation]
+      cybersecurity_requirements: [Treat process control systems as safety-critical, Separate safety systems from basic control, Strictly control remote access, Protect process data]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, defense-production-act]
+      sustainability_opportunities: [Process modernization, Waste minimization, Energy efficiency]
+    sources: [ddesb, osha-psm, crs, applied-insight-editorial]
+    related: ["capability:energetics-propellants", "material:energetic-materials", "material:nitrocellulose", "safety:psm-explosives", "safety:process-hazard-analysis", "sector:chemical", "incident:camp-minden-propellant"]
+    last_verified: 2026-12-19
+
+  - slug: precision-machine-shop
+    name: Precision machine shop
+    category: Manufacturing
+    summary: A small or mid-sized shop that machines metal and plastic parts to tight tolerances. Thousands of such shops form much of the sub-tier supply base.
+    details:
+      purpose: Make precision parts from drawings and models supplied by customers.
+      economic_role: Machine shops supply parts to almost every platform, frequently serving commercial customers as well. Many are small family-owned businesses.
+      product_categories: [Machined structural parts, Engine and gearbox parts, Housings and brackets, Fittings and fasteners]
+      resource_requirements: [CNC machine tools, Cutting tools and materials, Skilled machinists and programmers, Inspection equipment, Access to customer technical data]
+      workforce_roles: [Machinists, CNC programmers, Quality inspectors, Owners and managers who also handle compliance]
+      manufacturing_functions: [Programming, Machining, Deburring and finishing, Inspection, Packaging and shipping]
+      environmental_considerations: Shops manage cutting fluids, metal chips and small quantities of hazardous waste.
+      safety_practices: [Machine guarding, Hazardous energy control, Personal protective equipment, Beryllium controls where applicable]
+      cybersecurity_requirements: [Protect CUI drawings and models received from customers, Use multifactor authentication, Secure CNC and engineering workstations, Meet CMMC Level 1 or Level 2 requirements as the contract requires]
+      regulations: [far-52-204-21, dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, as9100]
+      sustainability_opportunities: [Coolant recycling, Chip recycling, Energy-efficient machine tools]
+    sources: [nist-mep, dod-cio-cmmc, applied-insight-editorial]
+    related: ["category:sub-tier-suppliers", "category:component-suppliers", "technology:cnc-machining", "guidance:cmmc-level-2", "safety:hazardous-energy-control", "org:nist-mep-centers"]
+    last_verified: 2026-12-19
+
+  - slug: foundry-forge
+    name: Foundry and forge
+    category: Manufacturing
+    summary: Facilities that cast molten metal into shapes or forge heated metal under pressure. Large and specialised castings and forgings are frequent bottlenecks.
+    details:
+      purpose: Produce near-net-shape metal parts such as turbine blades, structural castings, propeller and hull components, projectile bodies and landing gear forgings.
+      economic_role: Castings and forgings are long-lead items for engines, ships, vehicles and munitions. The number of suppliers able to make the largest or most demanding parts is small.
+      product_categories: [Investment castings, Sand castings, Open-die and closed-die forgings, Ring rolling]
+      resource_requirements: [Furnaces and presses, High-temperature alloys and steel, Large energy supply, Skilled metallurgists and operators]
+      workforce_roles: [Melt and pour operators, Forge operators, Metallurgists, Non-destructive testing inspectors]
+      manufacturing_functions: [Melting, Casting or forging, Heat treatment, Machining, Non-destructive inspection]
+      environmental_considerations: Foundries and forges are energy-intensive and manage air emissions, sand and slag.
+      safety_practices: [Molten metal safety, Heat stress management, Hazardous energy control, Hot work controls]
+      cybersecurity_requirements: [Protect part designs and process specifications, Segment furnace and press control systems, Secure supplier portals]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, specialty-metals, as9100]
+      sustainability_opportunities: [Scrap and revert recycling, Energy efficiency in furnaces, Waste sand reuse]
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["material:nickel-superalloys", "material:specialty-steel", "material:titanium", "capability:aircraft-engines", "guidance:sole-source-mitigation", "safety:hot-work-safety"]
+    last_verified: 2026-12-19
+
+  - slug: electronics-assembly
+    name: Electronics assembly facility
+    category: Electronics
+    summary: A facility that assembles circuit boards, modules and electronic systems such as radars, radios and mission computers.
+    details:
+      purpose: Build and test electronic assemblies from components and boards.
+      economic_role: Electronics assembly converts commercial components into defense-grade systems and is where counterfeit parts must be caught.
+      product_categories: [Circuit card assemblies, Radio frequency modules, Cable harnesses, Electronic systems]
+      resource_requirements: [Surface-mount assembly lines, Electrostatic discharge controls, Clean and controlled environments, Test equipment, Traceable component supply]
+      workforce_roles: [Assembly technicians, Test engineers, Quality inspectors, Component engineers]
+      manufacturing_functions: [Component receiving and inspection, Board assembly, Soldering and inspection, Environmental stress screening, Functional test]
+      environmental_considerations: Facilities manage solder, flux and cleaning chemicals and electronic waste.
+      safety_practices: [Chemical handling, Electrical safety, Ergonomics]
+      cybersecurity_requirements: [Protect designs and test software, Secure firmware loading stations, Detect counterfeit and tampered parts, Control supplier data exchange]
+      regulations: [counterfeit-parts-dfars, dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, section-889]
+      sustainability_opportunities: [Lead-free processes where allowed, Electronic waste recycling, Energy-efficient test equipment]
+    sources: [sae-as5553, acquisition-gov, applied-insight-editorial]
+    related: ["segment:electronics-c4isr", "threat:counterfeit-parts", "control:counterfeit-parts-prevention", "capability:radar-sensors", "capability:tactical-communications"]
+    last_verified: 2026-12-19
+
+  - slug: microelectronics-fab
+    name: Microelectronics fabrication and packaging facility
+    category: Electronics
+    summary: A cleanroom facility that fabricates integrated circuits on wafers or packages and tests finished chips.
+    details:
+      purpose: Make, package and test semiconductor devices, including trusted and specialised parts for defense.
+      economic_role: Fabrication is highly capital-intensive and concentrated globally. Trusted domestic capacity is a defense priority.
+      product_categories: [Integrated circuits, Compound semiconductor devices, Advanced packages, Radiation-hardened parts]
+      resource_requirements: [Cleanrooms, Ultra-pure water and specialty gases, Large reliable power supply, Highly skilled engineers and technicians]
+      workforce_roles: [Process engineers, Equipment technicians, Device and test engineers, Yield analysts]
+      manufacturing_functions: [Wafer processing, Metrology, Dicing and packaging, Test and screening]
+      environmental_considerations: Fabs use large amounts of water, energy and specialty chemicals and gases, and manage emissions and wastewater under permits.
+      safety_practices: [Hazardous gas and chemical controls, Cleanroom safety, Emergency response planning]
+      cybersecurity_requirements: [Protect design and process intellectual property, Secure tool and factory automation networks, Supply chain provenance and trust]
+      regulations: [counterfeit-parts-dfars, dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, ear]
+      sustainability_opportunities: [Water recycling, Abatement of process gases, Energy efficiency]
+    sources: [dod-cto, crs, applied-insight-editorial]
+    related: ["segment:microelectronics", "capability:microelectronics-components", "technology:microelectronics-tech", "material:gallium", "sector:information-technology"]
+    last_verified: 2026-12-19
+
+  - slug: maintenance-depot
+    name: Maintenance depot
+    category: Sustainment
+    summary: A government or contractor facility that overhauls, repairs, upgrades and remanufactures aircraft, vehicles, ships, missiles and components.
+    details:
+      purpose: Restore and upgrade equipment beyond what field units can do, keeping fleets available over decades.
+      economic_role: Depots carry much of the life-cycle workload for weapon systems and are a core part of the organic industrial base.
+      product_categories: [Aircraft overhaul, Vehicle reset and recapitalization, Component repair, Missile and electronics repair]
+      resource_requirements: [Hangars and heavy maintenance shops, Technical data and repair manuals, Spare parts supply, Skilled maintainers]
+      workforce_roles: [Aircraft and vehicle mechanics, Electronics technicians, Engineers, Quality inspectors, Logistics planners]
+      manufacturing_functions: [Induction and inspection, Disassembly, Repair and parts replacement, Reassembly and upgrade, Functional check and return]
+      environmental_considerations: Depots manage paint stripping, coatings, fuels and hazardous wastes.
+      safety_practices: [Hazardous energy control, Fall protection, Hazardous materials handling, Foreign object debris prevention]
+      cybersecurity_requirements: [Protect technical data, Secure maintenance information systems, Control test equipment and removable media]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, counterfeit-parts-dfars, itar]
+      sustainability_opportunities: [Repair instead of replace, Additive manufacturing for obsolete parts, Low-emission paint removal]
+    sources: [gao, dla, applied-insight-editorial]
+    related: ["category:organic-industrial-base", "category:logistics-sustainment", "segment:sustainment-services", "technology:additive-manufacturing", "safety:foreign-object-debris"]
+    last_verified: 2026-12-19
+
+  - slug: test-range
+    name: Test range
+    category: Test and evaluation
+    summary: A large controlled area of land, sea or airspace used to test aircraft, missiles, munitions and other systems safely.
+    details:
+      purpose: Provide controlled conditions, instrumentation and safety for developmental and operational testing.
+      economic_role: Ranges are shared infrastructure; their capacity and instrumentation affect how fast programs can develop and field systems.
+      product_categories: [Flight test, Weapons test, Electronic warfare test, Space launch and missile test]
+      resource_requirements: [Restricted airspace or sea areas, Tracking and telemetry instrumentation, Range safety staff, Targets]
+      workforce_roles: [Test engineers, Range safety officers, Instrumentation technicians, Data analysts]
+      manufacturing_functions: [Test planning, Instrumentation and tracking, Test execution, Data reduction and reporting]
+      environmental_considerations: Ranges manage noise, munitions residues, wildlife and land use.
+      safety_practices: [Range safety planning, Hazard area clearance, Explosives safety, Unexploded ordnance management]
+      cybersecurity_requirements: [Protect telemetry and test data, Secure range control networks, Segregate test environments]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, itar]
+      sustainability_opportunities: [Modeling and simulation to reduce live testing, Habitat stewardship, Munitions residue management]
+    sources: [dod-cto, ddesb, applied-insight-editorial]
+    related: ["category:test-evaluation", "safety:range-safety", "technology:test-instrumentation", "capability:hypersonic-systems", "capability:space-launch"]
+    last_verified: 2026-12-19
+
+  - slug: research-laboratory
+    name: Research laboratory
+    category: Research
+    summary: A government, university, nonprofit or company laboratory that conducts defense-related research and prototyping.
+    details:
+      purpose: Generate new knowledge and mature technologies for future defense capabilities.
+      economic_role: Laboratories feed the innovation pipeline, train scientists and engineers, and support technology transition to industry.
+      product_categories: [Basic and applied research, Prototypes, Technical assessments]
+      resource_requirements: [Scientists and engineers, Specialised equipment, Computing resources, Research funding]
+      workforce_roles: [Researchers, Engineers, Technicians, Research security staff]
+      manufacturing_functions: [Experimentation, Modeling and simulation, Prototyping, Publication and technology transfer]
+      environmental_considerations: Laboratories manage chemical, biological and radiological materials under applicable rules.
+      safety_practices: [Laboratory chemical safety, Hazard analysis for experiments, Beryllium and other hazardous material controls where applicable]
+      cybersecurity_requirements: [Protect controlled research data, Apply research security practices, Manage foreign collaboration and export control obligations]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, itar, ear, cui-program]
+      sustainability_opportunities: [Energy-efficient laboratories, Green chemistry, Shared equipment]
+    sources: [dod-cto, darpa, applied-insight-editorial]
+    related: ["category:research-institutions", "threat:foreign-influence-elicitation", "threat:state-sponsored-espionage", "regulation:ear", "org:darpa"]
+    last_verified: 2026-12-19
+
+  - slug: composites-fabrication
+    name: Composites fabrication facility
+    category: Manufacturing
+    summary: A facility that lays up, cures, machines and inspects composite structures for aircraft, missiles and spacecraft.
+    details:
+      purpose: Produce lightweight composite structures from fibers and resins.
+      economic_role: Composite structures are central to modern aircraft and missiles, and qualified suppliers are limited.
+      product_categories: [Airframe skins and spars, Rotor blades, Rocket motor cases, Radomes and fairings]
+      resource_requirements: [Clean layup rooms, Autoclaves and ovens, Cold storage for prepreg, Skilled technicians, Non-destructive inspection]
+      workforce_roles: [Composite technicians, Process engineers, Inspectors, Machinists]
+      manufacturing_functions: [Material receipt and cold storage, Layup, Curing, Trimming and machining, Inspection]
+      environmental_considerations: Facilities manage resin and solvent emissions and composite waste, which is difficult to recycle.
+      safety_practices: [Hazardous materials handling for resins and fibers, Dust control during machining, Respiratory protection]
+      cybersecurity_requirements: [Protect process specifications and part designs, Secure automated layup and cure control systems]
+      regulations: [dfars-252-204-7012, nist-sp-800-171r2, cmmc-program-rule, itar, as9100]
+      sustainability_opportunities: [Composite recycling research, Out-of-autoclave processing, Energy-efficient curing]
+    sources: [crs, applied-insight-editorial]
+    related: ["material:carbon-fiber-composites", "safety:hazardous-materials-composites", "segment:aerospace", "technology:advanced-materials"]
+    last_verified: 2026-12-19
+
+  - slug: distribution-depot
+    name: Distribution depot
+    category: Sustainment
+    summary: A warehouse and distribution center that receives, stores and ships spare parts, supplies and equipment for military customers.
+    details:
+      purpose: Hold inventory and deliver it to units, depots and ships when needed.
+      economic_role: Distribution depots link suppliers to users and buffer against supply disruptions.
+      product_categories: [Spare parts, Consumables, Clothing and individual equipment, Hazardous materials]
+      resource_requirements: [Warehouses, Material handling equipment, Inventory systems, Transportation links]
+      workforce_roles: [Warehouse workers, Inventory managers, Transportation planners, Hazardous materials specialists]
+      manufacturing_functions: [Receiving, Storage, Picking and packing, Shipping, Inventory control]
+      environmental_considerations: Depots manage hazardous materials storage and packaging waste.
+      safety_practices: [Forklift and material handling safety, Hazardous materials storage, Fire protection]
+      cybersecurity_requirements: [Protect inventory and logistics systems, Secure warehouse automation, Verify supplier part authenticity]
+      regulations: [counterfeit-parts-dfars, dfars-252-204-7012, nist-sp-800-171r2]
+      sustainability_opportunities: [Energy-efficient warehouses, Packaging reduction, Electrified handling equipment]
+    sources: [dla, gao, applied-insight-editorial]
+    related: ["category:logistics-sustainment", "org:dla", "sector:transportation-systems", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19

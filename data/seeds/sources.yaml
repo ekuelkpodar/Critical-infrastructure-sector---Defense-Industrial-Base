@@ -1,0 +1,164 @@
+# Source registry for the Defense Industrial Base Intelligence Atlas (Sector 06).
+# Every content record and every observation cites a slug from this file (or from a content file's `sources`).
+# access_method: api | bulk_download | manual | static
+sources:
+  # --- sector definition and federal partners
+  - {slug: cisa-sectors, name: Critical Infrastructure Sectors, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cisa-dib-sector, name: Defense Industrial Base Sector, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/defense-industrial-base-sector", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: ppd-21, name: "Presidential Policy Directive 21: Critical Infrastructure Security and Resilience", publisher: The White House (archived), url: "https://obamawhitehouse.archives.gov/the-press-office/2013/02/12/presidential-policy-directive-critical-infrastructure-security-and-resil", license: Public domain (U.S. Government work), access_method: manual, notes: "Designated DoD as the Sector-Specific Agency for the Defense Industrial Base. Later national policy uses the term Sector Risk Management Agency (SRMA); re-verify the current governing document before citing it as in force."}
+  - {slug: dod-industrial-base-policy, name: Office of the Assistant Secretary of Defense for Industrial Base Policy, publisher: U.S. Department of Defense, url: "https://www.businessdefense.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dod-cio-cmmc, name: Cybersecurity Maturity Model Certification (CMMC) program, publisher: DoD Chief Information Officer, url: "https://dodcio.defense.gov/CMMC/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dcsa, name: Defense Counterintelligence and Security Agency, publisher: U.S. Department of Defense, url: "https://www.dcsa.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dcma, name: Defense Contract Management Agency, publisher: U.S. Department of Defense, url: "https://www.dcma.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dla, name: Defense Logistics Agency, publisher: U.S. Department of Defense, url: "https://www.dla.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dla-strategic-materials, name: DLA Strategic Materials (National Defense Stockpile), publisher: Defense Logistics Agency, url: "https://www.dla.mil/Strategic-Materials/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: darpa, name: Defense Advanced Research Projects Agency, publisher: U.S. Department of Defense, url: "https://www.darpa.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: diu, name: Defense Innovation Unit, publisher: U.S. Department of Defense, url: "https://www.diu.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dod-cto, name: Office of the Under Secretary of Defense for Research and Engineering, publisher: U.S. Department of Defense, url: "https://www.cto.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dc3, name: DoD Cyber Crime Center (DC3) and DIB Collaborative Information Sharing Environment, publisher: U.S. Department of Defense, url: "https://www.dc3.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dibnet, name: DIBNet portal (cyber incident reporting), publisher: U.S. Department of Defense, url: "https://dibnet.dod.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nsa-ccc, name: NSA Cybersecurity Collaboration Center, publisher: National Security Agency, url: "https://www.nsa.gov/About/Cybersecurity-Collaboration-Center/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: sprs, name: Supplier Performance Risk System (SPRS), publisher: U.S. Department of Defense, url: "https://www.sprs.csd.disa.mil", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dod-issuances, name: DoD Directives Division (DoD issuances), publisher: U.S. Department of Defense, url: "https://www.esd.whs.mil/DD/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: dau, name: Defense Acquisition University, publisher: U.S. Department of Defense, url: "https://www.dau.edu", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: sbir, name: SBIR and STTR programs, publisher: U.S. Small Business Administration, url: "https://www.sbir.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-mep, name: Manufacturing Extension Partnership, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/mep", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cyber-ab, name: The Cyber AB (CMMC Accreditation Body), publisher: The Cyber AB, url: "https://cyberab.org", license: See publisher terms, access_method: manual}
+  - {slug: gao, name: U.S. Government Accountability Office reports, publisher: U.S. Government Accountability Office, url: "https://www.gao.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: crs, name: Congressional Research Service reports, publisher: Library of Congress, url: "https://crsreports.congress.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: doj, name: U.S. Department of Justice press releases, publisher: U.S. Department of Justice, url: "https://www.justice.gov/news", license: Public domain (U.S. Government work), access_method: manual}
+
+  # --- statistics and data APIs
+  - {slug: usaspending, name: USAspending.gov API, publisher: U.S. Department of the Treasury, url: "https://api.usaspending.gov", license: Public domain (U.S. Government work), access_method: api, notes: "Award data originates in FPDS. DoD contract actions are published with a 90-day delay."}
+  - {slug: fpds, name: Federal Procurement Data System, publisher: General Services Administration, url: "https://www.fpds.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: sam-gov, name: SAM.gov, publisher: General Services Administration, url: "https://sam.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: census-cbp, name: County Business Patterns, publisher: U.S. Census Bureau, url: "https://www.census.gov/programs-surveys/cbp.html", license: Public domain (U.S. Government work), access_method: bulk_download}
+  - {slug: census-naics, name: North American Industry Classification System (2022), publisher: U.S. Census Bureau, url: "https://www.census.gov/naics/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: census-trade, name: U.S. International Trade Data, publisher: U.S. Census Bureau, url: "https://www.census.gov/foreign-trade/index.html", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: bls-ppi, name: Producer Price Index, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/ppi/", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: bls-ces, name: Current Employment Statistics, publisher: U.S. Bureau of Labor Statistics, url: "https://www.bls.gov/ces/", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: usgs-nmic, name: National Minerals Information Center (Mineral Commodity Summaries), publisher: U.S. Geological Survey, url: "https://www.usgs.gov/centers/national-minerals-information-center", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: openalex, name: OpenAlex, publisher: OurResearch, url: "https://openalex.org", license: CC0, access_method: api}
+  - {slug: ecfr, name: Electronic Code of Federal Regulations (eCFR) and versioner API, publisher: Office of the Federal Register and GPO, url: "https://www.ecfr.gov", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: federal-register, name: Federal Register API, publisher: Office of the Federal Register, url: "https://www.federalregister.gov/developers/documentation/api/v1", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: uscode, name: United States Code, publisher: Office of the Law Revision Counsel, url: "https://uscode.house.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: acquisition-gov, name: Acquisition.gov (FAR and DFARS), publisher: General Services Administration, url: "https://www.acquisition.gov", license: Public domain (U.S. Government work), access_method: manual}
+
+  # --- CMMC, CUI and cybersecurity references
+  - {slug: cmmc-program-rule, name: "Cybersecurity Maturity Model Certification (CMMC) Program, final rule (89 FR 83092)", publisher: Department of Defense via the Federal Register, url: "https://www.federalregister.gov/d/2024-22905", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: dfars-cmmc-rule, name: "DFARS: Assessing Contractor Implementation of Cybersecurity Requirements, final rule (90 FR 43560)", publisher: Department of Defense via the Federal Register, url: "https://www.federalregister.gov/d/2025-17359", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: dfars-interim-2020, name: "DFARS: Assessing Contractor Implementation of Cybersecurity Requirements, interim rule (85 FR 61505)", publisher: Department of Defense via the Federal Register, url: "https://www.federalregister.gov/d/2020-21123", license: Public domain (U.S. Government work), access_method: api}
+  - {slug: nist-sp-800-171r2, name: "SP 800-171 Rev. 2, Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-sp-800-171r3, name: "SP 800-171 Rev. 3, Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/171/r3/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-sp-800-171a, name: "SP 800-171A, Assessing Security Requirements for Controlled Unclassified Information", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/171/a/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-sp-800-172, name: "SP 800-172, Enhanced Security Requirements for Protecting Controlled Unclassified Information", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/172/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-csf-2, name: Cybersecurity Framework 2.0, publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/cyberframework", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-sp-800-161r1, name: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/161/r1/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-sp-800-82r3, name: "SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-sp-800-61, name: "SP 800-61, Incident Response Recommendations and Considerations for Cybersecurity Risk Management", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nist-ssdf, name: "SP 800-218, Secure Software Development Framework (SSDF)", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/218/final", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: nara-cui, name: Controlled Unclassified Information (CUI) Program and Registry, publisher: National Archives and Records Administration (ISOO), url: "https://www.archives.gov/cui", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: fedramp, name: FedRAMP, publisher: General Services Administration, url: "https://www.fedramp.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cisa-cpg, name: Cross-Sector Cybersecurity Performance Goals, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cisa-stopransomware, name: StopRansomware Guide, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/stopransomware", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cisa-aa22-047a, name: "Advisory AA22-047A: Russian State-Sponsored Cyber Actors Target Cleared Defense Contractor Networks", publisher: CISA, FBI and NSA, url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-047a", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cisa-solarwinds, name: "Supply chain compromise (SolarWinds Orion) resources and Emergency Directive 21-01", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cisa-moveit, name: "Advisory AA23-158A: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability", publisher: CISA and FBI, url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cisa-kaseya, name: "Kaseya VSA supply-chain ransomware attack guidance (2021)", publisher: CISA and FBI, url: "https://www.cisa.gov/news-events/news/kaseya-ransomware-attack-guidance-affected-msps-and-their-customers", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: mitre-attack, name: MITRE ATT&CK (defensive knowledge base), publisher: The MITRE Corporation, url: "https://attack.mitre.org", license: See publisher terms, access_method: manual}
+  - {slug: ncsc-insider, name: National Insider Threat Task Force, publisher: Office of the Director of National Intelligence (NCSC), url: "https://www.dni.gov/index.php/ncsc-how-we-work/ncsc-nittf", license: Public domain (U.S. Government work), access_method: manual}
+
+  # --- export control, foreign investment, security and industrial policy
+  - {slug: ddtc, name: Directorate of Defense Trade Controls (ITAR), publisher: U.S. Department of State, url: "https://www.pmddtc.state.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: bis, name: Bureau of Industry and Security (EAR), publisher: U.S. Department of Commerce, url: "https://www.bis.gov", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: cfius, name: Committee on Foreign Investment in the United States, publisher: U.S. Department of the Treasury, url: "https://home.treasury.gov/policy-issues/international/the-committee-on-foreign-investment-in-the-united-states-cfius", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: fema-dpa, name: Defense Production Act program, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/disaster/defense-production-act", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: fema-preparedness, name: National Preparedness, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/emergency-managers/national-preparedness", license: Public domain (U.S. Government work), access_method: manual}
+
+  # --- safety
+  - {slug: osha-psm, name: Process Safety Management (29 CFR 1910.119), publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/process-safety-management", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: osha-shipyard, name: Shipyard Employment safety and health topic, publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/shipyard-employment", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: osha-loto, name: Control of Hazardous Energy (Lockout/Tagout), publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/control-hazardous-energy", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: osha-beryllium, name: Beryllium safety and health topic, publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/beryllium", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: atf-explosives, name: Explosives industry resources, publisher: Bureau of Alcohol, Tobacco, Firearms and Explosives, url: "https://www.atf.gov/explosives", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: ddesb, name: Department of Defense Explosives Safety Board, publisher: U.S. Department of Defense, url: "https://www.denix.osd.mil/ddes/", license: Public domain (U.S. Government work), access_method: manual}
+  - {slug: epa-camp-minden, name: Camp Minden M6 propellant response, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/la/camp-minden", license: Public domain (U.S. Government work), access_method: manual}
+
+  # --- standards (summarised, never reproduced)
+  - {slug: sae-as9100, name: "AS9100D, Quality Management Systems: Requirements for Aviation, Space and Defense Organizations", publisher: SAE International / IAQG, url: "https://www.sae.org/standards/content/as9100d/", license: Proprietary standard (summarised only), access_method: manual}
+  - {slug: sae-as5553, name: "AS5553, Counterfeit Electrical, Electronic, and Electromechanical (EEE) Parts; Avoidance, Detection, Mitigation, and Disposition", publisher: SAE International, url: "https://www.sae.org/standards/content/as5553/", license: Proprietary standard (summarised only), access_method: manual}
+  - {slug: isa-62443, name: ISA/IEC 62443 series, publisher: International Society of Automation, url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards", license: Proprietary standard (summarised only), access_method: manual}
+  - {slug: iso-27001, name: ISO/IEC 27001, publisher: International Organization for Standardization, url: "https://www.iso.org/standard/27001", license: Proprietary standard (summarised only), access_method: manual}
+  - {slug: iso-22301, name: ISO 22301, publisher: International Organization for Standardization, url: "https://www.iso.org/standard/75106.html", license: Proprietary standard (summarised only), access_method: manual}
+
+  # --- cartography and platform
+  - {slug: us-atlas, name: "us-atlas (U.S. Census Bureau cartographic boundary files, prepared as TopoJSON)", publisher: Mike Bostock / U.S. Census Bureau, url: "https://github.com/topojson/us-atlas", license: ISC (data public domain), access_method: static}
+  - {slug: applied-insight-editorial, name: Applied Insight editorial content, publisher: Applied Insight, url: null, license: Educational use, access_method: manual, notes: "Original explanatory text written for this platform from the cited public sources. Not reviewed by subject-matter experts or counsel."}
+  - {slug: applied-insight-synthetic, name: Applied Insight synthetic data, publisher: Applied Insight, url: null, license: Educational use, access_method: manual, notes: "Fictional systems and seeded random data used for simulations and examples. Resembles no real organisation."}
+
+datasets:
+  - slug: usaspending-dod-contracts
+    source: usaspending
+    name: DoD contract obligations (USAspending.gov)
+    description: Department of Defense contract obligations by fiscal year - national total, by DoD component, by NAICS industry (top 25 per year) and by state of principal place of performance.
+    methodology: Retrieved from the USAspending.gov API (spending_over_time, spending_by_geography, spending_by_category) with the awarding agency set to the Department of Defense and contract award types A-D. Amounts are stored unmodified in nominal dollars with the fiscal year as the period.
+    limitations: Obligations are commitments of funds in a year, net of deobligations; they are not outlays, revenue or production. Place of performance is where work is principally done as reported on the award, not where every subcontractor works. NAICS is chosen by the contracting officer per award. Includes services, construction and health care, not only defense products. The latest fiscal year is excluded until DoD's 90-day publication delay has passed.
+    coverage: United States and states; fiscal years 2017-2025
+    update_frequency: Daily at source; the Atlas snapshot is refreshed on demand
+  - slug: census-cbp-defense-manufacturing
+    source: census-cbp
+    name: County Business Patterns - defense-relevant manufacturing by state
+    description: Establishments, mid-March employment and annual payroll for aerospace, shipbuilding, armored vehicle, ordnance and guidance-instrument industries, for the United States and each state.
+    methodology: Extracted from the CBP state and U.S. complete files (all legal forms of organization, all establishment sizes). Payroll is converted from thousands of dollars to dollars.
+    limitations: None of these industries is defense-only - aerospace, shipbuilding and instruments also serve commercial customers - and many defense suppliers are classified in other industries (machining, electronics, software, services). CBP excludes most government establishments, so government-owned arsenals, depots and shipyards are not counted. Since 2017 CBP withholds cells with fewer than three establishments and infuses noise into employment and payroll; noise flags are preserved and missing cells are stored as suppressed, never as zero.
+    coverage: United States and states; reference years 2017, 2022 and 2023
+    update_frequency: Annual
+  - slug: bls-defense-series
+    source: bls-ppi
+    name: BLS price and employment series for defense-relevant manufacturing
+    description: Producer price indexes for aircraft, missile, shipbuilding, ammunition and guidance-instrument industries, and Current Employment Statistics employment for aerospace products and parts.
+    methodology: BLS Public Data API v1. Monthly values stored unmodified with BLS footnote codes.
+    limitations: "Not loaded: the keyless BLS API refused requests from the authoring environment (daily request threshold). The adapter is implemented and unit-tested."
+    coverage: United States; not yet ingested
+    update_frequency: Monthly
+  - slug: openalex-dib-works
+    source: openalex
+    name: OpenAlex research metadata snapshot
+    description: Bibliographic metadata for highly cited works matching defense industrial base, acquisition, supply-chain, cybersecurity and emerging-technology queries.
+    methodology: Retrieved from the OpenAlex works API with fixed search queries; stored with the query text and retrieval date.
+    limitations: Search relevance is automated; inclusion does not imply endorsement or quality review. Citation counts change over time.
+    coverage: Global scholarly literature since 2005
+    update_frequency: On demand
+  - slug: regulatory-verification
+    source: ecfr
+    name: Regulatory citation verification (eCFR and Federal Register)
+    description: For each regulation with a verification target, whether the CFR part is in the current Code and its latest amendment date, and the citation, publication and effective dates of the named Federal Register rules.
+    methodology: Queried from the eCFR versioner API and the Federal Register documents API on the version date; attached to regulation records by `atlas seed`.
+    limitations: Confirms existence and dates only. It is not a legal reading and does not determine whether a requirement applies to a contract.
+    coverage: Regulations with a `verify` block in regulations.yaml
+    update_frequency: On demand
+  - slug: us-states-geometry
+    source: us-atlas
+    name: U.S. state boundaries (generalised 1:10m)
+    description: State polygons used for choropleth maps.
+    methodology: Converted from us-atlas TopoJSON to GeoJSON at build time.
+    limitations: Generalised boundaries for thematic mapping only.
+    coverage: 50 states and District of Columbia
+    update_frequency: Static
+  - slug: census-trade-defense
+    source: census-trade
+    name: U.S. international trade in aerospace, ship, vehicle and ordnance products (NAICS basis)
+    description: Annual export and import values for defense-relevant NAICS product codes.
+    methodology: Census Data API international trade time series (NAICS-based), December year-to-date values.
+    limitations: Requires a Census API key; no version has been ingested. Trade statistics are classified by product, not by military or civil end use, and exclude most government-to-government Foreign Military Sales deliveries reported elsewhere. Nominal dollars.
+    coverage: United States; not yet ingested
+    update_frequency: Monthly
+
+metrics:
+  - {slug: dod-contract-obligations, name: DoD contract obligations, unit: USD, domain: procurement, definition: "Dollars of contract obligations made by Department of Defense contracting offices in a fiscal year, net of deobligations.", methodology: "USAspending.gov award data (originating in FPDS), contract award types A-D.", limitations: "Obligations, not outlays or revenue. Values are net of deobligations and can be negative where reversals exceed new obligations (for example DCMA in several years). Nominal dollars. Attribution to a state uses the reported principal place of performance."}
+  - {slug: establishments, name: Establishments, unit: establishments, domain: economic, definition: "Number of single physical locations where business is conducted or industrial operations are performed. A company may operate many establishments.", methodology: "Counted by the source program for the stated reference year.", limitations: "County Business Patterns excludes most government establishments."}
+  - {slug: employment, name: Employment, unit: employees, domain: economic, definition: "Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate.", methodology: "As published by the source.", limitations: "CBP values may include noise infusion (see noise flag)."}
+  - {slug: annual-payroll, name: Annual payroll, unit: USD, domain: economic, definition: "Total annual wages, salaries, bonuses and other compensation paid to employees.", methodology: "CBP publishes thousands of dollars; stored in dollars.", limitations: "Nominal dollars of the reference year. May include noise infusion."}
+  - {slug: producer-price-index, name: Producer price index, unit: index, domain: economic, definition: "Measure of average change over time in selling prices received by domestic producers.", methodology: "BLS PPI industry series, not seasonally adjusted.", limitations: "Index base differs by series; compare changes, not levels."}
+  - {slug: trade-exports-value, name: Export value, unit: USD, domain: trade, definition: "Total value of U.S. exports of goods classified to the industry's products.", methodology: "Census international trade statistics, NAICS-based.", limitations: "Nominal dollars; product-based classification."}
+  - {slug: trade-imports-value, name: Import value (general imports), unit: USD, domain: trade, definition: "Total value of U.S. general imports of goods classified to the industry's products.", methodology: "Census international trade statistics, NAICS-based.", limitations: "Nominal dollars; product-based classification."}

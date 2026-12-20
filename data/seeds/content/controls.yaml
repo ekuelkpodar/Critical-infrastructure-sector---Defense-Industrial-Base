@@ -1,0 +1,1307 @@
+table: security_controls
+# Defensive security controls for Defense Industrial Base contractors (Sector 06).
+# Summaries of practice only; NIST SP 800-171 requirement text is never reproduced.
+items:
+  # ---------------------------------------------------------------- Identify / Govern
+  - slug: asset-inventory
+    name: Asset inventory
+    category: Identify and scope
+    summary: A current list of the hardware, software, cloud services and OT equipment the company uses, with owners and the information each handles. You cannot protect, scope or assess what you do not know you have.
+    details:
+      csf_function: Identify
+      sp800_171_family: Configuration Management (3.4)
+      objective: Know every asset that stores, processes or transmits CUI or FCI, or protects those that do.
+      threats_addressed: [state-sponsored-espionage, ransomware, software-supply-chain-compromise, ot-disruption]
+      description: The inventory records each asset's owner, location, function, software, network connections and whether it is in the CUI boundary. It supports CMMC scoping, which sorts assets into categories such as CUI assets, security protection assets and out-of-scope assets.
+      implementation_considerations:
+        - Combine automated discovery with manual records for OT and test equipment
+        - Tag each asset with its CMMC asset category
+        - Include cloud services and external service provider tools
+        - Review the inventory on a schedule and after major changes
+      roles: [IT manager, OT or facilities engineer, Compliance lead, System owners]
+      evidence:
+        - Dated asset inventory with owners and asset categories
+        - Network diagram consistent with the inventory
+        - Records of periodic reviews
+      verification:
+        - Compare discovery scan results with the inventory
+        - Sample physical assets and confirm they are listed
+        - Check that the system security plan references the inventory
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.4 Configuration Management
+        - NIST CSF 2.0 ID.AM
+        - CMMC Level 2 scoping guidance
+      limitations: An inventory goes stale quickly unless it is tied to purchasing, onboarding and change processes.
+      ot_safety_note: Use passive discovery methods on OT networks; active scanning can disrupt some controllers and should be approved by engineering staff.
+    sources: [nist-sp-800-171r2, nist-csf-2, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - control:cui-data-flow-mapping
+      - control:system-security-plan
+      - "GUIDED_BY guidance:cmmc-scoping"
+      - "GUIDED_BY guidance:family-configuration-management"
+      - "GUIDED_BY regulation:nist-sp-800-171r2"
+      - threat:software-supply-chain-compromise
+    last_verified: 2026-12-19
+
+  - slug: cui-data-flow-mapping
+    name: CUI data flow mapping
+    category: Identify and scope
+    summary: A map of where CUI enters the company, where it is stored and processed, who touches it and where it leaves. It is the foundation for drawing a sensible assessment boundary and for keeping CUI out of places it should not be.
+    details:
+      csf_function: Identify
+      sp800_171_family: Access Control (3.1)
+      objective: Understand and limit the systems and people that handle CUI.
+      threats_addressed: [cui-mishandling, state-sponsored-espionage, cloud-misconfiguration]
+      description: Mapping follows real work, such as receiving drawings from a prime, engineering review, machining, inspection and shipping, and notes every system and person involved. Many small suppliers use the map to consolidate CUI into a smaller enclave, which reduces cost and assessment scope.
+      implementation_considerations:
+        - Start with contracts that include DFARS 252.204-7012 or CUI markings
+        - Interview the people who actually handle drawings and specifications
+        - Include email, file transfer, collaboration and shop-floor systems
+        - Consider an enclave to reduce the number of in-scope systems
+      roles: [Program managers, Engineering leads, IT manager, Contracts staff]
+      evidence:
+        - Data flow diagrams with dates and owners
+        - List of contracts with CUI requirements
+        - Boundary description in the system security plan
+      verification:
+        - Trace a sample CUI document through the documented flow
+        - Look for CUI in locations outside the documented boundary
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.1 Access Control (controlling CUI flow)
+        - NIST CSF 2.0 ID.AM
+        - DoD Instruction 5200.48
+      limitations: Maps describe intended flows; actual behaviour can differ, so periodic checks are needed.
+      ot_safety_note: Where CUI such as machine programs reaches shop-floor equipment, plan any protective changes with manufacturing engineering to avoid production or safety impacts.
+    sources: [nist-sp-800-171r2, dod-issuances, nara-cui, applied-insight-editorial]
+    related:
+      - control:asset-inventory
+      - control:system-security-plan
+      - threat:cui-mishandling
+      - "GUIDED_BY guidance:cui-basics"
+      - "GUIDED_BY guidance:cmmc-scoping"
+      - "GUIDED_BY regulation:dodi-5200-48"
+    last_verified: 2026-12-19
+
+  - slug: system-security-plan
+    name: System security plan (SSP)
+    category: Governance and documentation
+    summary: The system security plan describes the CUI environment's boundary, how each security requirement is implemented and how systems connect. It is required evidence for a NIST SP 800-171 assessment and is the first document an assessor reads.
+    details:
+      csf_function: Govern
+      sp800_171_family: Security Assessment (3.12)
+      objective: Document, accurately and currently, how the organisation protects CUI.
+      threats_addressed: [state-sponsored-espionage, cui-mishandling, cloud-misconfiguration]
+      description: A good SSP explains the system boundary, environment, interconnections, roles and, for each requirement, what is done, by whom and with which tools. It references the POA&M for anything not yet implemented and is updated when the environment changes.
+      implementation_considerations:
+        - Describe actual practice, not aspirations
+        - Include external service providers and their responsibilities
+        - Keep it under version control with an owner and review date
+        - Align it with the asset inventory and data flow diagrams
+      roles: [Compliance lead, IT manager, Senior management approver]
+      evidence:
+        - Approved, dated SSP
+        - Version history showing updates
+        - Cross-references to policies, procedures and the POA&M
+      verification:
+        - Interview staff and compare their practice with the SSP
+        - Check that every requirement is addressed
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.12 Security Assessment
+        - NIST SP 800-171A assessment procedures
+        - NIST CSF 2.0 GV.PO
+      limitations: A well-written SSP does not prove controls work; assessors look for evidence and testing.
+      ot_safety_note: Where OT is in scope, the SSP should describe compensating measures agreed with engineering rather than controls that cannot safely be applied.
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - control:poam-management
+      - control:security-assessment
+      - "GUIDED_BY guidance:family-security-assessment"
+      - "GUIDED_BY guidance:cmmc-assessment-process"
+      - "GUIDED_BY regulation:nist-sp-800-171r2"
+    last_verified: 2026-12-19
+
+  - slug: poam-management
+    name: Plan of action and milestones (POA&M) management
+    category: Governance and documentation
+    summary: A POA&M lists security requirements that are not yet fully implemented, with the planned fix, owner and target date. Under CMMC, POA&Ms are allowed only in limited conditions and must be closed within 180 days, so tracking them carefully matters.
+    details:
+      csf_function: Govern
+      sp800_171_family: Security Assessment (3.12)
+      objective: Track and close security gaps on a realistic, accountable schedule.
+      threats_addressed: [state-sponsored-espionage, ransomware, cui-mishandling]
+      description: Each POA&M entry names the requirement, the weakness, interim risk measures, resources, milestones and a responsible person. For CMMC, only certain requirements may be on a POA&M at assessment time, Level 1 allows none, and a conditional status must be closed out within 180 days (verify current rules before relying on them).
+      implementation_considerations:
+        - Prioritise gaps by risk and by their effect on the SPRS score
+        - Assign owners and budget, not just dates
+        - Review progress monthly with management
+        - Remove items only after verifying the fix
+      roles: [Compliance lead, IT manager, Senior management]
+      evidence:
+        - Current POA&M with history
+        - Closure evidence for completed items
+        - Management review records
+      verification:
+        - Confirm closed items are actually implemented
+        - Check that open items are within allowed CMMC conditions and timelines
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.12 Security Assessment
+        - 32 CFR Part 170 (CMMC Program) POA&M provisions
+      limitations: A POA&M is a plan, not protection; open items represent real risk until fixed.
+      ot_safety_note: Schedule OT remediation in maintenance windows agreed with operations and record interim compensating measures.
+    sources: [cmmc-program-rule, nist-sp-800-171r2, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - control:system-security-plan
+      - "GUIDED_BY guidance:cmmc-poam-rules"
+      - "GUIDED_BY guidance:sprs-scoring"
+      - "REGULATED_BY regulation:cmmc-program-rule"
+    last_verified: 2026-12-19
+
+  - slug: risk-assessment
+    name: Cyber risk assessment
+    category: Governance and documentation
+    summary: A periodic, structured look at what could go wrong with the systems that hold CUI, how likely it is and what the business impact would be. It helps a company spend limited security budget where it reduces the most risk.
+    details:
+      csf_function: Identify
+      sp800_171_family: Risk Assessment (3.11)
+      objective: Understand cyber risk to operations, assets and people so that decisions are informed.
+      threats_addressed: [state-sponsored-espionage, ransomware, managed-service-provider-compromise, ot-disruption]
+      description: The assessment considers threats relevant to the defense sector, known vulnerabilities, existing safeguards and consequences. Results feed the POA&M, the budget and the system security plan.
+      implementation_considerations:
+        - Repeat on a regular schedule and after major changes or incidents
+        - Use government advisories to inform likely threats
+        - Include suppliers and service providers
+        - Express results in business terms for leadership
+      roles: [Senior management, Compliance lead, IT manager, Operations]
+      evidence:
+        - Dated risk assessment report
+        - Risk register with owners
+        - Management decisions on risk treatment
+      verification:
+        - Confirm the assessment is current and covers the CUI boundary
+        - Check that identified risks have treatment decisions
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.11 Risk Assessment
+        - NIST CSF 2.0 ID.RA and GV.RM
+      limitations: Risk assessments rely on judgement and available information; they should be revisited as threats change.
+      ot_safety_note: Include safety consequences, assessed with process safety staff, when evaluating risk to OT.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:vulnerability-management
+      - control:poam-management
+      - "GUIDED_BY guidance:family-risk-assessment"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Protect: identity and access
+  - slug: multifactor-authentication
+    name: Multifactor authentication (MFA)
+    category: Identity and access
+    summary: MFA requires a second proof of identity, such as an authenticator app or security key, in addition to a password. It is one of the most effective defenses against stolen passwords and is expected for privileged accounts and network access to CUI systems.
+    details:
+      csf_function: Protect
+      sp800_171_family: Identification and Authentication (3.5)
+      objective: Prevent stolen or guessed passwords from being enough to access sensitive systems.
+      threats_addressed: [credential-phishing, business-email-compromise, state-sponsored-espionage, ransomware, managed-service-provider-compromise]
+      description: MFA is applied to remote access, cloud services, email, privileged accounts and, under NIST SP 800-171, network access to systems handling CUI. Phishing-resistant methods such as FIDO2 security keys offer the strongest protection.
+      implementation_considerations:
+        - Start with administrators, remote access and email
+        - Prefer phishing-resistant factors for high-value accounts
+        - Plan for lost tokens and account recovery securely
+        - Include service provider accounts
+      roles: [IT manager, Identity administrator, All users]
+      evidence:
+        - MFA configuration settings
+        - List of accounts and their enrolment status
+        - Exception records with approval
+      verification:
+        - Attempt to sign in without a second factor in a test account
+        - Review enrolment reports for gaps
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.5 Identification and Authentication
+        - NIST CSF 2.0 PR.AA
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Push-notification MFA can be abused through repeated prompts; user training and number matching help.
+      ot_safety_note: For OT operator stations where MFA could delay emergency response, use compensating controls agreed with operations, such as physical access control.
+    sources: [nist-sp-800-171r2, nist-csf-2, cisa-cpg, applied-insight-editorial]
+    related:
+      - control:privileged-access-management
+      - control:remote-access-control
+      - threat:credential-phishing
+      - "GUIDED_BY guidance:family-identification-authentication"
+      - "GUIDED_BY regulation:nist-sp-800-171r2"
+      - "RELATED_TO technology:identity-platforms"
+    last_verified: 2026-12-19
+
+  - slug: least-privilege
+    name: Least privilege
+    category: Identity and access
+    summary: People and systems get only the access they need to do their jobs, and no more. This limits the damage a mistake, an insider or a compromised account can do.
+    details:
+      csf_function: Protect
+      sp800_171_family: Access Control (3.1)
+      objective: Restrict access to CUI and system functions to authorised users with a need to know.
+      threats_addressed: [insider-threat, ransomware, state-sponsored-espionage, cui-mishandling]
+      description: Access is granted by role, reviewed periodically and removed when no longer needed. Ordinary accounts are used for daily work, and administrative rights are separated and limited.
+      implementation_considerations:
+        - Define roles and the access each requires
+        - Remove local administrator rights from everyday users
+        - Review access to CUI repositories at least periodically
+        - Separate duties for sensitive actions
+      roles: [System owners, IT manager, Managers who approve access]
+      evidence:
+        - Role definitions and access approval records
+        - Access review records
+        - Lists of administrative accounts
+      verification:
+        - Sample users and compare access with job need
+        - Confirm non-administrative accounts are used for routine work
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.1 Access Control
+        - NIST CSF 2.0 PR.AA
+      limitations: Overly tight access can slow work and drive people to workarounds; involve users when designing roles.
+      ot_safety_note: Ensure operators retain the access needed to respond to abnormal conditions.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:privileged-access-management
+      - control:account-lifecycle
+      - threat:insider-threat
+      - "GUIDED_BY guidance:family-access-control"
+    last_verified: 2026-12-19
+
+  - slug: privileged-access-management
+    name: Privileged access management
+    category: Identity and access
+    summary: Administrator and other powerful accounts are tightly controlled, monitored and used only when needed. Intruders seek these accounts because they unlock everything else.
+    details:
+      csf_function: Protect
+      sp800_171_family: Access Control (3.1)
+      objective: Reduce the risk that privileged accounts are misused or stolen.
+      threats_addressed: [ransomware, state-sponsored-espionage, managed-service-provider-compromise, insider-threat]
+      description: Privileged access management keeps a short list of administrators, uses separate admin accounts with MFA, logs privileged actions and may use just-in-time elevation or credential vaulting.
+      implementation_considerations:
+        - Separate admin accounts from daily email and web accounts
+        - Vault and rotate shared and service account credentials
+        - Log and review privileged sessions
+        - Include MSP and vendor administrators
+      roles: [IT manager, Security lead, External service providers]
+      evidence:
+        - Inventory of privileged accounts
+        - Logs of privileged activity
+        - Vault and rotation configuration
+      verification:
+        - Confirm privileged accounts cannot read email or browse the web
+        - Review privileged logs for unexplained activity
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.1 Access Control
+        - NIST CSF 2.0 PR.AA
+      limitations: Tools help, but processes and regular review keep privileged access small.
+      ot_safety_note: Engineering accounts for controllers are privileged; protect them while ensuring emergency access procedures exist.
+    sources: [nist-sp-800-171r2, nist-csf-2, cisa-cpg, applied-insight-editorial]
+    related:
+      - control:least-privilege
+      - control:multifactor-authentication
+      - control:audit-log-review
+      - "GUIDED_BY guidance:family-access-control"
+    last_verified: 2026-12-19
+
+  - slug: account-lifecycle
+    name: Account lifecycle management
+    category: Identity and access
+    summary: Accounts are created, changed and removed through a defined process linked to hiring, role changes and departures. Forgotten accounts of former employees or vendors are a common way in.
+    details:
+      csf_function: Protect
+      sp800_171_family: Identification and Authentication (3.5)
+      objective: Ensure every account belongs to a known, current, authorised user or service.
+      threats_addressed: [insider-threat, credential-phishing, managed-service-provider-compromise]
+      description: Human resources, managers and IT coordinate so that access is approved before creation, adjusted on transfer and disabled promptly on departure. Inactive accounts are disabled after a defined period.
+      implementation_considerations:
+        - Connect HR events to IT tickets or automated provisioning
+        - Use unique identifiers; avoid shared accounts
+        - Disable inactive accounts automatically
+        - Review vendor and service accounts
+      roles: [Human resources, Managers, IT manager]
+      evidence:
+        - Account request and approval records
+        - Termination checklists showing access removal
+        - Inactive account reports
+      verification:
+        - Compare HR termination lists with active accounts
+        - Sample new accounts for approval records
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.5 Identification and Authentication
+        - NIST SP 800-171 Rev. 2 family 3.9 Personnel Security
+        - NIST CSF 2.0 PR.AA
+      limitations: Manual processes fail when people forget; automate where possible.
+      ot_safety_note: Coordinate disabling of OT accounts with operations so that no critical function is left without an authorised user.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:least-privilege
+      - control:personnel-screening
+      - "GUIDED_BY guidance:family-identification-authentication"
+      - "GUIDED_BY guidance:family-personnel-security"
+    last_verified: 2026-12-19
+
+  - slug: remote-access-control
+    name: Remote access control
+    category: Identity and access
+    summary: Remote connections from staff, vendors and service providers go through approved, monitored and strongly authenticated paths. Unmanaged remote access tools are a frequent cause of compromise.
+    details:
+      csf_function: Protect
+      sp800_171_family: Access Control (3.1)
+      objective: Allow necessary remote work and support without opening uncontrolled paths into CUI or OT systems.
+      threats_addressed: [managed-service-provider-compromise, ransomware, state-sponsored-espionage, ot-disruption]
+      description: Remote sessions use managed gateways with MFA, are logged and are limited to the systems needed. Vendor access to OT is enabled only when needed and supervised.
+      implementation_considerations:
+        - Inventory all remote access tools and remove unapproved ones
+        - Route remote access through a small number of managed points
+        - Require MFA and log sessions
+        - Disable vendor access when not in use
+      roles: [IT manager, OT engineer, External service providers]
+      evidence:
+        - Remote access policy and approved tool list
+        - Gateway configuration and logs
+        - Vendor access approval records
+      verification:
+        - Scan for unapproved remote access software
+        - Review remote session logs
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.1 Access Control
+        - NIST SP 800-82 Rev. 3
+        - NIST CSF 2.0 PR.AA and PR.IR
+      limitations: Remote access cannot be made risk-free; monitoring and quick revocation remain important.
+      ot_safety_note: Remote changes to OT should follow change control and be coordinated with on-site staff who can observe the process.
+    sources: [nist-sp-800-171r2, nist-sp-800-82r3, applied-insight-editorial]
+    related:
+      - control:multifactor-authentication
+      - control:external-service-provider-oversight
+      - threat:managed-service-provider-compromise
+      - "GUIDED_BY guidance:family-access-control"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Protect: network and data
+  - slug: network-segmentation
+    name: Network segmentation and CUI enclaves
+    category: Network and data protection
+    summary: Networks are divided into zones so that CUI systems, OT and general business IT are separated and only approved traffic passes between them. Segmentation limits how far an intrusion can spread and can shrink the scope of a CMMC assessment.
+    details:
+      csf_function: Protect
+      sp800_171_family: System and Communications Protection (3.13)
+      objective: Contain incidents and reduce the number of systems exposed to CUI.
+      threats_addressed: [ransomware, ot-disruption, state-sponsored-espionage]
+      description: Zones are defined by function and sensitivity, with firewalls or equivalent controls enforcing allowed flows. A CUI enclave groups the systems that handle CUI behind tighter controls.
+      implementation_considerations:
+        - Base zones on the CUI data flow map and asset inventory
+        - Deny traffic by default between zones and document exceptions
+        - Separate OT from IT with a controlled boundary
+        - Review rules periodically
+      roles: [Network administrator, IT manager, OT engineer]
+      evidence:
+        - Network diagrams showing zones
+        - Firewall rule sets with justifications
+        - Rule review records
+      verification:
+        - Test that disallowed traffic is blocked
+        - Compare diagrams with actual configuration
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.13 System and Communications Protection
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 zones and conduits
+      limitations: Segmentation weakens over time as exceptions accumulate; rule review is essential.
+      ot_safety_note: Test segmentation changes in OT during planned windows and confirm required control and safety communications still work.
+    sources: [nist-sp-800-171r2, nist-sp-800-82r3, isa-62443, applied-insight-editorial]
+    related:
+      - control:boundary-protection
+      - control:ot-security-program
+      - threat:ransomware
+      - "GUIDED_BY guidance:family-system-communications-protection"
+      - "GUIDED_BY guidance:cmmc-scoping"
+    last_verified: 2026-12-19
+
+  - slug: boundary-protection
+    name: Boundary protection
+    category: Network and data protection
+    summary: Traffic entering and leaving the company network, and the CUI environment, is monitored and controlled at defined boundaries. This blocks unwanted connections and helps spot data leaving when it should not.
+    details:
+      csf_function: Protect
+      sp800_171_family: System and Communications Protection (3.13)
+      objective: Control communications at external and key internal boundaries.
+      threats_addressed: [state-sponsored-espionage, ransomware, software-supply-chain-compromise]
+      description: Firewalls, secure web gateways and email gateways enforce policy at boundaries. Publicly accessible systems are placed in separate network segments, and outbound traffic is restricted where practical.
+      implementation_considerations:
+        - Deny by default and allow by exception
+        - Separate public-facing services from internal networks
+        - Restrict outbound connections from servers
+        - Log boundary traffic for investigation
+      roles: [Network administrator, Security lead]
+      evidence:
+        - Boundary device configurations
+        - Network diagram showing public-facing segments
+        - Boundary logs
+      verification:
+        - Review rules for overly broad permissions
+        - Test external exposure with authorised scans
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.13 System and Communications Protection
+        - NIST CSF 2.0 PR.IR
+      limitations: Cloud services and remote work blur traditional boundaries, so identity controls must complement network controls.
+      ot_safety_note: Boundary devices protecting OT must fail in a way that preserves safe operation; agree behaviour with engineering.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:network-segmentation
+      - control:logging-monitoring
+      - "GUIDED_BY guidance:family-system-communications-protection"
+    last_verified: 2026-12-19
+
+  - slug: cui-encryption
+    name: Encryption of CUI
+    category: Network and data protection
+    summary: CUI is protected with validated encryption when it travels over networks and when it is stored on portable devices or media. NIST SP 800-171 calls for FIPS-validated cryptography when encryption is used to protect CUI confidentiality.
+    details:
+      csf_function: Protect
+      sp800_171_family: System and Communications Protection (3.13)
+      objective: Keep CUI unreadable to anyone who intercepts or obtains it without authorisation.
+      threats_addressed: [cui-mishandling, state-sponsored-espionage, insider-threat]
+      description: Encryption protects email, file transfers, laptops, mobile devices and removable media. Using FIPS 140-validated modules, configured in an approved mode, is an important assessment point.
+      implementation_considerations:
+        - Confirm products use FIPS-validated cryptographic modules
+        - Encrypt laptops and mobile devices that may hold CUI
+        - Use encrypted channels for file transfer and email with partners
+        - Manage keys securely
+      roles: [IT manager, Security lead]
+      evidence:
+        - FIPS validation certificates for products used
+        - Device encryption reports
+        - Configuration settings
+      verification:
+        - Sample devices for encryption status
+        - Confirm FIPS mode settings where required
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.13 System and Communications Protection
+        - NIST SP 800-171 Rev. 2 family 3.8 Media Protection
+        - FIPS 140 cryptographic module validation
+      limitations: Encryption protects data at rest and in transit but not data accessed through a compromised, authorised account.
+      ot_safety_note: Encryption on control networks can affect latency and diagnostics; evaluate with OT engineers.
+    sources: [nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - control:media-protection
+      - threat:cui-mishandling
+      - "GUIDED_BY guidance:family-system-communications-protection"
+      - "GUIDED_BY guidance:family-media-protection"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Protect: configuration and vulnerability
+  - slug: secure-configuration
+    name: Secure configuration baselines
+    category: Configuration and hardening
+    summary: Systems are set up from approved, hardened baselines that turn off unneeded services and apply secure settings. Consistent baselines reduce weaknesses and make it easier to spot unauthorised changes.
+    details:
+      csf_function: Protect
+      sp800_171_family: Configuration Management (3.4)
+      objective: Establish and maintain secure, documented configurations for all systems in scope.
+      threats_addressed: [cloud-misconfiguration, ransomware, state-sponsored-espionage]
+      description: Baselines draw on vendor guidance and recognised benchmarks and cover operating systems, applications, network devices and cloud services. Only essential functions, ports and software are enabled.
+      implementation_considerations:
+        - Adopt recognised hardening guides as a starting point
+        - Document deviations and reasons
+        - Use tools to detect configuration drift
+        - Restrict software installation to approved programs
+      roles: [IT manager, System administrators, Cloud administrators]
+      evidence:
+        - Documented baselines
+        - Configuration compliance reports
+        - Approved software list
+      verification:
+        - Compare systems against baselines with automated checks
+        - Sample systems for unnecessary services
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.4 Configuration Management
+        - NIST CSF 2.0 PR.PS
+      limitations: Baselines must be updated as software changes; outdated baselines give false comfort.
+      ot_safety_note: Hardening OT systems requires vendor and engineering input; some settings can affect supported configurations.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:configuration-change-control
+      - threat:cloud-misconfiguration
+      - "GUIDED_BY guidance:family-configuration-management"
+    last_verified: 2026-12-19
+
+  - slug: configuration-change-control
+    name: Configuration change control
+    category: Configuration and hardening
+    summary: Changes to systems in the CUI environment are proposed, reviewed for security impact, approved, tested and recorded. Uncontrolled changes are a common source of security gaps and outages.
+    details:
+      csf_function: Protect
+      sp800_171_family: Configuration Management (3.4)
+      objective: Ensure changes do not weaken security or disrupt operations.
+      threats_addressed: [cloud-misconfiguration, ot-disruption, insider-threat]
+      description: A change process records what will change, why, the security impact analysis, approval and verification afterwards. Emergency changes are documented after the fact.
+      implementation_considerations:
+        - Use a simple ticketing workflow proportionate to company size
+        - Include security impact analysis for significant changes
+        - Keep the SSP and diagrams updated after changes
+      roles: [Change approvers, System administrators, Security lead]
+      evidence:
+        - Change records with approvals
+        - Security impact analyses
+        - Post-change verification notes
+      verification:
+        - Compare detected configuration changes with approved change records
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.4 Configuration Management
+        - NIST CSF 2.0 PR.PS
+      limitations: Overly heavy processes encourage bypassing; scale formality to risk.
+      ot_safety_note: Integrate with engineering management of change so that safety review accompanies security review.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:secure-configuration
+      - "GUIDED_BY guidance:family-configuration-management"
+    last_verified: 2026-12-19
+
+  - slug: vulnerability-management
+    name: Vulnerability management
+    category: Configuration and hardening
+    summary: Systems are scanned regularly for known weaknesses, and fixes are applied in priority order, starting with vulnerabilities attackers are known to exploit. Timely patching closes many of the doors intruders use.
+    details:
+      csf_function: Identify
+      sp800_171_family: Risk Assessment (3.11)
+      objective: Find and remediate vulnerabilities before they can be exploited.
+      threats_addressed: [ransomware, state-sponsored-espionage, software-supply-chain-compromise]
+      description: The program combines authenticated scanning, vendor advisories and CISA's Known Exploited Vulnerabilities catalog to prioritise patching. Exceptions are tracked with compensating measures.
+      implementation_considerations:
+        - Scan on a regular schedule and after major changes
+        - Prioritise internet-facing systems and known exploited vulnerabilities
+        - Track remediation timelines and exceptions
+        - Include third-party applications and firmware
+      roles: [IT manager, System administrators, Security lead]
+      evidence:
+        - Scan reports
+        - Patch records and remediation timelines
+        - Exception register
+      verification:
+        - Re-scan to confirm fixes
+        - Review aging of open vulnerabilities
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.11 Risk Assessment
+        - NIST SP 800-171 Rev. 2 family 3.14 System and Information Integrity
+        - NIST CSF 2.0 ID.RA
+      limitations: Not every system can be patched quickly; compensating controls and segmentation fill the gap.
+      ot_safety_note: Use passive or vendor-approved assessment methods for OT and patch during planned outages after testing.
+    sources: [nist-sp-800-171r2, nist-csf-2, cisa-cpg, applied-insight-editorial]
+    related:
+      - control:risk-assessment
+      - control:endpoint-protection
+      - "GUIDED_BY guidance:family-risk-assessment"
+      - "GUIDED_BY guidance:family-system-information-integrity"
+    last_verified: 2026-12-19
+
+  - slug: endpoint-protection
+    name: Endpoint protection and malicious code defense
+    category: Configuration and hardening
+    summary: Computers and servers run protection that detects and blocks malicious software and suspicious behaviour, and it is kept up to date. Endpoint detection and response tools also give investigators a record of what happened.
+    details:
+      csf_function: Protect
+      sp800_171_family: System and Information Integrity (3.14)
+      objective: Prevent, detect and contain malicious code on endpoints.
+      threats_addressed: [ransomware, state-sponsored-espionage, credential-phishing]
+      description: Protection is deployed to all supported endpoints, updated automatically and centrally monitored, with scanning of files from external sources.
+      implementation_considerations:
+        - Cover all workstations and servers in scope
+        - Centralise alerts and assign someone to respond
+        - Protect the tool from being disabled
+      roles: [IT manager, Security operations or MSSP]
+      evidence:
+        - Deployment coverage reports
+        - Update status
+        - Alert handling records
+      verification:
+        - Compare coverage with the asset inventory
+        - Test detection with harmless industry test files
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.14 System and Information Integrity
+        - NIST CSF 2.0 DE.CM
+      limitations: Endpoint tools miss some threats and generate alerts that need trained follow-up.
+      ot_safety_note: Use only OT-vendor-approved protection on control systems, often application allowlisting rather than full scanning.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:logging-monitoring
+      - threat:ransomware
+      - "GUIDED_BY guidance:family-system-information-integrity"
+      - "RELATED_TO technology:security-monitoring"
+    last_verified: 2026-12-19
+
+  - slug: email-security
+    name: Email security
+    category: Configuration and hardening
+    summary: Email is filtered for malicious content, protected with sender authentication such as DMARC and configured to warn users about external messages. Email remains the most common delivery route for phishing and fraud.
+    details:
+      csf_function: Protect
+      sp800_171_family: System and Information Integrity (3.14)
+      objective: Reduce malicious email reaching users and prevent spoofing of the company's domain.
+      threats_addressed: [credential-phishing, business-email-compromise, ransomware]
+      description: Filtering, link and attachment analysis, SPF, DKIM and DMARC, and external sender tags work together. Users have an easy way to report suspicious messages.
+      implementation_considerations:
+        - Move DMARC towards an enforcing policy over time
+        - Tag external email and look-alike domains
+        - Provide a report button and triage process
+      roles: [IT manager, Email administrator, All users]
+      evidence:
+        - DNS records for SPF, DKIM and DMARC
+        - Filtering configuration
+        - Reported-message handling records
+      verification:
+        - Check DMARC reports for spoofing attempts
+        - Review filter effectiveness reports
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.14 System and Information Integrity
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Filtering cannot catch every message; training and MFA are still needed.
+      ot_safety_note: Email should not be accessible from OT operator and engineering stations.
+    sources: [nist-sp-800-171r2, cisa-cpg, applied-insight-editorial]
+    related:
+      - control:security-awareness-training
+      - threat:business-email-compromise
+      - threat:credential-phishing
+      - "GUIDED_BY guidance:family-system-information-integrity"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Detect
+  - slug: logging-monitoring
+    name: Security logging and monitoring
+    category: Detection
+    summary: Systems record security-relevant events, such as sign-ins and administrative changes, and those records are collected centrally and watched for signs of trouble. Without logs, a company cannot tell what happened or whether CUI was accessed.
+    details:
+      csf_function: Detect
+      sp800_171_family: Audit and Accountability (3.3)
+      objective: Create, protect and use records that reveal unauthorised or unusual activity.
+      threats_addressed: [state-sponsored-espionage, insider-threat, ransomware, business-email-compromise]
+      description: Logs from identity systems, servers, firewalls, cloud services and endpoints feed a central platform with alerting. Logs are protected from tampering, time-synchronised and retained long enough to support investigations; DFARS 252.204-7012 calls for preserving images and monitoring data for 90 days after reporting an incident.
+      implementation_considerations:
+        - Decide which events matter and make sure they are logged
+        - Synchronise clocks across systems
+        - Protect logs from deletion and alteration
+        - Consider a managed security service if staff are limited
+      roles: [Security operations or MSSP, IT manager]
+      evidence:
+        - Logging configuration and retention settings
+        - Alert rules
+        - Records of alerts investigated
+      verification:
+        - Generate a test event and confirm it appears and alerts
+        - Check time synchronisation
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.3 Audit and Accountability
+        - NIST CSF 2.0 DE.CM and DE.AE
+      limitations: Collecting logs is easy; reviewing them consistently takes people and process.
+      ot_safety_note: Collect OT logs passively and avoid agents or polling that could burden controllers.
+    sources: [nist-sp-800-171r2, nist-csf-2, acquisition-gov, applied-insight-editorial]
+    related:
+      - control:audit-log-review
+      - control:incident-response-plan
+      - "GUIDED_BY guidance:family-audit-accountability"
+      - "RELATED_TO technology:security-monitoring"
+    last_verified: 2026-12-19
+
+  - slug: audit-log-review
+    name: Audit log review and correlation
+    category: Detection
+    summary: Someone regularly reviews and correlates logs to find suspicious patterns and holds individual users accountable for their actions. Review turns stored records into actual detection.
+    details:
+      csf_function: Detect
+      sp800_171_family: Audit and Accountability (3.3)
+      objective: Identify and investigate inappropriate or unusual activity in a timely way.
+      threats_addressed: [insider-threat, state-sponsored-espionage, credential-phishing]
+      description: Reviews follow a schedule and a checklist, correlate events across sources and escalate findings. Failures of logging itself are alerted.
+      implementation_considerations:
+        - Define review frequency and responsibilities
+        - Use reports that highlight unusual activity
+        - Document reviews and escalations
+      roles: [Security lead, Security operations or MSSP]
+      evidence:
+        - Review logs or sign-off records
+        - Escalation tickets
+        - Alerts for logging failures
+      verification:
+        - Sample review records over a period
+        - Confirm escalations were followed up
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.3 Audit and Accountability
+        - NIST CSF 2.0 DE.AE
+      limitations: Manual review does not scale well; automation and tuning are needed.
+      ot_safety_note: Involve OT engineers when interpreting OT events to avoid misreading normal process behaviour.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:logging-monitoring
+      - control:privileged-access-management
+      - "GUIDED_BY guidance:family-audit-accountability"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- People
+  - slug: security-awareness-training
+    name: Security awareness training
+    category: People
+    summary: Everyone who uses company systems learns to recognise and report threats such as phishing, insider risk indicators and CUI mishandling. Role-based training goes further for administrators, engineers and executives.
+    details:
+      csf_function: Protect
+      sp800_171_family: Awareness and Training (3.2)
+      objective: Give the workforce the knowledge to avoid and report security risks.
+      threats_addressed: [credential-phishing, business-email-compromise, cui-mishandling, insider-threat, foreign-influence-elicitation]
+      description: Training covers phishing, password and MFA practice, CUI handling, insider threat awareness and reporting. It is delivered at hiring and periodically, with short refreshers and exercises.
+      implementation_considerations:
+        - Keep training short, relevant and practical
+        - Include insider threat awareness
+        - Add role-based modules for privileged users
+        - Track completion
+      roles: [Security lead, Human resources, Managers, All staff]
+      evidence:
+        - Training materials
+        - Completion records
+        - Phishing exercise results used constructively
+      verification:
+        - Confirm completion for a sample of staff
+        - Interview staff on how they would report an incident
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.2 Awareness and Training
+        - NIST CSF 2.0 PR.AT
+      limitations: Training reduces but does not eliminate human error; technical controls are still required.
+      ot_safety_note: Include OT-specific scenarios for operators and maintenance staff.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:insider-threat-program
+      - threat:credential-phishing
+      - "GUIDED_BY guidance:family-awareness-training"
+      - "STUDIED_IN course:cyber-threats-to-dib"
+    last_verified: 2026-12-19
+
+  - slug: insider-threat-program
+    name: Insider threat program
+    category: People
+    summary: A coordinated program brings together security, human resources, IT and legal staff to deter, detect and respond to insider risks, with respect for privacy. Cleared contractors must maintain one under the NISPOM.
+    details:
+      csf_function: Govern
+      sp800_171_family: Awareness and Training (3.2)
+      objective: Reduce the likelihood and impact of insider incidents.
+      threats_addressed: [insider-threat, foreign-influence-elicitation, cui-mishandling]
+      description: The program names a senior official, defines reporting channels, trains staff to recognise and report indicators, and sets procedures for gathering and acting on information lawfully.
+      implementation_considerations:
+        - Appoint a program lead with access to leadership
+        - Coordinate with HR, legal and IT
+        - Emphasise early intervention and employee support
+        - Document privacy safeguards
+      roles: [Insider threat program senior official, Facility security officer, Human resources, Legal counsel]
+      evidence:
+        - Program plan and appointment letter
+        - Training records
+        - Records of reports handled (kept confidential)
+      verification:
+        - Review program plan against NISPOM requirements where applicable
+        - Confirm training completion
+      standards:
+        - 32 CFR Part 117 (NISPOM) insider threat provisions
+        - NIST SP 800-171 Rev. 2 family 3.2 Awareness and Training
+      limitations: Monitoring must be lawful and proportionate; poorly run programs can damage trust.
+      ot_safety_note: Consider sabotage risks to production and safety systems in program planning.
+    sources: [ncsc-insider, dcsa, nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - control:security-awareness-training
+      - control:personnel-screening
+      - threat:insider-threat
+      - "REGULATED_BY regulation:nispom"
+      - "STUDIED_IN course:insider-threat-awareness"
+    last_verified: 2026-12-19
+
+  - slug: personnel-screening
+    name: Personnel screening and transfers
+    category: People
+    summary: People are screened before they get access to CUI, and their access is reviewed when they transfer or leave. This helps ensure that only trustworthy individuals handle sensitive information.
+    details:
+      csf_function: Protect
+      sp800_171_family: Personnel Security (3.9)
+      objective: Grant CUI access only to screened individuals and protect CUI during personnel actions.
+      threats_addressed: [insider-threat, foreign-influence-elicitation]
+      description: Screening is consistent with law and company policy; departure procedures recover equipment and remove access. Export control checks confirm that foreign persons do not access controlled technical data without authorisation.
+      implementation_considerations:
+        - Define screening requirements with HR and legal counsel
+        - Link departures and transfers to access removal
+        - Check export control status before granting access to controlled data
+      roles: [Human resources, Facility security officer, Managers, Export compliance officer]
+      evidence:
+        - Screening policy and records
+        - Exit checklists
+        - Export control access decisions
+      verification:
+        - Sample recent hires and departures for completed steps
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.9 Personnel Security
+        - ITAR and EAR deemed export considerations
+      limitations: Screening is a point-in-time check; ongoing awareness and monitoring remain important.
+      ot_safety_note: Ensure departing staff's knowledge of critical systems is transferred before access is removed.
+    sources: [nist-sp-800-171r2, ddtc, bis, applied-insight-editorial]
+    related:
+      - control:account-lifecycle
+      - control:insider-threat-program
+      - "GUIDED_BY guidance:family-personnel-security"
+      - "GUIDED_BY guidance:personnel-security"
+      - "REGULATED_BY regulation:itar"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Respond / Recover
+  - slug: incident-response-plan
+    name: Incident response plan and capability
+    category: Response and recovery
+    summary: A written, practised plan explains how the company detects, contains, investigates and recovers from cyber incidents, and who does what. Defense contractors also need to know their reporting duties before an incident happens.
+    details:
+      csf_function: Respond
+      sp800_171_family: Incident Response (3.6)
+      objective: Respond to incidents quickly, consistently and lawfully.
+      threats_addressed: [ransomware, state-sponsored-espionage, business-email-compromise, managed-service-provider-compromise]
+      description: The plan covers preparation, detection and analysis, containment, eradication, recovery and lessons learned, with contact lists, decision authority and reporting steps. It is tested through exercises.
+      implementation_considerations:
+        - Include legal, management, IT, communications and key providers
+        - Build in DFARS reporting steps and evidence preservation
+        - Run tabletop exercises at least periodically
+        - Keep printed copies and offline contacts
+      roles: [Incident response lead, Senior management, IT manager, Legal counsel, External service providers]
+      evidence:
+        - Approved plan
+        - Exercise reports
+        - Incident records
+      verification:
+        - Review exercise results and resulting improvements
+        - Interview staff on their roles
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.6 Incident Response
+        - NIST SP 800-61 incident handling
+        - NIST CSF 2.0 RS.MA
+      limitations: Plans that are never exercised often fail in a real event.
+      ot_safety_note: Include operations and safety staff in decisions affecting OT; safety procedures take precedence.
+    sources: [nist-sp-800-171r2, nist-sp-800-61, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:dfars-incident-reporting
+      - control:backup-recovery
+      - "GUIDED_BY guidance:family-incident-response"
+      - "STUDIED_IN course:incident-reporting"
+    last_verified: 2026-12-19
+
+  - slug: dfars-incident-reporting
+    name: DFARS cyber incident reporting
+    category: Response and recovery
+    summary: Contracts with DFARS 252.204-7012 require contractors to report cyber incidents affecting covered defense information to the DoD within 72 hours of discovery through DIBNet. Preparing in advance makes that deadline achievable.
+    details:
+      csf_function: Respond
+      sp800_171_family: Incident Response (3.6)
+      objective: Meet contractual reporting duties accurately and on time.
+      threats_addressed: [state-sponsored-espionage, ransomware, managed-service-provider-compromise, cui-mishandling]
+      description: Reporting uses the DIBNet portal and requires a DoD-approved medium assurance certificate. Contractors preserve images and monitoring data for 90 days, provide malicious software to DC3 if discovered, and give access for forensic analysis if requested. Subcontractors report as their flowdown requires and inform the prime.
+      implementation_considerations:
+        - Obtain a medium assurance certificate before an incident occurs
+        - Include reporting steps and contacts in the incident response plan
+        - Confirm reporting responsibilities with cloud and managed service providers
+        - Train the response team on what information is required
+      roles: [Incident response lead, Contracts manager, Legal counsel]
+      evidence:
+        - Certificate procurement records
+        - Plan sections on DFARS reporting
+        - Records of reports made
+      verification:
+        - Walk through a reporting scenario in a tabletop exercise
+      standards:
+        - DFARS 252.204-7012
+        - NIST SP 800-171 Rev. 2 family 3.6 Incident Response
+      limitations: Reporting obligations depend on contract clauses; confirm requirements with counsel and the contracting officer (verify before relying).
+      ot_safety_note: Reporting should never delay actions needed to keep people and processes safe.
+    sources: [acquisition-gov, dibnet, dc3, applied-insight-editorial]
+    related:
+      - control:incident-response-plan
+      - "REGULATED_BY regulation:dfars-252-204-7012"
+      - "GUIDED_BY guidance:family-incident-response"
+      - "STUDIED_IN course:incident-reporting"
+    last_verified: 2026-12-19
+
+  - slug: backup-recovery
+    name: Backup and recovery
+    category: Response and recovery
+    summary: Important data and system configurations are backed up regularly, kept where intruders cannot change them and restored in tests. Reliable backups are the difference between a bad week and a business-ending event after ransomware.
+    details:
+      csf_function: Recover
+      sp800_171_family: Media Protection (3.8)
+      objective: Restore operations and data after loss or compromise.
+      threats_addressed: [ransomware, ot-disruption, managed-service-provider-compromise]
+      description: Backups follow a schedule based on business needs, include offline or immutable copies, protect CUI confidentiality and are restored in regular tests. Recovery priorities are agreed in advance.
+      implementation_considerations:
+        - Keep at least one copy offline or immutable
+        - Encrypt backups containing CUI
+        - Test restoration, not just backup jobs
+        - Back up OT programs and configurations too
+      roles: [IT manager, OT engineer, Business owners]
+      evidence:
+        - Backup schedules and job reports
+        - Restoration test records
+        - Recovery priority list
+      verification:
+        - Perform a test restore of a critical system
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.8 Media Protection (protecting backup CUI)
+        - NIST CSF 2.0 PR.DS and RC.RP
+      limitations: Backups do not prevent data theft or extortion based on stolen data.
+      ot_safety_note: Verify restored OT programs carefully before use on live equipment.
+    sources: [nist-sp-800-171r2, nist-csf-2, cisa-stopransomware, applied-insight-editorial]
+    related:
+      - control:incident-response-plan
+      - threat:ransomware
+      - "GUIDED_BY guidance:family-media-protection"
+      - "GUIDED_BY guidance:continuity-of-operations"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Protect: physical, media, maintenance, mobile
+  - slug: media-protection
+    name: Media protection and sanitisation
+    category: Physical and media
+    summary: Paper and digital media containing CUI are marked, stored securely, controlled during transport and properly destroyed or sanitised before disposal or reuse. Lost drives and discarded printouts are simple but real sources of exposure.
+    details:
+      csf_function: Protect
+      sp800_171_family: Media Protection (3.8)
+      objective: Protect CUI on media throughout its life.
+      threats_addressed: [cui-mishandling, insider-threat]
+      description: Practices include limiting removable media, encrypting portable media, marking media with CUI designations, secure storage and sanitisation according to recognised guidance.
+      implementation_considerations:
+        - Restrict or block unapproved removable media
+        - Use locked storage for CUI media
+        - Sanitise or destroy media before disposal
+      roles: [IT manager, Facility manager, All staff handling CUI]
+      evidence:
+        - Media policy
+        - Sanitisation or destruction records
+        - Removable media control settings
+      verification:
+        - Inspect storage areas
+        - Review destruction records
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.8 Media Protection
+        - NIST SP 800-88 media sanitisation guidance
+      limitations: Controls rely on staff following procedures, especially for paper.
+      ot_safety_note: Removable media may be needed to load programs to machines; provide scanned, controlled media for that purpose.
+    sources: [nist-sp-800-171r2, nara-cui, applied-insight-editorial]
+    related:
+      - control:cui-encryption
+      - threat:cui-mishandling
+      - "GUIDED_BY guidance:family-media-protection"
+    last_verified: 2026-12-19
+
+  - slug: physical-access-control
+    name: Physical access control
+    category: Physical and media
+    summary: Physical access to areas and equipment holding CUI is limited to authorised people, visitors are escorted and monitored, and access devices are managed. Cybersecurity depends on physical security, since anyone at a keyboard can bypass much else.
+    details:
+      csf_function: Protect
+      sp800_171_family: Physical Protection (3.10)
+      objective: Prevent unauthorised physical access to CUI and the systems that process it.
+      threats_addressed: [insider-threat, cui-mishandling, foreign-influence-elicitation]
+      description: Measures include badge systems, locked server rooms, visitor logs and escorts, and protection for alternate work sites such as home offices.
+      implementation_considerations:
+        - Define controlled areas based on the CUI boundary
+        - Keep visitor logs and escort visitors
+        - Manage keys and badges, recovering them on departure
+        - Provide guidance for remote work locations
+      roles: [Facility manager, Facility security officer, Reception staff]
+      evidence:
+        - Access lists and badge logs
+        - Visitor logs
+        - Key and badge inventories
+      verification:
+        - Walk through facilities to observe controls
+        - Compare access lists with current staff
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.10 Physical Protection
+        - NIST CSF 2.0 PR.AA
+      limitations: Physical controls can be undermined by tailgating and propped doors; culture matters.
+      ot_safety_note: Ensure physical security does not block emergency egress or responder access.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - "GUIDED_BY guidance:family-physical-protection"
+      - "GUIDED_BY guidance:perimeter-access-control"
+      - "GUIDED_BY guidance:visitor-management"
+    last_verified: 2026-12-19
+
+  - slug: maintenance-security
+    name: Secure system maintenance
+    category: Physical and media
+    summary: Maintenance on systems that handle CUI, whether by staff or outside technicians, is controlled, supervised and logged. Equipment leaving for repair is sanitised, and remote maintenance uses strong authentication.
+    details:
+      csf_function: Protect
+      sp800_171_family: Maintenance (3.7)
+      objective: Prevent maintenance activity from introducing threats or exposing CUI.
+      threats_addressed: [managed-service-provider-compromise, insider-threat, ot-disruption]
+      description: Practices include supervising maintenance personnel without access authorisation, checking diagnostic media for malicious code, requiring MFA for remote maintenance and sanitising equipment removed for off-site repair.
+      implementation_considerations:
+        - Keep a maintenance log
+        - Escort outside technicians
+        - Scan diagnostic tools and media before use
+        - Terminate remote maintenance sessions when complete
+      roles: [IT manager, OT engineer, Facility manager]
+      evidence:
+        - Maintenance logs
+        - Sanitisation records for repaired equipment
+        - Remote maintenance session records
+      verification:
+        - Review maintenance logs against vendor visits
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.7 Maintenance
+      limitations: Vendor contracts may limit control over maintenance practices; negotiate requirements upfront.
+      ot_safety_note: Coordinate maintenance on production and safety systems with operations and lockout procedures.
+    sources: [nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - control:remote-access-control
+      - "GUIDED_BY guidance:family-maintenance"
+    last_verified: 2026-12-19
+
+  - slug: mobile-wireless-security
+    name: Mobile device and wireless security
+    category: Physical and media
+    summary: Phones, tablets, laptops and wireless networks that could touch CUI are managed, encrypted and protected with strong authentication. Mobile work is convenient but can carry CUI far outside the office.
+    details:
+      csf_function: Protect
+      sp800_171_family: Access Control (3.1)
+      objective: Control mobile and wireless access to CUI systems.
+      threats_addressed: [cui-mishandling, credential-phishing, state-sponsored-espionage]
+      description: Mobile device management enforces encryption, screen locks and remote wipe. Wireless networks use strong encryption and authentication, with guest networks separated.
+      implementation_considerations:
+        - Decide whether personal devices may access CUI, and under what conditions
+        - Enforce encryption and remote wipe on devices with CUI
+        - Separate guest wireless from internal networks
+      roles: [IT manager, All users]
+      evidence:
+        - Mobile device management policies and reports
+        - Wireless configuration
+      verification:
+        - Check device compliance reports
+        - Confirm guest network separation
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.1 Access Control
+        - NIST CSF 2.0 PR.PS
+      limitations: Personal devices are harder to control; enclaves or virtual desktops can reduce exposure.
+      ot_safety_note: Wireless in production areas should be evaluated for interference and reliability before use with OT.
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:cui-encryption
+      - "GUIDED_BY guidance:family-access-control"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Supply chain
+  - slug: supplier-flowdown
+    name: Supplier requirement flowdown
+    category: Supply chain security
+    summary: Prime contractors and higher-tier suppliers pass the required security clauses, such as DFARS 252.204-7012 and CMMC requirements, down to subcontractors that will handle FCI or CUI. Flowdown spreads protection through the many tiers of the defense supply chain.
+    details:
+      csf_function: Govern
+      sp800_171_family: Risk Assessment (3.11)
+      objective: Ensure suppliers that handle FCI or CUI meet the same security requirements.
+      threats_addressed: [software-supply-chain-compromise, counterfeit-parts, state-sponsored-espionage, cui-mishandling]
+      description: Purchasing teams identify which subcontracts involve FCI or CUI, include required clauses, confirm supplier status such as SPRS scores and CMMC status where required, and share CUI only with suppliers able to protect it.
+      implementation_considerations:
+        - Classify subcontracts by the information they involve
+        - Check supplier CMMC status and SPRS entries where applicable
+        - Minimise CUI shared with suppliers
+        - Support small suppliers with guidance and resources
+      roles: [Purchasing and subcontracts staff, Compliance lead, Program managers]
+      evidence:
+        - Subcontract templates with clauses
+        - Supplier status verification records
+        - CUI sharing records
+      verification:
+        - Sample subcontracts for required clauses
+      standards:
+        - DFARS 252.204-7012 and 252.204-7021 flowdown provisions
+        - NIST SP 800-161 Rev. 1
+        - NIST CSF 2.0 GV.SC
+      limitations: Flowdown creates obligations on paper; actual supplier capability varies and must be supported.
+      ot_safety_note: Not applicable to most flowdown activity; where suppliers maintain OT, include security expectations in service agreements.
+    sources: [acquisition-gov, nist-sp-800-161r1, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - control:external-service-provider-oversight
+      - "REGULATED_BY regulation:dfars-252-204-7012"
+      - "REGULATED_BY regulation:dfars-252-204-7021"
+      - "GUIDED_BY regulation:nist-sp-800-161"
+      - "STUDIED_IN course:supply-chain-resilience"
+    last_verified: 2026-12-19
+
+  - slug: external-service-provider-oversight
+    name: External and cloud service provider oversight
+    category: Supply chain security
+    summary: Cloud providers, managed service providers and security service providers that handle CUI or perform security functions are selected carefully, contractually bound and monitored. Their responsibilities are documented in a shared responsibility matrix.
+    details:
+      csf_function: Govern
+      sp800_171_family: Security Assessment (3.12)
+      objective: Keep accountability for CUI security when functions are outsourced.
+      threats_addressed: [managed-service-provider-compromise, cloud-misconfiguration, software-supply-chain-compromise]
+      description: Cloud services storing CUI must meet FedRAMP Moderate or equivalent requirements under DFARS 252.204-7012, and CMMC treats external service providers as part of the assessment scope where they handle CUI or security protection data. A responsibility matrix shows who does what for each requirement.
+      implementation_considerations:
+        - Ask providers for FedRAMP authorisation or equivalency evidence and CMMC status where relevant
+        - Build a customer responsibility matrix into the SSP
+        - Include incident notification and access terms in contracts
+        - Review provider performance periodically
+      roles: [IT manager, Contracts staff, Compliance lead]
+      evidence:
+        - Provider contracts and responsibility matrices
+        - FedRAMP or equivalency documentation
+        - Provider review records
+      verification:
+        - Check that SSP responsibility statements match contracts
+      standards:
+        - DFARS 252.204-7012 cloud provisions
+        - 32 CFR Part 170 external service provider provisions
+        - NIST CSF 2.0 GV.SC
+      limitations: Outsourcing transfers tasks, not accountability.
+      ot_safety_note: Providers with OT access should follow site safety and change procedures.
+    sources: [dod-cio-cmmc, fedramp, cmmc-program-rule, applied-insight-editorial]
+    related:
+      - control:supplier-flowdown
+      - threat:managed-service-provider-compromise
+      - "GUIDED_BY guidance:external-service-providers"
+      - "REGULATED_BY regulation:fedramp-equivalency"
+    last_verified: 2026-12-19
+
+  - slug: software-assurance-sbom
+    name: Software assurance and SBOMs
+    category: Supply chain security
+    summary: Software is obtained from trusted sources, developed securely and described with a software bill of materials (SBOM) so that its components can be checked for vulnerabilities. Companies that write software for the DoD follow secure development practices.
+    details:
+      csf_function: Identify
+      sp800_171_family: Configuration Management (3.4)
+      objective: Reduce risk from vulnerable or tampered software components.
+      threats_addressed: [software-supply-chain-compromise, state-sponsored-espionage]
+      description: Practices include using the NIST Secure Software Development Framework, maintaining SBOMs for developed products, requesting SBOMs from suppliers, verifying software integrity and tracking component vulnerabilities.
+      implementation_considerations:
+        - Adopt SSDF practices for in-house development
+        - Generate SBOMs during builds
+        - Verify signatures and checksums of acquired software
+      roles: [Software engineering leads, IT manager, Procurement]
+      evidence:
+        - SSDF practice documentation
+        - SBOM files
+        - Integrity verification records
+      verification:
+        - Check SBOMs against vulnerability databases
+      standards:
+        - NIST SP 800-218 (SSDF)
+        - NIST SP 800-161 Rev. 1
+        - NIST CSF 2.0 GV.SC
+      limitations: SBOMs show what is inside software but not whether it was tampered with; combine with integrity checks.
+      ot_safety_note: Validate firmware and software for OT with the equipment vendor before deployment.
+    sources: [nist-ssdf, nist-sp-800-161r1, applied-insight-editorial]
+    related:
+      - threat:software-supply-chain-compromise
+      - "GUIDED_BY regulation:nist-sp-800-161"
+      - "DOCUMENTED_IN incident:solarwinds-supply-chain"
+    last_verified: 2026-12-19
+
+  - slug: counterfeit-parts-prevention
+    name: Counterfeit parts detection and avoidance
+    category: Supply chain security
+    summary: Contractors buy electronic parts from original manufacturers or authorised distributors where possible, inspect and test higher-risk parts and report suspect counterfeits. DFARS rules require covered contractors to maintain a detection and avoidance system.
+    details:
+      csf_function: Protect
+      objective: Keep counterfeit and suspect parts out of defense products.
+      threats_addressed: [counterfeit-parts]
+      description: A detection and avoidance system covers training, inspection and testing, traceability, sourcing from trusted suppliers, reporting and quarantine of suspect parts, and flowdown to suppliers.
+      implementation_considerations:
+        - Prefer original manufacturers and authorised distributors
+        - Apply risk-based inspection and testing to other sources
+        - Keep traceability documentation
+        - Train purchasing and receiving staff
+      roles: [Purchasing, Quality assurance, Receiving inspection]
+      evidence:
+        - Counterfeit avoidance procedure
+        - Inspection and test records
+        - Supplier approval records
+      verification:
+        - Audit traceability for a sample of parts
+      standards:
+        - DFARS 252.246-7007 and 252.246-7008
+        - SAE AS5553
+        - AS9100 quality management requirements
+      limitations: Sophisticated counterfeits can pass inspection; trusted sourcing is the strongest defense.
+      ot_safety_note: Apply the same sourcing discipline to replacement parts for production equipment and safety systems.
+    sources: [sae-as5553, acquisition-gov, sae-as9100, applied-insight-editorial]
+    related:
+      - control:supplier-flowdown
+      - threat:counterfeit-parts
+      - "REGULATED_BY regulation:counterfeit-parts-dfars"
+      - "GUIDED_BY regulation:as9100"
+      - "DOCUMENTED_IN incident:counterfeit-parts-investigation"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Assessment and OT
+  - slug: security-assessment
+    name: Security assessment and continuous monitoring
+    category: Governance and documentation
+    summary: The company periodically checks whether its security requirements are implemented and working, and monitors them continuously in between. Self-assessments feed SPRS scores and prepare for CMMC assessments.
+    details:
+      csf_function: Govern
+      sp800_171_family: Security Assessment (3.12)
+      objective: Verify that security controls are effective and fix what is not.
+      threats_addressed: [state-sponsored-espionage, ransomware, cui-mishandling, cloud-misconfiguration]
+      description: Assessments use the NIST SP 800-171A procedures — examine, interview and test — against the SSP. Results update the POA&M and the SPRS score, and continuous monitoring catches drift between assessments.
+      implementation_considerations:
+        - Use NIST SP 800-171A objectives as a checklist
+        - Have someone independent of daily operations perform internal reviews where possible
+        - Record evidence for each objective
+        - Plan for annual affirmations required by CMMC
+      roles: [Compliance lead, Senior official who affirms, Internal or external assessors]
+      evidence:
+        - Assessment reports and evidence files
+        - SPRS submission records
+        - Continuous monitoring reports
+      verification:
+        - Compare assessment results with independent testing
+      standards:
+        - NIST SP 800-171 Rev. 2 family 3.12 Security Assessment
+        - NIST SP 800-171A
+        - DoD Assessment Methodology
+      limitations: Self-assessment can be optimistic; independent review improves accuracy.
+      ot_safety_note: Testing of OT controls should be non-disruptive and planned with operations.
+    sources: [nist-sp-800-171a, nist-sp-800-171r2, sprs, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - control:system-security-plan
+      - control:poam-management
+      - "GUIDED_BY guidance:family-security-assessment"
+      - "GUIDED_BY guidance:sprs-scoring"
+      - "REGULATED_BY regulation:dfars-252-204-7019-7020"
+    last_verified: 2026-12-19
+
+  - slug: ot-security-program
+    name: OT and production systems security program
+    category: OT security
+    summary: Production machinery, test equipment and building systems are protected through a program designed with engineers and operators, putting safety and availability first. It covers inventory, segmentation, remote access, change control and recovery for OT.
+    details:
+      csf_function: Govern
+      sp800_171_family: System and Communications Protection (3.13)
+      objective: Protect production and facility OT without compromising safety or operations.
+      threats_addressed: [ot-disruption, ransomware, state-sponsored-espionage]
+      description: The program follows NIST SP 800-82 Rev. 3 and ISA/IEC 62443 concepts, defines OT ownership and treats OT that processes CUI (for example machine programs derived from controlled drawings) under the appropriate CMMC asset category.
+      implementation_considerations:
+        - Assign joint ownership between IT security and manufacturing engineering
+        - Inventory OT and document connections
+        - Segment OT and control remote vendor access
+        - Back up controller and machine programs
+      roles: [Manufacturing engineering, OT engineer, Security lead, Operations management]
+      evidence:
+        - OT inventory and network diagrams
+        - OT security procedures
+        - Backup records for programs
+      verification:
+        - Walk-down of OT areas with engineers
+        - Review OT boundary rules
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - NIST CSF 2.0
+      limitations: Legacy OT may not support modern security features; compensating controls are common.
+      ot_safety_note: Every OT security change must be evaluated for safety and operational consequences and approved by qualified personnel.
+    sources: [nist-sp-800-82r3, isa-62443, nist-csf-2, applied-insight-editorial]
+    related:
+      - control:network-segmentation
+      - control:remote-access-control
+      - threat:ot-disruption
+      - "RELATED_TO technology:facility-ot"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19

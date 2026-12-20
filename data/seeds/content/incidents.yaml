@@ -1,0 +1,243 @@
+table: incidents
+# Sector 06 - Defense Industrial Base. Historical incidents and composite cases summarised from
+# authoritative public reporting for defensive lessons learned. Facts verified on 2026-12-19 against the
+# cited official pages unless listed under `unknowns`. No causes are stated beyond what officials
+# published, no attacker procedures are described beyond public advisory summaries, and no counts are
+# given where the official source was not checked. No facility-level details of real sites.
+items:
+  - slug: cleared-contractor-targeting-2022
+    name: Russian state-sponsored targeting of cleared defense contractors (CISA AA22-047A)
+    category: Cyber espionage
+    summary: A joint CISA, FBI and NSA advisory warned that Russian state-sponsored cyber actors had targeted U.S. cleared defense contractors from at least January 2020 through February 2022, obtaining sensitive unclassified and export-controlled information.
+    date: "2022-02-16"
+    incident_category: State-sponsored cyber espionage campaign
+    investigation_status: Joint government advisory published 16 February 2022; no full public damage assessment
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-047a"
+    details:
+      documented_facts:
+        - CISA, the FBI and NSA published joint Cybersecurity Advisory AA22-047A on 16 February 2022.
+        - The advisory described regular targeting of U.S. cleared defense contractors, large and small, from at least January 2020 through February 2022.
+        - The agencies reported that the actors used common techniques - spearphishing, credential harvesting, brute force and password spray, and exploitation of known vulnerabilities - to gain initial access.
+        - The advisory reported exfiltration of sensitive, unclassified information and proprietary and export-controlled data, including information about U.S. weapons platform development and deployment.
+      consequences: Loss of sensitive unclassified and export-controlled information that, in aggregate, can give an adversary insight into U.S. defense capabilities, technology development and timelines.
+      findings:
+        - The agencies emphasised that the actors succeeded largely through well-known techniques against weak or reused passwords and unpatched systems rather than novel tools.
+        - Cloud email and collaboration environments of contractors were among the systems the advisory described as targeted.
+        - Small contractors with fewer security resources were described as targets alongside large firms.
+      unknowns:
+        - The full set of affected companies and programs has not been published.
+        - A public assessment of the overall damage to national security is not available.
+      remediation: The advisory recommended steps including enforcing multifactor authentication, strong and unique passwords, prompt patching, least privilege, centralised log collection and retention, monitoring for unusual authentication activity, and reporting incidents to the FBI, CISA and - for DoD contractors - through DIBNet.
+    lessons:
+      - {lesson: "Multifactor authentication on email, remote access and cloud accounts removes much of the value of stolen or guessed passwords.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Unclassified information can still be sensitive: aggregated CUI and export-controlled data is a primary espionage target.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Retained, centrally reviewed authentication logs are what let a contractor discover long-running intrusions and support DoD incident reporting.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Prompt patching of internet-facing systems closes the known vulnerabilities that state actors routinely exploit.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-aa22-047a, dibnet, applied-insight-editorial]
+    related: ["threat:state-sponsored-espionage", "threat:credential-phishing", "control:multifactor-authentication", "control:logging-monitoring", "control:vulnerability-management", "control:dfars-incident-reporting", "regulation:dfars-252-204-7012", "org:cisa", "org:nsa-ccc", "course:cyber-threats-to-dib"]
+    last_verified: 2026-12-19
+
+  - slug: c17-data-theft-case
+    name: Military aircraft data theft conspiracy (Su Bin case)
+    category: Cyber espionage
+    summary: A Chinese national pleaded guilty in 2016 in a U.S. federal court to conspiring with others to gain unauthorised access to the networks of U.S. defense contractors and steal sensitive military aircraft data, including information on the C-17, F-22 and F-35.
+    date: "2016"
+    incident_category: Criminal prosecution - conspiracy to steal military data
+    investigation_status: Prosecution concluded with a guilty plea and sentence (2016)
+    official_url: null
+    details:
+      documented_facts:
+        - The U.S. Department of Justice announced that Su Bin, a Chinese national, pleaded guilty in 2016 to conspiring to gain unauthorised access to protected computer networks and to steal sensitive military information.
+        - According to the Justice Department, the data sought and stolen included information on the C-17 military transport aircraft and the F-22 and F-35 fighter aircraft.
+        - The Justice Department reported that he was sentenced to 46 months in prison.
+        - The conspiracy involved co-conspirators who carried out the intrusions while he helped direct them toward information of value.
+      consequences: Loss of export-controlled and proprietary aircraft design and program information belonging to U.S. defense contractors.
+      findings:
+        - The case shows the role of people with industry knowledge in directing intrusions toward the most valuable technical files.
+        - The targeted information was held on contractor networks, illustrating why contractor systems are treated as part of national security.
+      unknowns:
+        - The full extent of the data taken and the specific networks involved are not described in public summaries reviewed for this entry.
+      remediation: Public records describe the prosecution rather than company-specific remediation. The case is frequently cited in the policy history that led to stronger DoD contractor safeguarding and reporting requirements.
+    lessons:
+      - {lesson: "Technical data for major weapon programs is a persistent target; know where it lives and who can reach it.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Monitoring for large or unusual outbound transfers of engineering files helps detect theft in progress.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Reporting suspicious activity to the government lets investigators connect intrusions across many contractors.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [doj, applied-insight-editorial]
+    related: ["threat:state-sponsored-espionage", "control:cui-data-flow-mapping", "control:logging-monitoring", "control:boundary-protection", "capability:combat-aircraft", "capability:mobility-tanker-aircraft", "segment:aerospace", "regulation:itar", "regulation:dfars-252-204-7012"]
+    last_verified: 2026-12-19
+
+  - slug: solarwinds-supply-chain
+    name: SolarWinds Orion software supply chain compromise (2020)
+    category: Software supply chain
+    summary: Malicious code inserted into updates of the SolarWinds Orion network management platform gave a state-sponsored actor potential access to many government and private networks. CISA issued Emergency Directive 21-01 when it was disclosed in December 2020.
+    date: "2020-12-13"
+    incident_category: Software supply chain compromise
+    investigation_status: Government response concluded; attributed by the U.S. government to Russian foreign intelligence (2021)
+    official_url: "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise"
+    details:
+      documented_facts:
+        - CISA issued Emergency Directive 21-01 in December 2020 directing federal civilian agencies to disconnect or power down affected SolarWinds Orion products.
+        - The compromise was delivered through trojanised software updates of a widely used IT management product.
+        - Federal agencies and private-sector organisations, including companies in the defense industrial base, used the affected product.
+        - The U.S. government attributed the campaign to the Russian Foreign Intelligence Service (SVR) in 2021.
+      consequences: Many organisations had to treat trusted management software as a potential intrusion path, perform extensive investigation and rebuild affected systems. A smaller number experienced follow-on intrusions.
+      findings:
+        - Signed updates from a trusted vendor can carry malicious code; supplier trust is not a substitute for monitoring.
+        - Network management tools with broad privileges are high-value targets because they can reach much of an environment.
+      unknowns:
+        - The full list of organisations where follow-on activity occurred has not been made public.
+      remediation: Affected organisations followed CISA's directive and supplemental guidance - isolating affected systems, hunting for follow-on activity, resetting credentials and rebuilding where necessary. The incident accelerated federal secure software development and software bill of materials initiatives.
+    lessons:
+      - {lesson: "Limit and monitor the privileges and outbound connections of IT management platforms, as they can become a supply chain attack path.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Ask software suppliers about secure development practices and component transparency (for example, an SBOM).", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Incident response plans should include the scenario of a compromised trusted vendor update.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cisa-solarwinds, nist-ssdf, applied-insight-editorial]
+    related: ["threat:software-supply-chain-compromise", "threat:state-sponsored-espionage", "control:software-assurance-sbom", "control:privileged-access-management", "control:logging-monitoring", "control:incident-response-plan", "regulation:nist-sp-800-161", "org:cisa"]
+    last_verified: 2026-12-19
+
+  - slug: moveit-mass-exploitation
+    name: MOVEit Transfer mass exploitation by CL0P (2023)
+    category: Data theft and extortion
+    summary: Beginning in late May 2023, the CL0P ransomware gang exploited a previously unknown vulnerability (CVE-2023-34362) in the MOVEit Transfer file transfer application to steal data from many organisations and extort them.
+    date: "2023"
+    incident_category: Mass exploitation of a third-party application
+    investigation_status: Joint CISA-FBI advisory AA23-158A published June 2023; affected organisations disclosed individually
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a"
+    details:
+      documented_facts:
+        - CISA and the FBI published joint advisory AA23-158A on the CL0P ransomware gang's exploitation of CVE-2023-34362 in MOVEit Transfer.
+        - The advisory reported that exploitation began in late May 2023.
+        - The vulnerability was a SQL injection flaw in an internet-facing managed file transfer application; the actors installed a web shell and stole stored data.
+        - The campaign focused on data theft and extortion rather than encryption of victim systems.
+      consequences: Large numbers of organisations, including government bodies and their contractors and service providers, had sensitive data stolen from file transfer servers - in many cases from a vendor's server rather than their own.
+      findings:
+        - Managed file transfer systems concentrate sensitive data and sit on the internet, making them attractive targets for mass exploitation.
+        - Third-party and fourth-party data exposure meant many organisations learned of loss through suppliers.
+      unknowns:
+        - The complete set of affected defense industrial base organisations and the CUI involved is not publicly documented.
+      remediation: Vendors issued patches and CISA added the vulnerability to its Known Exploited Vulnerabilities catalogue; the advisory recommended patching, hunting for indicators of compromise, inventorying file transfer services and restricting their exposure.
+    lessons:
+      - {lesson: "Inventory every internet-facing service, including file transfer tools, and prioritise patches for known exploited vulnerabilities.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Minimise the data kept on transfer servers and delete files after transfer.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Supplier contracts should require timely notification when a supplier's systems holding your CUI are compromised.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cisa-moveit, cisa-stopransomware, applied-insight-editorial]
+    related: ["threat:ransomware", "threat:software-supply-chain-compromise", "control:vulnerability-management", "control:asset-inventory", "control:external-service-provider-oversight", "control:supplier-flowdown", "org:cisa"]
+    last_verified: 2026-12-19
+
+  - slug: kaseya-msp-ransomware
+    name: Kaseya VSA ransomware attack on managed service providers (2021)
+    category: Managed service provider compromise
+    summary: In July 2021 ransomware actors exploited Kaseya's VSA remote management software to push ransomware through managed service providers (MSPs) to their customers, showing how one provider compromise cascades.
+    date: "2021-07-02"
+    incident_category: Ransomware via managed service provider tooling
+    investigation_status: CISA and FBI issued guidance in July 2021; criminal investigations followed
+    official_url: "https://www.cisa.gov/news-events/news/kaseya-ransomware-attack-guidance-affected-msps-and-their-customers"
+    details:
+      documented_facts:
+        - In July 2021 a ransomware attack leveraged Kaseya VSA, a remote monitoring and management tool used by MSPs.
+        - CISA and the FBI issued guidance for affected MSPs and their customers.
+        - Because MSPs manage many client networks, the attack reached downstream customers of affected providers.
+      consequences: Business disruption at MSPs and at customer organisations that relied on them, including small businesses with no direct relationship to the software vendor.
+      findings:
+        - Remote management tools hold privileged access to many networks; their compromise multiplies impact.
+        - Small organisations often depend entirely on an MSP for security and may not know which tools have access to their systems.
+      unknowns:
+        - How many defense industrial base suppliers were affected is not documented in the sources reviewed.
+      remediation: The guidance advised shutting down affected VSA servers, applying vendor-provided fixes before restoring, enforcing multifactor authentication, limiting remote management access and verifying backups.
+    lessons:
+      - {lesson: "Treat MSPs and their tools as part of your security boundary: know their access, require MFA and review their security in contracts.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Keep offline or immutable backups that a compromised management tool cannot reach.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "For CMMC, an MSP that touches CUI systems is in scope as an external service provider.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cisa-kaseya, cisa-stopransomware, dod-cio-cmmc]
+    related: ["threat:managed-service-provider-compromise", "threat:ransomware", "control:external-service-provider-oversight", "control:remote-access-control", "control:backup-recovery", "control:multifactor-authentication", "guidance:external-service-providers", "category:software-it-providers"]
+    last_verified: 2026-12-19
+
+  - slug: camp-minden-propellant
+    name: Camp Minden propellant storage explosion and cleanup (Louisiana)
+    category: Explosives safety
+    summary: An October 2012 explosion at a commercial operator's leased bunker area at Camp Minden, Louisiana led to the discovery of millions of pounds of improperly stored M6 artillery propellant, followed by an EPA-overseen disposal using a contained burn system in 2015-2016.
+    date: "2012"
+    incident_category: Explosives storage incident and environmental cleanup
+    investigation_status: Cleanup completed under EPA oversight (2015-2016); state criminal proceedings followed
+    official_url: "https://www.epa.gov/la/camp-minden"
+    details:
+      documented_facts:
+        - In October 2012 an explosion occurred at a bunker area leased by a commercial operator at Camp Minden, Louisiana.
+        - Subsequent investigation found millions of pounds of M6 propellant and other materials stored improperly at the site.
+        - EPA oversaw removal and disposal; after public engagement, a contained burn system was selected instead of open burning.
+        - Disposal operations took place in 2015 and 2016.
+      consequences: Community evacuation concerns, a lengthy and costly cleanup, legal action against the operator and public debate over disposal methods for energetic materials.
+      findings:
+        - Propellant that is stored improperly and allowed to age can become increasingly unstable.
+        - Contracted demilitarisation work needs strong government and regulatory oversight of storage conditions and inventory.
+        - Public participation influenced the choice of a disposal technology with emissions controls.
+      unknowns:
+        - Quantities and detailed causal findings are not repeated here; consult the EPA site and state records for the official account.
+      remediation: Disposal by a contained burn system with emissions controls under EPA oversight, completed in 2016, with site monitoring.
+    lessons:
+      - {lesson: "Energetic materials require storage that meets explosives safety standards, with regular inspection of condition and inventory.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Oversight of contractors handling demilitarisation work must include verification of storage practices, not only contract deliverables.", kind: safety_lesson, evidence_status: preliminary}
+      - {lesson: "Engage the surrounding community early when planning disposal of large quantities of energetics.", kind: safety_lesson, evidence_status: verified}
+    sources: [epa-camp-minden, ddesb, atf-explosives]
+    related: ["safety:explosives-safety-fundamentals", "safety:hazard-classification", "safety:quantity-distance-principles", "material:energetic-materials", "capability:energetics-propellants", "capability:artillery-ammunition", "facility:ammunition-plant", "course:explosives-safety-awareness"]
+    last_verified: 2026-12-19
+
+  - slug: counterfeit-parts-investigation
+    name: Senate Armed Services Committee inquiry into counterfeit electronic parts (2012)
+    category: Supply chain integrity
+    summary: A Senate Armed Services Committee investigation, reported in 2012, documented suspect counterfeit electronic parts in the DoD supply chain and prompted Section 818 of the FY2012 NDAA and the DFARS counterfeit electronic parts rules.
+    date: "2012"
+    incident_category: Congressional investigation
+    investigation_status: Committee report published 2012; legislative and regulatory follow-up complete, with rules amended since
+    official_url: null
+    details:
+      documented_facts:
+        - The Senate Armed Services Committee conducted an investigation into counterfeit electronic parts in the DoD supply chain and published its report in 2012.
+        - The investigation found suspect counterfeit electronic parts in the supply chain for defense systems.
+        - Section 818 of the National Defense Authorization Act for Fiscal Year 2012 required DoD and contractors to strengthen detection and avoidance of counterfeit electronic parts.
+        - DoD implemented the requirements through DFARS rules beginning in 2014.
+      consequences: Risk to the reliability and safety of fielded systems, costs of replacement and rework, and new compliance obligations for contractors and their suppliers.
+      findings:
+        - Parts bought from unauthorised distributors and brokers posed elevated counterfeit risk.
+        - Reporting of suspect counterfeits to government databases was inconsistent.
+        - Obsolescence, where original manufacturers no longer produce a part, pushed buyers toward riskier sources.
+      unknowns:
+        - Counts of suspect parts and affected systems are not repeated here; consult the committee report.
+      remediation: Section 818 and the DFARS counterfeit parts rules require contractor detection and avoidance systems, sourcing from original manufacturers or authorised and trusted suppliers, and reporting to GIDEP. Industry standards such as SAE AS5553 support implementation.
+    lessons:
+      - {lesson: "Buy electronic parts from original manufacturers or their authorised distributors wherever possible, and document traceability.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for obsolescence early so that programs are not forced onto unverified sources.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Report suspect counterfeits so other buyers can avoid the same parts and suppliers.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [crs, acquisition-gov, sae-as5553]
+    related: ["threat:counterfeit-parts", "control:counterfeit-parts-prevention", "control:supplier-flowdown", "regulation:counterfeit-parts-dfars", "capability:microelectronics-components", "segment:microelectronics", "facility:electronics-assembly"]
+    last_verified: 2026-12-19
+
+  - slug: insider-export-violation-lessons
+    name: Insider and export-control violation lessons (composite case)
+    category: Composite lessons
+    summary: A composite, generic case drawn from recurring patterns in public enforcement actions - not a single event - showing how insiders and weak export-control processes can lead to unauthorised release of controlled technical data.
+    date: null
+    incident_category: Composite lessons
+    investigation_status: Composite educational case - not a single event
+    official_url: null
+    details:
+      documented_facts:
+        - This is a composite educational case. It describes no specific person, company or enforcement action.
+        - Public enforcement announcements by the Justice Department, the State Department and the Commerce Department regularly involve unauthorised export of controlled technical data, including by employees.
+        - Under the ITAR and EAR, releasing controlled technology to a foreign person - including inside the United States - can be an export requiring authorisation.
+      consequences: Typical consequences in such cases include criminal or civil penalties, debarment from export privileges, loss of contracts, damage to reputation and harm to national security.
+      findings:
+        - Recurring patterns include controlled files moved to personal email or storage, technical data shared with foreign persons without a licence, and misclassification of items or data.
+        - Warning signs often existed but were not reported or connected across HR, security and IT.
+        - Gaps in export classification and in tagging of controlled data make inadvertent release more likely.
+      unknowns:
+        - Not applicable - composite case. Consult official enforcement announcements for real cases.
+      remediation: Effective programs combine an export compliance program (classification, licence management, technology control plans), an insider threat program, data loss prevention and access controls, regular training, and voluntary disclosure to regulators when violations are found.
+    lessons:
+      - {lesson: "Classify items and technical data under the ITAR or EAR before sharing them, and mark controlled data so people and systems can recognise it.", kind: defensive_recommendation, evidence_status: unverified}
+      - {lesson: "Use technology control plans and access controls so that foreign-person access to controlled data is authorised and recorded.", kind: defensive_recommendation, evidence_status: unverified}
+      - {lesson: "Connect HR, security, IT and export compliance in an insider threat program so warning signs are seen together.", kind: defensive_recommendation, evidence_status: unverified}
+      - {lesson: "Create a speak-up culture in which employees can raise concerns without fear.", kind: defensive_recommendation, evidence_status: unverified}
+    sources: [ddtc, bis, ncsc-insider, applied-insight-editorial]
+    related: ["threat:insider-threat", "threat:foreign-influence-elicitation", "control:insider-threat-program", "control:least-privilege", "control:cui-data-flow-mapping", "regulation:itar", "regulation:ear", "guidance:foreign-visit-controls", "course:insider-threat-awareness", "course:export-controls-basics"]
+    last_verified: 2026-12-19

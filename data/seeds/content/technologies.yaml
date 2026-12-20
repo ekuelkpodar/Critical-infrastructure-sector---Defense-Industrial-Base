@@ -1,0 +1,797 @@
+table: technologies
+# Technologies used across the Defense Industrial Base (Sector 06): engineering, production,
+# enterprise/CUI systems, security operations, and the 14 DoD Critical Technology Areas named by
+# USD(R&E) in 2022. Educational overviews only; no information about any specific site or company.
+items:
+  # ================================================================ Engineering and design
+  - slug: plm-cad
+    name: CAD and product lifecycle management (PLM)
+    category: Engineering and design
+    summary: Computer-aided design (CAD) tools create the 3D models and drawings of defense parts and systems, and product lifecycle management (PLM) systems store, version and control that engineering data from concept to retirement. For many suppliers, the CAD files they receive are controlled technical information and therefore CUI.
+    details:
+      layer: enterprise_it
+      what_it_does: CAD lets engineers model parts and assemblies precisely; PLM manages revisions, approvals, bills of materials and who may see which data.
+      why_it_matters: Engineering data is among the most valuable and most targeted information in the defense industrial base. It is also frequently export-controlled under ITAR or the EAR.
+      role_in_manufacturing: Designs flow from PLM to manufacturing engineering, CNC programming, inspection and suppliers, so PLM sits at the start of the digital thread.
+      related_systems:
+        - Model-based engineering tools
+        - Manufacturing execution systems and CNC programming software
+        - Secure file transfer and collaboration platforms used with primes and suppliers
+      safety_considerations: Incorrect or altered design data can lead to parts that fail in service, so change control and integrity checks on engineering data matter for product safety.
+      defensive_practices:
+        - Keep CUI and export-controlled models inside a defined CUI boundary
+        - Apply role-based access and log access to sensitive models
+        - Mark CUI and export-controlled data consistently
+        - Share files with suppliers through approved, encrypted channels
+      standards_and_resources:
+        - NIST SP 800-171 Rev. 2
+        - DoD Instruction 5200.48 (CUI)
+        - ITAR and EAR technical data provisions
+    sources: [nist-sp-800-171r2, dod-issuances, ddtc, applied-insight-editorial]
+    related:
+      - technology:model-based-engineering
+      - technology:digital-thread
+      - "PROTECTED_BY control:cui-data-flow-mapping"
+      - "PROTECTED_BY control:least-privilege"
+      - "REGULATED_BY regulation:itar"
+      - "ASSOCIATED_WITH threat:state-sponsored-espionage"
+    last_verified: 2026-12-19
+
+  - slug: model-based-engineering
+    name: Model-based systems engineering (MBSE)
+    category: Engineering and design
+    summary: Model-based systems engineering replaces stacks of documents with connected digital models of requirements, architecture and behaviour. The DoD encourages digital engineering so that programs can test ideas in models before building hardware.
+    details:
+      layer: enterprise_it
+      what_it_does: Captures system requirements, functions, interfaces and performance in shared models that engineers can analyse and simulate.
+      why_it_matters: Complex weapon systems involve many suppliers; shared models reduce misunderstandings and allow earlier detection of design problems.
+      role_in_manufacturing: Models feed detailed design, test planning and sustainment, and link to PLM and the digital thread.
+      related_systems:
+        - CAD and PLM systems
+        - Simulation and analysis tools
+        - Requirements management tools
+      safety_considerations: Models can support safety analysis, but model errors can propagate; validation against tests remains essential.
+      defensive_practices:
+        - Treat system models as potentially CUI and protect them accordingly
+        - Control access to shared model repositories with partners
+        - Version and back up models
+      standards_and_resources:
+        - DoD digital engineering resources (USD(R&E))
+        - NIST SP 800-171 Rev. 2
+    sources: [dod-cto, nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - technology:plm-cad
+      - technology:digital-thread
+      - "PROTECTED_BY control:secure-configuration"
+    last_verified: 2026-12-19
+
+  - slug: digital-thread
+    name: Digital thread
+    category: Engineering and design
+    summary: The digital thread is the connected flow of data about a product, from design through manufacturing, inspection, delivery and sustainment. It lets programs trace every part back to its design and production records.
+    details:
+      layer: cross
+      what_it_does: Links PLM, manufacturing execution, quality and maintenance data so that changes and results are visible across the lifecycle.
+      why_it_matters: Traceability supports quality, counterfeit prevention, faster problem solving and sustainment of long-lived defense systems.
+      role_in_manufacturing: Connects engineering intent with shop-floor execution and as-built records.
+      related_systems:
+        - PLM and CAD
+        - Manufacturing execution systems
+        - Metrology and inspection systems
+        - ERP and maintenance systems
+      safety_considerations: Accurate as-built records support airworthiness and safety investigations.
+      defensive_practices:
+        - Map where CUI travels along the thread
+        - Protect integrity of records with access control and logging
+        - Segment shop-floor systems while allowing approved data flows
+      standards_and_resources:
+        - NIST SP 800-171 Rev. 2
+        - NIST SP 800-82 Rev. 3 for OT connections
+    sources: [nist-sp-800-171r2, nist-sp-800-82r3, applied-insight-editorial]
+    related:
+      - technology:plm-cad
+      - technology:mes
+      - technology:metrology-inspection
+      - "PROTECTED_BY control:cui-data-flow-mapping"
+      - "PROTECTED_BY control:network-segmentation"
+    last_verified: 2026-12-19
+
+  # ================================================================ Production
+  - slug: mes
+    name: Manufacturing execution systems (MES)
+    category: Production
+    summary: A manufacturing execution system tracks and directs work on the shop floor, recording which operations were done, by whom, with which materials and to which specifications. In defense production it is central to traceability and quality records.
+    details:
+      layer: ot
+      what_it_does: Dispatches work orders, delivers work instructions, collects production and quality data, and records the history of each part or lot.
+      why_it_matters: Defense customers require documented traceability; MES provides it and links engineering to production.
+      role_in_manufacturing: Sits between business systems such as ERP and shop-floor equipment and operators.
+      related_systems:
+        - ERP systems
+        - CNC machines and robotics
+        - Metrology and inspection systems
+      safety_considerations: Incorrect work instructions can lead to defective parts or unsafe operations, so changes to MES content need control.
+      defensive_practices:
+        - Place MES in a protected zone between business IT and OT
+        - Control access to work instructions that contain CUI
+        - Back up configuration and data
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, isa-62443, applied-insight-editorial]
+    related:
+      - technology:erp-systems
+      - technology:cnc-machining
+      - technology:digital-thread
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:backup-recovery"
+    last_verified: 2026-12-19
+
+  - slug: erp-systems
+    name: Enterprise resource planning (ERP)
+    category: Enterprise and CUI systems
+    summary: ERP systems run finance, purchasing, inventory, scheduling and contract accounting. Defense contractors often need ERP features that support government cost accounting and supplier flowdowns.
+    details:
+      layer: enterprise_it
+      what_it_does: Manages orders, purchasing, inventory, timekeeping, invoicing and accounting in one system.
+      why_it_matters: ERP outages stop shipping and billing, and ERP data can include CUI such as part numbers tied to controlled programs.
+      role_in_manufacturing: Plans materials and capacity and passes work orders to MES.
+      related_systems:
+        - MES
+        - Supplier portals
+        - Contract accounting tools
+      safety_considerations: Not directly safety-related, but supply errors can affect material quality and traceability.
+      defensive_practices:
+        - Require MFA and least privilege for ERP access
+        - Protect against payment fraud with verified supplier master data
+        - Back up and test restoration
+      standards_and_resources:
+        - NIST SP 800-171 Rev. 2
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-sp-800-171r2, cisa-cpg, applied-insight-editorial]
+    related:
+      - technology:mes
+      - "PROTECTED_BY control:multifactor-authentication"
+      - "PROTECTED_BY control:backup-recovery"
+      - "ASSOCIATED_WITH threat:business-email-compromise"
+    last_verified: 2026-12-19
+
+  - slug: cnc-machining
+    name: CNC machining
+    category: Production
+    summary: Computer numerical control (CNC) machines cut metal and other materials into precise parts by following programs generated from CAD models. Machine shops are a large part of the defense sub-tier supplier base.
+    details:
+      layer: ot
+      what_it_does: Reads part programs and moves cutting tools with high precision to produce components such as housings, brackets and engine parts.
+      why_it_matters: Precision machined parts are found in almost every defense system. Programs derived from controlled drawings may themselves be CUI.
+      role_in_manufacturing: Turns engineering designs into physical parts, often in small, specialised shops.
+      related_systems:
+        - CAD/CAM programming software
+        - Program transfer systems
+        - MES and inspection equipment
+      safety_considerations: Machines have moving parts and stored energy; altered programs can damage equipment or create hazards, so program integrity and machine guarding matter.
+      defensive_practices:
+        - Document CNC machines as specialised assets in CMMC scoping
+        - Segment machines from business networks
+        - Control USB and program transfer methods
+        - Keep backups of verified programs
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - CMMC scoping guidance for specialised assets
+    sources: [nist-sp-800-82r3, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - technology:mes
+      - technology:plm-cad
+      - "PROTECTED_BY control:ot-security-program"
+      - "PROTECTED_BY control:media-protection"
+      - "USED_IN facility:precision-machine-shop"
+    last_verified: 2026-12-19
+
+  - slug: additive-manufacturing
+    name: Additive manufacturing
+    category: Production
+    summary: Additive manufacturing, often called 3D printing, builds parts layer by layer from metal, polymer or composite feedstock. Defense programs use it for prototypes, tooling and, increasingly, qualified spare and production parts.
+    details:
+      layer: ot
+      what_it_does: Builds parts directly from digital files, allowing complex shapes and rapid production of low-volume items.
+      why_it_matters: It can shorten supply chains for hard-to-find spare parts, but the digital build files become critical and often controlled data.
+      role_in_manufacturing: Supports prototyping, tooling, repair and point-of-need production.
+      related_systems:
+        - CAD and build preparation software
+        - Materials and powder handling systems
+        - Inspection and qualification testing
+      safety_considerations: Metal powders can present fire, explosion and inhalation hazards and need proper handling.
+      defensive_practices:
+        - Protect build files as CUI where they derive from controlled data
+        - Control access to printers and build parameters
+        - Verify file integrity before builds
+      standards_and_resources:
+        - NIST SP 800-171 Rev. 2
+        - NIST SP 800-82 Rev. 3
+    sources: [nist-sp-800-171r2, nist-sp-800-82r3, applied-insight-editorial]
+    related:
+      - technology:plm-cad
+      - technology:advanced-materials
+      - "PROTECTED_BY control:cui-data-flow-mapping"
+    last_verified: 2026-12-19
+
+  - slug: metrology-inspection
+    name: Metrology and inspection systems
+    category: Production
+    summary: Metrology and inspection systems, such as coordinate measuring machines and scanners, check that parts match their drawings. Inspection records prove conformance to defense customers.
+    details:
+      layer: ot
+      what_it_does: Measures part dimensions and features and compares them with design tolerances.
+      why_it_matters: Quality escapes in defense parts can affect mission performance and safety; inspection data supports acceptance and traceability.
+      role_in_manufacturing: Verifies parts during and after production and supports first article inspection.
+      related_systems:
+        - CAD models used as references
+        - MES and quality management systems
+      safety_considerations: Altered inspection data could let nonconforming parts into service, so data integrity is important.
+      defensive_practices:
+        - Protect inspection programs and reference models
+        - Log changes to inspection data
+        - Include inspection PCs in asset inventory and scoping
+      standards_and_resources:
+        - AS9100 quality management
+        - NIST SP 800-171 Rev. 2
+    sources: [sae-as9100, nist-sp-800-171r2, applied-insight-editorial]
+    related:
+      - technology:digital-thread
+      - "PROTECTED_BY control:asset-inventory"
+      - "GUIDED_BY regulation:as9100"
+    last_verified: 2026-12-19
+
+  - slug: test-instrumentation
+    name: Test and evaluation instrumentation
+    category: Production
+    summary: Test stands, data acquisition systems and environmental chambers measure how components and systems perform under realistic conditions. Test data often reveals performance that is sensitive or controlled.
+    details:
+      layer: ot
+      what_it_does: Records sensor data during functional, environmental, vibration and firing tests.
+      why_it_matters: Test results prove that systems meet requirements and are often CUI or export-controlled.
+      role_in_manufacturing: Supports qualification, acceptance and lot testing.
+      related_systems:
+        - Data acquisition and analysis software
+        - Facility control systems
+      safety_considerations: Tests may involve energetics, high pressure or high power; test control systems must keep safety interlocks independent.
+      defensive_practices:
+        - Treat test computers as specialised assets and segment them
+        - Protect and back up test data
+        - Control removable media used to move data
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - CMMC scoping guidance for specialised assets
+    sources: [nist-sp-800-82r3, dod-cio-cmmc, applied-insight-editorial]
+    related:
+      - "USED_IN facility:test-range"
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:media-protection"
+    last_verified: 2026-12-19
+
+  - slug: robotics-automation
+    name: Industrial robotics and automation
+    category: Production
+    summary: Industrial robots and automated lines handle welding, drilling, painting, composite layup and material handling. Automation helps defense manufacturers improve consistency and address labour shortages.
+    details:
+      layer: ot
+      what_it_does: Performs repetitive or precise tasks under programmable control.
+      why_it_matters: Automation can increase capacity and quality in aerospace, shipbuilding and munitions production.
+      role_in_manufacturing: Executes operations on the shop floor under direction from MES and controllers.
+      related_systems:
+        - Programmable logic controllers
+        - MES
+        - Safety systems such as light curtains and interlocks
+      safety_considerations: Robots can injure people; safety systems must remain independent and must not be weakened by security changes.
+      defensive_practices:
+        - Segment robot cells and controllers
+        - Restrict remote vendor access
+        - Back up robot programs
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, isa-62443, applied-insight-editorial]
+    related:
+      - technology:facility-ot
+      - "PROTECTED_BY control:ot-security-program"
+      - "PROTECTED_BY control:remote-access-control"
+    last_verified: 2026-12-19
+
+  - slug: facility-ot
+    name: Facility and building OT
+    category: Production
+    summary: Building automation, power, HVAC, fire and access control systems keep facilities running. In defense plants, these systems may also support controlled environments, energetics storage and secure areas.
+    details:
+      layer: ot
+      what_it_does: Monitors and controls utilities, environmental conditions and building services.
+      why_it_matters: Facility system failures can halt production or create safety hazards, and building systems are often connected to networks with little security.
+      role_in_manufacturing: Provides the stable environment that production, storage and testing depend on.
+      related_systems:
+        - Building management systems
+        - Physical access control systems
+        - Fire and life safety systems
+      safety_considerations: Life safety systems must remain independent and functional; security measures must not delay emergency response.
+      defensive_practices:
+        - Inventory facility systems and their connections
+        - Segment building systems from business IT
+        - Manage vendor remote access tightly
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-sp-800-82r3, cisa-cpg, applied-insight-editorial]
+    related:
+      - technology:robotics-automation
+      - "PROTECTED_BY control:ot-security-program"
+      - "PROTECTED_BY control:physical-access-control"
+      - "ASSOCIATED_WITH threat:ot-disruption"
+    last_verified: 2026-12-19
+
+  # ================================================================ Enterprise and CUI systems
+  - slug: cui-enclave-it
+    name: CUI enclaves
+    category: Enterprise and CUI systems
+    summary: A CUI enclave is a separate, tightly controlled computing environment, on premises or in a suitable cloud, where all CUI work happens. Many small suppliers use enclaves to reduce the number of systems in a CMMC Level 2 assessment.
+    details:
+      layer: enterprise_it
+      what_it_does: Provides workstations or virtual desktops, storage and collaboration tools reserved for CUI, with stronger controls than the rest of the network.
+      why_it_matters: Securing a small enclave to NIST SP 800-171 is often cheaper and more reliable than securing an entire company network.
+      role_in_manufacturing: Engineering, quality and program staff use the enclave for controlled drawings and data, with approved paths to the shop floor.
+      related_systems:
+        - Secure collaboration platforms
+        - Identity platforms
+        - Security monitoring
+      safety_considerations: Not directly safety-related.
+      defensive_practices:
+        - Define the enclave boundary clearly in the SSP
+        - Use FedRAMP Moderate or equivalent cloud services where cloud is used
+        - Enforce MFA and logging inside the enclave
+        - Control how CUI moves to and from the enclave
+      standards_and_resources:
+        - NIST SP 800-171 Rev. 2
+        - CMMC scoping guidance
+        - FedRAMP
+    sources: [nist-sp-800-171r2, dod-cio-cmmc, fedramp, applied-insight-editorial]
+    related:
+      - technology:secure-collaboration
+      - technology:identity-platforms
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:cui-data-flow-mapping"
+      - "GUIDED_BY guidance:cmmc-scoping"
+    last_verified: 2026-12-19
+
+  - slug: secure-collaboration
+    name: Secure collaboration and file sharing
+    category: Enterprise and CUI systems
+    summary: Defense programs depend on sharing drawings, specifications and reports among primes, suppliers and government. Secure collaboration platforms do this with access control, encryption and audit logs.
+    details:
+      layer: enterprise_it
+      what_it_does: Provides email, file sharing and co-editing with controls suitable for CUI and export-controlled data.
+      why_it_matters: Unapproved file-sharing tools are a common cause of CUI spills.
+      role_in_manufacturing: Moves technical data between partners throughout the supply chain.
+      related_systems:
+        - CUI enclaves
+        - Identity platforms
+        - PLM systems
+      safety_considerations: Not directly safety-related.
+      defensive_practices:
+        - Use services that meet FedRAMP Moderate or equivalent for CUI
+        - Restrict external sharing and review sharing logs
+        - Consider data residency and access by foreign persons for export-controlled data
+      standards_and_resources:
+        - FedRAMP
+        - NIST SP 800-171 Rev. 2
+        - ITAR and EAR
+    sources: [fedramp, nist-sp-800-171r2, ddtc, bis, applied-insight-editorial]
+    related:
+      - technology:cui-enclave-it
+      - "PROTECTED_BY control:cui-encryption"
+      - "PROTECTED_BY control:external-service-provider-oversight"
+      - "ASSOCIATED_WITH threat:cui-mishandling"
+    last_verified: 2026-12-19
+
+  - slug: identity-platforms
+    name: Identity and access management platforms
+    category: Enterprise and CUI systems
+    summary: Identity platforms manage user accounts, single sign-on and multifactor authentication across a company's systems. They are the control point for who can access CUI.
+    details:
+      layer: enterprise_it
+      what_it_does: Authenticates users, enforces MFA and access policies, and provisions and removes accounts.
+      why_it_matters: Most attacks target credentials; a well-run identity platform blocks many of them.
+      role_in_manufacturing: Grants engineers, operators and suppliers the access they need and removes it when they leave.
+      related_systems:
+        - Directory services
+        - Privileged access management tools
+        - Cloud and enclave services
+      safety_considerations: Plan emergency access so that authentication outages do not block critical operational tasks.
+      defensive_practices:
+        - Enforce phishing-resistant MFA for administrators
+        - Automate account lifecycle with HR
+        - Monitor sign-in anomalies
+      standards_and_resources:
+        - NIST SP 800-171 Rev. 2 family 3.5
+        - NIST CSF 2.0 PR.AA
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - "PROTECTED_BY control:multifactor-authentication"
+      - "PROTECTED_BY control:account-lifecycle"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "ASSOCIATED_WITH threat:credential-phishing"
+    last_verified: 2026-12-19
+
+  # ================================================================ Security operations
+  - slug: security-monitoring
+    name: Security monitoring (SIEM and EDR)
+    category: Security operations
+    summary: Security information and event management (SIEM) platforms collect logs from many systems, and endpoint detection and response (EDR) tools watch computers for suspicious behaviour. Together they help detect and investigate intrusions.
+    details:
+      layer: cross
+      what_it_does: Centralises logs, correlates events, raises alerts and records endpoint activity for investigation.
+      why_it_matters: Detecting intrusions early limits damage and supports the incident reporting and evidence preservation that DFARS 252.204-7012 requires.
+      role_in_manufacturing: Monitors business, enclave and, with OT-aware tools, shop-floor environments.
+      related_systems:
+        - Identity platforms
+        - Firewalls and boundary devices
+        - Managed security service providers
+      safety_considerations: Monitoring tools on OT should be passive or vendor-approved to avoid disrupting processes.
+      defensive_practices:
+        - Define which events must be logged and alerted
+        - Assign people or a provider to respond to alerts
+        - Protect logs from tampering and retain them adequately
+      standards_and_resources:
+        - NIST SP 800-171 Rev. 2 families 3.3 and 3.14
+        - NIST CSF 2.0 DE.CM
+    sources: [nist-sp-800-171r2, nist-csf-2, applied-insight-editorial]
+    related:
+      - "PROTECTED_BY control:logging-monitoring"
+      - "PROTECTED_BY control:audit-log-review"
+      - "PROTECTED_BY control:endpoint-protection"
+      - "ASSOCIATED_WITH threat:state-sponsored-espionage"
+    last_verified: 2026-12-19
+
+  # ================================================================ Emerging technologies (DoD Critical Technology Areas, 2022)
+  - slug: biotechnology
+    name: Biotechnology
+    category: Emerging technologies
+    summary: Biotechnology uses living systems to make materials, fuels, sensors and medical countermeasures. USD(R&E) named it one of 14 critical technology areas in 2022, among the "seed areas" of emerging opportunity.
+    details:
+      layer: cross
+      what_it_does: Applies biology and bioengineering to produce or improve materials, chemicals and health capabilities.
+      why_it_matters: Biomanufacturing could create new supply sources for defense materials and improve warfighter health and protection.
+      role_in_manufacturing: Introduces biological production routes alongside traditional chemical and materials processing.
+      related_systems:
+        - Laboratory information systems
+        - Bioprocess control systems
+      safety_considerations: Biological work requires biosafety controls and oversight.
+      defensive_practices:
+        - Protect research data and laboratory systems
+        - Apply export control review to sensitive research
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO org:ousd-re"
+      - "STUDIED_IN course:emerging-technologies"
+      - technology:advanced-materials
+    last_verified: 2026-12-19
+
+  - slug: quantum-science
+    name: Quantum science
+    category: Emerging technologies
+    summary: Quantum science covers quantum sensing, computing and communications, which exploit quantum physics to measure, calculate or communicate in new ways. It is one of the 2022 USD(R&E) seed areas.
+    details:
+      layer: cross
+      what_it_does: Uses quantum effects for highly precise sensors and clocks and for future computing and networking.
+      why_it_matters: Quantum sensors could offer navigation without satellite signals, and future quantum computers could threaten today's public-key encryption.
+      role_in_manufacturing: Requires specialised fabrication, cryogenics and photonics supply chains.
+      related_systems:
+        - Positioning, navigation and timing systems
+        - Cryptographic systems
+      safety_considerations: Laboratory hazards include lasers and cryogenics.
+      defensive_practices:
+        - Protect research data and intellectual property
+        - Plan migration to post-quantum cryptography as standards mature
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO org:ousd-re"
+      - "RELATED_TO capability:positioning-navigation-timing"
+      - technology:advanced-computing-software
+    last_verified: 2026-12-19
+
+  - slug: futureg
+    name: Future generation wireless (FutureG)
+    category: Emerging technologies
+    summary: FutureG refers to advanced wireless networking beyond today's 5G. It is one of the 2022 USD(R&E) seed areas because resilient, secure communications are central to future operations.
+    details:
+      layer: cross
+      what_it_does: Develops next-generation wireless technologies for high-capacity, low-latency and resilient connectivity.
+      why_it_matters: Military and commercial networks increasingly overlap; secure wireless will underpin sensing, logistics and command and control.
+      role_in_manufacturing: Enables wireless factory connectivity and new communication products.
+      related_systems:
+        - Tactical communications
+        - Integrated network systems-of-systems
+      safety_considerations: Wireless use in plants should be assessed for interference with safety-critical equipment.
+      defensive_practices:
+        - Build security into wireless designs from the start
+        - Assess supply chain trust for network components
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:tactical-communications"
+      - technology:integrated-network-systems
+      - "RELATED_TO org:ousd-re"
+    last_verified: 2026-12-19
+
+  - slug: advanced-materials
+    name: Advanced materials
+    category: Emerging technologies
+    summary: Advanced materials include high-temperature alloys, composites, ceramics and metamaterials with properties beyond conventional materials. USD(R&E) listed them as a 2022 seed area.
+    details:
+      layer: cross
+      what_it_does: Develops materials that are lighter, stronger, more heat-resistant or have novel electromagnetic properties.
+      why_it_matters: Hypersonic vehicles, engines, armour and sensors all depend on materials performance, and some rely on critical minerals with concentrated supply chains.
+      role_in_manufacturing: Requires new processing, qualification and inspection methods.
+      related_systems:
+        - Additive manufacturing
+        - Composites fabrication
+      safety_considerations: Some materials, such as beryllium and certain powders, need specific health and safety controls.
+      defensive_practices:
+        - Protect formulations and process data
+        - Assess material supply chain dependencies
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO material:carbon-fiber-composites"
+      - "RELATED_TO material:nickel-superalloys"
+      - technology:additive-manufacturing
+      - technology:hypersonics
+    last_verified: 2026-12-19
+
+  - slug: trusted-ai-autonomy
+    name: Trusted AI and autonomy
+    category: Emerging technologies
+    summary: Trusted artificial intelligence and autonomy covers machine learning and autonomous systems that operators can understand, test and rely on. It is one of the 2022 USD(R&E) areas where commercial technology is advancing quickly.
+    details:
+      layer: cross
+      what_it_does: Uses AI to analyse data, support decisions and enable systems to operate with less direct human control.
+      why_it_matters: AI can speed analysis and operations, but trust depends on testing, data quality and human oversight.
+      role_in_manufacturing: Supports predictive maintenance, quality inspection and planning, and is built into uncrewed systems.
+      related_systems:
+        - Uncrewed systems
+        - Advanced computing
+        - Sensors
+      safety_considerations: Autonomous functions require rigorous test and evaluation and clear human responsibility.
+      defensive_practices:
+        - Protect training data and models from tampering and theft
+        - Test models for robustness before deployment
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:uncrewed-systems"
+      - technology:advanced-computing-software
+      - "RELATED_TO org:ousd-re"
+    last_verified: 2026-12-19
+
+  - slug: integrated-network-systems
+    name: Integrated network systems-of-systems
+    category: Emerging technologies
+    summary: Integrated network systems-of-systems connect sensors, platforms and decision-makers across services and domains. USD(R&E) named it a 2022 critical technology area.
+    details:
+      layer: cross
+      what_it_does: Develops architectures and technologies that let many separate systems share data and work together.
+      why_it_matters: Future operations rely on connecting forces quickly and resiliently, even under attack.
+      role_in_manufacturing: Shapes how suppliers design interfaces and software for interoperability.
+      related_systems:
+        - Command and control software
+        - Tactical communications
+      safety_considerations: Integration failures can affect operational safety; testing across systems is essential.
+      defensive_practices:
+        - Design for resilience and zero trust principles
+        - Secure interfaces and data exchange standards
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:command-control-software"
+      - technology:futureg
+      - technology:integrated-sensing-cyber
+    last_verified: 2026-12-19
+
+  - slug: microelectronics-tech
+    name: Microelectronics
+    category: Emerging technologies
+    summary: Microelectronics, the chips at the heart of every modern weapon system, is a 2022 USD(R&E) critical technology area. Assured access to trusted chips is a long-standing defense industrial base concern.
+    details:
+      layer: cross
+      what_it_does: Advances design, fabrication, packaging and assurance of integrated circuits.
+      why_it_matters: Defense systems need secure, reliable chips, and much advanced fabrication capacity is located outside the United States.
+      role_in_manufacturing: Underpins electronics assembly across all segments.
+      related_systems:
+        - Electronics assembly
+        - Counterfeit parts prevention
+      safety_considerations: Fabrication involves hazardous chemicals and gases requiring strict controls.
+      defensive_practices:
+        - Source from trusted and authorised suppliers
+        - Protect chip designs as sensitive intellectual property
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:microelectronics-components"
+      - "RELATED_TO segment:microelectronics"
+      - "ASSOCIATED_WITH threat:counterfeit-parts"
+    last_verified: 2026-12-19
+
+  - slug: space-technology
+    name: Space technology
+    category: Emerging technologies
+    summary: Space technology includes satellites, launch, and the ground systems that support them. USD(R&E) named it a 2022 critical technology area as space becomes more contested and commercial.
+    details:
+      layer: cross
+      what_it_does: Develops spacecraft, payloads, launch and in-space capabilities.
+      why_it_matters: Communications, navigation, warning and intelligence depend on space systems, and commercial space is changing the supplier base.
+      role_in_manufacturing: Involves specialised assembly, test and clean-room manufacturing.
+      related_systems:
+        - Satellites
+        - Space launch
+        - Ground control systems
+      safety_considerations: Propellants and launch operations carry significant hazards.
+      defensive_practices:
+        - Protect ground segment systems and command links
+        - Secure supply chains for space-qualified parts
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:satellites"
+      - "RELATED_TO capability:space-launch"
+      - "RELATED_TO segment:missiles-space"
+    last_verified: 2026-12-19
+
+  - slug: renewable-energy-storage
+    name: Renewable energy generation and storage
+    category: Emerging technologies
+    summary: Renewable energy generation and storage covers batteries, power generation and energy management for installations and forces. It is a 2022 USD(R&E) critical technology area tied to energy resilience.
+    details:
+      layer: cross
+      what_it_does: Develops energy sources and storage that reduce logistics burdens and keep critical functions powered.
+      why_it_matters: Fuel and power supply are operational vulnerabilities; resilient energy supports bases and deployed forces.
+      role_in_manufacturing: Depends on battery materials such as lithium and cobalt and on power electronics.
+      related_systems:
+        - Facility power systems
+        - Vehicle power systems
+      safety_considerations: Batteries can present fire and thermal runaway hazards.
+      defensive_practices:
+        - Secure energy management control systems
+        - Assess critical mineral dependencies
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO material:lithium"
+      - "RELATED_TO material:cobalt"
+      - technology:facility-ot
+    last_verified: 2026-12-19
+
+  - slug: advanced-computing-software
+    name: Advanced computing and software
+    category: Emerging technologies
+    summary: Advanced computing and software covers high-performance computing, modern software development and data infrastructure. USD(R&E) named it a 2022 critical technology area because software increasingly defines system capability.
+    details:
+      layer: cross
+      what_it_does: Provides computing power and software practices for simulation, analysis and rapidly updated systems.
+      why_it_matters: Faster, secure software delivery lets systems adapt to threats; computing enables digital engineering.
+      role_in_manufacturing: Supports model-based engineering, simulation and software-intensive products.
+      related_systems:
+        - Model-based engineering
+        - Trusted AI and autonomy
+      safety_considerations: Software defects in safety-critical systems require disciplined assurance.
+      defensive_practices:
+        - Follow secure software development practices (NIST SSDF)
+        - Produce SBOMs for delivered software
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - technology:model-based-engineering
+      - "PROTECTED_BY control:software-assurance-sbom"
+      - technology:trusted-ai-autonomy
+    last_verified: 2026-12-19
+
+  - slug: human-machine-interfaces
+    name: Human-machine interfaces
+    category: Emerging technologies
+    summary: Human-machine interfaces cover how people interact with complex systems, from augmented reality to human-machine teaming. It is a 2022 USD(R&E) critical technology area.
+    details:
+      layer: cross
+      what_it_does: Improves displays, controls and collaboration between people and machines.
+      why_it_matters: Better interfaces reduce workload and errors and help people work effectively with autonomous systems.
+      role_in_manufacturing: Also used in factories for training, work instructions and maintenance.
+      related_systems:
+        - Soldier systems
+        - Trusted AI and autonomy
+      safety_considerations: Interface design affects operator error and safety.
+      defensive_practices:
+        - Secure wearable and AR devices that may display CUI
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:soldier-systems"
+      - technology:trusted-ai-autonomy
+    last_verified: 2026-12-19
+
+  - slug: directed-energy
+    name: Directed energy
+    category: Emerging technologies
+    summary: Directed energy covers high-energy lasers and high-power microwave systems. USD(R&E) listed it in 2022 among the defense-specific critical technology areas.
+    details:
+      layer: cross
+      what_it_does: Develops systems that deliver focused energy, for example for defense against drones and missiles.
+      why_it_matters: Directed energy could offer low cost per engagement and deep magazines compared with interceptors.
+      role_in_manufacturing: Depends on power, thermal management, optics and beam control supply chains.
+      related_systems:
+        - Directed energy systems
+        - Power generation and storage
+      safety_considerations: High-power lasers and microwaves require strict test and range safety controls.
+      defensive_practices:
+        - Protect design and test data as CUI or export-controlled information
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:directed-energy-systems"
+      - technology:renewable-energy-storage
+    last_verified: 2026-12-19
+
+  - slug: hypersonics
+    name: Hypersonics
+    category: Emerging technologies
+    summary: Hypersonics covers vehicles that fly at more than five times the speed of sound within the atmosphere, and defenses against them. USD(R&E) listed it in 2022 among the defense-specific critical technology areas.
+    details:
+      layer: cross
+      what_it_does: Develops propulsion, materials, guidance and test capabilities for hypersonic flight.
+      why_it_matters: Hypersonic systems are a focus of strategic competition and require specialised industrial and test infrastructure.
+      role_in_manufacturing: Relies on high-temperature materials, thermal protection and specialised test facilities.
+      related_systems:
+        - Hypersonic systems
+        - Advanced materials
+        - Test ranges
+      safety_considerations: Propulsion testing involves energetics and extreme conditions.
+      defensive_practices:
+        - Protect sensitive technical data and test results
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:hypersonic-systems"
+      - technology:advanced-materials
+    last_verified: 2026-12-19
+
+  - slug: integrated-sensing-cyber
+    name: Integrated sensing and cyber
+    category: Emerging technologies
+    summary: Integrated sensing and cyber combines advanced sensors, electronic warfare and cyber capabilities into adaptable systems. USD(R&E) listed it in 2022 among the defense-specific critical technology areas.
+    details:
+      layer: cross
+      what_it_does: Develops sensors and systems that can sense, communicate and operate in contested electromagnetic and cyber environments.
+      why_it_matters: Future systems must work despite jamming and cyber threats and may combine several functions in one.
+      role_in_manufacturing: Drives demand for advanced electronics, RF components and software.
+      related_systems:
+        - Radar and sensors
+        - Electronic warfare
+      safety_considerations: High-power RF testing requires exposure controls.
+      defensive_practices:
+        - Build cyber resilience into sensor and EW system design
+      standards_and_resources:
+        - USD(R&E) critical technology areas
+    sources: [dod-cto, applied-insight-editorial]
+    related:
+      - "RELATED_TO capability:radar-sensors"
+      - "RELATED_TO capability:electronic-warfare"
+      - technology:integrated-network-systems
+    last_verified: 2026-12-19

@@ -1,0 +1,537 @@
+table: guidance_topics
+# Sector 06 - Defense Industrial Base. Protective principles and organisational checklists for physical
+# and industrial security, emergency preparedness and industrial base resilience. Educational only.
+# Checklists support discussion and planning; completing one does not demonstrate compliance with the
+# NISPOM, a contract or any other requirement. Nothing here describes how to defeat security measures,
+# and nothing ranks or targets real facilities or companies.
+items:
+  # ---------------------------------------------------------------- physical and industrial security
+  - slug: facility-security-clearance
+    name: Facility security clearances
+    module: physical-security
+    category: Industrial security
+    summary: A facility security clearance (FCL) is a government determination that a contractor is eligible to access classified information. It is sponsored by a government customer or cleared contractor and granted and overseen by DCSA under the NISPOM.
+    details:
+      principles:
+        - A company cannot sponsor itself; an FCL is requested by a government activity or cleared contractor with a bona fide classified need
+        - The NISPOM (32 CFR Part 117) sets the contractor's security obligations once cleared
+        - Key management personnel, including the senior management official and facility security officer, must be cleared or excluded as the rules require
+        - Foreign ownership, control or influence (FOCI) must be reported and, where present, mitigated
+        - Clearance is an ongoing relationship with DCSA, including continuous reporting and periodic security reviews
+      checklist:
+        - Has the company identified its senior management official and appointed a qualified facility security officer?
+        - Are FOCI circumstances documented and reported as required?
+        - Is there a written insider threat program with a designated senior official?
+        - Are required reports (changed conditions, adverse information, suspicious contacts) understood and routed to the FSO?
+        - Are classified contracts and their DD Form 254 security requirements tracked?
+        - Is the company prepared for DCSA security reviews and self-inspections?
+      training_points:
+        - What an FCL is and why the company holds one
+        - Each employee's reporting responsibilities
+        - How the FSO supports programs and where to ask questions
+    sources: [dcsa, ecfr, applied-insight-editorial]
+    related: ["GUIDED_BY regulation:nispom", "org:dcsa", "guidance:personnel-security", "guidance:classified-information-safeguarding", "regulation:cfius-firrma", "control:insider-threat-program"]
+    last_verified: 2026-12-19
+
+  - slug: personnel-security
+    name: Personnel security
+    module: physical-security
+    category: Industrial security
+    summary: Determining and maintaining the trustworthiness of people with access to classified information, CUI or critical operations - through clearances, screening, continuous vetting and reporting.
+    details:
+      principles:
+        - Access is granted on need-to-know, not position or seniority
+        - Eligibility for classified access is determined by the government; contractors manage access and reporting
+        - Continuous vetting has replaced reliance on periodic reinvestigation alone - verify current policy with DCSA
+        - Personnel security supports, but does not replace, insider threat programs and technical controls
+        - Screening for CUI access follows NIST SP 800-171 personnel security requirements
+      checklist:
+        - Is there a documented process for requesting, granting and removing access?
+        - Are access changes made promptly at transfer and termination?
+        - Do employees know what events they must self-report?
+        - Is screening for CUI system access defined and recorded?
+        - Are HR, security and IT connected so departures trigger access removal?
+      training_points:
+        - Self-reporting responsibilities for cleared employees
+        - Recognising and reporting concerning behaviour
+        - Protecting personal information collected in screening
+    sources: [dcsa, ncsc-insider, nist-sp-800-171r2]
+    related: ["GUIDED_BY regulation:nispom", "control:personnel-screening", "control:account-lifecycle", "control:insider-threat-program", "guidance:family-personnel-security", "threat:insider-threat", "org:dcsa"]
+    last_verified: 2026-12-19
+
+  - slug: perimeter-access-control
+    name: Perimeter and facility access control
+    module: physical-security
+    category: Physical protection
+    summary: Layered physical protection - from site boundary to secure rooms - that ensures only authorised people reach controlled areas, CUI systems and hazardous operations.
+    details:
+      principles:
+        - Protection is layered so that no single measure is relied on alone
+        - Access is based on role and need, and reviewed regularly
+        - Areas are designated by sensitivity (public, controlled, restricted, closed) with clear signage
+        - Detection, delay and response are planned together
+        - Physical access logs support both security and CUI requirements
+      checklist:
+        - Are controlled areas and their access rules documented?
+        - Are badges, keys and codes recovered or revoked when no longer needed?
+        - Are physical access logs maintained and reviewed?
+        - Is equipment holding CUI located in controlled areas?
+        - Are intrusion detection and alarm response arrangements tested?
+      training_points:
+        - Challenging and reporting unbadged or unescorted people
+        - Preventing tailgating
+        - Protecting badges and access credentials
+    sources: [nist-sp-800-171r2, cisa-dib-sector, applied-insight-editorial]
+    related: ["control:physical-access-control", "guidance:family-physical-protection", "guidance:visitor-management", "guidance:protective-security-design"]
+    last_verified: 2026-12-19
+
+  - slug: visitor-management
+    name: Visitor management
+    module: physical-security
+    category: Physical protection
+    summary: Controlling who visits, what they can see and where they can go - including vendors, customers, auditors and service technicians - so that visits do not expose controlled information or areas.
+    details:
+      principles:
+        - Visits are pre-approved by a responsible host
+        - Visitors are identified, badged and escorted in controlled areas
+        - Exposure to CUI, export-controlled data and classified information is planned in advance
+        - Visit records are kept and reviewed
+      checklist:
+        - Is there a visitor request and approval process?
+        - Are visitor badges visually distinct and recovered at departure?
+        - Are escorts trained on their responsibilities?
+        - Are maintenance and service visitors supervised when working on CUI systems?
+        - Are visit logs retained?
+      training_points:
+        - Responsibilities of a visit host and escort
+        - Clean desk and screen practices during visits
+        - When a visit involves foreign persons, coordinate with export compliance
+    sources: [nist-sp-800-171r2, applied-insight-editorial]
+    related: ["guidance:foreign-visit-controls", "guidance:perimeter-access-control", "control:physical-access-control", "control:maintenance-security"]
+    last_verified: 2026-12-19
+
+  - slug: foreign-visit-controls
+    name: Foreign visits and foreign-person access
+    module: physical-security
+    category: Industrial security
+    summary: Managing visits and access by foreign nationals so that no export-controlled technical data, CUI or classified information is released without the required authorisation.
+    details:
+      principles:
+        - Releasing controlled technology to a foreign person in the United States can be an export under the ITAR or EAR
+        - Visits are reviewed in advance by export compliance and, for cleared facilities, the FSO
+        - Technology control plans define what may be shown or discussed
+        - Elicitation - attempts to obtain information through conversation - is a known risk at visits, conferences and trade shows
+        - Classified visits by foreign nationals follow government-approved international visit procedures
+      checklist:
+        - Are foreign visit requests reviewed by export compliance before approval?
+        - Is there a technology control plan where foreign persons work on site?
+        - Are hosts briefed on what may and may not be discussed?
+        - Are unusual questions or contacts reported after visits and foreign travel?
+        - Are IT access controls aligned with export authorisations?
+      training_points:
+        - What a deemed export is
+        - Recognising elicitation and reporting suspicious contacts
+        - Pre-travel and post-travel briefings
+    sources: [ddtc, bis, dcsa, applied-insight-editorial]
+    related: ["GUIDED_BY regulation:itar", "GUIDED_BY regulation:ear", "regulation:nispom", "threat:foreign-influence-elicitation", "incident:insider-export-violation-lessons", "course:export-controls-basics"]
+    last_verified: 2026-12-19
+
+  - slug: classified-information-safeguarding
+    name: Safeguarding classified information (overview)
+    module: physical-security
+    category: Industrial security
+    summary: A high-level overview of how cleared contractors protect classified information - approved storage, controlled areas, accountability, transmission rules and reporting of security incidents - under the NISPOM.
+    details:
+      principles:
+        - Only cleared people with a need-to-know have access
+        - Classified material is stored and processed only in approved containers, areas and authorised systems
+        - Transmission and reproduction follow approved methods
+        - Security incidents and suspected loss or compromise are reported promptly
+        - Requirements come from the NISPOM and contract-specific security classification guidance
+      checklist:
+        - Are classified holdings limited to what contracts require?
+        - Are end-of-day security checks performed and recorded?
+        - Is classified information system authorisation current?
+        - Do employees know how to report a suspected security violation?
+        - Are self-inspections completed as required?
+      training_points:
+        - Recognising classification markings
+        - Never processing classified information on unclassified systems
+        - Reporting security incidents without delay
+    sources: [dcsa, ecfr]
+    related: ["GUIDED_BY regulation:nispom", "guidance:facility-security-clearance", "org:dcsa", "control:media-protection"]
+    last_verified: 2026-12-19
+
+  - slug: workplace-violence-prevention
+    name: Workplace violence prevention
+    module: physical-security
+    category: Workforce protection
+    summary: A coordinated program to prevent, recognise and respond to threats and acts of violence at work, linking HR, security, management and employee assistance.
+    details:
+      principles:
+        - Prevention through clear policy, reporting channels and early intervention
+        - A multidisciplinary threat assessment team reviews concerning behaviour
+        - Respect for privacy and fairness in handling reports
+        - Coordination with local law enforcement and emergency services
+      checklist:
+        - Is there a written workplace violence prevention policy?
+        - Can employees report concerns confidentially?
+        - Is a threat assessment team identified and trained?
+        - Are emergency procedures for an active threat exercised?
+        - Is employee assistance available after incidents?
+      training_points:
+        - Recognising warning behaviours
+        - How and where to report
+        - Personal protective actions in an active threat situation
+    sources: [ncsc-insider, fema-preparedness, applied-insight-editorial]
+    related: ["control:insider-threat-program", "guidance:emergency-action-planning", "guidance:exercises-drills"]
+    last_verified: 2026-12-19
+
+  - slug: protective-security-design
+    name: Protective security design
+    module: physical-security
+    category: Physical protection
+    summary: Building security into facility layout and engineering - zoning, sightlines, lighting, barriers and separation of sensitive functions - rather than adding it afterwards.
+    details:
+      principles:
+        - Security, safety and operations are considered together in design
+        - Sensitive functions are placed deeper inside layers of protection
+        - Designs support detection, delay and response
+        - Security measures must not compromise emergency egress or explosives safety siting
+      checklist:
+        - Are security professionals involved early in new construction and renovation?
+        - Are sensitive areas identified in facility plans?
+        - Do security measures preserve emergency egress?
+        - Are design documents for sensitive areas protected from unnecessary disclosure?
+      training_points:
+        - Why facility drawings and security layouts are sensitive
+        - Reporting damaged or bypassed security features
+    sources: [cisa-dib-sector, applied-insight-editorial]
+    related: ["guidance:perimeter-access-control", "safety:quantity-distance-principles", "control:physical-access-control"]
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- emergency preparedness
+  - slug: emergency-action-planning
+    name: Emergency action planning
+    module: emergency-preparedness
+    category: Planning
+    summary: Written plans that tell people what to do in an emergency - fire, explosion, hazardous release, severe weather, active threat or medical event - and who is in charge.
+    details:
+      principles:
+        - Plans reflect the site's actual hazards, including explosives, hazardous materials and process risks
+        - Roles, alarms and evacuation or shelter routes are clear
+        - Plans are coordinated with local emergency responders
+        - Plans are tested and updated after exercises, incidents and changes
+      checklist:
+        - Is there a written emergency action plan covering the site's hazards?
+        - Do alarms reach everyone, including noisy and remote areas?
+        - Are accountability procedures in place for evacuations?
+        - Have local responders reviewed the plan and visited the site?
+        - Are contractors and visitors included?
+      training_points:
+        - Alarm meanings and evacuation or shelter routes
+        - Assembly points and accounting for people
+        - Reporting an emergency
+    sources: [fema-preparedness, osha-psm, applied-insight-editorial]
+    related: ["guidance:crisis-communications", "guidance:exercises-drills", "safety:explosives-safety-fundamentals", "guidance:mutual-aid-community"]
+    last_verified: 2026-12-19
+
+  - slug: crisis-communications
+    name: Crisis communications
+    module: emergency-preparedness
+    category: Communications
+    summary: Planning how to communicate with employees, customers, government partners, the community and the media during a disruption or incident - including cyber incidents with contractual reporting duties.
+    details:
+      principles:
+        - Designated spokespeople and approval paths are agreed in advance
+        - Contractual and regulatory notifications (for example, DFARS cyber incident reporting) are built into the plan
+        - Messages are accurate, timely and avoid speculation
+        - Sensitive and classified information is never released in public statements
+      checklist:
+        - Is there a crisis communications plan with contact lists?
+        - Are DoD customer and DIBNet reporting steps included for cyber incidents?
+        - Are holding statements prepared for likely scenarios?
+        - Are alternative communication channels available if email is down?
+      training_points:
+        - Directing media enquiries to designated spokespeople
+        - Not posting incident details on social media
+        - Who to notify internally first
+    sources: [fema-preparedness, dibnet, applied-insight-editorial]
+    related: ["control:dfars-incident-reporting", "regulation:dfars-252-204-7012", "guidance:continuity-of-operations", "course:incident-reporting"]
+    last_verified: 2026-12-19
+
+  - slug: exercises-drills
+    name: Exercises and drills
+    module: emergency-preparedness
+    category: Training
+    summary: Practising plans through drills, tabletop discussions and functional exercises so people know their roles and gaps are found before a real event.
+    details:
+      principles:
+        - Exercises have clear objectives tied to the site's risks
+        - Scenarios include cyber, physical, safety and supply chain disruptions
+        - After-action reviews produce tracked improvement actions
+        - Exercises involve suppliers, responders and customers where useful
+      checklist:
+        - Is there an annual exercise schedule?
+        - Have incident response and business continuity plans been exercised?
+        - Are after-action findings tracked to completion?
+        - Has a ransomware or supplier compromise tabletop been held?
+      training_points:
+        - Participating actively and honestly in exercises
+        - How lessons from exercises change procedures
+    sources: [fema-preparedness, cisa-stopransomware, applied-insight-editorial]
+    related: ["control:incident-response-plan", "guidance:emergency-action-planning", "simulation:recovery-queue", "guidance:family-incident-response"]
+    last_verified: 2026-12-19
+
+  - slug: mutual-aid-community
+    name: Mutual aid and community coordination
+    module: emergency-preparedness
+    category: Coordination
+    summary: Relationships with local fire, police, emergency management, hospitals, neighbouring facilities and the community that make a coordinated response possible.
+    details:
+      principles:
+        - Responders know the site's general hazards before an emergency
+        - Agreements clarify what help can be requested and provided
+        - Community engagement builds trust and supports informed decisions
+        - Information shared is appropriate for its audience and does not expose sensitive security details
+      checklist:
+        - Have local responders been briefed on site hazards and access?
+        - Are mutual aid agreements documented?
+        - Is there a community engagement process for significant hazards?
+        - Are joint exercises held periodically?
+      training_points:
+        - Roles of external responders on site
+        - How the company works with the local emergency planning committee
+    sources: [fema-preparedness, epa-camp-minden, applied-insight-editorial]
+    related: ["guidance:emergency-action-planning", "incident:camp-minden-propellant", "safety:explosives-safety-fundamentals"]
+    last_verified: 2026-12-19
+
+  - slug: continuity-of-operations
+    name: Continuity of operations
+    module: emergency-preparedness
+    category: Continuity
+    summary: Planning how essential defense work continues - or is restored quickly - when facilities, systems, people or suppliers are unavailable.
+    details:
+      principles:
+        - Essential functions and the programs they support are identified and prioritised
+        - Recovery time objectives reflect customer and mission needs
+        - Alternate sites, systems and suppliers are planned in advance
+        - Plans include restoring IT and OT from backups after a cyber incident
+      checklist:
+        - Are essential functions and dependencies documented?
+        - Are recovery time objectives agreed with customers where relevant?
+        - Are backups protected from ransomware and restoration tested?
+        - Are alternate suppliers identified for critical inputs?
+        - Is the plan aligned with a recognised standard such as ISO 22301?
+      training_points:
+        - Each team's role in continuity
+        - Where plans and contact lists are kept when systems are down
+    sources: [iso-22301, fema-preparedness, cisa-stopransomware]
+    related: ["control:backup-recovery", "guidance:sole-source-mitigation", "guidance:surge-capacity", "simulation:recovery-queue", "simulation:supply-disruption"]
+    last_verified: 2026-12-19
+
+  - slug: pandemic-workforce
+    name: Pandemic and workforce disruption planning
+    module: emergency-preparedness
+    category: Continuity
+    summary: Preparing for disruptions that reduce workforce availability - pandemics, outbreaks or regional events - while protecting health and keeping critical defense production going.
+    details:
+      principles:
+        - Worker health and safety come first
+        - Critical roles and cross-training needs are identified
+        - Remote work arrangements must still protect CUI and export-controlled data
+        - Coordination with customers on schedule and performance impacts is early and documented
+      checklist:
+        - Are critical roles and backups identified?
+        - Can secure remote access be scaled without weakening controls?
+        - Are health guidance and leave policies communicated?
+        - Are supplier workforce risks considered?
+      training_points:
+        - Health and hygiene practices
+        - Securing CUI when working away from the facility
+    sources: [fema-preparedness, nist-sp-800-171r2, applied-insight-editorial]
+    related: ["guidance:workforce-resilience", "control:remote-access-control", "guidance:continuity-of-operations"]
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- industrial base resilience
+  - slug: supply-chain-illumination
+    name: Supply chain illumination
+    module: resilience
+    category: Visibility
+    summary: Mapping who supplies what beyond the first tier - down to sub-tier suppliers and raw materials - so that hidden single points of failure, foreign dependencies and risky sources can be found.
+    details:
+      principles:
+        - Risk often sits several tiers below the prime contractor
+        - Mapping combines supplier surveys, contract data and commercial data with careful validation
+        - Supplier information is sensitive and must be protected and shared only as agreed
+        - Illumination is continuous, not a one-time study
+      checklist:
+        - Are critical parts and materials traced to their sub-tier and source country?
+        - Are suppliers screened against restricted-party and Section 1260H lists?
+        - Is supplier data protected under appropriate agreements?
+        - Are mapping results reviewed with program and engineering leads?
+      training_points:
+        - Why sub-tier visibility matters
+        - Protecting supplier-provided information
+    sources: [dod-industrial-base-policy, gao, nist-sp-800-161r1, applied-insight-editorial]
+    related: ["regulation:nist-sp-800-161", "regulation:section-1260h", "category:sub-tier-suppliers", "simulation:network-redundancy", "course:supply-chain-resilience", "org:industrial-base-policy"]
+    last_verified: 2026-12-19
+
+  - slug: sole-source-mitigation
+    name: Sole-source and single-point-of-failure mitigation
+    module: resilience
+    category: Redundancy
+    summary: Reducing the risk that a program depends on one supplier, one facility or one process for a critical part or material - through qualification of alternates, inventory buffers, design changes or investment.
+    details:
+      principles:
+        - Distinguish sole source (only one qualified source exists) from single source (one chosen among several)
+        - Qualifying a second source takes time and money; plan ahead of need
+        - Government tools such as DPA Title III and other industrial base programs can support new capacity
+        - Design choices can reduce dependence on scarce inputs
+      checklist:
+        - Are sole and single sources for critical items identified?
+        - Is there a mitigation plan for each, with owners and timelines?
+        - Are obsolescence and supplier financial health monitored?
+        - Have alternative materials or designs been evaluated where feasible?
+      training_points:
+        - The difference between sole source and single source
+        - How supplier risk is escalated
+    sources: [dod-industrial-base-policy, fema-dpa, gao]
+    related: ["regulation:defense-production-act", "simulation:supply-disruption", "simulation:network-redundancy", "guidance:inventory-stockpile-strategy", "course:supply-chain-resilience"]
+    last_verified: 2026-12-19
+
+  - slug: surge-capacity
+    name: Surge capacity
+    module: resilience
+    category: Capacity
+    summary: The ability of the industrial base to increase production quickly when demand rises - for example, munitions replenishment - which depends on facilities, tooling, workforce, materials and sub-tier suppliers all scaling together.
+    details:
+      principles:
+        - Surge is limited by the slowest element, often a sub-tier part, material or skilled trade
+        - Long-lead items and test capacity frequently constrain ramp-up
+        - Stable, predictable demand signals help suppliers invest
+        - DPA Title I priorities and Title III investments are among the government's surge tools
+      checklist:
+        - Are surge constraints identified for each critical product?
+        - Are long-lead materials and components tracked?
+        - Is workforce hiring and training capacity considered?
+        - Have suppliers been asked about their own surge limits?
+      training_points:
+        - What rated orders are and how they are prioritised
+        - Why surge planning includes sub-tier suppliers
+    sources: [dod-industrial-base-policy, fema-dpa, gao, crs]
+    related: ["regulation:defense-production-act", "capability:artillery-ammunition", "capability:energetics-propellants", "simulation:inventory-dynamics", "course:industrial-base-economics"]
+    last_verified: 2026-12-19
+
+  - slug: inventory-stockpile-strategy
+    name: Inventory and stockpile strategy
+    module: resilience
+    category: Buffers
+    summary: Using inventory buffers - from a supplier's safety stock to the National Defense Stockpile managed by DLA Strategic Materials - to absorb disruptions in critical materials and parts.
+    details:
+      principles:
+        - Buffers buy time; they do not remove the underlying dependency
+        - Holding costs, shelf life and obsolescence must be balanced against disruption risk
+        - The National Defense Stockpile, managed by DLA Strategic Materials, holds certain strategic and critical materials for national defense
+        - Inventory policy should be informed by lead times and the likelihood and duration of disruptions
+      checklist:
+        - Are buffer levels set for critical materials and long-lead parts?
+        - Are shelf-life and storage conditions managed?
+        - Are inventory policies reviewed when lead times change?
+        - Is the company aware of government stockpile and industrial base programs relevant to its materials?
+      training_points:
+        - The trade-off between lean inventory and resilience
+        - How lead times drive buffer sizing
+    sources: [dla-strategic-materials, usgs-nmic, gao]
+    related: ["org:dla", "material:rare-earth-elements", "material:gallium", "material:germanium", "material:antimony", "simulation:inventory-dynamics", "course:critical-materials"]
+    last_verified: 2026-12-19
+
+  - slug: workforce-resilience
+    name: Workforce resilience
+    module: resilience
+    category: Workforce
+    summary: Sustaining the skilled people the defense industrial base depends on - welders, machinists, energetics operators, engineers, cybersecurity staff and cleared personnel - through recruiting, training and knowledge retention.
+    details:
+      principles:
+        - Some skills take years to develop and cannot be surged quickly
+        - Knowledge held by a few experienced people should be captured and shared
+        - Clearance and citizenship requirements narrow the available talent pool
+        - Partnerships with schools, apprenticeships and Manufacturing Extension Partnership centres widen the pipeline
+      checklist:
+        - Are critical skills and single-person dependencies identified?
+        - Are apprenticeship or training partnerships in place?
+        - Is tacit knowledge documented in procedures and mentoring?
+        - Are workforce risks included in program risk registers?
+      training_points:
+        - Mentoring and knowledge transfer expectations
+        - Training pathways available to employees
+    sources: [bls-ces, nist-mep, applied-insight-editorial]
+    related: ["org:nist-mep-centers", "guidance:pandemic-workforce", "course:industrial-base-economics", "category:innovative-small-businesses"]
+    last_verified: 2026-12-19
+
+  - slug: financial-resilience-small-suppliers
+    name: Financial resilience of small suppliers
+    module: resilience
+    category: Supplier health
+    summary: Helping the small and specialised firms that make up much of the defense supply base withstand cash-flow strain, compliance costs and demand swings.
+    details:
+      principles:
+        - Many critical parts come from small firms with limited financial reserves
+        - Prompt payment and predictable orders strengthen supplier health
+        - Compliance requirements such as CMMC carry real costs that small firms must plan for
+        - Resources exist - SBA programs, SBIR/STTR, Manufacturing Extension Partnership centres and DoD industrial base programs
+      checklist:
+        - Is supplier financial health monitored for critical sole-source suppliers?
+        - Are payment terms reviewed for small suppliers?
+        - Are suppliers supported in meeting CMMC and cybersecurity requirements?
+        - Are foreign investment offers to critical suppliers reviewed for CFIUS implications?
+      training_points:
+        - Recognising signs of supplier distress
+        - Where small suppliers can find help
+    sources: [sbir, nist-mep, dod-cio-cmmc, gao]
+    related: ["org:sba", "org:nist-mep-centers", "regulation:cfius-firrma", "category:innovative-small-businesses", "category:sub-tier-suppliers", "guidance:cmmc-overview"]
+    last_verified: 2026-12-19
+
+  - slug: dual-use-commercial-base
+    name: Dual-use and commercial industrial base
+    module: resilience
+    category: Market structure
+    summary: Drawing on commercial technology and manufacturing - from microelectronics to software and space - to broaden the defense industrial base, while managing the security and supply risks that come with it.
+    details:
+      principles:
+        - Commercial markets drive much of today's technology innovation
+        - Organisations such as DIU and SBIR programs help commercial firms work with DoD
+        - Commercial supply chains may depend on foreign sources that require scrutiny
+        - Security requirements must be clear and proportionate so new entrants can comply
+      checklist:
+        - Are commercial alternatives considered in sourcing decisions?
+        - Are foreign dependencies in commercial components assessed?
+        - Are cybersecurity and export requirements communicated to new entrants?
+      training_points:
+        - What dual-use means
+        - Pathways for commercial firms into defense work
+    sources: [diu, sbir, dod-cto, applied-insight-editorial]
+    related: ["org:diu", "category:innovative-small-businesses", "technology:microelectronics-tech", "technology:space-technology", "segment:microelectronics"]
+    last_verified: 2026-12-19
+
+  - slug: allied-industrial-cooperation
+    name: Allied industrial cooperation
+    module: resilience
+    category: International
+    summary: Working with allies and partners on co-development, co-production and supply chain security to strengthen collective industrial capacity, within export control and security rules.
+    details:
+      principles:
+        - Allied sources can diversify supply and add capacity
+        - Cooperation operates within ITAR, EAR and international security agreements
+        - Qualifying-country and reciprocal procurement arrangements affect domestic-source rules
+        - Shared standards ease interoperability and supply sharing
+      checklist:
+        - Are allied suppliers evaluated for critical materials and components?
+        - Are export authorisations in place before sharing technical data?
+        - Are domestic-source requirements checked against qualifying-country rules?
+      training_points:
+        - How export controls apply to international programs
+        - Protecting information shared with partners
+    sources: [dod-industrial-base-policy, ddtc, bis, crs]
+    related: ["regulation:itar", "regulation:ear", "regulation:specialty-metals", "org:industrial-base-policy", "course:export-controls-basics"]
+    last_verified: 2026-12-19

@@ -1,0 +1,1160 @@
+table: learning_courses
+items:
+  # ------------------------------------------------------------------ BEGINNER
+  - slug: dib-fundamentals
+    name: Defense Industrial Base fundamentals
+    category: Beginner
+    level: beginner
+    summary: What the Defense Industrial Base is, why it is one of the 16 critical infrastructure sectors, how it is organized from prime contractors down to sub-tier suppliers, and who coordinates it.
+    details:
+      objectives:
+        - Explain in plain language what the Defense Industrial Base (DIB) is and what it produces
+        - Describe the DIB's place among the 16 critical infrastructure sectors and the role of its Sector Risk Management Agency
+        - Distinguish prime contractors, subsystem suppliers, component suppliers, sub-tier suppliers and the organic industrial base
+        - Explain why security, resilience and workforce matter across the whole supply base, not only at the largest firms
+      further_reading: [cisa-dib-sector, cisa-sectors, ppd-21, dod-industrial-base-policy]
+    sources: [cisa-dib-sector, cisa-sectors, ppd-21, dod-industrial-base-policy, applied-insight-editorial]
+    related: ["RELATED_TO category:prime-contractors", "RELATED_TO category:sub-tier-suppliers", "RELATED_TO org:industrial-base-policy", "RELATED_TO course:defense-acquisition-basics"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: what-is-the-dib
+        title: What is the Defense Industrial Base?
+        body:
+          - "The Defense Industrial Base is the worldwide industrial complex that makes research, development, design, production, delivery and maintenance of military weapons systems, subsystems, components and parts possible. It includes the companies that build aircraft, ships, vehicles, missiles, satellites and electronics, and the many smaller firms that machine parts, write software, supply materials and provide services."
+          - "National policy, starting with Presidential Policy Directive 21 in 2013, organizes United States critical infrastructure into 16 sectors. The DIB is Sector 06 in this platform's numbering. What makes it distinctive is its customer: most of its output is bought by the Department of Defense and allied governments, so government acquisition rules shape how the sector works."
+          - "The sector is not only private industry. The organic industrial base, meaning government-owned arsenals, depots, shipyards and ammunition plants, maintains and produces equipment alongside private firms. Some government-owned plants are operated by contractors. Understanding who owns and who operates an asset is a recurring theme in this Atlas."
+          - "Many DIB firms also sell to commercial customers. An aerospace parts maker, an electronics assembler or a software company may serve both defense and civilian markets. This dual-use character is a strength, because commercial volume can keep production lines and skills alive, and a complication, because defense-specific security and contract rules then apply to only part of a business."
+        key_terms:
+          - {term: Defense Industrial Base, definition: "The industrial complex that researches, develops, produces, delivers and maintains military systems, subsystems, components and parts."}
+          - {term: Organic industrial base, definition: "Government-owned depots, arsenals, shipyards and ammunition plants that maintain or produce defense equipment."}
+          - {term: Dual-use, definition: "Describes a firm, product or technology that serves both commercial and defense customers."}
+        see_also: [/overview, /ecosystem, /segments/aerospace]
+      - slug: tiers-of-the-supply-base
+        title: Primes, tiers and the shape of the supply base
+        body:
+          - "Defense programs are usually led by a prime contractor that holds the contract with the government and integrates the final system. Primes rely on subsystem suppliers for major assemblies such as engines, radars or propulsion, who in turn rely on component suppliers and on sub-tier firms that make parts, castings, circuit boards and raw-material products."
+          - "The further down the tiers you go, the smaller and more numerous the firms tend to be, and the less visible they are to the government customer. A shortage or disruption at a small sub-tier supplier can still stop a major program, which is why supply chain illumination, the work of mapping who supplies whom, is a priority for industrial base policy."
+          - "Some items have only one qualified source. A sole source can be the result of specialized technology, low volumes that cannot support competitors, or long qualification processes. Sole and single sources are not automatically a problem, but they need monitoring and, where the risk is high, mitigation such as qualifying a second source or holding inventory."
+          - "The supply base also includes services: engineering, logistics, maintenance, testing, information technology and research. Federally funded research and development centers, university laboratories and innovative small businesses feed new technology into the base."
+        key_terms:
+          - {term: Prime contractor, definition: "The company that holds a contract directly with the government and is responsible for delivering the system."}
+          - {term: Sub-tier supplier, definition: "A supplier that sells to another contractor rather than directly to the government."}
+          - {term: Sole source, definition: "An item or service for which only one qualified supplier exists."}
+        see_also: [/ecosystem, /supply-chain, /resilience/supply-chain-illumination, /resilience/sole-source-mitigation]
+      - slug: who-coordinates-the-sector
+        title: Who coordinates the sector and why protection is shared
+        body:
+          - "The Department of Defense is the Sector Risk Management Agency for the DIB. Within the Department, the Office of the Assistant Secretary of Defense for Industrial Base Policy works on the health of the supply base, and the DoD Chief Information Officer leads cybersecurity policy for contractors, including the Cybersecurity Maturity Model Certification (CMMC) program."
+          - "Other agencies play defined roles. The Defense Counterintelligence and Security Agency oversees cleared contractors under the National Industrial Security Program. The Defense Contract Management Agency administers many contracts. The DoD Cyber Crime Center receives cyber incident reports and supports voluntary information sharing. CISA coordinates across all 16 sectors."
+          - "Protection is a shared responsibility. Contractors are responsible for protecting the information and systems they hold, the government sets requirements through regulations and contract clauses, and industry associations, extension partnerships and accreditation bodies help firms, especially small ones, understand what is expected."
+          - "Threats to the sector include espionage aimed at stealing design data, ransomware that halts production, counterfeit parts, insider threats and supply disruptions. This Atlas treats all of these defensively: it explains what organizations can do to prevent, detect, respond and recover, and never how to cause harm."
+        key_terms:
+          - {term: Sector Risk Management Agency, definition: "The federal department designated to lead risk coordination for a critical infrastructure sector; for the DIB this is the Department of Defense."}
+          - {term: Cleared contractor, definition: "A company granted a facility security clearance to access classified information under the National Industrial Security Program."}
+          - {term: Information sharing, definition: "Voluntary exchange of threat and defensive information between government and industry."}
+        see_also: [/organizations, /cross-sector, /cyber, /cmmc]
+    quiz:
+      - q: Which department is the Sector Risk Management Agency for the Defense Industrial Base?
+        options: [The Department of Energy, The Department of Defense, The Department of Commerce, The Department of Labor]
+        answer: 1
+        explain: The Department of Defense leads risk coordination for the DIB sector.
+      - q: What is the organic industrial base?
+        options: [Firms that only make agricultural products, Foreign suppliers to allied governments, "Government-owned depots, arsenals, shipyards and ammunition plants", Companies that sell only to commercial customers]
+        answer: 2
+        explain: The organic industrial base is the government-owned part of the DIB, some of it operated by contractors.
+      - q: Why does supply chain illumination matter?
+        options: [It replaces the need for contracts, It makes all suppliers interchangeable, It is required only for prime contractors, "Disruptions at small, less visible sub-tier suppliers can stop major programs"]
+        answer: 3
+        explain: Mapping who supplies whom helps reveal hidden single points of failure deep in the tiers.
+      - q: What is a sole source?
+        options: [An item or service for which only one qualified supplier exists, The cheapest supplier on a program, A supplier located outside the United States, A government-owned plant]
+        answer: 0
+        explain: A sole source has no qualified alternative, which may call for monitoring or mitigation.
+      - q: Which statement about dual-use firms is accurate?
+        options: [They are banned from defense work, They serve both commercial and defense customers, They are always prime contractors, They never handle controlled information]
+        answer: 1
+        explain: Many DIB firms also sell commercially, which can sustain capacity but means defense rules apply to part of the business.
+
+  - slug: defense-acquisition-basics
+    name: Defense acquisition basics
+    category: Beginner
+    level: beginner
+    summary: How the Department of Defense decides what to buy, how money is planned and appropriated, the main rulebooks (FAR and DFARS), common contract types, and pathways for new entrants and small businesses.
+    details:
+      objectives:
+        - Describe the relationship between requirements, budgeting and acquisition
+        - Explain what the FAR and DFARS are and how contract clauses carry requirements to suppliers
+        - Compare fixed-price and cost-reimbursement contracts and say when each is used
+        - Identify pathways for small and non-traditional businesses, including SBIR/STTR and other transactions
+      further_reading: [dau, acquisition-gov, sam-gov, sbir, crs, gao]
+    sources: [dau, acquisition-gov, sam-gov, sbir, crs, applied-insight-editorial]
+    related: ["RELATED_TO org:dau", "RELATED_TO org:dcma", "RELATED_TO org:sba", "RELATED_TO course:reading-procurement-data", "RELATED_TO category:innovative-small-businesses"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: requirements-budget-acquisition
+        title: Requirements, budget and acquisition
+        body:
+          - "Defense acquisition is often described as three connected processes. The requirements process decides what capability the armed forces need. The budgeting process, known as Planning, Programming, Budgeting and Execution, plans and requests the money. The acquisition process manages how the capability is designed, tested, produced and supported."
+          - "Congress appropriates funds by year and by type, such as research and development, procurement, and operation and maintenance. Each type has rules about what it can be spent on and for how long it is available. This is why a program's funding profile matters as much as its total size."
+          - "The Department's acquisition policy offers several pathways, including major capability acquisition, middle tier acquisition for rapid prototyping and fielding, software acquisition, and urgent capability acquisition. Each pathway sets out different decision points and documentation. The Defense Acquisition University publishes guides and training on all of them."
+          - "Programs move through phases from technology maturation to development, production and sustainment. Sustainment, the work of maintaining and supporting systems over decades, often accounts for much of a system's life-cycle effort and is where depots and logistics suppliers play a major role."
+        key_terms:
+          - {term: PPBE, definition: "Planning, Programming, Budgeting and Execution: the Department of Defense process for planning and requesting resources."}
+          - {term: Appropriation, definition: "Legal authority from Congress to obligate funds for a stated purpose and period."}
+          - {term: Sustainment, definition: "Maintenance, repair, supply and support activities that keep a fielded system operational."}
+        see_also: [/procurement, /segments/sustainment-services, /facilities/maintenance-depot]
+      - slug: far-dfars-and-clauses
+        title: The FAR, the DFARS and contract clauses
+        body:
+          - "The Federal Acquisition Regulation (FAR) is the main rulebook for federal purchasing. The Defense Federal Acquisition Regulation Supplement (DFARS) adds Department of Defense rules. Both are published in the Code of Federal Regulations and on Acquisition.gov, and both are revised frequently, so always check the current text."
+          - "Requirements reach contractors through clauses written into solicitations and contracts. For example, FAR 52.204-21 sets basic safeguarding requirements for federal contract information, and DFARS 252.204-7012 sets requirements for safeguarding covered defense information and reporting cyber incidents. Many clauses must be flowed down to subcontractors."
+          - "Flowdown means a prime contractor includes the relevant clauses in its subcontracts so that requirements follow the information and the work down the supply chain. Small suppliers often first meet security, export control or specialty metals requirements this way, through a purchase order from a larger customer."
+          - "Before bidding on most federal contracts a business registers in the System for Award Management (SAM.gov), which assigns a Unique Entity Identifier and records representations and certifications. Contract opportunities are also posted on SAM.gov."
+        key_terms:
+          - {term: FAR, definition: "The Federal Acquisition Regulation, the primary regulation for federal executive agency purchasing."}
+          - {term: DFARS, definition: "The Defense Federal Acquisition Regulation Supplement, which adds Department of Defense acquisition rules."}
+          - {term: Flowdown, definition: "Including required contract clauses in subcontracts so obligations follow the work to lower tiers."}
+          - {term: Unique Entity Identifier, definition: "The identifier assigned to an entity registered in SAM.gov."}
+        see_also: [/regulations, /regulations/far-52-204-21, /regulations/dfars-252-204-7012, /cyber-defense/supplier-flowdown]
+      - slug: contract-types-and-entry-paths
+        title: Contract types and entry paths for new suppliers
+        body:
+          - "In a firm-fixed-price contract the contractor agrees to deliver for a set price and bears the cost risk. In a cost-reimbursement contract the government pays allowable costs plus a fee, which suits work whose cost is hard to predict, such as early development. Incentive arrangements sit between the two."
+          - "Many purchases are made as orders under indefinite-delivery contracts, where a master contract sets terms and individual task or delivery orders obligate money as needs arise. This affects how award data looks, as the reading-procurement-data course explains."
+          - "Small businesses can enter through set-aside competitions, through subcontracting to larger firms, and through the Small Business Innovation Research (SBIR) and Small Business Technology Transfer (STTR) programs, which fund research in phases. Check SBIR.gov for current program status and solicitations."
+          - "Other transaction agreements are a separate authority used for prototypes and research with fewer standard FAR clauses. Organizations such as the Defense Innovation Unit use them to work with commercial technology firms. They are not a way around security obligations for controlled information."
+        key_terms:
+          - {term: Firm-fixed-price contract, definition: "A contract with a set price in which the contractor carries most cost risk."}
+          - {term: Cost-reimbursement contract, definition: "A contract that pays allowable incurred costs, usually plus a fee."}
+          - {term: SBIR/STTR, definition: "Federal programs that fund small business research and development in phases."}
+          - {term: Other transaction, definition: "An agreement authority outside the standard procurement contract framework, often used for prototypes."}
+        see_also: [/procurement, /research, /organizations/diu, /organizations/sba]
+    quiz:
+      - q: What does the DFARS do?
+        options: [It replaces the FAR entirely, It sets state tax rules for contractors, It adds Department of Defense rules to the FAR, It governs only foreign military sales]
+        answer: 2
+        explain: The DFARS supplements the FAR with Department of Defense specific requirements.
+      - q: In which contract type does the contractor carry most of the cost risk?
+        options: [Firm-fixed-price, Cost-plus-fixed-fee, Cost-reimbursement, Time-and-materials with no ceiling]
+        answer: 0
+        explain: Under firm-fixed-price the contractor delivers for an agreed price regardless of its actual cost.
+      - q: What is flowdown?
+        options: [Moving funds between appropriations, Including required clauses in subcontracts, Transferring a contract to a new prime, Reducing contract value]
+        answer: 1
+        explain: Flowdown makes obligations follow information and work down the supply chain.
+      - q: Where does a business register before bidding on most federal contracts?
+        options: [USAspending.gov, The Federal Register, The CUI Registry, SAM.gov]
+        answer: 3
+        explain: Registration in the System for Award Management is generally required and assigns a Unique Entity Identifier.
+      - q: Which process plans and requests Department of Defense resources?
+        options: ["Planning, Programming, Budgeting and Execution", The CMMC program, The National Industrial Security Program, Export licensing]
+        answer: 0
+        explain: PPBE is the Department's resource planning and budgeting process.
+
+  - slug: reading-procurement-data
+    name: Reading defense procurement data
+    category: Intermediate
+    level: intermediate
+    summary: How to read public contract award data responsibly - obligations versus outlays, fiscal years, recipient location versus place of performance, NAICS codes, award hierarchies and DoD's publication delay.
+    details:
+      objectives:
+        - Distinguish obligations from outlays and explain why this Atlas reports obligations
+        - Convert between federal fiscal years and calendar dates
+        - Explain the difference between recipient location and place of performance
+        - Describe how NAICS and product codes are assigned per award and the limits that creates
+        - Explain why recent Department of Defense contract data is incomplete
+      further_reading: [usaspending, fpds, sam-gov, census-naics, gao]
+    sources: [usaspending, fpds, census-naics, applied-insight-editorial]
+    related: ["DOCUMENTED_IN source:usaspending", "RELATED_TO course:defense-acquisition-basics", "RELATED_TO course:industrial-base-economics"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: obligations-outlays-fiscal-years
+        title: Obligations, outlays and fiscal years
+        body:
+          - "An obligation is a binding commitment of government funds, such as signing a contract or issuing an order. An outlay is the actual payment, which may happen months or years later. Contract award data on USAspending.gov and in the Federal Procurement Data System (FPDS) records obligations. This Atlas reports obligations and labels them as such."
+          - "Obligations can be negative. When a contract is modified to remove work or close out unused funds, the deobligation appears as a negative amount. Summing actions over a period therefore gives net obligations, and a single negative row is not an error."
+          - "The federal fiscal year runs from 1 October to 30 September and is named for the calendar year in which it ends. Fiscal year 2026, for example, began on 1 October 2025. Always state whether a series is by fiscal or calendar year, and never mix the two in one chart."
+          - "A large obligation in one year does not mean the work happens in that year. Multi-year development or production may be funded in increments, and long-lead items may be ordered years before delivery. Treat obligations as a signal of commitments, not of production activity."
+        key_terms:
+          - {term: Obligation, definition: "A legally binding commitment of government funds, recorded when a contract or order is signed or modified."}
+          - {term: Outlay, definition: "An actual payment of funds from the Treasury."}
+          - {term: Deobligation, definition: "A reduction of a previous obligation, recorded as a negative amount."}
+          - {term: Fiscal year, definition: "The federal budget year, running 1 October to 30 September and named for the year in which it ends."}
+        see_also: [/procurement, /economy, /data]
+      - slug: location-and-classification
+        title: Recipient location, place of performance and NAICS
+        body:
+          - "Each award records where the recipient is located and, separately, the principal place of performance, which is where most of the work is done. A company headquartered in one state may build a product in another. Choose the field that matches your question and label it clearly; this Atlas uses state as its finest geography."
+          - "Even place of performance is only the principal location. Work is often spread across many sites and subcontractors, and subcontract data is reported separately and less completely. State totals describe where prime awards are recorded, not where every dollar is spent."
+          - "The contracting officer selects a NAICS code for each solicitation, mainly to set the small business size standard. The code describes the procurement, not necessarily the company's main industry, so the same firm can appear under different codes on different awards. Product and Service Codes (PSC) give a second, more product-oriented classification."
+          - "Because NAICS codes are chosen per award, summing obligations by NAICS shows what kind of work the government described, not the size of an industry. Industry size comes from different programs, such as County Business Patterns, which should never be merged with contract data in one series."
+        key_terms:
+          - {term: Place of performance, definition: "The principal location where the contracted work is performed."}
+          - {term: Recipient location, definition: "The address of the entity receiving the award, which may differ from where work is done."}
+          - {term: NAICS code (on an award), definition: "The industry code a contracting officer assigns to a solicitation, chiefly to set the size standard."}
+          - {term: Product and Service Code, definition: "A code describing what was bought, used alongside NAICS in federal procurement data."}
+        see_also: [/procurement, /industries, /atlas]
+      - slug: award-structure-and-timing
+        title: Award structure, publication delay and responsible interpretation
+        body:
+          - "Awards form a hierarchy. An indefinite-delivery vehicle sets terms but may obligate little itself; orders placed under it carry the obligations. Counting both the vehicle ceiling and the orders would double count, and ceilings are not spending at all."
+          - "The Department of Defense publishes contract actions in FPDS and USAspending with a 90-day delay to protect operational information. The most recent quarter is therefore incomplete, and a drop at the end of a series is usually the delay, not a real decline. This Atlas marks the affected period."
+          - "Data is revised. Agencies correct records, and USAspending updates its downloads. Every observation in this Atlas keeps its retrieval date and dataset version so that you can see which snapshot a number came from."
+          - "Some information never appears in public award data, including classified work. Public data is a partial view. When a value is not available the Atlas shows an em dash rather than a zero or an estimate."
+        key_terms:
+          - {term: Indefinite-delivery vehicle, definition: "A contract that sets terms and a ceiling, under which separate orders obligate funds."}
+          - {term: Publication delay, definition: "The 90-day lag before Department of Defense contract actions appear in public systems."}
+          - {term: Dataset version, definition: "An identifier for the snapshot of a source from which an observation was taken."}
+        see_also: [/procurement, /data, /reports]
+    quiz:
+      - q: What does contract award data on USAspending primarily record?
+        options: [Outlays, Obligations, Tax receipts, Employment]
+        answer: 1
+        explain: Award data records obligations, which are commitments of funds; outlays are payments made later.
+      - q: Fiscal year 2026 began on which date?
+        options: [1 January 2026, 1 July 2025, 30 September 2026, 1 October 2025]
+        answer: 3
+        explain: The federal fiscal year runs from 1 October to 30 September and is named for the year in which it ends.
+      - q: Why might the latest quarter of Department of Defense contract data look low?
+        options: [The Department publishes contract actions with a 90-day delay, Contracts are never signed in the fourth quarter, USAspending deletes old records, Obligations are only reported annually]
+        answer: 0
+        explain: The 90-day publication delay makes the most recent period incomplete.
+      - q: Who chooses the NAICS code recorded on a contract award?
+        options: [The Census Bureau, The company's tax filing, The contracting officer, The state government]
+        answer: 2
+        explain: The contracting officer assigns a NAICS code per solicitation, chiefly to set the size standard.
+      - q: A negative obligation in award data most likely represents what?
+        options: [A data entry error, A deobligation such as removed work or returned funds, A penalty paid by the contractor, A foreign sale]
+        answer: 1
+        explain: Modifications that reduce funding are recorded as negative amounts.
+      - q: Which field shows where most of the contracted work is done?
+        options: [Recipient location, Parent company, Place of performance, Contracting office]
+        answer: 2
+        explain: Place of performance is the principal location of the work and can differ from the recipient's address.
+
+  - slug: cmmc-fundamentals
+    name: CMMC fundamentals
+    category: Beginner
+    level: beginner
+    summary: What the Cybersecurity Maturity Model Certification program is, its three levels, how it is being phased into contracts, and what a small supplier should do first.
+    details:
+      objectives:
+        - Explain why the Department of Defense created CMMC and what information it protects
+        - Describe the three CMMC levels and how each is assessed
+        - Summarize the phased roll-out under the program rule and the DFARS rule
+        - Outline practical first steps for a small supplier
+      further_reading: [dod-cio-cmmc, cmmc-program-rule, dfars-cmmc-rule, cyber-ab, nist-sp-800-171r2, sprs]
+    sources: [dod-cio-cmmc, cmmc-program-rule, dfars-cmmc-rule, nist-sp-800-171r2, nist-sp-800-172, applied-insight-editorial]
+    related: ["RELATED_TO guidance:cmmc-overview", "RELATED_TO guidance:cmmc-level-1", "RELATED_TO guidance:cmmc-level-2", "RELATED_TO guidance:cmmc-level-3", "REGULATED_BY regulation:cmmc-program-rule", "REGULATED_BY regulation:dfars-cmmc-rule"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: why-cmmc
+        title: Why CMMC exists
+        body:
+          - "Defense contractors hold two kinds of sensitive but unclassified information. Federal Contract Information (FCI) is information provided by or generated for the government under a contract that is not intended for public release. Controlled Unclassified Information (CUI) is information that law, regulation or government-wide policy requires to be safeguarded."
+          - "For years, contractors handling CUI were required by DFARS 252.204-7012 to implement the security requirements in NIST SP 800-171, largely on the basis of self-attestation. Reviews found that implementation was uneven. CMMC adds verification: depending on the contract, a contractor must show a self-assessment or third-party assessment result before award."
+          - "The program is set out in 32 CFR Part 170, the CMMC program rule, effective 16 December 2024. A separate DFARS rule, effective 10 November 2025, puts CMMC requirements into contracts through DFARS 252.204-7021 and began the phased roll-out."
+          - "CMMC does not invent new security controls for Levels 1 and 2. It uses the existing FAR 52.204-21 requirements and NIST SP 800-171 Rev. 2. What changes is that compliance must be assessed, recorded in the Supplier Performance Risk System (SPRS) and affirmed by a senior official."
+        key_terms:
+          - {term: FCI, definition: "Federal Contract Information: non-public information provided by or generated for the government under a contract."}
+          - {term: CUI, definition: "Controlled Unclassified Information: information requiring safeguarding under law, regulation or government-wide policy."}
+          - {term: Affirmation, definition: "A statement by a senior company official that the organization meets and will maintain the required CMMC level."}
+        see_also: [/cmmc, /cmmc/cmmc-overview, /cmmc/fci-basics, /cmmc/cui-basics]
+      - slug: three-levels
+        title: The three levels
+        body:
+          - "Level 1 applies where a contractor handles FCI only. It consists of the 15 basic safeguarding requirements in FAR 52.204-21, such as limiting system access to authorized users and protecting against malicious code. It is assessed by an annual self-assessment, with results entered in SPRS and an affirmation."
+          - "Level 2 applies where a contractor handles CUI. It consists of the 110 security requirements of NIST SP 800-171 Rev. 2, organized in 14 families. Depending on the contract, Level 2 is met by a self-assessment or by a certification assessment performed by an authorized CMMC Third-Party Assessment Organization (C3PAO)."
+          - "Level 3 applies to a smaller set of contracts involving CUI that needs extra protection against advanced persistent threats. It requires a Level 2 certification plus selected enhanced requirements from NIST SP 800-172, assessed by the Defense Contract Management Agency's Defense Industrial Base Cybersecurity Assessment Center (DIBCAC)."
+          - "A Plan of Action and Milestones (POA&M) may be allowed for some unmet requirements at Levels 2 and 3, giving conditional status. The rule limits which requirements can be on a POA&M and requires close-out within 180 days. Level 1 does not permit a POA&M."
+        key_terms:
+          - {term: C3PAO, definition: "A CMMC Third-Party Assessment Organization authorized to conduct Level 2 certification assessments."}
+          - {term: DIBCAC, definition: "The DCMA Defense Industrial Base Cybersecurity Assessment Center, which conducts Level 3 assessments."}
+          - {term: POA&M, definition: "Plan of Action and Milestones: a documented plan to close specific unmet requirements within a set time."}
+        see_also: [/cmmc/cmmc-level-1, /cmmc/cmmc-level-2, /cmmc/cmmc-level-3, /cmmc/cmmc-poam-rules]
+      - slug: phase-in-and-first-steps
+        title: Phase-in and first steps for a supplier
+        body:
+          - "The DFARS rule introduces CMMC requirements in phases. Phase 1 began on 10 November 2025, when solicitations could require Level 1 or Level 2 self-assessment results. Phase 2 began on 10 November 2026 and adds Level 2 certification by a C3PAO where a contract requires it. Later phases add Level 3 and then full implementation; check the program's official pages for the current status."
+          - "The first practical step is scoping: identify which contracts involve FCI or CUI, where that information is stored, processed or transmitted, and which systems, people and external service providers touch it. A smaller, well-defined scope is easier to protect and to assess."
+          - "Next, compare current practice to the requirements, document the system in a System Security Plan, and track gaps. For Level 2 the NIST SP 800-171 DoD Assessment Methodology produces an SPRS score with a maximum of 110."
+          - "Help is available. The NIST Manufacturing Extension Partnership centers, the Defense Acquisition University, the Cyber AB marketplace of authorized organizations and the DoD CIO's CMMC pages all provide educational material. This Atlas's readiness self-assessment is a learning aid only, not an assessment or a score."
+        key_terms:
+          - {term: Scoping, definition: "Determining which assets, people and providers fall within the boundary of a CMMC assessment."}
+          - {term: System Security Plan, definition: "A document describing the system boundary, environment and how each security requirement is implemented."}
+          - {term: SPRS, definition: "The Supplier Performance Risk System, where assessment results are recorded for the Department of Defense."}
+        see_also: [/cmmc/cmmc-phase-in, /cmmc/cmmc-scoping, /cmmc/sprs-scoring, /cyber-defense/system-security-plan, /assessment]
+    quiz:
+      - q: How many requirements make up CMMC Level 2?
+        options: ["15", "110", "14", "180"]
+        answer: 1
+        explain: Level 2 consists of the 110 requirements of NIST SP 800-171 Rev. 2, organized in 14 families.
+      - q: Which organization assesses CMMC Level 3?
+        options: [Any C3PAO, The company itself, DCMA's DIBCAC, The National Archives]
+        answer: 2
+        explain: Level 3 assessments are conducted by the DCMA Defense Industrial Base Cybersecurity Assessment Center.
+      - q: When did Phase 2 of the CMMC roll-out, adding Level 2 C3PAO certification, begin?
+        options: [16 December 2024, 10 November 2025, 1 January 2026, 10 November 2026]
+        answer: 3
+        explain: Phase 1 began on 10 November 2025 and Phase 2 one year later.
+      - q: Within how many days must POA&M items be closed out?
+        options: ["180", "30", "72", "365"]
+        answer: 0
+        explain: The program rule requires POA&M close-out within 180 days.
+      - q: What is CMMC Level 1 based on?
+        options: [NIST SP 800-172, The 15 requirements of FAR 52.204-21, ISO 27001, The ITAR]
+        answer: 1
+        explain: Level 1 uses the basic safeguarding requirements in FAR 52.204-21 and is assessed annually by self-assessment.
+
+  - slug: nist-800-171-families
+    name: The NIST SP 800-171 requirement families
+    category: Advanced
+    level: advanced
+    summary: A tour of the 14 families of NIST SP 800-171 Rev. 2 that underpin CMMC Level 2, what each family is trying to achieve, the evidence assessors typically look for, and how Rev. 3 differs.
+    details:
+      objectives:
+        - Name the 14 requirement families and explain the objective of each in plain language
+        - Explain how assessment objectives in NIST SP 800-171A are used to judge whether a requirement is met
+        - Describe common sources of evidence and common pitfalls
+        - Explain why CMMC currently references Rev. 2 even though Rev. 3 has been published
+      further_reading: [nist-sp-800-171r2, nist-sp-800-171a, nist-sp-800-171r3, dod-cio-cmmc, cmmc-program-rule]
+    sources: [nist-sp-800-171r2, nist-sp-800-171a, nist-sp-800-171r3, cmmc-program-rule, applied-insight-editorial]
+    related: ["RELATED_TO guidance:family-access-control", "RELATED_TO guidance:family-system-communications-protection", "RELATED_TO guidance:family-audit-accountability", "GUIDED_BY regulation:nist-sp-800-171r2", "RELATED_TO regulation:nist-sp-800-171r3", "RELATED_TO course:cmmc-fundamentals"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: how-the-standard-is-built
+        title: How the standard is built and assessed
+        body:
+          - "NIST SP 800-171 describes security requirements for protecting the confidentiality of CUI in nonfederal systems. Rev. 2 groups its 110 requirements into 14 families. Each requirement is short; the companion publication NIST SP 800-171A breaks each one into assessment objectives that must all be satisfied for the requirement to be met."
+          - "Assessors use three methods: examine documents and records, interview people, and test mechanisms or activities. A policy alone rarely satisfies a requirement; assessors look for evidence that the practice is implemented and operating."
+          - "NIST published Rev. 3 in May 2024 with restructured requirements and organization-defined parameters. The CMMC program rule references Rev. 2 for Level 2, so contractors are assessed against Rev. 2 until the Department changes that. Rev. 3 is still useful reading for where the standard is heading."
+          - "This course summarizes each family in plain language. It does not reproduce the requirement text; read the official publication for that."
+        key_terms:
+          - {term: Assessment objective, definition: "A specific determination statement in NIST SP 800-171A used to decide whether a requirement is met."}
+          - {term: Examine, interview, test, definition: "The three assessment methods used to gather evidence."}
+          - {term: Organization-defined parameter, definition: "A value, such as a time period, that the organization sets when implementing a requirement; prominent in Rev. 3."}
+        see_also: [/cmmc, /regulations/nist-sp-800-171r2, /regulations/nist-sp-800-171r3]
+      - slug: access-identity-and-people
+        title: "Families on access, identity and people"
+        body:
+          - "Access Control limits system access to authorized users, processes and devices, and limits what each can do. Typical evidence includes account lists, role definitions, remote access configurations and session controls. Identification and Authentication makes sure users and devices are who they claim to be, including multifactor authentication for privileged and network access."
+          - "Awareness and Training makes sure staff understand security risks and their responsibilities, including recognizing insider threat indicators. Personnel Security covers screening people before granting access to CUI and protecting CUI when people leave or change roles."
+          - "Physical Protection limits physical access to systems and equipment, escorts visitors and keeps access logs. Media Protection covers protecting, marking, sanitizing and controlling removable and paper media that contain CUI."
+          - "A common pitfall across these families is shared or generic accounts, which make it impossible to tie actions to individuals. Another is forgetting that remote workers and home offices may be in scope if CUI is accessed there."
+        key_terms:
+          - {term: Least privilege, definition: "Giving users only the access they need to perform their duties."}
+          - {term: Multifactor authentication, definition: "Authentication that requires two or more different kinds of factors."}
+          - {term: Sanitization, definition: "Removing information from media so it cannot be recovered."}
+        see_also: [/cmmc/family-access-control, /cmmc/family-identification-authentication, /cmmc/family-awareness-training, /cmmc/family-personnel-security, /cmmc/family-physical-protection, /cmmc/family-media-protection]
+      - slug: systems-monitoring-and-response
+        title: "Families on systems, monitoring and response"
+        body:
+          - "Configuration Management sets and enforces baseline configurations, controls changes and limits nonessential functions. Maintenance controls who maintains systems and how, including remote maintenance and tools brought on site."
+          - "System and Communications Protection monitors and protects boundaries, separates public-facing components, and uses validated cryptography to protect CUI in transit and at rest. System and Information Integrity covers flaw remediation, malicious code protection and monitoring for attacks."
+          - "Audit and Accountability creates, protects and reviews logs so that actions can be traced. Incident Response establishes the capability to prepare for, detect, contain, recover from and report incidents, and to test that capability."
+          - "Risk Assessment covers periodically assessing risk and scanning for vulnerabilities. Security Assessment covers assessing controls, maintaining plans of action and the System Security Plan, and monitoring controls on an ongoing basis. These last two families tie the whole program together."
+        key_terms:
+          - {term: Baseline configuration, definition: "A documented, approved set of settings for a system, used as the reference for changes."}
+          - {term: FIPS-validated cryptography, definition: "Cryptographic modules validated under the federal cryptographic module validation program."}
+          - {term: Continuous monitoring, definition: "Ongoing awareness of control effectiveness and threats to support risk decisions."}
+        see_also: [/cmmc/family-configuration-management, /cmmc/family-maintenance, /cmmc/family-system-communications-protection, /cmmc/family-system-information-integrity, /cmmc/family-audit-accountability, /cmmc/family-incident-response, /cmmc/family-risk-assessment, /cmmc/family-security-assessment]
+    quiz:
+      - q: How many requirement families are in NIST SP 800-171 Rev. 2?
+        options: ["14", "110", "18", "20"]
+        answer: 0
+        explain: Rev. 2 organizes 110 requirements into 14 families.
+      - q: Which publication breaks requirements into assessment objectives?
+        options: [NIST SP 800-172, NIST SP 800-171A, NIST CSF 2.0, NIST SP 800-82]
+        answer: 1
+        explain: NIST SP 800-171A provides the assessment procedures and objectives.
+      - q: Which family covers protecting boundaries and encrypting CUI in transit?
+        options: [Media Protection, Personnel Security, System and Communications Protection, Maintenance]
+        answer: 2
+        explain: System and Communications Protection covers boundary protection and cryptographic protection of CUI.
+      - q: Why are shared accounts a common pitfall?
+        options: [They are too expensive, They require a C3PAO, They are banned by the ITAR, They prevent tying actions to individual users]
+        answer: 3
+        explain: Individual accountability depends on unique identification of users.
+      - q: Which revision of NIST SP 800-171 does the CMMC program rule reference for Level 2?
+        options: [Rev. 1, Rev. 2, Rev. 3, Rev. 4]
+        answer: 1
+        explain: The program rule references Rev. 2; Rev. 3 is useful reading but is not the assessed baseline.
+
+  - slug: cui-handling
+    name: Handling Controlled Unclassified Information
+    category: Beginner
+    level: beginner
+    summary: What CUI is, where the rules come from, how it is marked and shared, and everyday habits that keep it safe in a defense supplier.
+    details:
+      objectives:
+        - Define CUI and distinguish it from classified information and from FCI
+        - Identify where CUI rules come from, including the CUI Registry and DoD policy
+        - Recognize CUI markings and explain the purpose of dissemination controls
+        - Apply everyday handling habits for storing, sharing and destroying CUI
+      further_reading: [nara-cui, dod-issuances, nist-sp-800-171r2, dod-cio-cmmc]
+    sources: [nara-cui, dod-issuances, nist-sp-800-171r2, applied-insight-editorial]
+    related: ["RELATED_TO guidance:cui-basics", "RELATED_TO guidance:fci-basics", "REGULATED_BY regulation:cui-program", "REGULATED_BY regulation:dodi-5200-48", "RELATED_TO threat:cui-mishandling", "PROTECTED_BY control:cui-data-flow-mapping"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: what-cui-is
+        title: What CUI is and where the rules come from
+        body:
+          - "Controlled Unclassified Information is information the government creates or possesses, or that an entity creates or possesses for the government, that a law, regulation or government-wide policy requires or permits to be safeguarded or limited in distribution. It is not classified, but it is not public either."
+          - "The government-wide CUI program was established by Executive Order 13556 and is implemented by 32 CFR Part 2002. The National Archives maintains the CUI Registry, which lists the categories of CUI and their authorities. The Department of Defense implements the program through DoD Instruction 5200.48."
+          - "Common examples in defense contracting include controlled technical information such as engineering drawings and specifications, export-controlled information, and certain procurement information. Whether a specific document is CUI is decided by the government; contracts should identify what CUI the contractor will receive or create."
+          - "CUI differs from Federal Contract Information. All CUI in a contract is also contract information, but FCI is a broader, lower-sensitivity category protected by the basic FAR safeguarding clause. CUI requires the fuller NIST SP 800-171 protections."
+        key_terms:
+          - {term: CUI Registry, definition: "The National Archives' online list of CUI categories and the authorities behind them."}
+          - {term: Controlled technical information, definition: "Technical information with military or space application that is subject to controls on access, use, reproduction or disclosure."}
+          - {term: DoDI 5200.48, definition: "The Department of Defense instruction implementing the CUI program."}
+        see_also: [/cmmc/cui-basics, /regulations/cui-program, /regulations/dodi-5200-48]
+      - slug: marking-and-sharing
+        title: Marking, dissemination and sharing
+        body:
+          - "CUI is identified by markings. A banner marking at the top of a document shows that it contains CUI and may include category and dissemination information. Defense documents also carry a designation indicator showing which organization designated the information as CUI."
+          - "Dissemination controls limit who may receive the information. Some restrict sharing to the government and its contractors; others relate to export controls. Before sharing CUI with a subcontractor or partner, confirm that they have a lawful government purpose, that the contract permits it, and that they can protect it."
+          - "Sharing methods matter. Approved, encrypted file transfer or collaboration platforms within the protected environment are safer than personal email or consumer file-sharing services. Cloud services used for CUI by DFARS-covered contractors must meet security requirements equivalent to the FedRAMP Moderate baseline."
+          - "When in doubt, ask. The contracting officer or the customer's security point of contact can clarify whether information is CUI and how it may be shared."
+        key_terms:
+          - {term: Banner marking, definition: "The CUI marking placed at the top of a page or document."}
+          - {term: Dissemination control, definition: "A marking that limits who may receive the information."}
+          - {term: Lawful government purpose, definition: "Any activity, mission or function authorized by law, regulation or policy, the basis for sharing CUI."}
+        see_also: [/cyber-defense/cui-encryption, /cyber-defense/media-protection, /regulations/fedramp-equivalency]
+      - slug: everyday-habits
+        title: Everyday handling habits
+        body:
+          - "Keep CUI inside the defined, protected environment. Know which systems are approved for CUI and avoid copying it to personal devices, unapproved cloud storage or removable media that are not controlled."
+          - "Protect it physically as well as digitally. Lock away paper documents, avoid discussing CUI in public spaces, and make sure screens cannot be overlooked. Escort visitors in areas where CUI is handled."
+          - "Destroy CUI properly when it is no longer needed and retention rules allow, using methods that make it unreadable and unrecoverable. Sanitize or destroy media before disposal or reuse."
+          - "Report suspected mishandling or loss promptly through your organization's procedures. Early reporting lets the organization contain the problem and meet any contractual reporting obligations; hiding a mistake usually makes the consequences worse."
+        key_terms:
+          - {term: Protected environment, definition: "The set of systems and locations approved and secured for handling CUI."}
+          - {term: Spill, definition: "Information placed on a system or shared with a person not authorized to hold it."}
+          - {term: Destruction, definition: "Rendering information unreadable, indecipherable and irrecoverable."}
+        see_also: [/cyber/cui-mishandling, /cyber-defense/security-awareness-training, /cyber-defense/physical-access-control]
+    quiz:
+      - q: Which organization maintains the CUI Registry?
+        options: [The National Archives, The Census Bureau, The Cyber AB, The Federal Reserve]
+        answer: 0
+        explain: The National Archives administers the government-wide CUI program and its Registry.
+      - q: Is CUI classified information?
+        options: ["Yes, always", Only when marked secret, "No, it is unclassified but requires safeguarding", Only for export items]
+        answer: 2
+        explain: CUI is unclassified information that law, regulation or policy requires to be safeguarded.
+      - q: Which Department of Defense issuance implements the CUI program?
+        options: [DFARS 252.204-7021, NIST SP 800-172, FAR 52.204-21, DoDI 5200.48]
+        answer: 3
+        explain: DoD Instruction 5200.48 implements CUI policy within the Department.
+      - q: What should you do if you suspect CUI was mishandled?
+        options: [Delete the evidence, Report it promptly through your organization's procedures, Wait to see if anyone notices, Post a warning on social media]
+        answer: 1
+        explain: Prompt reporting enables containment and supports contractual reporting obligations.
+
+  - slug: export-controls-basics
+    name: Export controls basics
+    category: Intermediate
+    level: intermediate
+    summary: An introduction to the ITAR and the EAR, the agencies that administer them, what counts as an export, and the compliance habits that matter for defense suppliers.
+    details:
+      objectives:
+        - Distinguish the ITAR from the EAR and name the agency that administers each
+        - Explain what counts as an export, including deemed exports and technical data
+        - Describe the purpose of classification and why it comes first
+        - Outline the elements of a basic export compliance program
+      further_reading: [ddtc, bis, ecfr, cfius, doj]
+    sources: [ddtc, bis, ecfr, cfius, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:itar", "REGULATED_BY regulation:ear", "RELATED_TO regulation:cfius-firrma", "RELATED_TO org:ddtc", "RELATED_TO org:bis", "RELATED_TO incident:insider-export-violation-lessons"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: itar-and-ear
+        title: Two regimes - the ITAR and the EAR
+        body:
+          - "The International Traffic in Arms Regulations (ITAR) control defense articles, defense services and related technical data listed on the United States Munitions List. They are administered by the Department of State's Directorate of Defense Trade Controls and are found in 22 CFR Parts 120 to 130."
+          - "The Export Administration Regulations (EAR) control commercial and dual-use items, and some less sensitive military items, listed on the Commerce Control List by Export Control Classification Number. They are administered by the Department of Commerce's Bureau of Industry and Security and are found in 15 CFR Parts 730 to 774."
+          - "Many defense suppliers deal with both. A finished military component may be ITAR-controlled while a commercial machine tool or electronic part used to make it is EAR-controlled. Manufacturers of defense articles are generally required to register with the Directorate of Defense Trade Controls even if they do not export."
+          - "Export controls exist to protect national security and foreign policy interests. For a defense supplier they also protect the value of its own engineering work."
+        key_terms:
+          - {term: ITAR, definition: "International Traffic in Arms Regulations, controlling defense articles, services and technical data on the U.S. Munitions List."}
+          - {term: EAR, definition: "Export Administration Regulations, controlling dual-use and certain military items on the Commerce Control List."}
+          - {term: ECCN, definition: "Export Control Classification Number, the alphanumeric code identifying an item on the Commerce Control List."}
+        see_also: [/regulations/itar, /regulations/ear, /organizations/ddtc, /organizations/bis]
+      - slug: what-is-an-export
+        title: What counts as an export
+        body:
+          - "An export is not only shipping hardware abroad. Sending technical data by email, uploading drawings to a server accessible from another country, or carrying a laptop with controlled files on an international trip can all be exports."
+          - "Releasing controlled technology or technical data to a foreign person inside the United States can be a deemed export under the EAR, and similar release concepts apply under the ITAR. This matters for hiring, visitor access, collaboration with universities and use of foreign-based IT support."
+          - "Classification comes first. Before you can know whether a license is needed, you must determine whether an item or data is on the Munitions List, on the Commerce Control List, or not specifically controlled. Classification should be documented and revisited when designs change."
+          - "Destination, end use and end user also matter. Screening parties against government restricted-party lists and watching for warning signs of diversion are standard practice."
+        key_terms:
+          - {term: Deemed export, definition: "A release of controlled technology or source code to a foreign person in the United States, treated as an export to that person's country."}
+          - {term: Technical data, definition: "Information required for the design, development, production, operation or maintenance of controlled items."}
+          - {term: Classification, definition: "Determining which control list, category and entry, if any, apply to an item or data."}
+        see_also: [/regulations/itar, /physical-security/foreign-visit-controls, /cyber/foreign-influence-elicitation]
+      - slug: compliance-habits
+        title: Compliance habits and related oversight
+        body:
+          - "A basic export compliance program includes leadership commitment, written procedures, classification records, screening, license management, training, recordkeeping, audits and a way to report and correct problems. Voluntary disclosure procedures exist under both regimes."
+          - "Technology control plans describe how a facility keeps controlled data away from unauthorized persons, combining IT access controls, physical controls and training. They connect export compliance with cybersecurity and with CUI protection."
+          - "Foreign investment in U.S. businesses that work with critical technologies can be reviewed by the Committee on Foreign Investment in the United States, whose authority was expanded by FIRRMA in 2018. Export controls and investment review are separate but related tools."
+          - "Enforcement cases published by the Department of Justice show recurring lessons: unclear classification, weak screening, and individuals moving controlled data without authorization. This Atlas presents such cases only for defensive lessons."
+        key_terms:
+          - {term: Technology control plan, definition: "A documented set of measures to prevent unauthorized access to controlled technology at a facility."}
+          - {term: Voluntary disclosure, definition: "Self-reporting of a possible violation to the regulating agency."}
+          - {term: CFIUS, definition: "The interagency committee that reviews certain foreign investments in U.S. businesses for national security risk."}
+        see_also: [/regulations/cfius-firrma, /incidents/insider-export-violation-lessons, /cyber-defense/insider-threat-program]
+    quiz:
+      - q: Which agency administers the ITAR?
+        options: [Department of Commerce, Department of State, Department of the Treasury, Department of Energy]
+        answer: 1
+        explain: The State Department's Directorate of Defense Trade Controls administers the ITAR.
+      - q: What is a deemed export?
+        options: [A release of controlled technology to a foreign person in the United States, Any shipment over a value threshold, A shipment to an ally, A domestic sale of a defense article]
+        answer: 0
+        explain: Release of controlled technology to a foreign person can be treated as an export to that person's country.
+      - q: What should come first when determining export requirements?
+        options: [Applying for every license, Shipping and asking later, Hiring a freight forwarder, Classifying the item or data]
+        answer: 3
+        explain: Classification determines which regime and entry apply and whether a license may be needed.
+      - q: Which list does the EAR use?
+        options: [The U.S. Munitions List, The CUI Registry, The Commerce Control List, The SPRS list]
+        answer: 2
+        explain: The EAR controls items on the Commerce Control List, identified by ECCN.
+
+  - slug: supply-chain-resilience
+    name: Defense supply chain resilience
+    category: Intermediate
+    level: intermediate
+    summary: How defense supply chains fail and how they are strengthened - illumination, sole sources, surge, obsolescence, counterfeit prevention and domestic sourcing rules.
+    details:
+      objectives:
+        - Explain common sources of fragility in defense supply chains
+        - Describe illumination, second sourcing, inventory strategy and surge planning as mitigation tools
+        - Explain counterfeit parts risk and the controls used to prevent it
+        - Summarize domestic sourcing and supply chain security rules that affect suppliers
+      further_reading: [dod-industrial-base-policy, fema-dpa, nist-sp-800-161r1, sae-as5553, gao, crs]
+    sources: [dod-industrial-base-policy, fema-dpa, nist-sp-800-161r1, sae-as5553, gao, applied-insight-editorial]
+    related: ["RELATED_TO guidance:supply-chain-illumination", "RELATED_TO guidance:sole-source-mitigation", "RELATED_TO guidance:surge-capacity", "RELATED_TO threat:counterfeit-parts", "PROTECTED_BY control:counterfeit-parts-prevention", "REGULATED_BY regulation:defense-production-act", "RELATED_TO simulation:supply-disruption", "RELATED_TO simulation:network-redundancy"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: sources-of-fragility
+        title: Sources of fragility
+        body:
+          - "Defense supply chains are often deep, specialized and low in volume. Qualification of a new supplier can take a long time because parts must meet demanding specifications and be tested. That makes it costly to switch sources quickly when something goes wrong."
+          - "Fragility comes from sole and single sources, from dependence on materials or parts concentrated in a few countries, from small suppliers with limited financial reserves, and from obsolescence when commercial parts go out of production. The term diminishing manufacturing sources and material shortages describes that last problem."
+          - "Demand is uneven. Production rates may be kept low for years and then need to rise quickly in a crisis. Lines that have been idle or at minimum rate may lack trained workers, tooling or sub-tier capacity to surge."
+          - "Disruptions also come from cyber incidents, natural hazards, quality escapes and financial failure. An all-hazards view looks at these together and asks which dependencies would stop production if lost."
+        key_terms:
+          - {term: Qualification, definition: "The testing and approval process a supplier or part must pass before use on a program."}
+          - {term: DMSMS, definition: "Diminishing manufacturing sources and material shortages: loss or impending loss of suppliers of items or materials."}
+          - {term: Surge, definition: "A rapid increase in production rate to meet higher demand."}
+        see_also: [/supply-chain, /resilience/surge-capacity, /resilience/financial-resilience-small-suppliers]
+      - slug: mitigation-tools
+        title: Mitigation tools
+        body:
+          - "Illumination means mapping suppliers through the tiers, ideally down to materials. Without it, risks deep in the chain stay invisible until they cause a delay. Illumination data is sensitive and this Atlas never publishes supplier maps of real programs."
+          - "Second sourcing, buffer inventory and strategic stockpiles each trade cost for resilience. A second source reduces dependence but may be expensive to qualify and sustain; inventory buys time but ties up money and can become obsolete. The simulation laboratory lets you explore these trade-offs on fictional systems."
+          - "Government tools include Defense Production Act Title III investments to expand domestic capacity, the National Defense Stockpile for strategic materials, and programs that help small manufacturers modernize. Allied cooperation can also spread production across trusted partners."
+          - "Inside a company, supplier risk management includes financial monitoring, quality audits, cybersecurity requirements flowed to suppliers and contingency plans for critical items."
+        key_terms:
+          - {term: Illumination, definition: "Identifying suppliers and dependencies through every tier of a supply chain."}
+          - {term: Second source, definition: "An additional qualified supplier for an item, reducing dependence on one source."}
+          - {term: DPA Title III, definition: "The Defense Production Act authority used to create, maintain or expand domestic industrial capacity."}
+        see_also: [/resilience/supply-chain-illumination, /resilience/sole-source-mitigation, /resilience/inventory-stockpile-strategy, /simulation, /regulations/defense-production-act]
+      - slug: counterfeits-and-sourcing-rules
+        title: Counterfeit parts and sourcing rules
+        body:
+          - "Counterfeit electronic parts can fail unpredictably or carry hidden functions. Prevention relies on buying from original manufacturers or authorized distributors, inspecting and testing parts from other sources, tracing parts, and reporting suspect counterfeits. DFARS clauses require covered contractors to maintain detection and avoidance systems, and industry standards such as SAE AS5553 describe good practice."
+          - "Domestic sourcing rules restrict where some items come from. The Berry Amendment covers items such as textiles and food, and the specialty metals rules cover certain metals in defense items. Section 889 of the FY2019 National Defense Authorization Act prohibits certain telecommunications and video surveillance equipment."
+          - "Cyber supply chain risk management, described in NIST SP 800-161, extends these ideas to software and IT services. Software bills of materials and secure development practices help organizations know what is inside the products they rely on."
+          - "These rules reach small suppliers through flowdown clauses, so understanding them is part of being a reliable link in the chain."
+        key_terms:
+          - {term: Counterfeit part, definition: "A part that is an unauthorized copy, misrepresented, or previously used and sold as new."}
+          - {term: Authorized distributor, definition: "A distributor with a contractual relationship with the original manufacturer."}
+          - {term: Specialty metals, definition: "Certain metals subject to domestic sourcing restrictions in defense acquisitions."}
+        see_also: [/cyber/counterfeit-parts, /cyber-defense/counterfeit-parts-prevention, /regulations/berry-amendment, /regulations/specialty-metals, /regulations/section-889]
+    quiz:
+      - q: What does DMSMS describe?
+        options: [A cybersecurity standard, The loss or impending loss of suppliers of items or materials, A type of contract, A tax incentive]
+        answer: 1
+        explain: Diminishing manufacturing sources and material shortages is the obsolescence problem.
+      - q: Which is a recognized way to reduce counterfeit risk?
+        options: [Buying from the cheapest online broker, Removing part markings, Buying from original manufacturers or authorized distributors, Skipping incoming inspection]
+        answer: 2
+        explain: Authorized sources and inspection of parts from other sources are core counterfeit prevention practices.
+      - q: What is the main trade-off of holding buffer inventory?
+        options: [It buys time but ties up money and can become obsolete, It eliminates all risk, It is prohibited by the DFARS, It replaces the need for suppliers]
+        answer: 0
+        explain: Inventory provides time to respond but has carrying cost and obsolescence risk.
+      - q: Which authority is used to expand domestic industrial capacity?
+        options: [The ITAR, FAR 52.204-21, The CUI program, Defense Production Act Title III]
+        answer: 3
+        explain: DPA Title III supports creating or expanding domestic capacity for defense needs.
+      - q: Which publication describes cyber supply chain risk management practices?
+        options: [NIST SP 800-161, NIST SP 800-171A, AS9100, The Berry Amendment]
+        answer: 0
+        explain: NIST SP 800-161 covers cybersecurity supply chain risk management.
+
+  - slug: critical-materials
+    name: Critical materials for defense
+    category: Intermediate
+    level: intermediate
+    summary: Why materials such as rare earth elements, titanium, gallium, germanium, tungsten and energetic materials matter to defense production, where information about them comes from, and how dependence is managed.
+    details:
+      objectives:
+        - Explain why certain minerals and materials are critical to defense systems
+        - Describe how processing concentration, not only mining, creates dependence
+        - Identify authoritative public sources such as USGS Mineral Commodity Summaries
+        - Describe stockpiling, recycling, substitution and domestic investment as mitigation options
+      further_reading: [usgs-nmic, dla-strategic-materials, fema-dpa, crs, gao]
+    sources: [usgs-nmic, dla-strategic-materials, fema-dpa, crs, applied-insight-editorial]
+    related: ["RELATED_TO material:rare-earth-elements", "RELATED_TO material:gallium", "RELATED_TO material:germanium", "RELATED_TO material:titanium", "RELATED_TO material:energetic-materials", "RELATED_TO org:dla", "RELATED_TO guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: why-materials-matter
+        title: Why materials matter
+        body:
+          - "Modern defense systems depend on specialized materials. Rare earth elements are used in high-performance permanent magnets for motors and actuators. Gallium and germanium are used in advanced semiconductors and infrared optics. Titanium and nickel superalloys are used in airframes and jet engines. Tungsten is used where very dense, heat-resistant metal is needed."
+          - "Energetic materials such as propellants and explosives, and precursors such as nitrocellulose, are essential to munitions and are produced by a small number of specialized plants. Their supply is shaped by safety and environmental requirements as well as by demand."
+          - "Defense is usually a small share of total demand for these materials. That means the defense customer has limited influence over global markets and must plan around commercial supply and price movements."
+          - "This course describes materials at a general level. Quantities, reserves and trade figures in this Atlas come only from cited sources such as the USGS, never from estimates."
+        key_terms:
+          - {term: Critical mineral, definition: "A mineral essential to economic or national security whose supply chain is vulnerable to disruption, as designated in federal lists."}
+          - {term: Permanent magnet, definition: "A magnet that keeps its magnetism without power, often made with rare earth elements."}
+          - {term: Energetic material, definition: "A material such as a propellant or explosive that stores chemical energy released rapidly."}
+        see_also: [/raw-materials, /segments/munitions-energetics, /capabilities/energetics-propellants]
+      - slug: concentration-and-dependence
+        title: Concentration and dependence
+        body:
+          - "Dependence is not only about where ore is mined. Separation, refining, alloying and component manufacturing can be even more concentrated. A country may mine a material but send it abroad for processing, creating dependence at a later step."
+          - "Producing countries can restrict exports, and markets for minor metals can be thin, with few buyers and sellers and limited price transparency. Both make supply shocks more likely and harder to hedge."
+          - "The U.S. Geological Survey's National Minerals Information Center publishes Mineral Commodity Summaries with production, trade and import-reliance information. These are the reference figures for this Atlas's materials pages, each with its edition year."
+          - "Domestic sourcing rules for specialty metals and restrictions on certain magnets and materials in defense items add a regulatory layer, meaning suppliers must track the origin of materials in what they deliver."
+        key_terms:
+          - {term: Import reliance, definition: "The share of apparent consumption met by net imports, as reported by the USGS."}
+          - {term: Processing concentration, definition: "Dependence arising because refining or manufacturing steps occur in few places."}
+          - {term: Export restriction, definition: "A government measure limiting the export of a material or product."}
+        see_also: [/raw-materials, /supply-chain, /regulations/specialty-metals]
+      - slug: managing-material-risk
+        title: Managing material risk
+        body:
+          - "The National Defense Stockpile, managed by DLA Strategic Materials, holds selected materials for use in national emergencies and can acquire, upgrade or dispose of materials as needs change."
+          - "Defense Production Act investments and other programs support domestic mining, processing and manufacturing capacity, often in partnership with private firms and allies."
+          - "Engineering options include substitution with less constrained materials, designing for recyclability, recovering materials from scrap and end-of-life items, and reducing the amount of a scarce material needed per part."
+          - "At company level, managing material risk means knowing which materials are in your products, which suppliers process them, and how long you could continue if one source stopped."
+        key_terms:
+          - {term: National Defense Stockpile, definition: "A government inventory of strategic and critical materials managed by DLA Strategic Materials."}
+          - {term: Substitution, definition: "Replacing a constrained material with another that performs acceptably."}
+          - {term: Recycling, definition: "Recovering materials from manufacturing scrap or end-of-life products for reuse."}
+        see_also: [/organizations/dla, /resilience/inventory-stockpile-strategy, /resilience/allied-industrial-cooperation]
+    quiz:
+      - q: Which agency manages the National Defense Stockpile?
+        options: [DLA Strategic Materials, The Census Bureau, DARPA, The Cyber AB]
+        answer: 0
+        explain: DLA Strategic Materials manages the stockpile.
+      - q: Rare earth elements are especially important for which application?
+        options: [Paper production, High-performance permanent magnets, Concrete, Textiles]
+        answer: 1
+        explain: Rare earth magnets are used in motors, actuators and guidance systems.
+      - q: Which source publishes Mineral Commodity Summaries?
+        options: [The Bureau of Labor Statistics, NIST, The U.S. Geological Survey, The Federal Register]
+        answer: 2
+        explain: The USGS National Minerals Information Center publishes them.
+      - q: Why can dependence exist even when a country mines a material domestically?
+        options: [Mining is always illegal, Defense never uses minerals, Ore cannot be transported, Refining and processing may happen elsewhere]
+        answer: 3
+        explain: Processing steps can be more concentrated than mining.
+
+  - slug: cyber-threats-to-dib
+    name: Cyber threats to the Defense Industrial Base
+    category: Intermediate
+    level: intermediate
+    summary: The main categories of cyber threat facing defense contractors - espionage, ransomware, phishing, supply chain and service provider compromise, insiders and OT disruption - and the defensive principles that counter them.
+    details:
+      objectives:
+        - Describe the motivations of the main threat actors targeting the DIB
+        - Explain major threat categories using public advisories and case lessons
+        - Map threats to defensive controls in this Atlas
+        - Explain why small suppliers are targeted and what proportionate defenses look like
+      further_reading: [cisa-aa22-047a, cisa-stopransomware, cisa-solarwinds, cisa-kaseya, mitre-attack, dc3, nsa-ccc]
+    sources: [cisa-aa22-047a, cisa-stopransomware, cisa-solarwinds, cisa-kaseya, cisa-moveit, mitre-attack, applied-insight-editorial]
+    related: ["RELATED_TO threat:state-sponsored-espionage", "RELATED_TO threat:ransomware", "RELATED_TO threat:credential-phishing", "RELATED_TO threat:software-supply-chain-compromise", "RELATED_TO threat:managed-service-provider-compromise", "RELATED_TO incident:cleared-contractor-targeting-2022", "RELATED_TO incident:solarwinds-supply-chain"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: who-and-why
+        title: Who targets the DIB and why
+        body:
+          - "State-sponsored actors seek design data, program information and technology that can shorten their own development or reveal weaknesses. A 2022 joint advisory from CISA, the FBI and NSA described Russian state-sponsored actors targeting cleared defense contractor networks to obtain sensitive information, often through common techniques such as credential theft and exploitation of known vulnerabilities."
+          - "Criminal groups seek money. Ransomware can halt production and expose data, and data-theft extortion can affect any organization regardless of its defense role. Business email compromise targets payments."
+          - "Small and mid-sized suppliers are attractive because they may hold valuable data with fewer security resources, and because they connect to larger customers. Attackers often take the easiest path into a supply chain."
+          - "Most intrusions use well-known techniques. That is good news for defenders: basic controls such as multifactor authentication, timely patching, logging and backups block or reveal a large share of attacks."
+        key_terms:
+          - {term: Espionage, definition: "Covert collection of information for a foreign government or competitor."}
+          - {term: Ransomware, definition: "Malicious software that encrypts or steals data to extort payment."}
+          - {term: Threat actor, definition: "An individual or group that conducts malicious cyber activity."}
+        see_also: [/cyber, /cyber/state-sponsored-espionage, /cyber/ransomware, /incidents/cleared-contractor-targeting-2022]
+      - slug: supply-chain-and-providers
+        title: Supply chain and service provider compromise
+        body:
+          - "In a software supply chain compromise, attackers tamper with a trusted product or update so that customers install the malicious code themselves. The 2020 SolarWinds Orion compromise showed how one trusted product could open access to many organizations."
+          - "Managed service providers have privileged access to many customers. The 2021 Kaseya VSA incident showed how compromise of a provider's tool could spread ransomware to its customers' customers."
+          - "Mass exploitation of a file-transfer product, as in the 2023 MOVEit campaign, showed how a single vulnerability in internet-facing software could expose data across many organizations at once."
+          - "Defenses include inventorying third-party software and providers, limiting and monitoring their access, requiring security commitments in contracts, applying updates quickly while watching for anomalies, and segmenting networks so a single compromise cannot reach everything."
+        key_terms:
+          - {term: Software supply chain compromise, definition: "Tampering with software or updates before they reach the customer."}
+          - {term: Managed service provider, definition: "A company that remotely manages another organization's IT systems."}
+          - {term: Mass exploitation, definition: "Rapid, widespread exploitation of a single vulnerability across many targets."}
+        see_also: [/cyber/software-supply-chain-compromise, /cyber/managed-service-provider-compromise, /incidents/solarwinds-supply-chain, /incidents/kaseya-msp-ransomware, /incidents/moveit-mass-exploitation, /cyber-defense/external-service-provider-oversight]
+      - slug: defensive-principles
+        title: Defensive principles
+        body:
+          - "Start with knowing what you have: an asset inventory and a map of where CUI flows. You cannot protect systems or data you do not know about."
+          - "Protect identities with multifactor authentication and least privilege, keep systems configured and patched, filter email, and protect endpoints. These measures address the most common entry points."
+          - "Detect and respond: collect and review logs, have an incident response plan, know your reporting obligations, and practice. Back up critical data offline or immutably and test restoration."
+          - "Operational technology on the shop floor, such as CNC machines and test equipment, needs security that respects safety and production. Changes should be coordinated with engineering, and network separation helps protect equipment that cannot be patched easily."
+        key_terms:
+          - {term: Defense in depth, definition: "Layering multiple controls so that one failure does not lead to compromise."}
+          - {term: Immutable backup, definition: "A backup that cannot be altered or deleted for a set period."}
+          - {term: Operational technology, definition: "Systems that monitor and control physical equipment and processes."}
+        see_also: [/cyber-defense, /cyber-defense/multifactor-authentication, /cyber-defense/backup-recovery, /cyber-defense/ot-security-program, /cyber/ot-disruption]
+    quiz:
+      - q: Which incident illustrated a software supply chain compromise through trusted updates?
+        options: [MOVEit, SolarWinds Orion, Camp Minden, Kaseya payroll]
+        answer: 1
+        explain: Attackers inserted malicious code into SolarWinds Orion updates.
+      - q: Why are small suppliers attractive targets?
+        options: [They never hold data, They are exempt from rules, They may hold valuable data with fewer resources and connect to larger customers, They only use paper records]
+        answer: 2
+        explain: Attackers often take the easiest path into a supply chain.
+      - q: What did the 2021 Kaseya incident demonstrate?
+        options: [Risk from managed service provider tools, A physical explosion hazard, Export violations, Counterfeit parts]
+        answer: 0
+        explain: Compromise of a provider's remote management tool spread ransomware downstream.
+      - q: Which control most directly protects against stolen passwords?
+        options: [Asset tagging, Fire suppression, Paper shredding, Multifactor authentication]
+        answer: 3
+        explain: MFA means a stolen password alone is not enough to log in.
+      - q: Why should OT security changes be coordinated with engineering?
+        options: [To avoid paperwork, Because OT systems affect safety and production, Because OT never needs security, Because the ITAR requires it]
+        answer: 1
+        explain: Security measures on control equipment must not compromise safe operation.
+
+  - slug: incident-reporting
+    name: Cyber incident reporting for defense contractors
+    category: Intermediate
+    level: intermediate
+    summary: What DFARS 252.204-7012 requires when a cyber incident affects covered defense information, how reporting through DIBNet works, and how to prepare a response capability before an incident happens.
+    details:
+      objectives:
+        - Explain when DFARS 252.204-7012 requires a cyber incident report
+        - Describe the 72-hour reporting requirement and the role of DIBNet and DC3
+        - Explain preservation and malicious software submission obligations
+        - Build an incident response plan that includes contractual reporting
+      further_reading: [acquisition-gov, dibnet, dc3, nist-sp-800-61, cisa-stopransomware]
+    sources: [acquisition-gov, dibnet, dc3, nist-sp-800-61, applied-insight-editorial]
+    related: ["REGULATED_BY regulation:dfars-252-204-7012", "RELATED_TO control:dfars-incident-reporting", "RELATED_TO control:incident-response-plan", "RELATED_TO guidance:family-incident-response", "RELATED_TO org:dc3"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: what-must-be-reported
+        title: What must be reported and when
+        body:
+          - "DFARS 252.204-7012 requires a contractor that discovers a cyber incident affecting a covered contractor information system or the covered defense information on it, or affecting its ability to perform operationally critical support, to review the incident and report it to the Department of Defense within 72 hours of discovery."
+          - "Reports are submitted through the DIBNet portal. Reporting requires a medium assurance certificate, so obtaining one in advance is part of preparedness rather than something to arrange during a crisis."
+          - "The clause also flows down: subcontractors report to the Department and also provide the incident report number to their prime contractor or next higher-tier subcontractor as soon as practicable."
+          - "Other obligations may apply at the same time, such as state breach laws, regulatory reporting, or contract-specific requirements. An incident response plan should list all of them."
+        key_terms:
+          - {term: Covered defense information, definition: "Unclassified controlled technical information or other CUI provided to or developed by the contractor for the contract."}
+          - {term: DIBNet, definition: "The Department of Defense portal used by contractors to report cyber incidents."}
+          - {term: Medium assurance certificate, definition: "A digital certificate required to access the DIBNet reporting form."}
+        see_also: [/regulations/dfars-252-204-7012, /cyber-defense/dfars-incident-reporting, /organizations/dc3]
+      - slug: preservation-and-cooperation
+        title: Preservation, malware submission and cooperation
+        body:
+          - "After reporting, the contractor must preserve and protect images of affected systems and relevant monitoring and packet capture data for at least 90 days from the report, so the Department can request them for forensic analysis."
+          - "Malicious software discovered and isolated during the incident must be submitted to the DoD Cyber Crime Center as instructed, not to the contracting officer."
+          - "The Department may request access to information or equipment to conduct a damage assessment. Planning ahead for how this would be supported, including legal and privacy review, reduces delay."
+          - "DC3 also supports voluntary information sharing with the DIB, providing threat products and analysis that help companies defend themselves."
+        key_terms:
+          - {term: Forensic image, definition: "A bit-for-bit copy of storage preserved for investigation."}
+          - {term: Damage assessment, definition: "The Department's evaluation of what information may have been compromised and its impact."}
+          - {term: DC3, definition: "The DoD Cyber Crime Center, which receives incident reports and malware submissions and supports DIB information sharing."}
+        see_also: [/organizations/dc3, /cyber-defense/logging-monitoring, /incidents]
+      - slug: building-the-capability
+        title: Building the response capability
+        body:
+          - "An incident response plan sets out roles, decision authority, communication paths, technical steps and reporting obligations. NIST SP 800-61 provides guidance on integrating incident response with overall cybersecurity risk management."
+          - "Practice the plan through tabletop exercises that include the 72-hour reporting clock, evidence preservation, customer notification and recovery from backups. Exercises expose missing contact details, unclear authority and tools that are not ready."
+          - "Logging is essential. Without logs it is hard to determine what happened, what data was affected, and whether reporting is required."
+          - "After an incident, capture lessons learned, update the plan and the System Security Plan, and track corrective actions to closure."
+        key_terms:
+          - {term: Incident response plan, definition: "A documented approach for preparing for, detecting, responding to and recovering from incidents."}
+          - {term: Tabletop exercise, definition: "A discussion-based exercise walking through a scenario to test plans and roles."}
+          - {term: Lessons learned, definition: "Post-incident review that identifies improvements."}
+        see_also: [/cyber-defense/incident-response-plan, /cmmc/family-incident-response, /emergency/exercises-drills]
+    quiz:
+      - q: Within how many hours of discovery must a covered cyber incident be reported under DFARS 252.204-7012?
+        options: ["24", "48", "72", "96"]
+        answer: 2
+        explain: The clause requires reporting within 72 hours of discovery.
+      - q: Through which portal are reports submitted?
+        options: [DIBNet, SAM.gov, USAspending, SPRS]
+        answer: 0
+        explain: Cyber incident reports are submitted through DIBNet.
+      - q: For how long must images and relevant data be preserved after the report?
+        options: [7 days, 30 days, 1 year, At least 90 days]
+        answer: 3
+        explain: The clause requires preservation for at least 90 days from the report.
+      - q: Where should isolated malicious software be submitted?
+        options: [The contracting officer, The DoD Cyber Crime Center, A public forum, The Cyber AB]
+        answer: 1
+        explain: Malware is submitted to DC3 as instructed.
+
+  - slug: insider-threat-awareness
+    name: Insider threat awareness
+    category: Beginner
+    level: beginner
+    summary: What insider threats are, the potential indicators colleagues may notice, how insider threat programs work in cleared industry, and how to balance vigilance with fairness and privacy.
+    details:
+      objectives:
+        - Define insider threat and recognize its forms, including unintentional insiders
+        - Describe potential indicators without stereotyping
+        - Explain the role of insider threat programs and reporting channels
+        - Describe controls that reduce insider risk
+      further_reading: [ncsc-insider, dcsa, dod-issuances, nist-sp-800-171r2]
+    sources: [ncsc-insider, dcsa, ecfr, applied-insight-editorial]
+    related: ["RELATED_TO threat:insider-threat", "PROTECTED_BY control:insider-threat-program", "PROTECTED_BY control:personnel-screening", "REGULATED_BY regulation:nispom", "RELATED_TO guidance:personnel-security"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: what-is-an-insider-threat
+        title: What is an insider threat?
+        body:
+          - "An insider is anyone with authorized access to an organization's people, facilities, information or systems, including employees, contractors and partners. An insider threat is the risk that such a person, intentionally or not, uses that access in a way that harms the organization or national security."
+          - "Intentional insider threats include espionage, theft of intellectual property, sabotage and workplace violence. Unintentional insider threats include careless handling of data, falling for phishing, or being manipulated through social engineering."
+          - "In the defense industry, foreign intelligence services may try to recruit or elicit information from employees, sometimes through professional networking, conferences or online contacts."
+          - "Most people never become insider threats. The purpose of awareness is to help organizations notice concerns early and offer help, not to treat colleagues with suspicion."
+        key_terms:
+          - {term: Insider, definition: "A person with authorized access to an organization's resources."}
+          - {term: Unintentional insider threat, definition: "Harm caused by an insider's mistake or manipulation rather than malice."}
+          - {term: Elicitation, definition: "A technique of gathering information through seemingly innocent conversation."}
+        see_also: [/cyber/insider-threat, /cyber/foreign-influence-elicitation, /physical-security/personnel-security]
+      - slug: indicators-and-reporting
+        title: Potential indicators and reporting
+        body:
+          - "Potential indicators are behaviours that may warrant attention, such as attempts to access information without a need to know, unexplained removal of data, unreported foreign contacts where reporting is required, or disregard for security rules. A single indicator proves nothing; patterns and context matter."
+          - "Indicators must be about behaviour, never about protected characteristics such as race, religion or national origin. Fair, consistent processes protect both the organization and its people."
+          - "Report concerns through your organization's designated channel, such as the insider threat program or security office. Do not investigate on your own."
+          - "Organizations should also support employees facing stress or difficulty, since early help can prevent problems."
+        key_terms:
+          - {term: Potential indicator, definition: "An observable behaviour that may suggest elevated risk and warrants review in context."}
+          - {term: Need to know, definition: "A determination that a person requires access to specific information to perform their duties."}
+          - {term: Reporting channel, definition: "The designated route for raising security concerns within an organization."}
+        see_also: [/cyber-defense/insider-threat-program, /cyber-defense/security-awareness-training]
+      - slug: programs-and-controls
+        title: Insider threat programs and controls
+        body:
+          - "Cleared contractors are required under the National Industrial Security Program Operating Manual (32 CFR Part 117) to establish an insider threat program with a designated senior official, training and procedures for gathering and reporting relevant information."
+          - "Technical controls include least privilege, monitoring of user activity on systems that hold sensitive information, data loss prevention and prompt removal of access when people leave."
+          - "Personnel controls include screening, clear policies, training and a culture where reporting concerns is normal and safe."
+          - "Privacy and civil liberties must be respected. Monitoring should be lawful, disclosed through policy and limited to legitimate security purposes."
+        key_terms:
+          - {term: NISPOM, definition: "The National Industrial Security Program Operating Manual, codified at 32 CFR Part 117."}
+          - {term: Insider threat program senior official, definition: "The person designated to establish and run a cleared contractor's insider threat program."}
+          - {term: Data loss prevention, definition: "Tools and processes that detect and block unauthorized movement of sensitive data."}
+        see_also: [/regulations/nispom, /cyber-defense/least-privilege, /cyber-defense/account-lifecycle, /cyber-defense/personnel-screening]
+    quiz:
+      - q: Which is an example of an unintentional insider threat?
+        options: [Deliberate sabotage, Planned espionage, An employee falling for a phishing email, Selling designs to a competitor]
+        answer: 2
+        explain: Unintentional insiders cause harm through mistakes or manipulation.
+      - q: Potential insider threat indicators should be based on what?
+        options: [Observable behaviour in context, National origin, Religion, Age]
+        answer: 0
+        explain: Indicators concern behaviour and must never target protected characteristics.
+      - q: What should you do if you notice a concerning pattern?
+        options: [Investigate on your own, Confront the person publicly, Ignore it, Report through the designated channel]
+        answer: 3
+        explain: Report concerns through the insider threat program or security office.
+      - q: Which regulation requires cleared contractors to have an insider threat program?
+        options: [The Berry Amendment, The NISPOM (32 CFR Part 117), FAR 52.204-21, The Defense Production Act]
+        answer: 1
+        explain: The NISPOM requires an insider threat program with a designated senior official.
+
+  - slug: explosives-safety-awareness
+    name: Explosives safety awareness
+    category: Beginner
+    level: beginner
+    summary: The principles behind explosives safety in munitions and energetics manufacturing and storage - hazard classification, separation distances, ignition control and safety management - presented at an awareness level.
+    details:
+      objectives:
+        - Explain why explosives safety is a distinct discipline in the defense industrial base
+        - Describe hazard classification and compatibility at a conceptual level
+        - Explain the principle behind quantity-distance separation
+        - Describe the safety management elements that apply to energetics operations
+      further_reading: [ddesb, osha-psm, atf-explosives, epa-camp-minden]
+    sources: [ddesb, osha-psm, atf-explosives, epa-camp-minden, applied-insight-editorial]
+    related: ["RELATED_TO safety:explosives-safety-fundamentals", "RELATED_TO safety:hazard-classification", "RELATED_TO safety:quantity-distance-principles", "RELATED_TO safety:psm-explosives", "RELATED_TO incident:camp-minden-propellant", "RELATED_TO facility:ammunition-plant"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: why-explosives-safety
+        title: Why explosives safety is its own discipline
+        body:
+          - "Munitions and energetics plants handle materials designed to release energy rapidly. An unintended event can injure workers and neighbours and destroy facilities. Explosives safety is the discipline of preventing such events and limiting their consequences if they occur."
+          - "In the Department of Defense, the DoD Explosives Safety Board sets and oversees explosives safety standards. Private manufacturers are also subject to OSHA's Process Safety Management standard for covered explosives operations and to ATF rules on licensing and storage."
+          - "This course is for awareness only. It explains concepts and why they matter; it does not provide procedures, formulations or handling instructions, which belong in qualified, site-specific training."
+          - "A safety culture in which anyone can stop work when something seems wrong is as important as any physical safeguard."
+        key_terms:
+          - {term: DDESB, definition: "The Department of Defense Explosives Safety Board, which oversees explosives safety standards."}
+          - {term: Process Safety Management, definition: "OSHA's standard for preventing catastrophic releases in covered processes, including explosives manufacturing."}
+          - {term: Stop-work authority, definition: "The ability of any worker to halt an activity they believe is unsafe."}
+        see_also: [/process-safety, /process-safety/explosives-safety-fundamentals, /process-safety/psm-explosives]
+      - slug: classification-and-separation
+        title: Hazard classification and separation
+        body:
+          - "Explosives are classified into hazard divisions according to the type of hazard they present, such as mass explosion or projection hazards. Compatibility groups indicate which items can be stored together safely. Classification drives packaging, transport and storage decisions."
+          - "Quantity-distance is the principle that the amount of explosive and its hazard division determine the separation distance needed from other buildings, roads and inhabited areas. Separation limits the consequences of an event."
+          - "Ignition source control covers static electricity, friction, impact, heat, sparks and electromagnetic energy. Many controls are engineering measures such as grounding, approved equipment and environmental controls."
+          - "Deterioration matters too. Some propellants become less stable as they age or if stored improperly, which is why surveillance and proper storage conditions are essential."
+        key_terms:
+          - {term: Hazard division, definition: "A category describing the predominant hazard an explosive presents."}
+          - {term: Compatibility group, definition: "A grouping indicating which explosives may be stored or transported together."}
+          - {term: Quantity-distance, definition: "Separation distances determined by explosive quantity and hazard type."}
+        see_also: [/process-safety/hazard-classification, /process-safety/quantity-distance-principles, /process-safety/ignition-source-control]
+      - slug: lessons-and-management
+        title: Lessons and safety management
+        body:
+          - "The 2012 explosion at Camp Minden, Louisiana, involved large quantities of improperly stored M6 propellant. The event and the subsequent response, documented by the EPA, illustrate the importance of proper storage, oversight and safe disposal."
+          - "Safety management elements include process hazard analysis, management of change, operating procedures, training, mechanical integrity, incident investigation and emergency planning."
+          - "Cybersecurity and safety intersect where control systems manage energetic processes. Changes to control software should go through management of change and be reviewed by safety engineers."
+          - "Lessons from incidents are only useful if they lead to change. Tracking corrective actions to completion is part of a mature safety program."
+        key_terms:
+          - {term: Process hazard analysis, definition: "A systematic review of what could go wrong in a process and the safeguards in place."}
+          - {term: Management of change, definition: "A process for reviewing changes for safety impact before they are made."}
+          - {term: Surveillance, definition: "Periodic testing of stored energetic materials to confirm their condition."}
+        see_also: [/incidents/camp-minden-propellant, /process-safety/process-hazard-analysis, /process-safety/management-of-change]
+    quiz:
+      - q: What does quantity-distance determine?
+        options: [Contract price, Required separation based on explosive quantity and hazard, Employee pay, Export license type]
+        answer: 1
+        explain: Separation distances depend on quantity and hazard division.
+      - q: Which board oversees DoD explosives safety standards?
+        options: [The Cyber AB, The DIBCAC, The DDESB, CFIUS]
+        answer: 2
+        explain: The DoD Explosives Safety Board oversees the standards.
+      - q: What do compatibility groups indicate?
+        options: [Which explosives can be stored together safely, Which suppliers are approved, Which employees are cleared, Which computers can connect]
+        answer: 0
+        explain: Compatibility groups guide safe co-storage and transport.
+      - q: What was a key lesson from Camp Minden?
+        options: [Propellant never degrades, Storage oversight is unnecessary, Cybersecurity caused the event, Proper storage and oversight of propellant are essential]
+        answer: 3
+        explain: The event involved improperly stored M6 propellant.
+
+  # ------------------------------------------------------------------ INTERMEDIATE / ADVANCED
+  - slug: industrial-base-economics
+    name: Defense industrial base economics
+    category: Advanced
+    level: advanced
+    summary: The economic structure of defense markets - a dominant buyer, concentrated suppliers, long cycles and lumpy demand - and how to use public economic data on the sector without overstating what it shows.
+    details:
+      objectives:
+        - Explain monopsony and oligopoly features of defense markets and their effects
+        - Describe consolidation, barriers to entry and the role of small and non-traditional firms
+        - Explain why NAICS-based statistics only approximate the defense industrial base
+        - Interpret County Business Patterns, BLS and trade data responsibly alongside contract data
+      further_reading: [census-cbp, bls-ces, bls-ppi, census-trade, census-naics, gao, crs]
+    sources: [census-cbp, bls-ces, bls-ppi, census-trade, census-naics, gao, applied-insight-editorial]
+    related: ["DOCUMENTED_IN source:census-cbp", "DOCUMENTED_IN source:bls-ces", "DOCUMENTED_IN source:census-trade", "RELATED_TO industry:336414", "RELATED_TO industry:336992", "RELATED_TO course:reading-procurement-data"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: market-structure
+        title: Market structure
+        body:
+          - "Defense markets have a dominant domestic buyer, the Department of Defense, which economists describe as close to a monopsony. On the supply side, many major systems are produced by only a few firms. A market with one main buyer and few sellers behaves differently from ordinary competitive markets."
+          - "Demand is lumpy and political. Large programs are decided infrequently, funded by annual appropriations and can be expanded, delayed or cancelled. Firms must invest in facilities and skills before they know how long a program will last."
+          - "The sector consolidated significantly after the Cold War as budgets fell and firms merged. Government reviews, including GAO and CRS reports, have examined how consolidation affects competition, innovation and resilience."
+          - "Barriers to entry include security requirements, specialized accounting, long qualification cycles and the cost of bidding. Programs for small and non-traditional businesses aim to lower these barriers."
+        key_terms:
+          - {term: Monopsony, definition: "A market with a single dominant buyer."}
+          - {term: Oligopoly, definition: "A market with a small number of sellers."}
+          - {term: Barrier to entry, definition: "A cost or requirement that makes it hard for new firms to compete."}
+        see_also: [/economy, /organizations, /ecosystem/innovative-small-businesses]
+      - slug: measuring-the-base
+        title: Measuring the base with public statistics
+        body:
+          - "There is no single NAICS code for defense. Some codes are largely defense-related, such as guided missile and space vehicle manufacturing (336414), military armored vehicle manufacturing (336992) and ammunition manufacturing (332992 and 332993). Others, such as aircraft manufacturing or semiconductors, mix commercial and defense production."
+          - "County Business Patterns reports establishments, employment and payroll by industry and state. It counts establishments by primary activity, not by customer, so it cannot say how much of an industry's activity is defense work. Some cells are suppressed to protect confidentiality, and the Atlas shows those as not available."
+          - "BLS Current Employment Statistics and Producer Price Indexes provide monthly employment and price series for some of these industries, and Census trade data shows exports and imports by NAICS-based product codes."
+          - "Each program has its own definitions, timing and revisions. This Atlas keeps them as separate series with their own periods and sources, and never merges them or fills gaps with estimates."
+        key_terms:
+          - {term: County Business Patterns, definition: "A Census Bureau program reporting establishments, employment and payroll by industry and geography."}
+          - {term: Suppression, definition: "Withholding a published value to protect confidential respondent information."}
+          - {term: Producer Price Index, definition: "A BLS measure of average change in selling prices received by domestic producers."}
+        see_also: [/economy, /industries, /data]
+      - slug: interpreting-responsibly
+        title: Interpreting economic signals responsibly
+        body:
+          - "Contract obligations, employment, prices and trade measure different things. Obligations show commitments by the government; employment shows labour in industries that may serve many customers; prices show cost pressures; trade shows cross-border flows. Combining them in one index would hide these differences."
+          - "Correlation is not causation. A rise in employment in an industry may reflect commercial demand rather than defense spending. Look for corroborating evidence before drawing conclusions."
+          - "State-level results reflect where establishments and prime awards are recorded. They do not describe individual firms or facilities, and this Atlas does not publish facility-level data."
+          - "Good analysis states its period, source, version and limitations. The reports section shows how to write findings that readers can check."
+        key_terms:
+          - {term: Indicator, definition: "A measured series used as evidence about a broader condition."}
+          - {term: Corroboration, definition: "Supporting a conclusion with independent evidence."}
+          - {term: Provenance, definition: "The record of where a data value came from and how it was processed."}
+        see_also: [/reports, /procurement, /economy]
+    quiz:
+      - q: A market with one dominant buyer is called what?
+        options: [Oligopoly, Monopoly, Monopsony, Duopoly]
+        answer: 2
+        explain: Monopsony describes a single dominant buyer.
+      - q: Why can't County Business Patterns measure defense work directly?
+        options: ["It classifies establishments by primary activity, not by customer", It reports only federal agencies, It covers only services, It is published daily]
+        answer: 0
+        explain: CBP does not identify how much of an industry's output is sold to defense customers.
+      - q: How does this Atlas display a suppressed County Business Patterns value?
+        options: [As zero, As an estimate, As the national average, As not available]
+        answer: 3
+        explain: Missing or suppressed values are shown as not available, never as zero or an estimate.
+      - q: Which NAICS code covers guided missile and space vehicle manufacturing?
+        options: ["325", "336414", "541715", "3344"]
+        answer: 1
+        explain: NAICS 336414 is guided missile and space vehicle manufacturing.
+
+  - slug: emerging-technologies
+    name: Emerging technologies and defense research
+    category: Intermediate
+    level: intermediate
+    summary: The Department of Defense critical technology areas, how research flows from laboratories and small businesses into programs, and how to read research metadata about them.
+    details:
+      objectives:
+        - Name examples of the Department of Defense critical technology areas
+        - Describe the roles of DARPA, DIU, service laboratories, FFRDCs and universities
+        - Explain technology readiness and the transition challenge
+        - Read research publication metadata responsibly
+      further_reading: [dod-cto, darpa, diu, sbir, openalex]
+    sources: [dod-cto, darpa, diu, sbir, openalex, applied-insight-editorial]
+    related: ["RELATED_TO technology:trusted-ai-autonomy", "RELATED_TO technology:hypersonics", "RELATED_TO technology:quantum-science", "RELATED_TO technology:microelectronics-tech", "RELATED_TO org:darpa", "RELATED_TO org:diu", "RELATED_TO org:ousd-re"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: critical-technology-areas
+        title: Critical technology areas
+        body:
+          - "The Office of the Under Secretary of Defense for Research and Engineering identifies critical technology areas to focus investment. They include areas such as biotechnology, quantum science, future generation wireless, advanced materials, trusted artificial intelligence and autonomy, integrated network systems, microelectronics, space technology, renewable energy generation and storage, advanced computing and software, human-machine interfaces, directed energy, hypersonics, and integrated sensing and cyber."
+          - "Some areas are seen as seed areas with emerging potential, others as effective adoption areas where commercial progress is strong and the challenge is adapting it for defense, and others as defense-specific areas where commercial investment is limited."
+          - "Many of these technologies are dual-use. Commercial firms often lead, so defense access depends on working with companies that may be new to government contracting."
+          - "Each technology has its own supply chain, workforce and security considerations, including export controls and protection of research data."
+        key_terms:
+          - {term: Critical technology area, definition: "A technology field the Department of Defense prioritizes for research and engineering investment."}
+          - {term: Dual-use technology, definition: "Technology with both commercial and military applications."}
+          - {term: Defense-specific technology, definition: "Technology where commercial investment is limited and defense must lead."}
+        see_also: [/emerging-tech, /technology, /research]
+      - slug: research-to-programs
+        title: From research to programs
+        body:
+          - "DARPA funds high-risk, high-payoff research. Service laboratories conduct and manage research for each military department. Federally funded research and development centers and university-affiliated research centers provide long-term technical expertise."
+          - "The Defense Innovation Unit works to bring commercial technology into use quickly, often using other transaction agreements. SBIR and STTR programs fund small business research in phases, with Phase III used for commercialization."
+          - "Technology readiness levels describe maturity from basic principles to proven operation. Moving from a successful prototype to a funded program of record is often called the valley of death, because funding, requirements and timing must align."
+          - "Research security matters. Protecting unpublished results, controlled technical information and intellectual property is part of responsible research in defense-related fields."
+        key_terms:
+          - {term: Technology readiness level, definition: "A scale describing the maturity of a technology from concept to proven operational use."}
+          - {term: FFRDC, definition: "A federally funded research and development center operated to meet long-term government needs."}
+          - {term: Valley of death, definition: "The gap between successful prototype development and funded production."}
+        see_also: [/research, /organizations/darpa, /organizations/diu, /organizations/mitre]
+      - slug: reading-research-metadata
+        title: Reading research metadata
+        body:
+          - "This Atlas uses OpenAlex, an open index of scholarly works, to show publication trends by topic. Counts reflect what is indexed and how topics are assigned, so they are indicators of research attention, not of capability."
+          - "Publication counts can change as the index grows and as works are reclassified. Each snapshot is versioned with its retrieval date."
+          - "Much defense research is never published, and published work in a field does not imply defense use. Avoid inferring program activity from publication trends."
+          - "Use metadata to find authoritative reviews, identify institutions active in an area, and spot emerging topics for further reading."
+        key_terms:
+          - {term: OpenAlex, definition: "An open index of scholarly works, authors, institutions and topics."}
+          - {term: Topic assignment, definition: "Classifying a work into subject areas, often algorithmically."}
+          - {term: Snapshot, definition: "A versioned extract of a source taken at a specific time."}
+        see_also: [/research, /data, /emerging-tech]
+    quiz:
+      - q: Which organization funds high-risk, high-payoff defense research?
+        options: [DCSA, DARPA, DLA, SPRS]
+        answer: 1
+        explain: DARPA focuses on breakthrough research.
+      - q: What is the valley of death?
+        options: [The gap between successful prototypes and funded production, A test range, A cyber attack, A NAICS category]
+        answer: 0
+        explain: Transition from prototype to program of record is a known challenge.
+      - q: What do publication counts in OpenAlex indicate?
+        options: [Exact defense capability, Program budgets, Research attention as indexed, Classified activity]
+        answer: 2
+        explain: Counts are indicators of indexed research attention, not of capability.
+      - q: Which office identifies the critical technology areas?
+        options: [The National Archives, The Census Bureau, The Cyber AB, USD(R&E)]
+        answer: 3
+        explain: The Under Secretary of Defense for Research and Engineering sets the critical technology areas.
+
+  - slug: knowledge-graph-literacy
+    name: Knowledge graph literacy
+    category: Advanced
+    level: advanced
+    summary: How this Atlas's knowledge graph represents the Defense Industrial Base - nodes, relationship types, provenance and evidence status - and how to read graph views without over-interpreting them.
+    details:
+      objectives:
+        - Explain nodes, edges and relationship types in this Atlas's knowledge graph
+        - Interpret provenance and evidence status on relationships
+        - Use the graph to trace regulations to controls, threats to defenses and capabilities to materials
+        - Recognize the limits of graph views and avoid unsupported inferences
+      further_reading: [applied-insight-editorial, nist-csf-2, mitre-attack, cisa-sectors]
+    sources: [applied-insight-editorial, nist-csf-2, cisa-sectors]
+    related: ["RELATED_TO course:dib-fundamentals", "RELATED_TO regulation:nist-csf-2"]
+    last_verified: 2026-12-19
+    modules:
+      - slug: nodes-and-edges
+        title: Nodes, edges and relationship types
+        body:
+          - "A knowledge graph stores things as nodes and the relationships between them as edges. In this Atlas, nodes include segments, capabilities, materials, ecosystem categories, facility types, organizations, technologies, threats, controls, guidance topics, regulations, incidents, courses and sources."
+          - "Edges have types. REGULATED_BY links a topic to the regulation that governs it; MITIGATED_BY links a threat to a control that reduces it; DEPENDS_ON_CATEGORY links a capability to the materials or suppliers it needs; GUIDED_BY links a practice to guidance; DOCUMENTED_IN links a claim to a source."
+          - "Each node has a stable key, such as regulation:dfars-252-204-7012 or control:multifactor-authentication. Stable keys allow the same concepts to be linked across sectors in the future unified platform."
+          - "Every edge is a claim, and claims need evidence. That is why edges carry provenance."
+        key_terms:
+          - {term: Node, definition: "An entity in a graph, such as a regulation or a control."}
+          - {term: Edge, definition: "A typed relationship between two nodes."}
+          - {term: Stable key, definition: "A persistent identifier, such as prefix:slug, used to reference a node."}
+        see_also: [/graph, /atlas, /cross-sector]
+      - slug: provenance-and-evidence
+        title: Provenance and evidence status
+        body:
+          - "Each relationship records where it came from: the content item that declared it and the sources cited. Relationships are also labelled with an evidence status such as documented, widely accepted or illustrative."
+          - "Documented relationships rest on a cited source, such as a regulation that names a requirement. Widely accepted relationships reflect common professional understanding. Illustrative relationships are teaching aids and should not be treated as findings."
+          - "When a referenced node does not exist, the loader drops the edge and reports it. This keeps the graph honest: an edge only appears when both ends are real content."
+          - "The graph contains no facility-level data and no supplier relationships of real programs. It represents categories and concepts, not targets."
+        key_terms:
+          - {term: Provenance, definition: "The record of the origin of a relationship or value."}
+          - {term: Evidence status, definition: "A label describing how well supported a relationship is."}
+          - {term: Dangling reference, definition: "A relationship that points to a node that does not exist."}
+        see_also: [/graph, /data]
+      - slug: reading-graph-views
+        title: Reading graph views well
+        body:
+          - "Use the graph to trace paths: from a regulation to the controls it requires, from a threat to the controls that mitigate it, or from a capability to the materials and supplier categories it depends on."
+          - "Visual centrality can mislead. A node with many edges may simply be well documented, not more important. Treat layout and size as aids to exploration, not as rankings."
+          - "Absence of an edge is not evidence of absence of a relationship. It may mean the content has not been written yet."
+          - "Combine graph exploration with the underlying pages and sources. The graph is an index into the evidence, not a substitute for it."
+        key_terms:
+          - {term: Path, definition: "A sequence of edges connecting two nodes."}
+          - {term: Centrality, definition: "A measure of how connected or central a node is in a graph."}
+          - {term: Exploration, definition: "Navigating relationships to discover related content."}
+        see_also: [/graph, /regulations, /cyber-defense, /capabilities]
+    quiz:
+      - q: What does a MITIGATED_BY edge connect?
+        options: [A threat to a control that reduces it, A course to a quiz, A state to a county, A source to a URL]
+        answer: 0
+        explain: MITIGATED_BY links threats to controls.
+      - q: What happens when a relationship points to a node that does not exist?
+        options: [The node is invented, The loader drops the edge and reports it, The graph crashes, It is shown in red]
+        answer: 1
+        explain: Dangling references are dropped and reported.
+      - q: Does a node with many edges mean it is the most important?
+        options: [Yes always, Only for regulations, "No, it may just be well documented", Only in the cyber section]
+        answer: 2
+        explain: Visual centrality reflects documentation, not necessarily importance.
+      - q: What does an illustrative evidence status mean?
+        options: [The relationship is legally binding, It is a verified statistic, It is classified, "It is a teaching aid, not a finding"]
+        answer: 3
+        explain: Illustrative relationships support learning and should not be treated as findings.

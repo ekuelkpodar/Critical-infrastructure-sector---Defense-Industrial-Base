@@ -1,0 +1,229 @@
+# Critical and strategic materials for the Defense Industrial Base. Category-level, educational
+# descriptions only. No percentages, tonnages, prices or country shares are stated here: import
+# reliance and production figures are published by USGS in the Mineral Commodity Summaries and must be
+# ingested with provenance before they are shown.
+table: materials
+items:
+  - slug: rare-earth-elements
+    name: Rare earth elements
+    category: Critical minerals
+    summary: A group of seventeen metallic elements used in high-strength permanent magnets, lasers and specialty alloys. Mining, separation and magnet making are concentrated in few countries.
+    details:
+      what_it_is: The fifteen lanthanides plus scandium and yttrium. Elements such as neodymium, praseodymium, dysprosium, terbium and samarium are especially important for magnets.
+      role_in_defense_industrial_base: Permanent magnets for actuators, motors, guidance systems and generators; rare earths are also used in lasers, optics and some sensors.
+      typical_sources: ["Mined ore, followed by separation into individual oxides, metal making, alloying and magnet manufacturing", "Import reliance and producer countries are reported annually by USGS", "Recycling of magnets and scrap at small scale"]
+      derived_product_categories: [Neodymium-iron-boron magnets, Samarium-cobalt magnets, Laser and optical materials, Specialty alloys]
+      resilience_considerations: The separation and magnet stages, not only mining, are the main bottlenecks. Federal efforts include stockpiling, Defense Production Act investments in domestic mining, separation and magnet capacity, and sourcing restrictions on certain foreign magnets in defense systems.
+    sources: [usgs-nmic, dla-strategic-materials, dod-industrial-base-policy, applied-insight-editorial]
+    related: ["USED_IN capability:tactical-missiles", "USED_IN capability:combat-aircraft", "USED_IN capability:uncrewed-systems", "category:materials-processors", "regulation:defense-production-act", "regulation:specialty-metals", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: titanium
+    name: Titanium
+    category: Structural metals
+    summary: A light, strong and corrosion-resistant metal used in airframes, engines and naval systems.
+    details:
+      what_it_is: A metal produced from titanium mineral concentrates through titanium sponge, then melted into ingot and processed into mill products such as plate, bar and forgings.
+      role_in_defense_industrial_base: Airframe structures, engine fan and compressor parts, landing gear, armor and submarine and ship components.
+      typical_sources: ["Mineral concentrates processed into sponge, then melted and converted into mill products", "Import reliance for mineral concentrates and sponge is reported by USGS", "Recycled titanium scrap from machining"]
+      derived_product_categories: [Titanium mill products, Forgings and castings, Aerospace fasteners, Armor plate]
+      resilience_considerations: Titanium is a specialty metal under defense domestic sourcing rules. Sponge production capacity, melt capacity and forging capacity are each potential bottlenecks, and aerospace demand from commercial aircraft competes for the same supply.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:combat-aircraft", "USED_IN capability:aircraft-engines", "USED_IN capability:submarines", "regulation:specialty-metals", "facility:foundry-forge", "segment:aerospace"]
+    last_verified: 2026-12-19
+
+  - slug: gallium
+    name: Gallium
+    category: Critical minerals
+    summary: A soft metal recovered mainly as a by-product of aluminum production and used to make compound semiconductors such as gallium nitride and gallium arsenide.
+    details:
+      what_it_is: A by-product metal recovered during processing of bauxite into alumina, and to a lesser extent zinc processing, then refined to high purity.
+      role_in_defense_industrial_base: Gallium nitride and gallium arsenide devices for radar, electronic warfare, communications and power electronics.
+      typical_sources: ["By-product recovery from alumina and zinc refining", "Import reliance is reported by USGS", "Recovery from semiconductor manufacturing scrap"]
+      derived_product_categories: [Gallium nitride devices, Gallium arsenide devices, Light-emitting diodes and lasers, Some solar cells]
+      resilience_considerations: Because gallium is a by-product, supply depends on decisions made in other industries. Foreign export restrictions announced in recent years highlighted the risk; options include recovery from domestic processing streams, recycling and stockpiling.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:radar-sensors", "USED_IN capability:electronic-warfare", "USED_IN capability:microelectronics-components", "segment:microelectronics", "segment:electronics-c4isr"]
+    last_verified: 2026-12-19
+
+  - slug: germanium
+    name: Germanium
+    category: Critical minerals
+    summary: A semiconductor element used in infrared optics, fiber optics and solar cells for spacecraft.
+    details:
+      what_it_is: A metalloid recovered mainly as a by-product of zinc processing and from coal fly ash, then refined into high-purity metal and compounds.
+      role_in_defense_industrial_base: Lenses and windows for thermal imaging and night vision, substrates for space solar cells, and fiber optics.
+      typical_sources: ["By-product recovery from zinc refining", "Recycling of manufacturing scrap and optics", "Import reliance is reported by USGS"]
+      derived_product_categories: [Infrared lenses and windows, Space solar cell substrates, Fiber optic components, Semiconductor devices]
+      resilience_considerations: As a by-product metal, germanium supply is not driven by defense demand. Foreign export restrictions, recycling, stockpiling and alternative infrared materials are the main resilience topics.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:soldier-systems", "USED_IN capability:radar-sensors", "USED_IN capability:satellites", "segment:electronics-c4isr", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: tungsten
+    name: Tungsten
+    category: Critical minerals
+    summary: A very dense, hard metal with the highest melting point of any metal. It is used in armor-piercing ammunition, cutting tools and high-temperature parts.
+    details:
+      what_it_is: A metal produced from tungsten ore concentrates into intermediate chemicals, powder and then carbide or heavy alloys.
+      role_in_defense_industrial_base: Kinetic energy penetrators, tungsten heavy alloys, cemented carbide cutting tools used throughout machining, and high-temperature components.
+      typical_sources: ["Mined ore concentrates processed into ammonium paratungstate and metal powder", "Recycling of tungsten carbide scrap", "Import reliance is reported by USGS"]
+      derived_product_categories: [Tungsten carbide tools, Heavy alloy penetrators and counterweights, Electrical contacts, High-temperature components]
+      resilience_considerations: Cutting tools made from tungsten carbide are used across the whole manufacturing base, so tungsten supply affects production well beyond munitions. Statutory restrictions limit sourcing of tungsten from certain foreign countries for defense use.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:armored-combat-vehicles", "USED_IN capability:artillery-ammunition", "facility:precision-machine-shop", "regulation:specialty-metals"]
+    last_verified: 2026-12-19
+
+  - slug: antimony
+    name: Antimony
+    category: Critical minerals
+    summary: A metalloid used in ammunition primers, flame retardants, hardened lead alloys and some infrared detectors.
+    details:
+      what_it_is: An element produced from mined stibnite ore or recovered from lead refining and recycling, and processed into metal and trioxide.
+      role_in_defense_industrial_base: Primers and percussion compounds, hardening lead in ammunition, flame retardants, and some semiconductor and infrared applications.
+      typical_sources: ["Mined ore and by-product recovery from other metal processing", "Recycling of lead-acid batteries", "Import reliance is reported by USGS"]
+      derived_product_categories: [Ammunition primers, Lead alloys, Flame retardants, Semiconductor compounds]
+      resilience_considerations: Domestic mining and processing have been limited. Foreign export restrictions announced in recent years and the importance of antimony to ammunition have prompted federal investment in domestic production.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:small-arms-ammunition", "USED_IN capability:artillery-ammunition", "segment:munitions-energetics", "regulation:defense-production-act"]
+    last_verified: 2026-12-19
+
+  - slug: cobalt
+    name: Cobalt
+    category: Critical minerals
+    summary: A metal used in superalloys for jet engines, in samarium-cobalt magnets and in lithium-ion battery cathodes.
+    details:
+      what_it_is: A metal produced mostly as a by-product of copper and nickel mining, then refined into metal, powder and chemicals.
+      role_in_defense_industrial_base: Nickel- and cobalt-based superalloys for turbine engines, samarium-cobalt magnets for high-temperature uses, cemented carbides and batteries.
+      typical_sources: ["By-product of copper and nickel mining, followed by refining", "Recycling of superalloy scrap and batteries", "Import reliance is reported by USGS"]
+      derived_product_categories: [Superalloys, Samarium-cobalt magnets, Battery cathode materials, Cemented carbide binders]
+      resilience_considerations: Mining and refining are geographically concentrated. The National Defense Stockpile, superalloy recycling and battery chemistries that use less cobalt are among the resilience options.
+    sources: [usgs-nmic, dla-strategic-materials, applied-insight-editorial]
+    related: ["USED_IN capability:aircraft-engines", "material:nickel-superalloys", "material:rare-earth-elements", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19
+
+  - slug: lithium
+    name: Lithium
+    category: Critical minerals
+    summary: The lightest metal, essential to lithium-ion and lithium primary batteries for portable and vehicle power.
+    details:
+      what_it_is: A metal produced from brines and hard-rock minerals and converted into lithium carbonate, hydroxide and metal.
+      role_in_defense_industrial_base: Batteries for soldier equipment, radios, uncrewed systems, munitions, vehicles and submarines and spacecraft.
+      typical_sources: ["Brine and hard-rock mining followed by chemical conversion", "Battery recycling", "Import reliance is reported by USGS"]
+      derived_product_categories: [Lithium-ion cells and packs, Lithium primary batteries, Lithium-aluminum alloys, Lubricating greases]
+      resilience_considerations: The largest constraints are often in chemical conversion and battery cell manufacturing rather than mining. Defense demand is small relative to electric vehicles, so it depends on commercial battery supply chains.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN capability:soldier-systems", "USED_IN capability:uncrewed-systems", "sector:energy", "technology:renewable-energy-storage"]
+    last_verified: 2026-12-19
+
+  - slug: beryllium
+    name: Beryllium
+    category: Critical minerals
+    summary: A very light, stiff metal used in precision optics, satellites, aircraft and nuclear applications. Its dust is hazardous, so it is handled under strict controls.
+    details:
+      what_it_is: A metal produced from beryl and bertrandite ores into beryllium hydroxide, then metal, beryllium-copper alloys and beryllia ceramics.
+      role_in_defense_industrial_base: Lightweight mirrors and optical structures, satellite components, guidance systems, connectors and springs in beryllium-copper, and nuclear applications.
+      typical_sources: ["Mined ore processed into hydroxide, metal and alloys", "Recycling of beryllium-containing scrap", "Supply and import reliance are reported by USGS"]
+      derived_product_categories: [Beryllium metal and structures, Beryllium-copper alloys, Beryllia ceramics]
+      resilience_considerations: Beryllium has few producers and few substitutes for its highest-performance uses. Worker protection requirements for beryllium shape where and how parts can be machined.
+    sources: [usgs-nmic, dla-strategic-materials, osha-beryllium, applied-insight-editorial]
+    related: ["USED_IN capability:satellites", "USED_IN capability:radar-sensors", "safety:beryllium-safety", "regulation:defense-production-act"]
+    last_verified: 2026-12-19
+
+  - slug: specialty-steel
+    name: Specialty and armor steel
+    category: Structural metals
+    summary: High-strength, armor, stainless and other specialty steels used for ship hulls, armored vehicles, projectiles and many components.
+    details:
+      what_it_is: Steels with specialised chemistry and processing, including armor plate, high-yield naval steels, maraging and tool steels and stainless steels.
+      role_in_defense_industrial_base: Submarine and ship hulls, armored vehicle hulls, artillery projectile bodies, gun barrels, landing gear and bearings.
+      typical_sources: ["Steel melting, alloying, rolling and heat treatment at specialty mills", "Scrap-based electric arc furnace production", "Alloying elements such as nickel, chromium and molybdenum, whose import reliance is reported by USGS"]
+      derived_product_categories: [Armor plate, Naval hull plate, Forgings and bar, Projectile steel, Stainless components]
+      resilience_considerations: Some armor and naval grades have only a few qualified mills. Specialty metal domestic sourcing rules apply, and large forgings and castings are recurring bottlenecks for shipbuilding and munitions.
+    sources: [usgs-nmic, crs, applied-insight-editorial]
+    related: ["USED_IN capability:submarines", "USED_IN capability:surface-combatants", "USED_IN capability:armored-combat-vehicles", "USED_IN capability:artillery-ammunition", "regulation:specialty-metals", "facility:foundry-forge"]
+    last_verified: 2026-12-19
+
+  - slug: nickel-superalloys
+    name: Nickel-based superalloys
+    category: Structural metals
+    summary: Alloys of nickel with chromium, cobalt and other elements that keep their strength at very high temperatures. They are essential to turbine engines.
+    details:
+      what_it_is: High-performance alloys produced by vacuum melting and remelting and formed into castings, forgings and powder-metallurgy parts.
+      role_in_defense_industrial_base: Turbine blades, disks and combustors for jet engines and rocket engines, and high-temperature components in missiles and ships.
+      typical_sources: ["Nickel and alloying metals refined, then vacuum melted and remelted at specialty mills", "Revert and scrap recycling", "Import reliance for nickel and alloying elements is reported by USGS"]
+      derived_product_categories: [Single-crystal turbine blades, Turbine disks, Combustor parts, Powder metallurgy parts]
+      resilience_considerations: Melt, casting and forging capacity is shared with commercial engines, and qualification of new sources is lengthy. Recycling of high-value revert alloys is an important part of supply.
+    sources: [usgs-nmic, crs, applied-insight-editorial]
+    related: ["USED_IN capability:aircraft-engines", "USED_IN capability:space-launch", "material:cobalt", "facility:foundry-forge", "regulation:specialty-metals"]
+    last_verified: 2026-12-19
+
+  - slug: aluminum-alloys
+    name: Aluminum alloys
+    category: Structural metals
+    summary: Light, strong alloys used in airframes, armored vehicles, ships and munitions.
+    details:
+      what_it_is: Aluminum produced from alumina by electrolysis or from recycled scrap, alloyed with copper, zinc, magnesium, lithium or other elements and formed into plate, sheet, extrusions and forgings.
+      role_in_defense_industrial_base: Airframe skins and structures, armored vehicle hulls, ship superstructures, missile bodies and cartridge components.
+      typical_sources: ["Primary aluminum smelting from alumina", "Secondary production from recycled scrap", "Import reliance for bauxite and alumina is reported by USGS"]
+      derived_product_categories: [Aerospace plate and sheet, Armor plate, Extrusions, Forgings]
+      resilience_considerations: Primary smelting is energy-intensive and domestic capacity has declined, while aerospace-grade plate and armor plate come from a small number of mills.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN capability:combat-aircraft", "USED_IN capability:armored-combat-vehicles", "sector:energy", "material:gallium"]
+    last_verified: 2026-12-19
+
+  - slug: carbon-fiber-composites
+    name: Carbon fiber and composites
+    category: Engineered materials
+    summary: Carbon fiber reinforced polymers and related composites that give aircraft, missiles and spacecraft high strength at low weight.
+    details:
+      what_it_is: Carbon fibers made from precursor polymers, combined with resins into prepregs and laminates, and also carbon-carbon and ceramic matrix composites for high temperatures.
+      role_in_defense_industrial_base: Airframe and wing structures, rotor blades, missile and rocket motor cases, satellite structures and thermal protection.
+      typical_sources: ["Precursor fibers, carbonized and treated at fiber plants", "Resin systems from the chemical industry", "Prepreg and composite fabrication by specialised suppliers"]
+      derived_product_categories: [Prepregs, Composite airframe structures, Rocket motor cases, Carbon-carbon and ceramic matrix composites]
+      resilience_considerations: Aerospace-qualified fibers and resin systems have few suppliers, and qualification of a new material on a platform takes years. Precursor and resin supply link composites to the chemical sector.
+    sources: [crs, applied-insight-editorial]
+    related: ["USED_IN capability:combat-aircraft", "USED_IN capability:hypersonic-systems", "facility:composites-fabrication", "safety:hazardous-materials-composites", "sector:chemical", "technology:advanced-materials"]
+    last_verified: 2026-12-19
+
+  - slug: energetic-materials
+    name: Energetic materials
+    category: Energetics
+    summary: Explosives, propellants and pyrotechnics, and the chemical precursors used to make them. This Atlas describes their role and supply only, never their composition or manufacture.
+    details:
+      what_it_is: A family of materials that release energy rapidly and are used in warheads, gun and rocket propellants, initiators and pyrotechnics.
+      role_in_defense_industrial_base: Every munition, missile and rocket motor depends on energetic materials, which makes them a foundation of munitions production.
+      typical_sources: ["Government-owned and commercial energetics plants", "Chemical precursors from the chemical industry, some imported", "Research centers developing new energetic materials"]
+      derived_product_categories: [High explosives, Gun and rocket propellants, Pyrotechnics, Initiators and primers]
+      resilience_considerations: Many energetic materials and precursors have a single domestic source or foreign dependence. New sources require extensive safety and qualification work, so resilience planning must start years ahead of need.
+    sources: [crs, gao, ddesb, applied-insight-editorial]
+    related: ["USED_IN capability:energetics-propellants", "USED_IN capability:artillery-ammunition", "USED_IN capability:tactical-missiles", "facility:energetics-plant", "safety:explosives-safety-fundamentals", "sector:chemical", "guidance:sole-source-mitigation"]
+    last_verified: 2026-12-19
+
+  - slug: nitrocellulose
+    name: Nitrocellulose
+    category: Energetics
+    summary: A cellulose-based energetic material that is the main ingredient of many gun propellants. Production has historically been concentrated in very few sites.
+    details:
+      what_it_is: A material made by treating cellulose from cotton linters or wood pulp. This Atlas does not describe the production process.
+      role_in_defense_industrial_base: The base of single-, double- and triple-base gun propellants used in small arms, artillery and tank ammunition.
+      typical_sources: ["Government-owned propellant production", "Cellulose feedstocks such as cotton linters and wood pulp", "Imports and allied sources"]
+      derived_product_categories: [Gun propellants, Propellant charges, Some commercial lacquers and inks]
+      resilience_considerations: Nitrocellulose has been identified in public reports as a single-point-of-failure material for ammunition. Cellulose feedstock availability and plant modernization are both resilience concerns.
+    sources: [crs, gao, applied-insight-editorial]
+    related: ["USED_IN capability:artillery-ammunition", "USED_IN capability:small-arms-ammunition", "material:energetic-materials", "facility:energetics-plant", "sector:food-and-agriculture"]
+    last_verified: 2026-12-19
+
+  - slug: magnesium
+    name: Magnesium
+    category: Structural metals
+    summary: The lightest structural metal, used in alloys, aluminum alloying, flares and in producing titanium.
+    details:
+      what_it_is: A metal produced from brines, seawater or dolomite and used as metal, alloys and powder.
+      role_in_defense_industrial_base: Alloying element for aluminum, lightweight castings, reducing agent in titanium sponge production, and pyrotechnics such as decoy flares.
+      typical_sources: ["Electrolytic or thermal reduction from brines and minerals", "Recycling of magnesium scrap", "Import reliance is reported by USGS"]
+      derived_product_categories: [Aluminum alloys, Magnesium castings, Titanium sponge production, Pyrotechnic compositions]
+      resilience_considerations: Domestic primary production has been very limited, and magnesium is a link in titanium and aluminum supply chains, so a disruption can spread to other materials.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["material:titanium", "material:aluminum-alloys", "material:energetic-materials", "guidance:inventory-stockpile-strategy"]
+    last_verified: 2026-12-19

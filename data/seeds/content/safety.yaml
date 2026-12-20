@@ -1,0 +1,358 @@
+table: safety_controls
+# Sector 06 - Defense Industrial Base. Manufacturing, shipyard and explosives safety education topics.
+# Conceptual and educational only: no quantity-distance values, formulations, energetic synthesis or
+# handling procedures. This content does not replace a qualified explosives safety professional,
+# safety engineer, industrial hygienist, the applicable DoD and OSHA requirements or a contract's
+# safety clauses.
+items:
+  - slug: explosives-safety-fundamentals
+    name: Explosives safety fundamentals
+    category: Explosives safety
+    summary: The basic principles defense manufacturers and depots use to keep people and property safe around ammunition and explosives - limit exposure, control quantities, separate hazards and keep everything accounted for.
+    details:
+      what_it_is: An approach to managing ammunition and explosives across their life cycle - manufacture, storage, transport, testing, maintenance and demilitarisation - built on minimising the number of people exposed, the time they are exposed and the amount of material involved, consistent with safe and efficient operations.
+      why_it_matters: Explosives can release energy suddenly and with little warning. Because an event can affect people well beyond the work area, safety depends on design, siting, management systems and discipline working together.
+      key_elements:
+        - Minimum personnel, minimum time and minimum quantity consistent with the operation
+        - Hazard classification of items so that storage and siting decisions reflect how they could react
+        - Siting and separation of potential explosion sites from people and other assets
+        - Control of ignition sources, static electricity and incompatible materials
+        - Inventory accountability and condition monitoring of stored items
+        - Trained, qualified and certified personnel with clear written procedures
+        - Emergency planning coordinated with local responders
+      common_pitfalls:
+        - Allowing quantities or people in an area to creep above approved limits
+        - Treating aged or deteriorated items the same as new stock
+        - Weak oversight of contractors performing storage or demilitarisation
+        - Procedures that are out of date with the actual operation
+      related_requirements:
+        - DoD explosives safety standards issued under the Department of Defense Explosives Safety Board (DDESB)
+        - ATF regulations for commercial explosives storage and licensing (27 CFR Part 555)
+        - OSHA Process Safety Management where explosives manufacturing is covered
+        - Contract safety clauses for ammunition and explosives work
+    sources: [ddesb, dod-issuances, atf-explosives, osha-psm]
+    related: ["safety:hazard-classification", "safety:quantity-distance-principles", "safety:ignition-source-control", "safety:psm-explosives", "incident:camp-minden-propellant", "facility:ammunition-plant", "facility:energetics-plant", "material:energetic-materials", "course:explosives-safety-awareness"]
+    last_verified: 2026-12-19
+
+  - slug: hazard-classification
+    name: Hazard classification of ammunition and explosives
+    category: Explosives safety
+    summary: A standard system that groups ammunition and explosives by the kind of hazard they present and which items can be stored together, so that storage, transport and siting decisions reflect the real risk.
+    details:
+      what_it_is: Items are assigned a hazard division describing their predominant hazard (for example, mass explosion, fragment projection, fire) and a compatibility group describing which items can be safely stored or transported together. The scheme follows the internationally used UN system for dangerous goods, applied by DoD and the Department of Transportation.
+      why_it_matters: Classification is the foundation of explosives safety planning. Wrong or missing classifications lead to wrong storage combinations, wrong separation and wrong emergency response.
+      key_elements:
+        - Formal classification approval before items are stored or shipped
+        - Hazard division and compatibility group recorded for every item
+        - Mixing rules applied in storage and transport
+        - Reclassification when packaging, configuration or condition changes
+        - Labels and documentation that responders can read
+      common_pitfalls:
+        - Storing items with an assumed rather than an approved classification
+        - Ignoring how packaging affects an item's classification
+        - Not updating classifications after design changes
+      related_requirements:
+        - DoD ammunition and explosives hazard classification procedures (DDESB-related issuances)
+        - U.S. Department of Transportation hazardous materials regulations for explosives transport
+        - UN Recommendations on the Transport of Dangerous Goods (Class 1)
+    sources: [ddesb, dod-issuances, applied-insight-editorial]
+    related: ["safety:explosives-safety-fundamentals", "safety:quantity-distance-principles", "material:energetic-materials", "capability:artillery-ammunition", "capability:small-arms-ammunition", "facility:distribution-depot"]
+    last_verified: 2026-12-19
+
+  - slug: quantity-distance-principles
+    name: Quantity-distance principles (conceptual)
+    category: Explosives safety
+    summary: The idea that the amount of explosives at a location determines how far it must be separated from people, buildings and other explosives. This topic explains the concept only and gives no distances.
+    details:
+      what_it_is: Quantity-distance (Q-D) is a siting concept in which the required separation between a potential explosion site and an exposed site depends on the net explosive weight present, the hazard division of the items and the type of exposed site. Official tables and siting approvals - not this page - set the actual values.
+      why_it_matters: Separation limits the consequences of an accidental explosion - protecting the public, workers and other explosives from blast, fragments and fire, and preventing one event from triggering another.
+      key_elements:
+        - Explosives safety site plans reviewed and approved before construction or a change in use
+        - Net explosive weight limits posted and enforced at each location
+        - Different protection levels for different exposures (public, workers, other explosives)
+        - Engineering controls such as barricades and protective construction considered in siting
+        - Encroachment management so new buildings or roads do not move inside required separation
+      common_pitfalls:
+        - Building or relocating occupied facilities without a siting review
+        - Exceeding posted explosive limits for convenience
+        - Losing track of encroachment over years of site growth
+      related_requirements:
+        - DoD explosives safety standards and site plan approval through the DoD component and the DDESB
+        - ATF table of distances for commercial explosives storage (consult the regulation for values)
+    sources: [ddesb, atf-explosives, applied-insight-editorial]
+    related: ["safety:explosives-safety-fundamentals", "safety:hazard-classification", "facility:ammunition-plant", "facility:test-range", "incident:camp-minden-propellant"]
+    last_verified: 2026-12-19
+
+  - slug: ignition-source-control
+    name: Ignition source and static control
+    category: Explosives safety
+    summary: Preventing unintended ignition in areas with energetic materials, flammable vapours or combustible dusts by controlling heat, sparks, static electricity, lightning and electromagnetic energy.
+    details:
+      what_it_is: A set of engineering and administrative controls that keep energy sources capable of igniting energetic or flammable materials out of hazardous areas - including approved electrical equipment, grounding and bonding, lightning protection, restrictions on spark-producing items and control of electromagnetic radiation near electrically initiated items.
+      why_it_matters: Many explosives and propellants, and some dusts and solvents, can be initiated by small amounts of energy. Controlling ignition sources is a primary layer of protection.
+      key_elements:
+        - Hazardous area classification and equipment suitable for the area
+        - Grounding, bonding and personnel static control where required
+        - Lightning protection systems that are inspected and tested
+        - Controls on flame, spark-producing tools, phones and personal electronics in designated areas
+        - Assessment of electromagnetic environment effects for sensitive items
+        - Hot work permits for any unavoidable heat or spark work
+      common_pitfalls:
+        - Bringing personal electronics or non-approved tools into controlled areas
+        - Lightning or grounding systems not inspected after modifications
+        - Assuming dust or residue is harmless
+      related_requirements:
+        - DoD explosives safety standards (electrical, lightning protection and static control provisions)
+        - OSHA standards on hazardous locations and hot work
+        - NFPA codes on combustible dust and hazardous locations, where adopted
+    sources: [ddesb, osha-psm, applied-insight-editorial]
+    related: ["safety:explosives-safety-fundamentals", "safety:hot-work-safety", "facility:energetics-plant", "facility:ammunition-plant"]
+    last_verified: 2026-12-19
+
+  - slug: process-hazard-analysis
+    name: Process hazard analysis
+    category: Management systems
+    summary: A structured team review of a manufacturing process to find what could go wrong, how bad it could be and whether safeguards are adequate - used for energetics, chemicals, metals processing and other high-hazard operations.
+    details:
+      what_it_is: A systematic examination of a process using methods such as what-if, checklist, hazard and operability study (HAZOP) or failure modes and effects analysis, carried out by a team that includes operations, engineering and safety expertise and revalidated periodically.
+      why_it_matters: Most major accidents involve hazards that could have been identified in advance. A good analysis turns that foresight into specific safeguards and actions.
+      key_elements:
+        - Up-to-date process safety information as the starting point
+        - Multidisciplinary team including experienced operators
+        - Consideration of previous incidents, human factors and facility siting
+        - Recommendations tracked to resolution with owners and dates
+        - Revalidation on a schedule and after significant change
+      common_pitfalls:
+        - Analysing an idealised process instead of how work is actually done
+        - Leaving recommendations open for years
+        - Excluding maintenance, startup and shutdown modes
+      related_requirements:
+        - OSHA Process Safety Management standard (29 CFR 1910.119), PHA element
+        - DoD explosives safety hazard analysis expectations for ammunition and explosives operations
+    sources: [osha-psm, ddesb, applied-insight-editorial]
+    related: ["safety:psm-explosives", "safety:management-of-change", "facility:energetics-plant", "facility:microelectronics-fab"]
+    last_verified: 2026-12-19
+
+  - slug: psm-explosives
+    name: Process safety management for explosives and energetics manufacturing
+    category: Management systems
+    summary: Applying process safety management - the management system for preventing fires and explosions in high-hazard processes - to the manufacture of explosives, propellants and pyrotechnics.
+    details:
+      what_it_is: OSHA's Process Safety Management standard covers the manufacture of explosives and pyrotechnics as well as processes with listed chemicals above threshold quantities. Its elements - process safety information, hazard analysis, operating procedures, training, contractor management, mechanical integrity, management of change, incident investigation, emergency planning and audits - work together with DoD explosives safety requirements on government work.
+      why_it_matters: Energetics manufacturing combines sensitive materials, complex equipment and skilled manual tasks. A management system keeps safeguards working consistently over years.
+      key_elements:
+        - Process safety information and process hazard analysis
+        - Written operating procedures and qualified operators
+        - Mechanical integrity of equipment and safety systems
+        - Management of change and pre-startup safety review
+        - Contractor safety management
+        - Incident and near-miss investigation with learning shared across sites
+        - Compliance audits and employee participation
+      common_pitfalls:
+        - Treating PSM as paperwork rather than a way of running the plant
+        - Relying on a few experienced individuals without capturing their knowledge
+        - Weak follow-up on near misses
+      related_requirements:
+        - OSHA 29 CFR 1910.119 (Process Safety Management)
+        - DoD explosives safety standards for government-owned and contractor-operated facilities
+        - Contract clauses on ammunition and explosives safety
+    sources: [osha-psm, ddesb, dod-issuances]
+    related: ["GUIDED_BY source:osha-psm", "safety:process-hazard-analysis", "safety:management-of-change", "safety:explosives-safety-fundamentals", "facility:energetics-plant", "category:organic-industrial-base"]
+    last_verified: 2026-12-19
+
+  - slug: management-of-change
+    name: Management of change
+    category: Management systems
+    summary: A disciplined review of changes to equipment, materials, procedures, software, organisation or staffing before they are made, so that new hazards are not introduced unknowingly.
+    details:
+      what_it_is: A procedure requiring that proposed changes - other than replacement in kind - are described, reviewed for safety, health, security and quality impact, approved by the right people, communicated and documented, with training and updated documentation before startup.
+      why_it_matters: Many serious incidents trace back to a change that seemed small. Change control also protects product configuration and cybersecurity baselines on defense programs.
+      key_elements:
+        - Clear definition of what counts as a change, including temporary changes
+        - Hazard review proportional to the change
+        - Updates to procedures, drawings and training before startup
+        - Pre-startup safety review for significant changes
+        - Coordination with configuration management and IT/OT change control
+      common_pitfalls:
+        - Temporary changes that become permanent without review
+        - Organisational and staffing changes left out of scope
+        - Software and control-system changes handled outside the process
+      related_requirements:
+        - OSHA Process Safety Management (management of change element)
+        - AS9100 configuration management requirements
+        - NIST SP 800-171 configuration management requirements for CUI systems
+    sources: [osha-psm, sae-as9100, applied-insight-editorial]
+    related: ["control:configuration-change-control", "safety:process-hazard-analysis", "safety:psm-explosives", "regulation:as9100"]
+    last_verified: 2026-12-19
+
+  - slug: hazardous-energy-control
+    name: Control of hazardous energy (lockout/tagout)
+    category: Workplace safety
+    summary: Making sure machines and equipment are isolated from all energy sources and cannot start up unexpectedly while people service or maintain them.
+    details:
+      what_it_is: An energy control program with written procedures, isolation devices, locks and tags, verification of isolation, training and periodic inspection - covering electrical, mechanical, hydraulic, pneumatic, chemical, thermal and stored energy.
+      why_it_matters: Machining centres, presses, robotics, test stands and shipboard systems all store or receive dangerous energy. Unexpected release during maintenance causes serious injuries.
+      key_elements:
+        - Equipment-specific energy control procedures
+        - Individual locks for each authorised worker
+        - Verification that isolation is effective before work starts
+        - Group lockout arrangements for complex jobs and shift changes
+        - Periodic inspection of procedures and training of affected workers
+      common_pitfalls:
+        - Missing stored or residual energy
+        - Shortcuts for "quick" adjustments
+        - Contractors and host employers not coordinating lockout
+      related_requirements:
+        - OSHA 29 CFR 1910.147 (control of hazardous energy)
+        - OSHA shipyard employment standards for isolation of hazardous energy (29 CFR Part 1915)
+    sources: [osha-loto, osha-shipyard]
+    related: ["safety:shipyard-safety", "technology:robotics-automation", "technology:cnc-machining", "facility:precision-machine-shop", "facility:maintenance-depot"]
+    last_verified: 2026-12-19
+
+  - slug: shipyard-safety
+    name: Shipyard safety
+    category: Shipbuilding and repair
+    summary: Managing the distinctive hazards of building and repairing ships - confined and enclosed spaces, work at height, heavy lifts, hot work, hazardous atmospheres and many trades working in close proximity.
+    details:
+      what_it_is: A safety program tailored to shipyard employment, covering confined and enclosed space entry with atmospheric testing by competent persons, fall protection, scaffolding and staging, cranes and rigging, fire protection, hot work, electrical safety, hazardous materials and coordination among contractors.
+      why_it_matters: Ship construction and repair concentrate many high-hazard activities in tight, changing spaces. Coordination failures between trades and contractors are a common contributor to harm.
+      key_elements:
+        - Confined and enclosed space programs with competent person testing and certification
+        - Fire watch and fire protection planning for vessels under construction or repair
+        - Fall protection and safe access on staging and in tanks
+        - Crane and rigging inspection and qualified operators
+        - Multi-employer coordination and permit systems
+        - Exposure control for welding fumes, coatings and legacy materials
+      common_pitfalls:
+        - Atmospheres not retested after conditions change
+        - Overlapping work by different trades without coordination
+        - Fire protection gaps during night shifts or weekends
+      related_requirements:
+        - OSHA shipyard employment standards (29 CFR Part 1915)
+        - Navy and contract-specific safety requirements for naval vessel work
+    sources: [osha-shipyard, applied-insight-editorial]
+    related: ["safety:hot-work-safety", "safety:hazardous-energy-control", "facility:shipyard", "segment:shipbuilding", "capability:submarines", "capability:surface-combatants"]
+    last_verified: 2026-12-19
+
+  - slug: hot-work-safety
+    name: Hot work safety
+    category: Workplace safety
+    summary: Controlling welding, cutting, grinding and other spark- or flame-producing work so it does not ignite surrounding materials or atmospheres.
+    details:
+      what_it_is: A permit-based process in which the work area is inspected, combustibles are removed or protected, atmospheres are tested where needed, fire watches are assigned during and after work, and the permit is closed out by a responsible person.
+      why_it_matters: Hot work is a leading cause of industrial and shipboard fires. In explosives and energetics areas, it is tightly restricted.
+      key_elements:
+        - Written permits with authorisation by a responsible person
+        - Removal or shielding of combustibles and coverage of openings
+        - Gas testing in spaces where flammable atmospheres may exist
+        - Trained fire watch during and for a period after the work
+        - Special authorisation and controls in explosives areas
+      common_pitfalls:
+        - Fire watch ending too soon
+        - Hidden combustibles behind walls, insulation or decks
+        - Permits issued without visiting the work location
+      related_requirements:
+        - OSHA welding, cutting and brazing standards (29 CFR 1910 Subpart Q)
+        - OSHA shipyard fire protection and hot work requirements (29 CFR Part 1915)
+        - NFPA 51B where adopted
+    sources: [osha-shipyard, osha-psm, applied-insight-editorial]
+    related: ["safety:shipyard-safety", "safety:ignition-source-control", "facility:shipyard", "facility:foundry-forge"]
+    last_verified: 2026-12-19
+
+  - slug: hazardous-materials-composites
+    name: Hazardous materials in composites and coatings manufacturing
+    category: Industrial hygiene
+    summary: Protecting workers from resins, solvents, isocyanates, fibre dusts and coating materials used in aerospace and defense composites, paints and surface treatments.
+    details:
+      what_it_is: An industrial hygiene program covering hazard communication, exposure assessment, ventilation, substitution of less hazardous materials, respiratory and skin protection, and medical surveillance where required - applied to layup, curing, machining and finishing of composite parts and to coating operations.
+      why_it_matters: Some materials can cause sensitisation, respiratory disease or skin conditions, and machining composites produces fine dust. Long-term health effects may not be apparent at first.
+      key_elements:
+        - Safety data sheets and hazard communication training
+        - Exposure monitoring by qualified professionals
+        - Local exhaust ventilation and enclosed processes where feasible
+        - Substitution and elimination reviews for the most hazardous materials
+        - Appropriate personal protective equipment as a last line of defence
+        - Waste handling and environmental compliance for solvents and coatings
+      common_pitfalls:
+        - Relying on PPE instead of engineering controls
+        - Not assessing exposures during machining or sanding of cured parts
+        - Overlooking skin exposure
+      related_requirements:
+        - OSHA Hazard Communication Standard (29 CFR 1910.1200)
+        - OSHA substance-specific standards that apply to particular materials (for example, hexavalent chromium in some coatings)
+    sources: [osha-psm, applied-insight-editorial]
+    related: ["facility:composites-fabrication", "material:carbon-fiber-composites", "technology:advanced-materials", "segment:aerospace"]
+    last_verified: 2026-12-19
+
+  - slug: beryllium-safety
+    name: Beryllium safety
+    category: Industrial hygiene
+    summary: Controlling worker exposure to beryllium, a lightweight metal used in some aerospace, defense and electronics applications, because inhaling its dust or fume can cause sensitisation and chronic beryllium disease.
+    details:
+      what_it_is: An exposure control program built around OSHA's beryllium standards - exposure assessment, regulated areas, a written exposure control plan, engineering and work practice controls, protective equipment, hygiene areas, medical surveillance and training.
+      why_it_matters: Chronic beryllium disease is a serious, sometimes disabling lung condition that can develop after exposure, sometimes years later. Machining and processing beryllium-containing materials can release harmful particles.
+      key_elements:
+        - Identification of all operations involving beryllium-containing materials
+        - Exposure assessment and regulated areas where limits may be exceeded
+        - Engineering controls such as enclosure and local exhaust ventilation
+        - Housekeeping methods that avoid dispersing dust
+        - Medical surveillance and medical removal provisions as the standard requires
+        - Training on hazards and protective measures
+      common_pitfalls:
+        - Not recognising beryllium in alloys and components received from suppliers
+        - Dry sweeping or compressed-air cleaning
+        - Contamination carried home on clothing
+      related_requirements:
+        - OSHA beryllium standards for general industry, construction and shipyards (29 CFR 1910.1024, 1926.1124, 1915.1024)
+    sources: [osha-beryllium]
+    related: ["material:beryllium", "facility:precision-machine-shop", "facility:electronics-assembly", "safety:hazardous-materials-composites"]
+    last_verified: 2026-12-19
+
+  - slug: range-safety
+    name: Test range safety
+    category: Testing and evaluation
+    summary: Protecting people, property and the environment during testing of weapons, munitions, aircraft, rockets and uncrewed systems on test ranges.
+    details:
+      what_it_is: A range safety program that defines hazard areas for each test, controls access to them, verifies that test items and flight termination or safety systems are ready, coordinates airspace and waterways, and stops tests when conditions are not met.
+      why_it_matters: Tests are by nature exploring how systems behave, sometimes at their limits. Containing the possible outcomes of a test protects both the public and range personnel.
+      key_elements:
+        - Test-specific hazard analysis and approved hazard areas
+        - Positive control of access and clearance before hazardous events
+        - Go/no-go criteria with clear authority to stop
+        - Coordination with aviation, maritime and local authorities
+        - Handling of unexploded ordnance and range clearance by qualified personnel
+        - Environmental monitoring and stewardship
+      common_pitfalls:
+        - Schedule pressure overriding go/no-go criteria
+        - Incomplete clearance of hazard areas
+        - Poor communication between test teams and range control
+      related_requirements:
+        - DoD range safety and explosives safety policies (DoD Issuances and DDESB)
+        - Federal Aviation Administration requirements where airspace or commercial launch is involved
+    sources: [dod-issuances, ddesb, applied-insight-editorial]
+    related: ["facility:test-range", "category:test-evaluation", "capability:tactical-missiles", "capability:uncrewed-systems", "capability:space-launch", "safety:quantity-distance-principles"]
+    last_verified: 2026-12-19
+
+  - slug: foreign-object-debris
+    name: Foreign object debris (FOD) prevention
+    category: Quality and product safety
+    summary: Keeping stray objects - tools, fasteners, shavings, packaging - out of aircraft, engines, missiles and other products during manufacture and maintenance, where they can cause damage or failure.
+    details:
+      what_it_is: A FOD prevention program that combines housekeeping, tool control and accountability, designated FOD-critical areas, inspection before closing compartments, training and reporting of FOD events.
+      why_it_matters: A single loose object can damage an engine or jam a control mechanism. FOD prevention is a product safety requirement in aerospace quality standards and many contracts.
+      key_elements:
+        - Tool and hardware accountability (shadow boards, tool tracking, end-of-shift counts)
+        - Defined FOD-critical areas with entry rules
+        - Close-out inspections before panels or compartments are sealed
+        - Clean-as-you-go housekeeping and regular FOD walks
+        - Reporting and investigation of FOD findings
+      common_pitfalls:
+        - Missing-tool searches abandoned before the item is found
+        - Treating FOD prevention as a campaign instead of a daily habit
+        - Supplier-delivered parts arriving with debris
+      related_requirements:
+        - AS9100 requirements on prevention of foreign object damage
+        - Customer and contract FOD prevention requirements
+    sources: [sae-as9100, applied-insight-editorial]
+    related: ["regulation:as9100", "facility:final-assembly-plant", "facility:maintenance-depot", "capability:aircraft-engines", "capability:combat-aircraft"]
+    last_verified: 2026-12-19
