@@ -12,13 +12,13 @@ The Defense Industrial Base Intelligence Atlas (Sector 06 of 16) is built on the
 
 | Check | Result |
 |---|---|
-| `pnpm test:api` (pytest, SQLite) | 80 passed |
+| `pnpm test:api` (pytest, SQLite) | 82 passed |
 | `pnpm test:web` (Vitest) | 12 passed |
 | `pnpm test:e2e` (Playwright, Chromium) | 97 passed: 56 routes render without errors plus a not-found check; 10 user flows; axe WCAG 2.2 AA scan of 10 pages in light and dark themes with no serious or critical violations; 9 mobile-viewport layout checks and the mobile navigation drawer |
 | `pnpm typecheck`, `uv run ruff check .` | clean |
 | `next build` | succeeds |
 | `atlas seed` on an empty database | 0 warnings, 0 dangling references; knowledge graph 448 nodes, 2,566 edges |
-| Live data sources, 2026-12-19 | USAspending API, Census CBP bulk files, OpenAlex, eCFR versioner API, Federal Register API: reachable and ingested. BLS public API: refused (keyless daily threshold). Census Data API: requires a key |
+| Live data sources, 2026-12-19 | USAspending API, Census CBP bulk files, OpenAlex, eCFR versioner API, Federal Register API: reachable and ingested. BLS public API: refused (keyless daily threshold) on 2026-12-19; succeeded on 2026-12-20 (713 observations). Census Data API: requires a key |
 | Regulatory verification (`atlas ingest verify-regulations`) | 14 regulations checked; every cited CFR part is in the current eCFR; Federal Register publication and effective dates match the content for the CMMC program rule (89 FR 83092: 2024-10-15 / 2024-12-16), the DFARS CMMC rule (90 FR 43560: 2025-09-10 / 2025-11-10) and the 2020 DFARS interim rule (85 FR 61505: 2020-09-29 / 2020-11-30) |
 | Manual browser review | Home, overview, procurement, CMMC, capability, regulation, atlas, graph, ecosystem, cross-sector, supply chain (desktop, light and dark) |
 
@@ -48,7 +48,8 @@ Not verified: PostgreSQL run of the test suite for this sector (the code path is
 | Facility types (13, generic), institutions (38: government, ecosystem bodies, research centres, 10 public companies at corporate level), critical materials (16) | ✅ |
 | Economic intelligence and statistics explorers, CSV export with provenance | ✅ |
 | Geographic atlas: DoD obligations by state of performance; CBP establishments, employment, payroll and change by state | ✅ |
-| **BLS producer prices and aerospace employment** | ⛔ adapter and parser tested; the keyless API refused requests. Retry with `uv run atlas ingest bls` |
+| BLS producer prices (5 industries) and monthly aerospace employment, retrieved 2026-12-20 | ✅ 713 observations; shown on the overview and in the economy explorer as a separate dataset |
+| PPI for guided missiles and space vehicles (336414) and small arms ammunition (332992) | ⛔ the BLS API reports these series do not exist; shown as not available |
 | **Census defense trade** | ⛔ needs `ATLAS_CENSUS_API_KEY` |
 | DoD budget authority / RDT&E, subcontract flows, supplier counts | ⬜ shown as not available |
 | Atlas layers: R&D ecosystems, workforce, organic industrial base | ⬜ listed in the UI as planned |
@@ -108,7 +109,7 @@ Knowledge-graph keys (`<prefix>:<slug>`), sector keys (`sector:<slug>`) and obse
 | Sector 06 with Applied Insight branding and design system | ✅ |
 | Industrial ecosystem visualisation | ✅ |
 | Government procurement | ✅ real USAspending data |
-| Economic intelligence | ✅ real CBP data; 🟡 BLS blocked |
+| Economic intelligence | ✅ real CBP and BLS data |
 | Research and development | ✅ research index and emerging technologies; ⬜ RDT&E budget data |
 | Regulatory intelligence | ✅ with automated verification |
 | Defensive cybersecurity and CMMC education | ✅ |
@@ -129,7 +130,7 @@ Knowledge-graph keys (`<prefix>:<slug>`), sector keys (`sector:<slug>`) and obse
 
 ## Next steps, in priority order
 
-1. Retry BLS ingestion (or register a BLS key) and publish; add a Census API key for trade.
+1. Add a Census API key for trade. Refresh BLS monthly (`uv run atlas ingest bls`, then review and publish) so preliminary values are replaced by a new version.
 2. Subject-matter and legal review of CMMC, regulatory, export-control and safety content; resolve the items marked "verify".
 3. Add DoD budget (RDT&E and procurement) data from budget justification documents as a manually transcribed, cited snapshot.
 4. Run the suite on PostgreSQL and in CI on this repository; run Docker Compose.

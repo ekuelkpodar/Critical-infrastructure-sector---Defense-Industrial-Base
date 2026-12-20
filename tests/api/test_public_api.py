@@ -89,6 +89,19 @@ def test_region_endpoint_rejects_anything_finer_than_a_state(client):
     assert client.get(V + "/atlas/region/48201").status_code in (404, 422)
 
 
+def test_different_programs_are_never_merged_into_one_series(client):
+    # BLS payroll-survey employment and CBP mid-March employment share a metric and an industry, but not a series
+    hist = client.get(V + "/atlas/region/US").json()["history"]
+    aero = [h for h in hist if h["metric"] == "employment" and h["dataset"] == "bls-defense-series"]
+    assert len(aero) == 1 and all("-" in p["period"] for p in aero[0]["series"])        # monthly periods only
+    for h in hist:
+        if h["dataset"] == "census-cbp-defense-manufacturing":
+            assert all("-" not in p["period"] for p in h["series"])                      # annual periods only
+    kpis = {k["id"]: k for k in client.get(V + "/overview").json()["kpis"]}
+    assert kpis["bls-aero-emp"]["observation"]["dataset"]["slug"] == "bls-defense-series"
+    assert kpis["cbp-aero-emp"]["observation"]["dataset"]["slug"] == "census-cbp-defense-manufacturing"
+
+
 def test_csv_export_keeps_provenance_columns(client):
     r = client.get(V + "/observations?metric=establishments&entity=naics:3364&format=csv")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/csv")

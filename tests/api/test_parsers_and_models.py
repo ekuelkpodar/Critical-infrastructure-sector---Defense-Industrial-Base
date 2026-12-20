@@ -38,6 +38,22 @@ def test_bls_parser_ignores_unknown_series_and_missing_values():
     assert all(r.value is None or r.value > 0 for r in records)
 
 
+def test_bls_footnotes_give_a_short_flag_and_keep_the_full_text():
+    text = "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+    payload = {"status": "REQUEST_SUCCEEDED", "message": [], "Results": {"series": [
+        {"seriesID": "PCU336411336411", "data": [{"year": "2026", "period": "M11", "value": "305.128", "footnotes": [{"code": "P", "text": text}]},
+                                                 {"year": "2026", "period": "M06", "value": "300.0", "footnotes": [{}]}]},
+        {"seriesID": "CES3133640001", "data": [{"year": "2026", "period": "M10", "value": "600.2", "footnotes": [{"code": "P", "text": "preliminary"}]}]}]}}
+    records, _ = parse_bls(payload)
+    by = {(r.entity_key, r.period): r for r in records}
+    prelim = by[("naics:336411", "2026-11")]
+    assert prelim.quality_flag == "preliminary" and prelim.note == text
+    assert by[("naics:336411", "2026-06")].quality_flag is None
+    ces = by[("naics:3364", "2026-10")]
+    assert ces.value == 600200.0 and ces.unit == "employees"     # thousands converted to persons
+    assert {r.metric for r in records} == {"producer-price-index", "employment"}
+
+
 def test_usaspending_parsers_keep_fiscal_years_and_record_missing_states_as_not_available():
     nat = parse_over_time({"results": [{"time_period": {"fiscal_year": "2024"}, "aggregated_amount": 455.5}, {"time_period": {"fiscal_year": "2025"}, "aggregated_amount": None}]})
     assert [(r.period, r.period_type, r.value) for r in nat] == [("2024", "fiscal_year", 455.5), ("2025", "fiscal_year", None)]

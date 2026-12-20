@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — 2026-12-20 (unreleased)
+
+### Added
+- BLS data loaded (retrieved 2026-12-20): monthly producer price indexes for NAICS 336411, 336412, 336413, 336611 and 334511, and seasonally adjusted CES employment for aerospace products and parts (3364), 713 observations. Shown as a separate "Producer prices and monthly employment" group on the overview and as its own dataset in the economy explorer.
+
+### Changed
+- The BLS adapter no longer requests the PPI series for 336414 and 332992, which the BLS API reports do not exist. The overview lists them as not available.
+- BLS footnotes are stored as a short quality flag (`preliminary`), with the full footnote text in the observation note; previously the text was cut at 60 characters.
+- The state and national profile in the atlas groups series by dataset as well as metric and entity, so CES and County Business Patterns employment are never merged.
+
 ## 0.2.0 — 2026-12-19 (unreleased) — Defense Industrial Base Intelligence Atlas
 
 Sector 06, built on the Chemical Intelligence Atlas blueprint (below).

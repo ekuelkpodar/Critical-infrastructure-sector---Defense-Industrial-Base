@@ -116,10 +116,10 @@ datasets:
   - slug: bls-defense-series
     source: bls-ppi
     name: BLS price and employment series for defense-relevant manufacturing
-    description: Producer price indexes for aircraft, missile, shipbuilding, ammunition and guidance-instrument industries, and Current Employment Statistics employment for aerospace products and parts.
-    methodology: BLS Public Data API v1. Monthly values stored unmodified with BLS footnote codes.
-    limitations: "Not loaded: the keyless BLS API refused requests from the authoring environment (daily request threshold). The adapter is implemented and unit-tested."
-    coverage: United States; not yet ingested
+    description: Producer price indexes for aircraft, aircraft engine, other aircraft parts, shipbuilding and guidance-instrument industries, and Current Employment Statistics employment for aerospace products and parts.
+    methodology: BLS Public Data API v1 (keyless). Monthly values; index values are stored as published and CES employment is converted from thousands to persons. BLS footnotes (for example preliminary values) are kept with each observation.
+    limitations: "Producer price indexes are not seasonally adjusted and have different base periods, so compare changes rather than levels across industries. The most recent months are preliminary and BLS revises them. CES employment comes from a payroll survey and is a different program from County Business Patterns: the two are shown separately and never merged. No NAICS industry here is defense-only. The BLS API reported that the PPI series for guided missiles and space vehicles (PCU336414336414) and small arms ammunition (PCU332992332992) do not exist, so they are not included."
+    coverage: United States; monthly, January 2017 to November 2026 (prices) and October 2026 (employment)
     update_frequency: Monthly
   - slug: openalex-dib-works
     source: openalex

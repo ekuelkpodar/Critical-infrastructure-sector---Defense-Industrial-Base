@@ -9,9 +9,9 @@ Each observation stores one value for one metric, entity, region and reporting p
 | Metric | Unit | Domain | Definition | Limitations | Observations loaded |
 |---|---|---|---|---|---|
 | **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 2,496 |
-| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). | 2,496 |
+| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). | 2,614 |
 | **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or industrial operations are performed. A company may operate many establishments. | County Business Patterns excludes most government establishments. | 2,496 |
-| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | none — shown as unavailable |
+| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | 595 |
 | **DoD contract obligations** (`dod-contract-obligations`) | USD | procurement | Dollars of contract obligations made by Department of Defense contracting offices in a fiscal year, net of deobligations. | Obligations, not outlays or revenue. Values are net of deobligations and can be negative where reversals exceed new obligations (for example DCMA in several years). Nominal dollars. Attribution to a state uses the reported principal place of performance. | 906 |
 | **Export value** (`trade-exports-value`) | USD | trade | Total value of U.S. exports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
 | **Import value (general imports)** (`trade-imports-value`) | USD | trade | Total value of U.S. general imports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
@@ -28,7 +28,7 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 ### `audit_logs`
 
-_6 rows after seeding._
+_4 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Sector- and industry-level relationships (cross-sector flows, value-chain links)
 
 ### `ingestion_jobs`
 
-_2 rows after seeding._
+_3 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -149,7 +149,7 @@ _16 rows after seeding._
 
 ### `simulation_runs`
 
-_3 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -781,7 +781,7 @@ _0 rows after seeding._
 
 ### `dataset_versions`
 
-An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _4 rows after seeding._
+An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _5 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -891,7 +891,7 @@ _47 rows after seeding._
 
 ### `statistical_observations`
 
-One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _8,394 rows after seeding._
+One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _9,107 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|

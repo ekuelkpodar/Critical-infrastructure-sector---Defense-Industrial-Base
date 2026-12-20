@@ -10,7 +10,12 @@ import { COMPONENT_NAMES, getObs, sourceLine, toSeries } from "@/lib/series";
 
 export const metadata: Metadata = { title: "National Overview", description: "Executive dashboard for the U.S. Defense Industrial Base: DoD contract obligations, defense-relevant manufacturing establishments and employment, each with its source and limitations." };
 
-const GROUPS = ["Procurement", "Industry"];
+const GROUPS = ["Procurement", "Industry", "Prices"];
+const GROUP_TITLES: Record<string, string> = {
+  Procurement: "Government procurement (DoD contract obligations)",
+  Industry: "Defense-relevant industries (County Business Patterns)",
+  Prices: "Producer prices and monthly employment (Bureau of Labor Statistics)",
+};
 const CBP = "census-cbp-defense-manufacturing";
 const USA = "usaspending-dod-contracts";
 const SHORT: Record<string, string> = {
@@ -62,14 +67,14 @@ export default async function Overview() {
         if (!ks.length) return null;
         return (
           <section key={g} aria-labelledby={`g-${g}`} id={g === "Procurement" ? "tour-kpis" : undefined}>
-            <h2 id={`g-${g}`} className="mb-2 text-lg font-semibold">{g === "Procurement" ? "Government procurement (DoD contract obligations)" : "Defense-relevant industries (County Business Patterns)"}</h2>
+            <h2 id={`g-${g}`} className="mb-2 text-lg font-semibold">{GROUP_TITLES[g]}</h2>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{ks.map((k) => <StatCard key={k.id} kpi={k} />)}</div>
           </section>
         );
       })}
 
-      <Callout tone="caution" title="Two kinds of number, never combined">
-        Procurement figures are DoD contract obligations (commitments of funds, by fiscal year). Industry figures are Census counts of private establishments, employees and payroll (by calendar reference year) in industries that also serve commercial customers. The Atlas shows both, labelled, and never divides one by the other.
+      <Callout tone="caution" title="Different programs, never combined">
+        Procurement figures are DoD contract obligations (commitments of funds, by fiscal year). Industry figures are Census counts of private establishments, employees and payroll (by calendar reference year) in industries that also serve commercial customers. BLS figures are monthly: producer price indexes (an index, not dollars) and payroll-survey employment, which is measured differently from Census employment. The Atlas shows each, labelled, and never divides one by another or merges them into one series.
       </Callout>
 
       <div className="grid gap-5 xl:grid-cols-2" id="tour-charts">

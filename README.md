@@ -37,7 +37,7 @@ Light and dark themes are both supported ([overview in the light theme](docs/scr
 | Learn | 16 courses with quizzes and progress tracking, reports and shareable collections, the DIB Intelligence Assistant (cited) |
 | Data and administration | Source registry, datasets, pipeline, review queue, roles, audit log, platform integration contract |
 
-Real data loaded today (retrieved 2026-12-19): **USAspending.gov** DoD contract obligations FY2017–FY2025 (national, by component, top NAICS, by state), **Census County Business Patterns** for defense-relevant manufacturing (2017, 2022, 2023), **OpenAlex** publications, and an automated **eCFR / Federal Register** verification of 14 regulatory citations. BLS series and Census trade are registered but not loaded (the BLS keyless API refused requests; trade needs a Census key). What is missing is listed in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and shown in the app as "not available" rather than estimated.
+Real data loaded today (retrieved 2026-12-19): **USAspending.gov** DoD contract obligations FY2017–FY2025 (national, by component, top NAICS, by state), **Census County Business Patterns** for defense-relevant manufacturing (2017, 2022, 2023), **OpenAlex** publications, and an automated **eCFR / Federal Register** verification of 14 regulatory citations. **BLS** monthly producer price indexes for five aerospace, shipbuilding and guidance-instrument industries and aerospace employment (2017 to late 2026) were retrieved on 2026-12-20. Census trade is registered but not loaded (it needs a Census key). What is missing is listed in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and shown in the app as "not available" rather than estimated.
 
 ## Quick start
 

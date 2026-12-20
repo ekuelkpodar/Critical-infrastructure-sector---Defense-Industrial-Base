@@ -187,7 +187,7 @@ def overview(db: Db) -> dict:
         return {"id": id_, "label": label, "group": group, "note": note, "observation": obs.full(o, regions)}
 
     cfg = _cfg()
-    usa, cbp = "usaspending-dod-contracts", cfg.establishment_dataset
+    usa, cbp, bls = "usaspending-dod-contracts", cfg.establishment_dataset, "bls-defense-series"
     specs = [
         ("dod-obligations", "DoD contract obligations", "dod-contract-obligations", "sector:defense-industrial-base", dict(dataset=usa, group="Procurement", note="All DoD contract obligations in the fiscal year, net of deobligations. Obligations are not outlays or contractor revenue.")),
         ("dod-navy", "Department of the Navy contract obligations", "dod-contract-obligations", "agency:USN", dict(dataset=usa, group="Procurement")),
@@ -205,12 +205,16 @@ def overview(db: Db) -> dict:
         ("cbp-ammo-emp", "Ammunition (except small arms) employment", "employment", "naics:332993", dict(dataset=cbp, group="Industry", note="Excludes government-owned plants; contractor-operated government plants may be counted depending on how the establishment is classified.")),
         ("cbp-tank-emp", "Military armored vehicle and tank employment", "employment", "naics:336992", dict(dataset=cbp, group="Industry")),
         ("cbp-nav-emp", "Search, detection, navigation and guidance instrument employment", "employment", "naics:334511", dict(dataset=cbp, group="Industry")),
+        ("bls-aero-emp", "Aerospace product and parts employment (monthly, CES)", "employment", "naics:3364", dict(dataset=bls, group="Prices", note="BLS Current Employment Statistics payroll survey, seasonally adjusted. A different program from County Business Patterns; do not compare levels.")),
+        ("bls-ppi-aircraft", "Producer price index: aircraft manufacturing", "producer-price-index", "naics:336411", dict(dataset=bls, group="Prices", note="Index, not dollars. Index bases differ by series: compare changes, not levels.")),
+        ("bls-ppi-ships", "Producer price index: ship building and repairing", "producer-price-index", "naics:336611", dict(dataset=bls, group="Prices")),
+        ("bls-ppi-nav", "Producer price index: search, detection, navigation and guidance instruments", "producer-price-index", "naics:334511", dict(dataset=bls, group="Prices")),
     ]
     kpis = [k for k in (kpi(i, l, mt, e, **kw) for i, l, mt, e, kw in specs) if k]
 
     comparison: list[dict] = []
     not_available = [
-        {"label": "Defense producer prices and monthly aerospace employment (BLS)", "reason": "Adapter implemented and unit-tested; the keyless BLS API refused requests from the authoring environment, so no version is loaded.", "source": "bls-ppi"},
+        {"label": "Producer price indexes for guided missiles and space vehicles (NAICS 336414) and small arms ammunition (NAICS 332992)", "reason": "The BLS API reported on 2026-12-20 that the industry series PCU336414336414 and PCU332992332992 do not exist, so they are not ingested.", "source": "bls-ppi"},
         {"label": "Exports and imports of defense-relevant products", "reason": "Adapter implemented; needs a free Census API key (ATLAS_CENSUS_API_KEY) and has not been run.", "source": "census-trade"},
         {"label": "DoD budget authority and RDT&E appropriations", "reason": "Not ingested. Budget justification books are published as documents, not as a public statistical API.", "source": "dod-cto"},
         {"label": "Number of companies in the defense supply chain", "reason": "No official statistical series exists: most suppliers are classified by what they make, not by who buys it, and sub-tier suppliers are not reported in award data.", "source": "dod-industrial-base-policy"},
@@ -444,12 +448,12 @@ def atlas_region(code: str, db: Db) -> dict:
     if r is None or r.level not in ("state", "nation"):
         raise HTTPException(404, "Unknown region")
     data = obs.fetch(db, region=code)
-    by: dict[tuple[str, str], list] = defaultdict(list)
-    for o in data:
-        by[(o.metric.slug, o.entity_key)].append(o)
+    by: dict[tuple[str, str, str], list] = defaultdict(list)
+    for o in data:  # keyed by dataset too: series from different programs are never merged
+        by[(o.metric.slug, o.entity_key, o.dataset_version.dataset.slug)].append(o)
     headline, composition, history = [], [], []
     heads = _cfg().headline_entities
-    for (metric, entity), rows in by.items():
+    for (metric, entity, _ds), rows in by.items():
         last = rows[-1]
         if entity in heads:
             headline.append(obs.full(last, regions))

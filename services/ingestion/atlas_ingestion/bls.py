@@ -11,9 +11,7 @@ SERIES = {
     "PCU336411336411": ("producer-price-index", "naics:336411", "Aircraft manufacturing", "index", 1),
     "PCU336412336412": ("producer-price-index", "naics:336412", "Aircraft engine and engine parts manufacturing", "index", 1),
     "PCU336413336413": ("producer-price-index", "naics:336413", "Other aircraft parts and auxiliary equipment manufacturing", "index", 1),
-    "PCU336414336414": ("producer-price-index", "naics:336414", "Guided missile and space vehicle manufacturing", "index", 1),
     "PCU336611336611": ("producer-price-index", "naics:336611", "Ship building and repairing", "index", 1),
-    "PCU332992332992": ("producer-price-index", "naics:332992", "Small arms ammunition manufacturing", "index", 1),
     "PCU334511334511": ("producer-price-index", "naics:334511", "Search, detection, navigation and guidance instrument manufacturing", "index", 1),
     "CES3133640001": ("employment", "naics:3364", "Aerospace product and parts manufacturing", "employees", 1000),
 }
@@ -42,7 +40,9 @@ def parse_bls(payload: dict) -> tuple[list[ObservationRecord], list[str]]:
                 period=f"{d['year']}-{d['period'][1:]}", period_type="month", unit=unit,
                 value=None if missing else float(raw) * scale,
                 suppression_status="not_available" if missing else "none",
-                quality_flag=("; ".join(texts)[:60] or None) if codes else None,
+                # short flag ("preliminary"); the full BLS footnote text goes in the note so nothing is cut off
+                quality_flag=(texts[0].split(".")[0].strip().lower()[:60] or None) if codes and texts else None,
+                note=" ".join(texts) if codes and texts else None,
                 coverage=f"BLS series {sid}" + (", seasonally adjusted, all employees" if is_ces else ", not seasonally adjusted"),
                 verification_status="verified"))
     return records, notes
